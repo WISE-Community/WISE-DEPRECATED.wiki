@@ -28,18 +28,18 @@ You will need to set your PATH variable in order to be able to run java from the
 \\
 http://download.oracle.com/javase/tutorial/essential/environment/paths.html
 
-===2. Obtain the !StepTypeCreator.jar===
+===2. Obtain the StepTypeCreator.jar===
 
-Download the !StepTypeCreator.jar by visiting the link below and clicking on 'View raw file'<br>
+Download the StepTypeCreator.jar by visiting the link below and clicking on 'View raw file'<br>
 http://code.google.com/p/wise4/source/browse/utils/stepTypeCreator/StepTypeCreator.jar
 
-===3. Run the !StepTypeCreator.jar===
+===3. Run the StepTypeCreator.jar===
 
-Move the !StepTypeCreator.jar to your *vlewrapper/!WebContent/vle/node* folder.
+Move the StepTypeCreator.jar to your *vlewrapper/WebContent/vle/node* folder.
 
-Open your command prompt and navigate to the *vlewrapper/!WebContent/vle/node* folder.
+Open your command prompt and navigate to the *vlewrapper/WebContent/vle/node* folder.
 
-Run the !StepTypeCreator.jar by running the command below
+Run the StepTypeCreator.jar by running the command below
 {{{
 java -jar StepTypeCreator.jar <new step type name without brackets> <new step type extension without brackets>
 }}}
