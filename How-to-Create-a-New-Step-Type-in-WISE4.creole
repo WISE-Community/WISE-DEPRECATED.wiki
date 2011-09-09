@@ -90,7 +90,7 @@ refreshing the authoring tool with F5.
 {{{
 If your project is already associated with a run, you do not need to set up a new run. All you need to do is 
 copy the Access Code for the run. To find the Access Code for the associated run, look in your
-"My Current Project Runs"  tab, find the row for the run that is associated with your project. Then copy the 
+"My Current Project Runs" tab, find the row for the run that is associated with your project. Then copy the 
 Access Code.
 
 If your project is not associated with a run, you will need to set up a run with your project.
