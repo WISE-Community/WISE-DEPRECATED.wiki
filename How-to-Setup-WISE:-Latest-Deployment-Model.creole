@@ -1,6 +1,6 @@
 == Introduction
 
-The method for deploying the latest version of WISE is mostly the same as [[How-to-Setup-WISE:-Stable-Deployment-Model|WISE Stable Deployment Model]], but instead of downloading the war files in step 5, you will be checking out the latest codebase and building them yourself.
+The method for deploying the latest version of WISE is mostly the same as [[WISE Stable Deployment Model|How-to-Setup-WISE:-Stable-Deployment-Model]], but instead of downloading the war files in step 5, you will be checking out the latest codebase and building them yourself.
 
 == Steps 
 
@@ -34,4 +34,4 @@ The method for deploying the latest version of WISE is mostly the same as [[How-
   $ mvn -Dmaven.test.skip=true package
 }}}
 
-3. Use these war files for step 5 in [[How-to-Setup-WISE:-Stable-Deployment-Model|WISE Stable Deployment Model]].
+3. Use these war files for step 5 in [[WISE Stable Deployment Model|How-to-Setup-WISE:-Stable-Deployment-Model]].
