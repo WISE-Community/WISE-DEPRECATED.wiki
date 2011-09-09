@@ -89,7 +89,8 @@ refreshing the authoring tool with F5.
 5.1. You will need to set up a run with the project you just authored.
 {{{
 If your project is already associated with a run, you do not need to set up a new run. All you need to do is 
-copy the Access Code for the run. To find the Access Code for the associated run:
+copy the Access Code for the run.
+To find the Access Code for the associated run:
 1. Look in your "My Current Project Runs" tab
 2. Find the row for the run that is associated with your project
 3. Copy the Access Code.
@@ -99,8 +100,8 @@ To set up a run:
 1. Click (Projects>View My Projects)
 2. Find the project you just authored
 3. Click "Set up Project Run"
-4. Navigate through the steps in the wizard. On the "Project Run Created" confirmation page you will be given an 
-"Access Code"
+4. Navigate through the steps in the wizard. On the "Project Run Created" confirmation page you will be given 
+an "Access Code"
 5. Copy the Access Code
 }}}
 5.2. Log in as a student.
