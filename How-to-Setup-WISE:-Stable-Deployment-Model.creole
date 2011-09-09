@@ -1,17 +1,16 @@
-
-= Introduction =
+== Introduction
 
 This document shows how to set up a server with your own WISE4 instance and update it when a stable release becomes available.  This model suits most people.  If you want the latest and greatest WISE4 and/or would like to build WISE4 from source on the server, please see this page: [LatestWISEDeploymentModel]
 
 If you'd like to contribute to the open source effort or ask questions to developers about programming or about this page, email us here: [[http://groups.google.com/group/wise4-dev|http://groups.google.com/group/wise4-dev]]
 
 
-= Terminology =
+== Terminology
   * **vlewrapper** is the Virtual Learning Environment. Includes student view, teacher grading view, authoring view.
   * **webapp** is the Portal. Includes user management, course management
   * **curriculum** is the authored content, also referred to as "projects"
 
-= What you will need = 
+== What you will need
   * java and tomcat.  Download Tomcat 6.0.x (requires java 1.5+) or 7.0.x (requires java 1.6+) from here: http://tomcat.apache.org/.  You can get the Binary, Core distribution as a zip or tar.gz
   * set JAVA_HOME environment variable to the base path of the JDK. 
   * set CATALINA_HOME environment variable to the Tomcat install directory.
@@ -23,7 +22,7 @@ If you'd like to contribute to the open source effort or ask questions to develo
     * if running on a server, large scale: at least 20GB.
   * at least 512 MB RAM
 
-= Server layout = 
+== Server layout 
 |=Path on server|=description|
 |$CATALINA_HOME|where you installed tomcat|
 |$CATALINA_HOME/webapps|tomcat's webapps directory, where webapp.war and vlewrapper.war will go|
