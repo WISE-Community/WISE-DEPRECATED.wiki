@@ -37,7 +37,7 @@
 }}}
 
 == Checkout source files ==
-  # In Eclipse, go to Window->Show Perspective->Other..., and select "Git Repository Exploring".
+  # In Eclipse, go to Window->Open Perspective->Other..., and select "Git Repository Exploring".
   # In the "Git Repositories" tab, click on the icon to "Clone a Git Repository and add a clone to this view".  This will popup a window titled "Clone Git Repository".
   # In the popup, fill in https://YOUR_GITHUB_ACCOUNT@github.com/WISE-Community/WISE-VLE.git for URI.  The rest of the form should be filled out automatically.  You may want to save the password also.
   # Click Next until the end, and click Finish.  You can enable Gerrit Code Review if prompted in any of the pages.  When this is done, you should see wise4.vlewrapper repository in the Git Repositories tab.
