@@ -7,13 +7,8 @@ This page contains the list of projects that need to be converted or have been c
 | a | table | row |
 | b | table | row |
 
-
-|Wise 2 Project Id|Project Name|Wise 4 Project Id|Project Owner|
-
-<table border='1'>
-<tr><th>Wise 2 Project Id</th><th>Project Name</th><th>Wise 4 Project Id</th><th>Project Owner</th></tr>
-<tr><td></td><td></td><td></td><td></td></tr>
-</table>
+|= Wise 2 Project Id|= Project Name|= Wise 4 Project Id|= Project Owner|
+|||||
 
 \\
 \\
