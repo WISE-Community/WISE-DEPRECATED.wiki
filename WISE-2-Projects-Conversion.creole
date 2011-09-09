@@ -13,15 +13,20 @@ This page contains the list of projects that need to be converted or have been c
 \\
 \\
 \\
+
 ==Converted==
 
-<table border='1'>
-<tr><th>Wise 2 Project Id</th><th>Project Name</th><th>Wise 4 Project Id</th><th>Project Owner</th></tr>
-<tr><td>16276</td><td>Mitosis & Cell Processes</td><td>171</td><td>Doug Kirkpatrick</td></tr>
-<tr><td>19530</td><td>Air Bags: Too Fast Too Furious? </td><td>172</td><td>Doug Kirkpatrick</td></tr>
-<tr><td>20131</td><td>Ocean Bottom Trawling, What a Drag!</td><td>173</td><td>Doug Kirkpatrick</td></tr>
-<tr><td>26342</td><td>Genetics: "Simple Inheritance"</td><td>174</td><td>Doug Kirkpatrick</td></tr>
-<tr><td>30717</td><td>Space Colony?-Genetic Diversity and Survival </td><td>175</td><td>Doug Kirkpatrick</td></tr>
+|= Wise 2 Project Id|= Project Name|= Wise 4 Project Id|= Project Owner|
+|16276|Mitosis & Cell Processes|171|Doug Kirkpatrick|
+|19530|Air Bags: Too Fast Too Furious?|172|Doug Kirkpatrick|
+|20131|Ocean Bottom Trawling, What a Drag!|173|Doug Kirkpatrick|
+|26342|Genetics: "Simple Inheritance"|174|Doug Kirkpatrick|
+|30717|Space Colony?-Genetic Diversity and Survival|175|Doug Kirkpatrick|
+|||||
+|||||
+|||||
+|||||
+
 <tr><td>39352</td><td>MODELS: Mitosis and Cell Processes-Martinez yr2 6/20/07 Copy-8/5/10</td><td>176</td><td>Doug Kirkpatrick</td></tr>
 <tr><td>31208</td><td>TELS Chemical Reactions (Titanium)</td><td>243</td><td>Jennifer Chiu</td></tr>
 <tr><td>22898</td><td>MODELS: Mitosis and Cell Processes-Albany MS</td><td>245</td><td>Doug Kirkpatrick</td></tr>
@@ -38,11 +43,11 @@ Kevin !McElhaney</td></tr>
 <tr><td>31367</td><td>TELS Meiosis - the next generation (Current) Copy-</td><td>1384</td><td>Doug Kirkpatrick</td></tr>
 </table>
 
-<br>
-<br>
-<br>
+\\
+\\
+\\
 
-<h3>How to make a request to convert a Wise 2 Project into a Wise 4 Project</h3>
+==How to make a request to convert a Wise 2 Project into a Wise 4 Project==
 
 If there is a project you would like to have converted from Wise 2 to Wise 4, please create a Wise 4 teacher account at
 
