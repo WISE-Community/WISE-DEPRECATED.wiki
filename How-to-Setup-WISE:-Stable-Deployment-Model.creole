@@ -11,7 +11,7 @@ If you'd like to contribute to the open source effort or ask questions to develo
   * **curriculum** is the authored content, also referred to as "projects"
 
 == What you will need
-  * java and tomcat.  Download Tomcat 6.0.x (requires java 1.5+) or 7.0.x (requires java 1.6+) from here: http://tomcat.apache.org/.  You can get the Binary, Core distribution as a zip or tar.gz
+  * java and tomcat.  Download Tomcat 7.0.x (requires java 1.6+) or 6.0.x (requires java 1.5+) from here: http://tomcat.apache.org/.  You can get the Binary, Core distribution as a zip or tar.gz
   * set JAVA_HOME environment variable to the base path of the JDK. 
   * set CATALINA_HOME environment variable to the Tomcat install directory.
   * mysql 5.0+
