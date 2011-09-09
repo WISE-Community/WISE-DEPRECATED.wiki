@@ -139,7 +139,7 @@ If you'd like to contribute to the open source effort or ask questions to develo
 
 16. (optional&experimental) If you'd also like to enable real-time tools in WISE (e.g. classroom monitor, pause-all screens), scroll down to "Installing ejabberd and XMPP tools in WISE" section below.
 
-= UPDATING WISE4 =
+== UPDATING WISE4
 1. Read the release notes to understand what has changed and what you will need to do specifically to upgrade to the new version: http://code.google.com/p/wise4/wiki/WISE4ReleaseNotes
 
 2. Make necessary backups.  You would want to make sure to backup the following:
@@ -242,7 +242,7 @@ xmppServerBaseUrl=http://localhost:5285     # <- set to your ipaddress:5285
 
 9. Log in as a teacher of the run that you edited above. You should now see a "Classroom monitor" link in the run tools column. Clicking on this will start up the classroom monitor tool and connect to your students.
 
-= Useful Resources =
+== Useful Resources
   * Tomcat deployment guide http://tomcat.apache.org/tomcat-6.0-doc/deployer-howto.html
   * Mysqldump reference http://dev.mysql.com/doc/refman/5.1/en/mysqldump.html
     
