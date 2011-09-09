@@ -1,0 +1,248 @@
+= Introduction =
+
+This document shows how to set up a server with your own WISE4 instance and update it when a stable release becomes available.  This model suits most people.  If you want the latest and greatest WISE4 and/or would like to build WISE4 from source on the server, please see this page: [LatestWISEDeploymentModel]
+
+If you'd like to contribute to the open source effort or ask questions to developers about programming or about this page, email us here: [[http://groups.google.com/group/wise4-dev|http://groups.google.com/group/wise4-dev]]
+
+
+= Terminology =
+  * **vlewrapper** is the Virtual Learning Environment. Includes student view, teacher grading view, authoring view.
+  * **webapp** is the Portal. Includes user management, course management
+  * **curriculum** is the authored content, also referred to as "projects"
+
+= What you will need = 
+  * java and tomcat.  Download Tomcat 6.0.x (requires java 1.5+) or 7.0.x (requires java 1.6+) from here: http://tomcat.apache.org/.  You can get the Binary, Core distribution as a zip or tar.gz
+  * set JAVA_HOME environment variable to the base path of the JDK. 
+  * set CATALINA_HOME environment variable to the Tomcat install directory.
+  * mysql 5.0+
+  * server, if running on a server. You can also install wise4 locally (we've had success with CentOS 5.2+, currently testing Ubuntu).
+  * disk space: 
+    * if running locally: at least 1GB.
+    * if running on a server, small group of users: at least 5 GB.
+    * if running on a server, large scale: at least 20GB.
+  * at least 512 MB RAM
+
+= Server layout = 
+|=Path on server|=description|
+|$CATALINA_HOME|where you installed tomcat|
+|$CATALINA_HOME/webapps|tomcat's webapps directory, where webapp.war and vlewrapper.war will go|
+|$CATALINA_HOME/webapps/webapp.war|you will be downloading webapp.war here|
+|$CATALINA_HOME/webapps/vlewrapper.war|you will be downloading vlewrapper.war here|
+|$CATALINA_HOME/webapps/jnlp.war|you will be downloading jnlp.war here|
+|$CATALINA_HOME/webapps/webapp|tomcat will put the exploded webapp project here|
+|$CATALINA_HOME/webapps/vlewrapper|tomcat will put the exploded vlewrapper project here|
+|$CATALINA_HOME/webapps/jnlp|tomcat will put the exploded jnlp project here|
+|$CATALINA_HOME/webapps/curriculum|hosted directory for curriculum (authored-content) files|
+|$CATALINA_HOME/webapps/studentuploads|hosted directory for files uploaded by students|
+|$CATALINA_HOME/logs/catalina.out|log file|
+
+= Deploying WISE4 (first time) =
+1. Check that you have installed the items on "What you will need" section above.
+
+2. Allow vlewrapper-to-webapp-to-curriculum cross-context communication. In $CATALINA_HOME/conf/context.xml, set crossContext="true": 
+{{{
+  <Context crossContext="true">
+}}}  
+
+3. Set Tomcat memory size. Add the line below in $CATALINA_HOME/bin/catalina.sh and edit as appropriate. Add the line before {{{"exec $_RUNJDB ... $JAVA_OPTS ..."}}}  is called in the file.
+{{{
+  JAVA_OPTS="$JAVA_OPTS -Xms128m -Xmx256m -XX:PermSize=128m -XX:MaxPermSize=256m"
+}}}
+
+4. Create a curriculum and studentuploads directory in $CATALINA_HOME/webapps. This is where the curriculum (ie authored content) and files uploaded by students will go.
+{{{
+  $ cd $CATALINA_HOME/webapps 
+  $ mkdir curriculum 
+  $ mkdir studentuploads
+}}}
+
+5. Download webapp-X.war and vlewrapper-Y.war and jnlp-Z.war from this page: http://wise4.org and put them inside $CATALINA_HOME/webapps (XYZ represent versions). Make sure that the names are webapp.war, vlewrapper.war, and jnlp.war once they're downloaded. You should now have\\
+* $CATALINA_HOME/webapps/webapp.war
+* $CATALINA_HOME/webapps/vlewrapper.war
+* $CATALINA_HOME/webapps/jnlp.war 
+* $CATALINA_HOME/webapps/curriculum/ folder
+* $CATALINA_HOME/webapps/studentuploads/ folder
+
+6. Start tomcat, by running $CATALINA_HOME/bin/startup.sh. Wait for tomcat to complete startup. This will explode the three war files above and make these three directories: 
+  * $CATALINA_HOME/webapps/webapp/
+  * $CATALINA_HOME/webapps/vlewrapper/ and 
+  * $CATALINA_HOME/webapps/jnlp/
+
+  6.1. You might need to set permissions to run the script: 
+{{{
+  $ chmod u+x $CATALINA_HOME/bin/startup.sh
+  $ chmod u+x $CATALINA_HOME/bin/setclasspath.sh
+  $ chmod u+x $CATALINA_HOME/bin/catalina.sh
+}}} 
+  6.2. One useful command-line tool to let you see the log output in real-time:
+{{{
+  $ tail -f $CATALINA_HOME/logs/catalina.out
+}}}
+
+7. Stop tomcat, by running $CATALINA_HOME/bin/shutdown.sh.\\
+  7.1. You might need to set permissions to run the script:
+{{{
+  $ chmod u+x $CATALINA_HOME/bin/shutdown.sh
+}}}
+
+8. Modify $CATALINA_HOME/webapps/webapp/WEB-INF/classes/portal.properties to match your settings. See comments within file for details. *Note: Be sure to change curriculum_base_dir to point to the absolute path to your $CATALINA_HOME/webapps/curriculum directory.*
+
+9. Create new user and databases in MySQL. For this example, we'll create a new mysql user username/password=wise4user/wise4pass.  databases are "vle_database" (for vlewrapper) and "sail_database" (for webapp). You can name them whatever you want, but remember to replace them accordingly in settings files (see below).
+{{{
+   # log in as root
+   $ mysql -u root -p     
+   # create new user wise4user, password wise4pass
+   mysql> create user 'wise4user'@'localhost' identified by 'wise4pass';
+   # create new databases
+   mysql> create database sail_database;
+   mysql> create database vle_database;
+   # give wise4user access to the new databases
+   mysql> grant all privileges on sail_database.* to 'wise4user'@'localhost' identified by 'wise4pass';
+   mysql> grant all privileges on vle_database.* to 'wise4user'@'localhost' identified by 'wise4pass'; 
+   mysql> flush privileges;  
+   mysql> exit;
+}}}    
+
+10. Set mysql username/password for the apps to use to connect to the database. (If you are using the default values wise4user/wise4pass as username and sail_database/vle_database as schema names, you can skip this part)\\
+    10.1. modify $CATALINA_HOME/webapps/webapp/WEB-INF/classes/configurations/applicationContexts/pas/datasource.xml, setting these fields to match the new mysql user you created above:
+{{{
+  <property name="url" value="jdbc:mysql://localhost:3306/sail_database" />
+  <property name="username" value="wise4user" />
+  <property name="password" value="wise4pass" />
+}}}
+    10.2. modify $CATALINA_HOME/webapps/vlewrapper/WEB-INF/classes/hibernate.cfg.xml, setting these fields to match the new mysql user you created above:
+{{{
+  <property name="connection.url">jdbc:mysql://localhost:3306/vle_database</property>
+  <property name="connection.username">wise4user</property>
+  <property name="connection.password">wise4pass</property>
+}}}
+
+11. Create sail_database schemas by reading in the $CATALINA_HOME/webapps/webapp/WEB-INF/classes/tels/wise4-createtables.sql database schema file
+{{{
+  $ cd $CATALINA_HOME/webapps/webapp/WEB-INF/classes/tels/
+  # replace db name and db_username as needed below
+  $ mysql sail_database -u wise4user -p < wise4-createtables.sql
+}}}
+
+12. Insert default values into sail_database by reading in the $CATALINA_HOME/webapps/webapp/WEB-INF/classes/tels/wise4-initial-data.sql file
+{{{
+  $ cd $CATALINA_HOME/webapps/webapp/WEB-INF/classes/tels/
+  # replace db name and db_username as needed below
+  $ mysql sail_database -u wise4user -p < wise4-initial-data.sql
+}}}
+
+13. Start tomcat, by running $CATALINA_HOME/bin/startup.sh.  This will read in the new settings and connect to mysql
+
+14. WISE4 can now be accessed via the browser. Go to http://your_ip_address_here:8080/webapp/index.html
+
+15. Log in and change your admin password. Also try adding a sample project to your WISE instance. Follow "First Time Getting Started" section on this page: http://code.google.com/p/wise4/wiki/WISE4AdministratorResources
+
+16. (optional&experimental) If you'd also like to enable real-time tools in WISE (e.g. classroom monitor, pause-all screens), scroll down to "Installing ejabberd and XMPP tools in WISE" section below.
+
+= UPDATING WISE4 =
+1. Read the release notes to understand what has changed and what you will need to do specifically to upgrade to the new version: http://code.google.com/p/wise4/wiki/WISE4ReleaseNotes
+
+2. Make necessary backups.  You would want to make sure to backup the following:
+  * data in database
+  * curriculum folder
+  * portal.properties, datasource.xml, hibernate.cfg.xml that you specified in section above. 
+  * any changes you've made to your instance of WISE4 that you want to carry over to the new version.
+{{{
+  ### example of saving database and the files to a backup folder
+  # make a backup directory on your home directory
+  $ mkdir ~/backup      
+  $ mysqldump --databases sail_database vle_database -u wise4user -p > ~/backup/wise4_db_backup_2010_09_05.sql
+  $ cd $CATALINA_HOME/webapps
+  $ cp webapp/WEB-INF/classes/portal.properties ~/backup/
+  $ cp webapp/WEB-INF/classes/configurations/applicationContexts/pas/datasource.xml ~/backup/
+  $ cp vlewrapper/WEB-INF/classes/hibernate.cfg.xml ~/backup/
+}}}
+
+3. Stop tomcat, by running $CATALINA_HOME/bin/shutdown.sh
+
+4. Remove webapp.war, vlewrapper.war, webapp and vlewrapper directories
+{{{
+  $ cd $CATALINA_HOME/webapps
+  $ rm -rf webapp.war vlewrapper.war webapp vlewrapper
+}}}
+
+5. Download the war file that you want to update: webapp.war,  vlewrapper.war, or jnlp.war from this page: http://wise4.org and put it inside $CATALINA_HOME/webapps. Make sure that their names are webapp.war, vlewrapper.war, and jnlp.war (no version number).
+
+6. Start tomcat, by running $CATALINA_HOME/bin/startup.sh. This will explode the war files and make the right directories.
+
+7. Stop tomcat, re-insert the files you backed up above into the right places.
+{{{
+  ### example of re-inserting files from backup folder
+  $ cd $CATALINA_HOME/webapps
+  $ cp ~/backup/portal.properties webapp/WEB-INF/classes/portal.properties 
+  $ cp ~/backup/datasource.xml webapp/WEB-INF/classes/configurations/applicationContexts/pas/datasource.xml 
+  $ cp ~/backup/hibernate.cfg.xml vlewrapper/WEB-INF/classes/hibernate.cfg.xml 
+}}}
+8. Start tomcat.
+
+9. Updated WISE4 can now be accessed via the browser. Go to http://your_ip_address_here:8080/webapp/index.html
+
+= Installing ejabberd and XMPP tools in WISE =
+WISE has support for real-time communication between teachers and students using ejabberd, an instant messaging server built on top of the eXtensible Messaging and Presence Protocol (XMPP).  Tools like classroom monitor and pause-all-screens utilize this feature and provide a more rich experience for all WISE users.  You can read more about the tools here: https://groups.google.com/forum/#!topic/educoder/caQOPCPetQA
+
+Follow these steps to install ejabberd and enable XMPP in WISE:
+
+1. Download ejabberd: http://www.ejabberd.im/.  Run the installer to install ejabberd on your system. (We received the error "Error executing post installation script" when we first tried installing ejabberd. We ended up using an older version of ejabberd (2.1.7) and using the 64 bit version instead of the 32 bit version. This allowed us to successfully install ejabberd)
+
+2. Download the mod_rest.beam file from here http://code.google.com/p/wise4/downloads/detail?name=mod_rest.beam. put the mod_rest.beam file into the ejabberd ebin folder which is located here "ejabberd-2.x.x/lib/ejabberd-2.x.x/ebin"
+
+3. Edit ejabberd.cfg file.
+{{{
+...
+# add mod_rest and make it listen to port 5285.  You can add this below the 5280 clause
+  {5285, ejabberd_http, [                                                                                                                                                                                                                                                                                                                                                 
+                         {request_handlers, [ {["rest"], mod_rest} ]}                                                                                                                                                                                                                                                                                                     
+                                                         ]},   
+...
+# change {access, local, [{allow, local}]}. to {access, local, [{allow, all}]}.
+{access, local, [{allow, all}]}.
+...
+# change {access, pubsub_createnode, [{allow, local}]}. to {access, pubsub_createnode, [{allow, all}]}.
+{access, pubsub_createnode, [{allow, all}]}.
+... 
+# add mod_rest in {modules section
+{modules,
+[
+  {mod_adhoc, ...
+...
+{mod_http_bind, []},
+# in the line below you need to replace the x,x,x,x with the ip of your server
+{mod_rest, [ {allowed_ips, [ {127,0,0,1},{x,x,x,x} ]} ]},
+...
+#
+}}}
+
+4. If you have a firewall (e.g. using iptables) or proxy (apache mod_proxy), make sure to allow port 5280 and 5285
+
+5. Start ejabberd server (run "ejabberd-2.x.x/bin/ejabberdctl start")
+
+6. Edit portal.properties (the portal.properties file should be located here "catalina_base/webapps/webapp/WEB-INF/classes/portal.properties")
+{{{
+...
+isXMPPEnabled=true   # <- set to true 
+xmppServerBaseUrl=http://localhost:5285     # <- set to your ipaddress:5285
+...
+}}}
+
+7. Restart tomcat
+
+8. At the moment, you must enable XMPP for each run.  For runs that you want to enable real-time tools, edit its row in the database. Look in sail_database.runs table, find the run by id, and edit the "info" column by adding
+{{{
+"isXMPPEnabled":true
+}}} 
+  in the JSON. So the complete JSON in one sail_database.run row might look like this:
+{{{
+  {"isIdeaManagerEnabled":true,"isXMPPEnabled":true}
+}}}
+
+9. Log in as a teacher of the run that you edited above. You should now see a "Classroom monitor" link in the run tools column. Clicking on this will start up the classroom monitor tool and connect to your students.
+
+= Useful Resources =
+  * Tomcat deployment guide http://tomcat.apache.org/tomcat-6.0-doc/deployer-howto.html
+  * Mysqldump reference http://dev.mysql.com/doc/refman/5.1/en/mysqldump.html
+    
