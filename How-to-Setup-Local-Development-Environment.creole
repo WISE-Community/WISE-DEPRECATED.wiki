@@ -11,8 +11,8 @@
 
 == Install EGit plugin for Eclipse ==
     # Add m2eclipse repository.  In eclipse: Help->Install New Software.
-    # In "Work with:" textbox, type http://eclipse.org/egit/download/  and hit "add..."
-    # In the popup, type "EGit", keep the location as http://eclipse.org/egit/download/, hit OK
+    # In "Work with:" textbox, type http://download.eclipse.org/egit/updates  and hit "add..."
+    # In the popup, type "EGit", keep the location as http://download.eclipse.org/egit/updates, hit OK
     # Wait for the "EGit" option to display. Then select it and hit Next, next, finish.  You'll need to accept the license.
     # Restart Eclipse when prompted.
 
