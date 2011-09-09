@@ -1,19 +1,24 @@
 This page contains the list of projects that need to be converted or have been converted from Wise 2 to Wise 4. It also contains instructions on how to make a request to convert a Wise 2 Project into a Wise 4 Project.
 
 
-<h3>To Be Converted</h3>
+==To Be Converted==
+
+|= |= table |= header |
+| a | table | row |
+| b | table | row |
+
+
+|Wise 2 Project Id|Project Name|Wise 4 Project Id|Project Owner|
 
 <table border='1'>
 <tr><th>Wise 2 Project Id</th><th>Project Name</th><th>Wise 4 Project Id</th><th>Project Owner</th></tr>
 <tr><td></td><td></td><td></td><td></td></tr>
 </table>
 
-
-<br>
-<br>
-<br>
-
-<h3>Converted</h3>
+\\
+\\
+\\
+==Converted==
 
 <table border='1'>
 <tr><th>Wise 2 Project Id</th><th>Project Name</th><th>Wise 4 Project Id</th><th>Project Owner</th></tr>
