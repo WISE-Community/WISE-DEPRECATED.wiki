@@ -20,10 +20,10 @@ You must have a Java JRE or Java JDK installed in order to run the jar.<br>
 If you already have a JRE or JDK installed and have already set your PATH variable, you can move to step 2.
 }}}
 
-If you do not have a JRE or JDK installed, you can obtain it here <br>
+If you do not have a JRE or JDK installed, you can obtain it here
 http://www.oracle.com/technetwork/java/javase/downloads/index.html
 
-You will need to set your PATH variable in order to be able to run java from the command line, you can learn how to set your PATH variable here <br>
+You will need to set your PATH variable in order to be able to run java from the command line, you can learn how to set your PATH variable here
 http://download.oracle.com/javase/tutorial/essential/environment/paths.html
 
 ===2. Obtain the !StepTypeCreator.jar===
