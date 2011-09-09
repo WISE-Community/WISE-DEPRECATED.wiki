@@ -3,8 +3,8 @@ This page contains the list of projects that need to be converted or have been c
 
 ==To Be Converted==
 
-|= Wise 2 Project Id|= Project Name|= Wise 4 Project Id|= Project Owner|
-|||||
+|= Wise 2 Project Id|= Project Name|
+|||
 
 \\
 
