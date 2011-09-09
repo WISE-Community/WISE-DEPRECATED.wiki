@@ -35,16 +35,16 @@ http://code.google.com/p/wise4/source/browse/utils/stepTypeCreator/StepTypeCreat
 
 ===3. Run the !StepTypeCreator.jar===
 
-Move the !StepTypeCreator.jar to your *vlewrapper/!WebContent/vle/node* folder.<br>
+Move the !StepTypeCreator.jar to your *vlewrapper/!WebContent/vle/node* folder.
 
-Open your command prompt and navigate to the *vlewrapper/!WebContent/vle/node* folder.<br>
+Open your command prompt and navigate to the *vlewrapper/!WebContent/vle/node* folder.
 
-Run the !StepTypeCreator.jar by running the command below<br>
+Run the !StepTypeCreator.jar by running the command below
 {{{
 java -jar StepTypeCreator.jar <new step type name without brackets> <new step type extension without brackets>
 }}}
 
-you must provide two arguments, the name of your new step type and the file extension of your new step type e.g.<br>
+you must provide two arguments, the name of your new step type and the file extension of your new step type e.g.
 {{{
 java -jar StepTypeCreator.jar chocoTaco ct
 }}}
@@ -70,7 +70,7 @@ Click "Edit/Author"
 In your "My Current Project Runs" tab, find your run.
 Under the "Tools" column, click "Edit"
 }}}
-3. Once you have your project open, make sure you have an activity in your project so you can add steps to it.<br>
+3. Once you have your project open, make sure you have an activity in your project so you can add steps to it.
 {{{
 If you do not have an activity in your project click "Add Activity"
 }}}
@@ -79,10 +79,10 @@ If you do not have an activity in your project click "Add Activity"
 If your step does not show up in the drop down box you should try clearing the cache on your browser and refreshing 
 the authoring tool with F5.
 }}}
-5. Once you have your step added into your project, click "Edit" on your step.<br>
-6. Author the contents of your step such as the prompt, etc. You should see a preview of how it will look like in the right window. Click "Save & Close" once you are done authoring.<br>
-7. Click on the "Edit" button again on your step to make sure your changes were saved. If all your changes were saved correctly, it means your step works properly in the authoring tool.<br>
-8. Click "Exit to Home"<br>
+5. Once you have your step added into your project, click "Edit" on your step.
+6. Author the contents of your step such as the prompt, etc. You should see a preview of how it will look like in the right window. Click "Save & Close" once you are done authoring.
+7. Click on the "Edit" button again on your step to make sure your changes were saved. If all your changes were saved correctly, it means your step works properly in the authoring tool.
+8. Click "Exit to Home"
 
 ===5. Test your new step in the vle===
 1. You will need to set up a run with the project you just authored.
@@ -106,17 +106,17 @@ Access Code from your run.
 If you already have a student account, after you have logged in, you will need to click on "Add a Project" and use the 
 Access Code from your run.
 }}}
-3. Click on "Run Project" to launch the vle.<br>
-4. Navigate to your step and perform work on the step.<br>
-5. Refresh the vle by pressing F5 to make sure the student data was saved.<br>
-6. If your student data was saved, it means your step works properly in the vle.<br>
-7. Log out of the vle by clicking "Sign Out"<br>
+3. Click on "Run Project" to launch the vle.
+4. Navigate to your step and perform work on the step.
+5. Refresh the vle by pressing F5 to make sure the student data was saved.
+6. If your student data was saved, it means your step works properly in the vle.
+7. Log out of the vle by clicking "Sign Out"
 
 ===6. Test your new step in the grading tool===
 
-1. Log in as the teacher you used to set up your run.<br>
-2. In your "My Current Project Runs" tab, find your run.<br>
-3. Under the "Tools" column, find "Grade By Step" and click "Only Latest". This will load the grading tool.<br>
-4. Once the grading tool loads, click on your new step. This will load the grading view for your step.<br>
-5. Find the row that corresponds to the student you used to perform work.<br>
-6. If the work that you performed as the student shows up, it means your step works properly in the grading tool.<br>
+1. Log in as the teacher you used to set up your run.
+2. In your "My Current Project Runs" tab, find your run.
+3. Under the "Tools" column, find "Grade By Step" and click "Only Latest". This will load the grading tool.
+4. Once the grading tool loads, click on your new step. This will load the grading view for your step.
+5. Find the row that corresponds to the student you used to perform work.
+6. If the work that you performed as the student shows up, it means your step works properly in the grading tool.
