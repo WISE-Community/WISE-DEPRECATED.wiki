@@ -17,7 +17,8 @@ Table of Contents
 
 You must have a Java JRE or Java JDK installed in order to run the jar.
 {{{
-Note: If you already have a JRE or JDK installed and have already set your PATH variable, you can move to step 2.
+Note: If you already have a JRE or JDK installed and have already set your PATH variable, you can move to
+step 2.
 }}}
 
 If you do not have a JRE or JDK installed, you can obtain it here
@@ -76,8 +77,8 @@ If you do not have an activity in your project click "Add Activity"
 }}}
 4.4. Once you have your activity, click "Add Step" and add an instance of your step to your project.
 {{{
-If your step does not show up in the drop down box you should try clearing the cache on your browser and refreshing 
-the authoring tool with F5.
+If your step does not show up in the drop down box you should try clearing the cache on your browser and 
+refreshing the authoring tool with F5.
 }}}
 4.5. Once you have your step added into your project, click "Edit" on your step.\\
 4.6. Author the contents of your step such as the prompt, etc. You should see a preview of how it will look like in the right window. Click "Save & Close" once you are done authoring.\\
@@ -87,9 +88,10 @@ the authoring tool with F5.
 ===5. Test your new step in the vle===
 5.1. You will need to set up a run with the project you just authored.
 {{{
-If your project is already associated with a run, you do not need to set up a new run. All you need to do is copy the 
-Access Code for the run. To find the Access Code for the associated run, look in your "My Current Project Runs" 
-tab, find the row for the run that is associated with your project. Then copy the Access Code.
+If your project is already associated with a run, you do not need to set up a new run. All you need to do is 
+copy the Access Code for the run. To find the Access Code for the associated run, look in your
+"My Current Project Runs"  tab, find the row for the run that is associated with your project. Then copy the 
+Access Code.
 
 If your project is not associated with a run, you will need to set up a run with your project.
 To set up a run, click (Projects>View My Projects)
@@ -100,11 +102,11 @@ Navigate through the steps in the wizard. On the "Project Run Created" confirmat
 }}}
 5.2. Log in as a student.
 {{{
-If you do not have a student account you will need to make one. When you fill out the form to create a student, use the 
-Access Code from your run.
+If you do not have a student account you will need to make one. When you fill out the form to create a student, 
+use the Access Code from your run.
 
-If you already have a student account, after you have logged in, you will need to click on "Add a Project" and use the 
-Access Code from your run.
+If you already have a student account, after you have logged in, you will need to click on "Add a Project" and 
+use the Access Code from your run.
 }}}
 5.3. Click on "Run Project" to launch the vle.\\
 5.4. Navigate to your step and perform work on the step.\\
