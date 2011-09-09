@@ -1,0 +1,12 @@
+== Cucumber+Capybara+Selenium ==
+Language: Ruby<br/>
+Straightforward to write tests.<br/>
+Write tests in Natural Language using Cucumber.<br/>
+Cucumber invokes Capybara, which uses Selenium to automate the web browser.
+
+You can reuse the regular expression matchers. People don't have to write code, don't need to know Ruby.
+
+== Rspec ==
+Tests are written in ruby, calls Capybara, which uses Selenium to automate the web browser.
+
+More suitable if you want to write tests in code.
