@@ -1,0 +1,59 @@
+This page contains the list of projects that need to be converted or have been converted from Wise 2 to Wise 4. It also contains instructions on how to make a request to convert a Wise 2 Project into a Wise 4 Project.
+
+
+<h3>To Be Converted</h3>
+
+<table border='1'>
+<tr><th>Wise 2 Project Id</th><th>Project Name</th><th>Wise 4 Project Id</th><th>Project Owner</th></tr>
+<tr><td></td><td></td><td></td><td></td></tr>
+</table>
+
+
+<br>
+<br>
+<br>
+
+<h3>Converted</h3>
+
+<table border='1'>
+<tr><th>Wise 2 Project Id</th><th>Project Name</th><th>Wise 4 Project Id</th><th>Project Owner</th></tr>
+<tr><td>16276</td><td>Mitosis & Cell Processes</td><td>171</td><td>Doug Kirkpatrick</td></tr>
+<tr><td>19530</td><td>Air Bags: Too Fast Too Furious? </td><td>172</td><td>Doug Kirkpatrick</td></tr>
+<tr><td>20131</td><td>Ocean Bottom Trawling, What a Drag!</td><td>173</td><td>Doug Kirkpatrick</td></tr>
+<tr><td>26342</td><td>Genetics: "Simple Inheritance"</td><td>174</td><td>Doug Kirkpatrick</td></tr>
+<tr><td>30717</td><td>Space Colony?-Genetic Diversity and Survival </td><td>175</td><td>Doug Kirkpatrick</td></tr>
+<tr><td>39352</td><td>MODELS: Mitosis and Cell Processes-Martinez yr2 6/20/07 Copy-8/5/10</td><td>176</td><td>Doug Kirkpatrick</td></tr>
+<tr><td>31208</td><td>TELS Chemical Reactions (Titanium)</td><td>243</td><td>Jennifer Chiu</td></tr>
+<tr><td>22898</td><td>MODELS: Mitosis and Cell Processes-Albany MS</td><td>245</td><td>Doug Kirkpatrick</td></tr>
+<tr><td>38689</td><td>How Can We Recycle Old Tires? (VISUAL)</td><td>246</td><td>
+Kevin !McElhaney</td></tr>
+<tr><td>32809</td><td>The Case of Audrey - 2010 5th grade unit (S1)</td><td>89</td><td>Admin</td></tr>
+<tr><td>38628</td><td>The Case of Audrey - 2010 5th grade unit (S2)</td><td>90</td><td>Admin</td></tr>
+<tr><td>38300</td><td>From Genotype to Phenotype (S1)</td><td>249</td><td>Doug Kirkpatrick</td></tr>
+<tr><td>38378</td><td>From Genotype to Phenotype (S2)</td><td>251</td><td>Doug Kirkpatrick</td></tr>
+<tr><td>38893</td><td>Gene Pool Explorer (Mechanisms of Microevolution) 2010</td><td>252</td><td>Doug Kirkpatrick</td></tr>
+<tr><td>26411</td><td>MODELS: Ocean Bottom Trawling, What A Drag!-Albany</td><td>253</td><td>Doug Kirkpatrick</td></tr>
+<tr><td>26379</td><td>MODELS: Simple Inheritance (6/2007)</td><td>254</td><td>Doug Kirkpatrick</td></tr>
+<tr><td>22913</td><td>MODELS Sink or Float: A Design Project</td><td>1364</td><td>Libby Gerard</td></tr>
+<tr><td>31367</td><td>TELS Meiosis - the next generation (Current) Copy-</td><td>1384</td><td>Doug Kirkpatrick</td></tr>
+</table>
+
+<br>
+<br>
+<br>
+
+<h3>How to make a request to convert a Wise 2 Project into a Wise 4 Project</h3>
+
+If there is a project you would like to have converted from Wise 2 to Wise 4, please create a Wise 4 teacher account at
+
+http://wise4.telscenter.org
+
+and then contact Doug Kirkpatrick by sending him an email at
+
+dougkirk at berkeley dot edu
+
+In the email, please include
+ * the Wise 2 Project Id you want converted
+ * your name
+ * your school name
+ * your Wise 4 user name
