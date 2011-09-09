@@ -22,26 +22,19 @@ This page contains the list of projects that need to be converted or have been c
 |20131|Ocean Bottom Trawling, What a Drag!|173|Doug Kirkpatrick|
 |26342|Genetics: "Simple Inheritance"|174|Doug Kirkpatrick|
 |30717|Space Colony?-Genetic Diversity and Survival|175|Doug Kirkpatrick|
-|||||
-|||||
-|||||
-|||||
-
-<tr><td>39352</td><td>MODELS: Mitosis and Cell Processes-Martinez yr2 6/20/07 Copy-8/5/10</td><td>176</td><td>Doug Kirkpatrick</td></tr>
-<tr><td>31208</td><td>TELS Chemical Reactions (Titanium)</td><td>243</td><td>Jennifer Chiu</td></tr>
-<tr><td>22898</td><td>MODELS: Mitosis and Cell Processes-Albany MS</td><td>245</td><td>Doug Kirkpatrick</td></tr>
-<tr><td>38689</td><td>How Can We Recycle Old Tires? (VISUAL)</td><td>246</td><td>
-Kevin !McElhaney</td></tr>
-<tr><td>32809</td><td>The Case of Audrey - 2010 5th grade unit (S1)</td><td>89</td><td>Admin</td></tr>
-<tr><td>38628</td><td>The Case of Audrey - 2010 5th grade unit (S2)</td><td>90</td><td>Admin</td></tr>
-<tr><td>38300</td><td>From Genotype to Phenotype (S1)</td><td>249</td><td>Doug Kirkpatrick</td></tr>
-<tr><td>38378</td><td>From Genotype to Phenotype (S2)</td><td>251</td><td>Doug Kirkpatrick</td></tr>
-<tr><td>38893</td><td>Gene Pool Explorer (Mechanisms of Microevolution) 2010</td><td>252</td><td>Doug Kirkpatrick</td></tr>
-<tr><td>26411</td><td>MODELS: Ocean Bottom Trawling, What A Drag!-Albany</td><td>253</td><td>Doug Kirkpatrick</td></tr>
-<tr><td>26379</td><td>MODELS: Simple Inheritance (6/2007)</td><td>254</td><td>Doug Kirkpatrick</td></tr>
-<tr><td>22913</td><td>MODELS Sink or Float: A Design Project</td><td>1364</td><td>Libby Gerard</td></tr>
-<tr><td>31367</td><td>TELS Meiosis - the next generation (Current) Copy-</td><td>1384</td><td>Doug Kirkpatrick</td></tr>
-</table>
+|39352|MODELS: Mitosis and Cell Processes-Martinez yr2 6/20/07 Copy-8/5/10|176|Doug Kirkpatrick|
+|31208|TELS Chemical Reactions (Titanium)|243|Jennifer Chiu|
+|22898|MODELS: Mitosis and Cell Processes-Albany MS|245|Doug Kirkpatrick|
+|38689|How Can We Recycle Old Tires? (VISUAL)|246|Kevin McElhaney|
+|32809|The Case of Audrey - 2010 5th grade unit (S1)|89|Admin|
+|38628|The Case of Audrey - 2010 5th grade unit (S2)|90|Admin|
+|38300|From Genotype to Phenotype (S1)|249|Doug Kirkpatrick|
+|38378|From Genotype to Phenotype (S2)|251|Doug Kirkpatrick|
+|38893|Gene Pool Explorer (Mechanisms of Microevolution) 2010|252|Doug Kirkpatrick|
+|26411|MODELS: Ocean Bottom Trawling, What A Drag!-Albany|253|Doug Kirkpatrick|
+|26379|MODELS: Simple Inheritance (6/2007)|254|Doug Kirkpatrick|
+|22913|MODELS Sink or Float: A Design Project|1364|Libby Gerard|
+|31367|TELS Meiosis - the next generation (Current) Copy-|1384|Doug Kirkpatrick|
 
 \\
 \\
