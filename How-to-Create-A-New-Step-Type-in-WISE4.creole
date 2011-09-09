@@ -1,6 +1,6 @@
-#summary Step by step instructions on how to create a new Wise 4 step
+Step by step instructions on how to create a new WISE4 step
 
-=How to create a new step type in Wise 4=
+=How to create a new step type in WISE4=
 
 Table of Contents
 
