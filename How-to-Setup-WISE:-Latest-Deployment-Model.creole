@@ -24,14 +24,14 @@ The method for deploying the latest version of WISE is mostly the same as [Stabl
 }}}
 
 2. Use maven to compile and package the web applications into war files.
-{{{ 
-   # Make vlewrapper.war.  This will make a vlewrapper.war in vlewrapper/target directory.
-   $ cd vlewrapper
-   $ mvn -Dmaven.test.skip=true package
+{{{
+  # Make vlewrapper.war.  This will make a vlewrapper.war in vlewrapper/target directory.
+  $ cd vlewrapper
+  $ mvn -Dmaven.test.skip=true package
 
-   # Make webapp.war.  This will make a webapp.war in portal/target directory.
-   $ cd portal
-   $ mvn -Dmaven.test.skip=true package
+  # Make webapp.war.  This will make a webapp.war in portal/target directory.
+  $ cd portal
+  $ mvn -Dmaven.test.skip=true package
 }}}
 
 3. Use these war files for step 5 in [StableWISEDeploymentModel].
