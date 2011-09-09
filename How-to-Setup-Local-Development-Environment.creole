@@ -47,14 +47,14 @@
 == Add projects to server ==
   # In eclipse's Server tab, right click on the "Tomcat 7.0" and click on "Add and Remove...".  Add the projects.  Click Finish.
 
+== Start the server ==
+  # In Eclipse's Server tab, click on the Green "Play" icon, or right click on the "Tomcat 7.0" and click Start.
+
 == Increase heap size for Tomcat == 
   # In Eclipse's Run Configurations Window (Run->Run Configurations...), specify a larger heap size limit for Tomcat in the VM arguments section, for example, by adding 
 {{{
 -Xms256m -Xmx512m -XX:PermSize=256m -XX:MaxPermSize=512m
 }}}
-
-== Start the server ==
-  # In Eclipse's Server tab, click on the Green "Play" icon, or right click on the "Tomcat 7.0" and click Start.
 
 == Check that it works ==
   # Open your browser and go to http://localhost:8080/vlewrapper/view.html
