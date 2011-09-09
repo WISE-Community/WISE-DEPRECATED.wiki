@@ -1,16 +1,16 @@
-This page contains the list of projects that need to be converted or have been converted from Wise 2 to Wise 4. It also contains instructions on how to make a request to convert a Wise 2 Project into a Wise 4 Project.
+This page contains the list of projects that need to be converted or have been converted from WISE2 to WISE4. It also contains instructions on how to make a request to convert a WISE2 Project into a WISE4 Project.
 
 
 ==To Be Converted==
 
-|= Wise 2 Project Id|= Project Name|
+|= WISE2 Project Id|= Project Name|
 |||
 
 \\
 
 ==Converted==
 
-|= Wise 2 Project Id|= Project Name|= Wise 4 Project Id|= Project Owner|
+|= WISE2 Project Id|= Project Name|= WISE4 Project Id|= Project Owner|
 |16276|Mitosis & Cell Processes|171|Doug Kirkpatrick|
 |19530|Air Bags: Too Fast Too Furious?|172|Doug Kirkpatrick|
 |20131|Ocean Bottom Trawling, What a Drag!|173|Doug Kirkpatrick|
@@ -32,9 +32,9 @@ This page contains the list of projects that need to be converted or have been c
 
 \\
 
-==How to make a request to convert a Wise 2 Project into a Wise 4 Project==
+==How to make a request to convert a WISE2 Project into a WISE4 Project==
 
-If there is a project you would like to have converted from Wise 2 to Wise 4, please create a Wise 4 teacher account at
+If there is a project you would like to have converted from WISE2 to WISE4, please create a WISE4 teacher account at
 
 http://wise4.berkeley.edu
 
@@ -43,7 +43,7 @@ and then contact Doug Kirkpatrick by sending him an email at
 dougkirk at berkeley dot edu
 
 In the email, please include
- * the Wise 2 Project Id you want converted
+ * the WISE2 Project Id you want converted
  * your name
  * your school name
  * your Wise 4 user name
