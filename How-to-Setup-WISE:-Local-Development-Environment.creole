@@ -1,6 +1,12 @@
 == Get Eclipse ==
   # Get eclipse 3.7, "Eclipse IDE for Java EE Developers, 210 MB" here: http://www.eclipse.org/downloads/
-  # You might want to increase max heap size available to Eclipse: http://wiki.eclipse.org/FAQ_How_do_I_increase_the_heap_size_available_to_Eclipse%3F
+  # You might want to increase max heap size available to Eclipse: http://wiki.eclipse.org/FAQ_How_do_I_increase_the_heap_size_available_to_Eclipse%3F.  Recommended minimum settings in eclipse.ini:
+{{{
+...
+-XX:MaxPermSize=512m
+...
+-Xmx1024m
+}}}
 
 == Install M2Eclipse plugin for Eclipse ==
     # Add m2eclipse repository.  In eclipse: Help->Install New Software.
