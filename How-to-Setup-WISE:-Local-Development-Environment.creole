@@ -67,6 +67,13 @@
 
 
 
+== Extra Resources ==
+=== How to enable memory monitor on Eclipse ===
+  # Start Eclipse
+  # Click on the Eclipse menu
+  # Click Preferences...
+  # Go to the General tab
+  # Click the checkbox next to “Show heap space”
 
 
 == Ignore the following for now ==
