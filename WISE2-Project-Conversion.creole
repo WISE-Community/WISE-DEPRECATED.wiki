@@ -4,7 +4,7 @@ This page contains the list of projects that need to be converted or have been c
 ==To Be Converted==
 
 |= WISE2 Project Id|= Project Name|
-|||
+|39718|Wolves in Your Backyard Copy-1/20/11|
 
 \\
 
@@ -29,7 +29,7 @@ This page contains the list of projects that need to be converted or have been c
 |26379|MODELS: Simple Inheritance (6/2007)|254|Doug Kirkpatrick|
 |22913|MODELS Sink or Float: A Design Project|1364|Libby Gerard|
 |31367|TELS Meiosis - the next generation (Current) Copy-|1384|Doug Kirkpatrick|
-|39718|Wolves in Your Backyard Copy-1/20/11| | |
+|||||
 
 \\
 
