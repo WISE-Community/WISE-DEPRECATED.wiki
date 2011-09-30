@@ -19,7 +19,6 @@ Release date: Not yet released.
   # Nightly builds of vlewrapper.war and webapp.war on wise4.org site https://github.com/WISE-Community/WISE/issues/278
   # Teacher Portal overhaul and redesign
   ## Brand new visual style and graphics
-  ## Simplified navigation menu
   ## Significant UI improvements
   ## New project library - searchable and filterable on multiple fields; projects grouped by family (copies); favorites; pagination; etc.
   ## Enhanced classroom run management - searchable and filterable; pagination; improved UI
