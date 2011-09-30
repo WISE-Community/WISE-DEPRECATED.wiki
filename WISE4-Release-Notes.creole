@@ -11,11 +11,20 @@ Release date: Not yet released.
   # Teacher Classroom monitor: pause-all-screens, show student progress https://groups.google.com/d/topic/educoder/caQOPCPetQA/discussion
   # Minify scripts using closure and Makefiles
   # Better support for IE 6,7,8,9 using Chrome Frame Plugin https://groups.google.com/d/topic/wise4-dev/B2qBVhSxj1w/discussion
+  # Created Researchers Tools section for Excel Exports
+  # Implemented Custom Excel Export
+  # Implemented VLE statistics logging
 
 ==== Minor additions/changes ====
   # Update jQuery from 1.4.4 to 1.6.1 https://groups.google.com/d/topic/wise4-dev/b7C9R264uNA/discussion
   # vle/grading tool startup improvement: look at which nodes are referenced in the sequence before adding to setup component dependency
   # Open response autograde&sort using gradingrubrics in gradingtool
+  # Added Challenge Question functionality to Match & Sequence step
+  # Match & Sequence step UI improvements
+  # Multiple Choice step UI improvements
+  # Table step improvements
+  # Added teacher scores and teacher comments to excel export
+  # Ordered the projects in the Authoring Tool drop down
 
 ====Updating instructions (for people upgrading from v4.3)====
 
