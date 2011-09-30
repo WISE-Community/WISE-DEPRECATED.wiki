@@ -17,6 +17,7 @@ Release date: Not yet released.
   # Implemented SURGE step
   # Automated integration testing framework.  Separate project: https://github.com/WISE-Community/WISE-Tests
   # Nightly builds of vlewrapper.war and webapp.war on wise4.org site https://github.com/WISE-Community/WISE/issues/278
+  # WISE Draw enhancements: can hide specific drawing tools per step, more intuitive flipbook functionality
   # Teacher Portal overhaul and redesign
   ## Brand new visual style and graphics
   ## Significant UI improvements
