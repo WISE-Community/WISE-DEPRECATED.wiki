@@ -14,6 +14,7 @@ Release date: Not yet released.
   # Created Researchers Tools section for Excel Exports
   # Implemented Custom Excel Export
   # Implemented VLE statistics logging
+  # Implemented SURGE step
 
 ==== Minor additions/changes ====
   # Update jQuery from 1.4.4 to 1.6.1 https://groups.google.com/d/topic/wise4-dev/b7C9R264uNA/discussion
