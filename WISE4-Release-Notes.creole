@@ -17,6 +17,18 @@ Release date: Not yet released.
   # Implemented SURGE step
   # Automated integration testing framework.  Separate project: https://github.com/WISE-Community/WISE-Tests
   # Nightly builds of vlewrapper.war and webapp.war on wise4.org site https://github.com/WISE-Community/WISE/issues/278
+  # Teacher Portal overhaul and redesign
+  ## Brand new visual style and graphics
+  ## Simplified navigation menu
+  ## Significant UI improvements
+  ## New project library - searchable and filterable on multiple fields; projects grouped by family (copies); favorites; pagination; etc.
+  ## Enhanced classroom run management - searchable and filterable; pagination; improved UI
+  ## Redesigned grading interface and classroom management tool
+  ## *Messaging and run announcements have been disabled for this release (will be re-enabled in future releases)
+  # WISE homepage redesign
+  ## New visual style, project explorer
+  ## Public project library
+  ## Feature overviews and info pages detailing WISE classroom experience, research, technology, etc.
 
 
 ==== Minor additions/changes ====
