@@ -9,7 +9,7 @@ The method for deploying the latest version of WISE is mostly the same as [[WISE
   # Clone vlewrapper
   $ git clone git://github.com/WISE-Community/WISE-VLE.git
 
-  # Check out webapp
+  # Clone webapp
   $ git clone git://github.com/WISE-Community/WISE-Portal.git
 
   # copy portal/src/main/resources/portal_sample.properties to portal/src/main/resources/portal.properties 
