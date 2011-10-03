@@ -1,6 +1,6 @@
 == Web-based Inquiry for Science Education (WISE), 4th generation ==
 
-Combines student learning environment/authoring tool - https://github.com/WISE-Community/WISE-VLE - with portal (user management, content management, course management) - https://github.com/WISE-Community/WISE-Portal to create an inquiry-based learning management system.
+Combines student learning environment/authoring tool - https://github.com/WISE-Community/WISE-VLE - with portal (user management, content management, course management) - https://github.com/WISE-Community/WISE-Portal - to create an inquiry-based learning management system.
 
 If you'd like to deploy WISE4 on your server: [[Stable Deployment Model|https://github.com/WISE-Community/WISE/wiki/How-to-Setup-WISE:-Stable-Deployment-Model]] & [[Latest Deployment Model|https://github.com/WISE-Community/WISE/wiki/How-to-Setup-WISE:-Latest-Deployment-Model]]
 
