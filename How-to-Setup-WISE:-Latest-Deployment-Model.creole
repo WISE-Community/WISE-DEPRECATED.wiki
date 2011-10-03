@@ -4,13 +4,13 @@ The method for deploying the latest version of WISE is mostly the same as [[WISE
 
 == Steps 
 
-0. (You only need to do this the first time) Check out the latest codebase from svn.  
+0. (You only need to do this the first time) Get the latest codebase from git.  
 {{{
-  # Check out vlewrapper
-  $ svn checkout http://sail-web.googlecode.com/svn/trunk/vlewrapper
+  # Clone vlewrapper
+  $ git clone git://github.com/WISE-Community/WISE-VLE.git
 
   # Check out webapp
-  $ svn checkout http://sailportal.googlecode.com/svn/trunk/portal
+  $ git clone git://github.com/WISE-Community/WISE-Portal.git
 
   # copy portal/src/main/resources/portal_sample.properties to portal/src/main/resources/portal.properties 
   # and edit portal.properties to match your environment (see comments in the file for details)
@@ -18,9 +18,9 @@ The method for deploying the latest version of WISE is mostly the same as [[WISE
   $ emacs portal/src/main/resources/portal.properties
 }}}
 
-1. Update codebase with latest changes
+1. Update both vlewrapper and webapp codebases with latest changes
 {{{
-  $ svn update vlewrapper portal
+  $ git pull
 }}}
 
 2. Use maven to compile and package the web applications into war files.
