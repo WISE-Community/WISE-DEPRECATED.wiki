@@ -9,11 +9,15 @@ WISE4 supports internationalization in both the user-management system and the l
 
 == WISE4 Portal translation ==
 
-1. Checkout latest translations from this folder (svn checkout): http://code.google.com/p/sailportal/source/browse/#svn%2Ftrunk%2Fportal%2Fsrc%2Fmain%2Fresources%2Fmessages%2Ftels
+1. If you do not have github.com account, [[sign up|https://github.com/signup]] for free. Fork the latest portal code from our github project (https://github.com/WISE-Community/WISE-Portal) by clicking the "Fork" button. Then clone the forked project to your local machine:
 {{{
-   svn checkout http://code.google.com/p/sailportal/source/browse/#svn%2Ftrunk%2Fportal%2Fsrc%2Fmain%2Fresources%2Fmessages%2Ftels
+   git clone git@github.com:<<username>>/WISE4-Portal.git
 }}}
-2. Translate the right side of the equals "=" sign on each line inside native_ui-html_XX.properties, where XX is one of the following:
+For more information about forking a git repository, see http://help.github.com/fork-a-repo/.
+
+2. Navigate to the translations folder: "/PATH_TO/WISE-Portal/src/main/resources/messages/tels"
+
+3. Translate the right side of the equals "=" sign on each line inside native_ui-html_XX.properties, where XX is one of the following:
 {{{
 Danish (da) - Dutch (nl) - English (en) - Estonian (et) French (fr) - German (de) - Greek-Modern (el) Italian (it) - Norwegian (no) 
 - Norwegian Nynorsk (nn) - Korean (ko) Portugese (pt) - Luxembourgeois (ltz) Spanish (es) - Swedish (sv) - Catalan (ca) 
@@ -22,15 +26,24 @@ Danish (da) - Dutch (nl) - English (en) - Estonian (et) French (fr) - German (de
 - Italian (it) - Japanese (ja) Korean (ko) - Luxembourgeois (ltz) - Norwegian Nynorsk (nn) Norwegian (no) - Polish (pl) 
 - Portugese (pt) Brazilian Portuguese (pt-BR) - Russian (ru) - Swedish (sv) Simplified Chinese (zh-CN) - Spanish (es) - Traditional Chinese (zh-TW)
 }}}
-3. Make sure to save the native_ui-html_XX.properties as UTF-8.
+4. Make sure to save the native_ui-html_XX.properties as UTF-8.
 
-4. Convert native_ui-html_XX.properties to UTF-8 file and store it as ui-html-XX.properties using native2ascii:
+5. Convert native_ui-html_XX.properties to UTF-8 file and store it as ui-html-XX.properties using native2ascii:
 {{{
    native2ascii -encoding utf8 /PATH_TO/native_ui-html_XX.properties /PATH_TO/ui-html_XX.properties
 }}}
-5. Commit both native_ui-html_XX.properties and ui-html_XX.properties files back to SVN. This way your translations will be distributed to other WISE4 users and we can all benefit from your work!
+6. Commit both native_ui-html_XX.properties and ui-html_XX.properties files to your local repository:
+{{{
+git status; git commit -a
+}}}
 
-6. (Optional) If you want to test your new translations with your own WISE instance:
+7. Push your changes to your forked github project:
+{{{
+git push origin master
+}}}
+On your cloned github repository (https://github.com/<<user>>/WISE-Portal), click the "Pull Request" button. This way your translations will be distributed to other WISE4 users and we can all benefit from your work!
+
+8. (Optional) If you want to test your new translations with your own WISE instance:
     # Stop tomcat
     # Delete tomcat cache: CATALINA_HOME/work/Catalina/localhost/webapp/
     # Put ui-html_XX.properties in CATALINA_HOME/webapps/webapp/WEB-INF/classes/messages/tels/
