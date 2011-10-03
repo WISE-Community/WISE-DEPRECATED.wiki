@@ -4,7 +4,7 @@ The method for deploying the latest version of WISE is mostly the same as [[WISE
 
 == Steps 
 
-0. (You only need to do this the first time) Get the latest codebase from git.  
+0. Get the latest codebase from git. (You only need to do this the first time.) 
 {{{
   # Clone vlewrapper
   $ git clone git://github.com/WISE-Community/WISE-VLE.git
@@ -12,10 +12,10 @@ The method for deploying the latest version of WISE is mostly the same as [[WISE
   # Clone webapp
   $ git clone git://github.com/WISE-Community/WISE-Portal.git
 
-  # copy portal/src/main/resources/portal_sample.properties to portal/src/main/resources/portal.properties 
+  # copy /PATH-TO/WISE-Portal/src/main/resources/portal_sample.properties to /PATH-TO/WISE-Portal/src/main/resources/portal.properties 
   # and edit portal.properties to match your environment (see comments in the file for details)
-  $ cp portal/src/main/resources/portal_sample.properties portal/src/main/resources/portal.properties
-  $ emacs portal/src/main/resources/portal.properties
+  $ cp /PATH-TO/WISE-Portal/src/main/resources/portal_sample.properties /PATH-TO/WISE-Portal/src/main/resources/portal.properties
+  $ emacs /PATH-TO/WISE-Portal/src/main/resources/portal.properties
 }}}
 
 1. Update both vlewrapper and webapp codebases with latest changes
