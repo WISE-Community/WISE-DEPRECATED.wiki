@@ -189,7 +189,7 @@ Follow these steps to install ejabberd and enable XMPP in WISE:
 
 1. Download ejabberd: http://www.ejabberd.im/.  Run the installer to install ejabberd on your system. (We received the error "Error executing post installation script" when we first tried installing ejabberd. We ended up using an older version of ejabberd (2.1.7) and using the 64 bit version instead of the 32 bit version. This allowed us to successfully install ejabberd)
 
-2. Download the mod_rest.beam file from here http://code.google.com/p/wise4/downloads/detail?name=mod_rest.beam. put the mod_rest.beam file into the ejabberd ebin folder which is located here "ejabberd-2.x.x/lib/ejabberd-2.x.x/ebin"
+2. Download the mod_rest.beam file from here https://github.com/downloads/WISE-Community/WISE/mod_rest.beam. Put the mod_rest.beam file into the ejabberd ebin folder which is located here "ejabberd-2.x.x/lib/ejabberd-2.x.x/ebin"
 
 3. Edit ejabberd.cfg file.
 {{{
