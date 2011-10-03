@@ -18,7 +18,7 @@ The method for deploying the latest version of WISE is mostly the same as [[WISE
   $ emacs /PATH-TO/WISE-Portal/src/main/resources/portal.properties
 }}}
 
-1. Update both vlewrapper and webapp codebases with latest changes
+1. Update both vlewrapper and webapp codebases with latest changes (commit local changes beforehand and resolve any conflicts if necessary):
 {{{
   $ git pull
 }}}
