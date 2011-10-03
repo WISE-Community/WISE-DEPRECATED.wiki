@@ -1,4 +1,4 @@
-= Introduction =
+= WISE4 Internationalization: Introduction =
 WISE4 supports internationalization in both the user-management system and the learning environment. Projects can also be authored and offered in different languages.
 
   * Portal (user-management&course-management)
