@@ -2,7 +2,7 @@
 
 Combines student learning environment/authoring tool - https://github.com/WISE-Community/WISE-VLE - with portal (user management, content management, course management) - https://github.com/WISE-Community/WISE-Portal to create an inquiry-based learning management system.
 
-If you'd like to deploy WISE4 on your server: https://github.com/WISE-Community/WISE/wiki/How-to-Setup-WISE:-Stable-Deployment-Model & https://github.com/WISE-Community/WISE/wiki/How-to-Setup-WISE:-Latest-Deployment-Model
+If you'd like to deploy WISE4 on your server: [[https://github.com/WISE-Community/WISE/wiki/How-to-Setup-WISE:-Stable-Deployment-Model|Stable Deployment Model]] & [[https://github.com/WISE-Community/WISE/wiki/How-to-Setup-WISE:-Latest-Deployment-Model|Latest Deployment Model]]
 
 If you are interested in using WISE in another language: https://github.com/WISE-Community/WISE/wiki/WISE4-Internationalization
 
