@@ -135,12 +135,12 @@ If you'd like to contribute to the open source effort or ask questions to develo
 
 14. WISE4 can now be accessed via the browser. Go to http://your_ip_address_here:8080/webapp/index.html
 
-15. Log in and change your admin password. Also try adding a sample project to your WISE instance. Follow "First Time Getting Started" section on this page: http://code.google.com/p/wise4/wiki/WISE4AdministratorResources
+15. Log in and change your admin password. Also try adding a sample project to your WISE instance. Follow "First Time Getting Started" section on this page: https://github.com/WISE-Community/WISE/wiki/WISE4-Administrator-Resources
 
 16. (optional&experimental) If you'd also like to enable real-time tools in WISE (e.g. classroom monitor, pause-all screens), scroll down to "Installing ejabberd and XMPP tools in WISE" section below.
 
 == UPDATING WISE4
-1. Read the release notes to understand what has changed and what you will need to do specifically to upgrade to the new version: http://code.google.com/p/wise4/wiki/WISE4ReleaseNotes
+1. Read the release notes to understand what has changed and what you will need to do specifically to upgrade to the new version: https://github.com/WISE-Community/WISE/wiki/WISE4-Release-Notes
 
 2. Make necessary backups.  You would want to make sure to backup the following:
   * data in database
