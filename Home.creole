@@ -2,7 +2,7 @@
 
 Combines student learning environment/authoring tool - https://github.com/WISE-Community/WISE-VLE - with portal (user management, content management, course management) - https://github.com/WISE-Community/WISE-Portal to create an inquiry-based learning management system.
 
-If you'd like to deploy WISE4 on your server: [[https://github.com/WISE-Community/WISE/wiki/How-to-Setup-WISE:-Stable-Deployment-Model|Stable Deployment Model]] & [[https://github.com/WISE-Community/WISE/wiki/How-to-Setup-WISE:-Latest-Deployment-Model|Latest Deployment Model]]
+If you'd like to deploy WISE4 on your server: [[Stable Deployment Model|https://github.com/WISE-Community/WISE/wiki/How-to-Setup-WISE:-Stable-Deployment-Model]] & [[Latest Deployment Model|https://github.com/WISE-Community/WISE/wiki/How-to-Setup-WISE:-Latest-Deployment-Model]]
 
 If you are interested in using WISE in another language: https://github.com/WISE-Community/WISE/wiki/WISE4-Internationalization
 
@@ -10,4 +10,4 @@ If you'd like to contribute to the open source effort or ask questions to develo
 
 For more information plus nightly and stable release builds, visit http://wise4.org.
 
-For inquiry science curricula developed by the WISE research and teaching team, visit http://wise4.berkeley.edu.
+To see WISE4 in action and for inquiry science curricula developed by the WISE research and teaching team, visit http://wise4.berkeley.edu.
