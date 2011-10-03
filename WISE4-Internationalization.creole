@@ -43,6 +43,8 @@ git push origin master
 }}}
 On your cloned github repository ( https://github.com/<<username>>/WISE-Portal ), click the "Pull Request" button. This way your translations will be distributed to other WISE4 users and we can all benefit from your work!
 
+For more information about pull requests and contributing your changes, see http://help.github.com/send-pull-requests/.
+
 8. (Optional) If you want to test your new translations with your own WISE instance:
     # Stop tomcat
     # Delete tomcat cache: CATALINA_HOME/work/Catalina/localhost/webapp/
