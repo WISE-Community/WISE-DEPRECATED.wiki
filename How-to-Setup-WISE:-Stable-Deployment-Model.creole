@@ -94,8 +94,8 @@ If you'd like to contribute to the open source effort or ask questions to develo
    # create new user wise4user, password wise4pass
    mysql> create user 'wise4user'@'localhost' identified by 'wise4pass';
    # create new databases
-   mysql> create database sail_database;
-   mysql> create database vle_database;
+   mysql> create database sail_database default character set=utf8;
+   mysql> create database vle_database default character set=utf8;
    # give wise4user access to the new databases
    mysql> grant all privileges on sail_database.* to 'wise4user'@'localhost' identified by 'wise4pass';
    mysql> grant all privileges on vle_database.* to 'wise4user'@'localhost' identified by 'wise4pass'; 
