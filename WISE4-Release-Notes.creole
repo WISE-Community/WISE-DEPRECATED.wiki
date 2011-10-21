@@ -15,6 +15,7 @@ Release date: Not yet released.
   # Implemented Custom Excel Export
   # Implemented VLE statistics logging
   # Implemented SURGE step
+  # Saving non-english student work.  https://github.com/WISE-Community/WISE-VLE/issues/33
   # Automated integration testing framework.  Separate project: https://github.com/WISE-Community/WISE-Tests
   # Nightly builds of vlewrapper.war and webapp.war on wise4.org site https://github.com/WISE-Community/WISE/issues/278
   # WISE Draw enhancements: can hide specific drawing tools per step, more intuitive flipbook functionality
@@ -84,9 +85,40 @@ CREATE  TABLE `sail_database`.`student_attendance` (
     ON DELETE NO ACTION
     ON UPDATE NO ACTION)
 ENGINE = MyISAM;
+
+# changes charset from latin-1 to utf-8. this will allow saving of non-english text
+# see https://github.com/WISE-Community/WISE-VLE/issues/33
+ALTER SCHEMA vle_database DEFAULT CHARACTER SET utf8 ;
+ALTER TABLE vle_database.annotation CONVERT TO CHARACTER SET utf8 ;
+ALTER TABLE vle_database.annotation_comment CONVERT TO CHARACTER SET utf8 ;
+ALTER TABLE vle_database.annotation_flag CONVERT TO CHARACTER SET utf8 ;
+ALTER TABLE vle_database.annotation_score CONVERT TO CHARACTER SET utf8 ;
+ALTER TABLE vle_database.ideabasket CONVERT TO CHARACTER SET utf8 ;
+ALTER TABLE vle_database.journal CONVERT TO CHARACTER SET utf8 ;
+ALTER TABLE vle_database.node CONVERT TO CHARACTER SET utf8 ;
+ALTER TABLE vle_database.peerreviewgate CONVERT TO CHARACTER SET utf8 ;
+ALTER TABLE vle_database.peerreviewwork CONVERT TO CHARACTER SET utf8 ;
+ALTER TABLE vle_database.stepwork CONVERT TO CHARACTER SET utf8 ;
+ALTER TABLE vle_database.stepwork_al CONVERT TO CHARACTER SET utf8 ;
+ALTER TABLE vle_database.stepwork_branch CONVERT TO CHARACTER SET utf8 ;
+ALTER TABLE vle_database.stepwork_bs CONVERT TO CHARACTER SET utf8 ;
+ALTER TABLE vle_database.stepwork_cache CONVERT TO CHARACTER SET utf8 ;
+ALTER TABLE vle_database.stepwork_challenge CONVERT TO CHARACTER SET utf8 ;
+ALTER TABLE vle_database.stepwork_fillin CONVERT TO CHARACTER SET utf8 ;
+ALTER TABLE vle_database.stepwork_glue CONVERT TO CHARACTER SET utf8 ;
+ALTER TABLE vle_database.stepwork_html CONVERT TO CHARACTER SET utf8 ;
+ALTER TABLE vle_database.stepwork_matchsequence CONVERT TO CHARACTER SET utf8 ;
+ALTER TABLE vle_database.stepwork_or CONVERT TO CHARACTER SET utf8 ;
 }}}
 
-2. Enable XMPP in portal.properties
+2. Set UTF-8 characterEncoding property in vlewrapper/src/main/resources/hibernate.cfg.xml. 
+{{{
+...
+        <property name="connection.characterEncoding">UTF-8</property> 
+...
+}}}
+
+3. Enable XMPP in portal.properties
 {{{
 isXMPPEnabled=false   # [true/false] set this to true iff you've set up the XMPP server (per WISE instructions).
 xmppServerBaseUrl=http://localhost:5285    # [url or leave empty] url of the xmpp server that responds to REST requests. e.g. http://localhost:5285
