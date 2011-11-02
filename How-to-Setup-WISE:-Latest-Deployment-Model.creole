@@ -26,11 +26,11 @@ The method for deploying the latest version of WISE is mostly the same as [[WISE
 2. Use maven to compile and package the web applications into war files.
 {{{
   # Make vlewrapper.war.  This will make a vlewrapper.war in vlewrapper/target directory.
-  $ cd vlewrapper
+  $ cd /PATH-TO/WISE-VLE
   $ mvn -Dmaven.test.skip=true package
 
   # Make webapp.war.  This will make a webapp.war in portal/target directory.
-  $ cd portal
+  $ cd /PATH-TO/WISE-Portal
   $ mvn -Dmaven.test.skip=true package
 }}}
 
