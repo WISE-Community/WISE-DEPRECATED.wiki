@@ -11,3 +11,5 @@ If you'd like to contribute to the open source effort or ask questions to develo
 For more information plus nightly and stable release builds, visit http://wise4.org.
 
 To see WISE4 in action and for inquiry science curricula developed by the WISE research and teaching team, visit http://wise4.berkeley.edu.
+
+For contact info / tar download / developer documentation (javascript components) of the WISE-VLE: http://wise-community.github.com/WISE-VLE/
