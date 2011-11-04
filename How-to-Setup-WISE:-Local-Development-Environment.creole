@@ -18,7 +18,7 @@
 == Install EGit plugin for Eclipse ==
     # Add m2eclipse repository.  In eclipse: Help->Install New Software.
     # In "Work with:" textbox, type http://download.eclipse.org/egit/updates  and hit "add..."
-* This might produce "Duplicate Location" errors.  In that case, use this link:http://download.eclipse.org/releases/indigo  
+* This might produce "Duplicate Location" errors.  In that case, use this link: http://download.eclipse.org/releases/indigo  
 * (First verify that Indigo is your version of Eclipse.)  Expand the 'Collaboration' tab, click check box next to 'Eclipse Egit'.  Skip the following step.
     # In the popup, type "EGit", keep the location as http://download.eclipse.org/egit/updates, hit OK
     # Wait for the "EGit" option to display. Then select it and hit Next, next, finish.  You'll need to accept the license.
