@@ -8,6 +8,71 @@
 -Xmx1024m
 }}}
 
+== Create and edit ~/.m2/settings.xml ==
+{{{
+ <settings>
+   <servers>
+       <server> 
+         <username>continuum</username> 
+         <id>telscenter-repo-external_free</id> 
+         <filePermissions>664</filePermissions> 
+         <directoryPermissions>775</directoryPermissions> 
+       </server> 
+       <server>
+           <id>myserver</id>
+           <username>user</username>
+           <password>pass</password>
+       </server>
+   </servers>
+
+   <profiles>
+       <profile>
+           <id>databaseConfig</id>
+           <activation>
+               <activeByDefault />
+           </activation>
+           <properties>
+               <jdbc.isServerMode></jdbc.isServerMode>
+               <jdbc.host>localhost</jdbc.host>
+               <jdbc.port>9001</jdbc.port>
+                <db.directory>${user.home}/tomcat/db</db.directory>
+                <db.prefix>sail_database</db.prefix>
+               <jdbc.url>
+                    jdbc:mysql://localhost:3306/sail_database
+                </jdbc.url>
+               <jdbc.driverClassName>
+                   com.mysql.jdbc.Driver
+               </jdbc.driverClassName>
+               <jdbc.username>wise4user</jdbc.username>
+               <jdbc.password>wise4pass</jdbc.password>
+               <hibernate.dialect>
+                   org.hibernate.dialect.MySQLMyISAMDialect
+               </hibernate.dialect>
+               <db.vendor>mysql</db.vendor>
+           </properties>
+       </profile>
+       <profile>
+           <id>portalConfig</id>
+           <activation>
+               <activeByDefault />
+           </activation>
+           <properties>
+
+               <context.config.class>
+org.telscenter.sail.webapp.spring.impl.SpringConfigurationImpl
+               </context.config.class>
+            </properties>
+       </profile>
+   </profiles>
+
+   <activeProfiles>
+       <activeProfile>databaseConfig</activeProfile>
+       <activeProfile>portalConfig</activeProfile>
+   </activeProfiles>
+
+</settings>
+}}}
+
 == Install M2Eclipse plugin for Eclipse ==
     # Add m2eclipse repository.  In eclipse: Help->Install New Software.
     # In "Work with:" textbox, type  http://m2eclipse.sonatype.org/sites/m2e  and hit "add..."
@@ -52,8 +117,15 @@
   # Right click on wise4.vlewrapper, and click on "Import Projects"...Click on "Import Existing Projects", and Click Finish.  This will import the project to your Eclipse workspace and start the build of the project.
   # Repeat the steps above for the WISE-Portal project.  The url to use is https://YOUR_GITHUB_ACCOUNT@github.com/WISE-Community/WISE-Portal.git
 
+== Create and edit portal.properties ==
+In the Portal project, copy src/main/resources/portal_sample.properties to src/main/resources/portal.properties and edit portal.properties to match your settings. See comments within file for details. 
+
+*Note: Be sure to change curriculum_base_dir to point to the absolute path to your $CATALINA_HOME/webapps/curriculum directory.*
+
 == Add projects to server ==
   # In eclipse's Server tab, right click on the "Tomcat 7.0" and click on "Add and Remove...".  Add the projects.  Click Finish.
+
+
 
 == Start the server ==
   # In Eclipse's Server tab, click on the Green "Play" icon, or right click on the "Tomcat 7.0" and click Start.
