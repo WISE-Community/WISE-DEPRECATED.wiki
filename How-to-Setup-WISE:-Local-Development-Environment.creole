@@ -154,6 +154,8 @@ In the Portal project, copy src/main/resources/portal_sample.properties to src/m
   # Go to the General tab
   # Click the checkbox next to “Show heap space”
 
+=== Changing Logging output Levels in Tomcat ===
+For Tomcat v7.0, change conf/logging.properties.
 
 == Ignore the following for now ==
 
