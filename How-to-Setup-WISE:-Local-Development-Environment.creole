@@ -156,6 +156,9 @@ In the Portal project, copy src/main/resources/portal_sample.properties to src/m
 
 === Changing Logging output Levels in Tomcat ===
 For Tomcat v7.0, change conf/logging.properties.
+For individual webapp, change its WEB-INF/classes/logging.properties.
+
+see: http://tomcat.apache.org/tomcat-7.0-doc/logging.html
 
 == Ignore the following for now ==
 
