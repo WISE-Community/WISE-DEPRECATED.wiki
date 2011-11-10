@@ -61,6 +61,10 @@
                <context.config.class>
 org.telscenter.sail.webapp.spring.impl.SpringConfigurationImpl
                </context.config.class>
+               <maven.war.webappDirectory>
+                    /usr/local/tomcat/7.0.22/webapps/webapp
+               </maven.war.webappDirectory>
+
             </properties>
        </profile>
    </profiles>
