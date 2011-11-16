@@ -111,7 +111,7 @@ ALTER TABLE vle_database.stepwork_matchsequence CONVERT TO CHARACTER SET utf8 ;
 ALTER TABLE vle_database.stepwork_or CONVERT TO CHARACTER SET utf8 ;
 }}}
 
-2. Set UTF-8 characterEncoding property in vlewrapper/src/main/resources/hibernate.cfg.xml. 
+2. Set UTF-8 characterEncoding property in vlewrapper/WEB-INF/classes/hibernate.cfg.xml. 
 {{{
 ...
         <property name="connection.characterEncoding">UTF-8</property> 
