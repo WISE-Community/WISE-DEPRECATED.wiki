@@ -9,7 +9,7 @@
 }}}
 
 == Create and edit ~/.m2/settings.xml ==
-~/.m2/settings.xml is where you specify settings specific to your local environment, like location of tomcat, username/password to connect to your db, etc.  If you don't have a ~/.m2/settings.xml, you'll need to create one.  (to learn more about settings.xml, go here: http://maven.apache.org/settings.html)
+${user.home}/.m2/settings.xml is where you specify settings specific to your local environment, like location of tomcat, username/password to connect to your db, etc.  If you don't have a ${user.home}/.m2/settings.xml, you'll need to create one.  (to learn more about settings.xml, go here: http://maven.apache.org/settings.html)
 {{{
  <settings>
    <servers>
