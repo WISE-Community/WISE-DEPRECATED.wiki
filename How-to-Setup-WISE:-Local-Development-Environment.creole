@@ -1,3 +1,9 @@
+== JDK ==
+You'll need the JDK for this section.  If you don't have it already, go download it.
+For Windows users, you'll need to add C:\the path to JDK\bin\javaws to your System PATH.
+Once you've installed Eclipse in the next section, add it to your "installed JRE's" (in Windows->Preferences->Java->Installed JRE).
+
+
 == Get Eclipse ==
   # Get eclipse 3.7, "Eclipse IDE for Java EE Developers, 210 MB" here: http://www.eclipse.org/downloads/
   # You might want to increase max heap size available to Eclipse: http://wiki.eclipse.org/FAQ_How_do_I_increase_the_heap_size_available_to_Eclipse%3F.  Recommended minimum settings in eclipse.ini:
@@ -8,8 +14,9 @@
 -Xmx1024m
 }}}
 
+
 == Create and edit ~/.m2/settings.xml ==
-${user.home}/.m2/settings.xml is where you specify settings specific to your local environment, like location of tomcat, username/password to connect to your db, etc.  If you don't have a ${user.home}/.m2/settings.xml, you'll need to create one.  (to learn more about settings.xml, go here: http://maven.apache.org/settings.html)
+${user.home}/.m2/settings.xml is where you specify settings specific to your local environment, like location of tomcat, username/password to connect to your db, etc.  If you don't have a ${user.home}/.m2/settings.xml, you'll need to create one.  (to learn more about settings.xml, go here: http://maven.apache.org/settings.html).  Make necessary changes to the file.
 {{{
  <settings>
    <servers>
@@ -62,10 +69,12 @@ ${user.home}/.m2/settings.xml is where you specify settings specific to your loc
                <context.config.class>
 org.telscenter.sail.webapp.spring.impl.SpringConfigurationImpl
                </context.config.class>
-               <maven.war.webappDirectory>
+               <maven.war.webapp.webappDirectory>
                     /usr/local/tomcat/7.0.22/webapps/webapp
-               </maven.war.webappDirectory>
-
+               </maven.war.webapp.webappDirectory>
+               <maven.war.vlewrapper.webappDirectory>
+                    /usr/local/tomcat/7.0.22/webapps/vlewrapper
+               </maven.war.vlewrapper.webappDirectory>
             </properties>
        </profile>
    </profiles>
@@ -84,6 +93,8 @@ org.telscenter.sail.webapp.spring.impl.SpringConfigurationImpl
     # In the popup, type "M2Eclipse", keep the location as  http://m2eclipse.sonatype.org/sites/m2e, hit OK
     # Wait for the "Maven Integration for Eclipse" option to display. Then select it and hit Next, next, finish.  You'll need to accept the license.
     # Restart Eclipse when prompted.
+
+(if you have problems installing M2Eclipse, see this page: http://m2eclipse.sonatype.org/installing-m2eclipse.html and http://judygichoya.posterous.com/maven-installation-into-eclipse-1)
 
 == Install EGit plugin for Eclipse ==
     # Add m2eclipse repository.  In eclipse: Help->Install New Software.
