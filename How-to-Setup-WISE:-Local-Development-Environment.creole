@@ -223,9 +223,10 @@ SEVERE: Context [/webapp] startup failed due to previous errors
 }}}
 This is a problem in webapp (WISE-Portal).
 1. stop tomcat.
-2. in your WISE-Portal project checkout directory, run this series of commands:
+2. open your terminal, and in your WISE-Portal project checkout directory, run this series of commands:
 {{{mvn clean; mvn compile; mvn resources:resources}}}
-3. then redeploy webapp and try starting tomcat again.
+3. go back to Eclipse and refresh the webapp project.
+4. then republish webapp and restart tomcat.
 
 
 == Troubleshooting: portal.properties ==
