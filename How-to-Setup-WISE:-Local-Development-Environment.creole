@@ -221,11 +221,16 @@ SEVERE: Error listenerStart
 Nov 9, 2011 6:23:11 PM org.apache.catalina.core.StandardContext startInternal
 SEVERE: Context [/webapp] startup failed due to previous errors
 }}}
-This is a problem in webapp (WISE-Portal).
+
+This is a problem in the webapp project (WISE-Portal). Resources (such as .class files and jar files) are not being published correctly to Tomcat. Follow these steps:
+
 1. stop tomcat.
+
 2. open your terminal, and in your WISE-Portal project checkout directory, run this series of commands:
 {{{mvn clean; mvn compile; mvn resources:resources}}}
+
 3. go back to Eclipse and refresh the webapp project.
+
 4. then republish webapp and restart tomcat.
 
 
