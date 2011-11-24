@@ -130,6 +130,8 @@ org.telscenter.sail.webapp.spring.impl.SpringConfigurationImpl
 <Context crossContext="true">   
 }}}
 
+
+
 == Checkout source files ==
   # In Eclipse, go to Window->Open Perspective->Other..., and select "Git Repository Exploring".
   # In the "Git Repositories" tab, click on the icon to "Clone a Git Repository and add a clone to this view".  This will popup a window titled "Clone Git Repository".
@@ -143,27 +145,22 @@ In the Portal project, copy src/main/resources/portal_sample.properties to src/m
 
 *Note: Be sure to change curriculum_base_dir to point to the absolute path to your $CATALINA_HOME/webapps/curriculum directory.*
 
-== compile and deploy to tomcat ==
-{{{mvn compile war:exploded}}}
-
 == Add projects to server ==
   # In eclipse's Server tab, right click on the "Tomcat 7.0" and click on "Add and Remove...".  Add the projects.  Click Finish.
-
 
 
 == Start the server ==
   # In Eclipse's Server tab, click on the Green "Play" icon, or right click on the "Tomcat 7.0" and click Start.
 
-== Increase heap size for Tomcat == 
-  # In Eclipse's Run Configurations Window (Run->Run Configurations...), specify a larger heap size limit for Tomcat in the VM arguments section, for example, by adding 
-{{{
--Xms256m -Xmx512m -XX:PermSize=256m -XX:MaxPermSize=512m
-}}}
 
 == Check that it works ==
   # Open your browser and go to http://localhost:8080/vlewrapper/view.html
 
+== Pulling updates from remote repository ==
+To pull in changes from the remote repository into your checkout, follow these steps:
 
+# In Eclipse, right click on the project (e.g. vlewrapper, webapp) 
+# Select "Team..."->"Pull" 
 
 == Extra Resources ==
 === How to enable memory monitor on Eclipse ===
@@ -224,14 +221,14 @@ SEVERE: Context [/webapp] startup failed due to previous errors
 
 This is a problem in the webapp project (WISE-Portal). Resources (such as .class files and jar files) are not being published correctly to Tomcat. Follow these steps:
 
-1. stop tomcat.
+1. Stop tomcat.
 
-2. open your terminal, and in your WISE-Portal project checkout directory, run this series of commands:
+2. Open your terminal, and in your WISE-Portal project checkout directory, run this series of commands:
 {{{mvn clean; mvn compile; mvn resources:resources}}}
 
-3. go back to Eclipse and refresh the webapp project.
+3. Go back to Eclipse and refresh the webapp project.
 
-4. then republish webapp and restart tomcat.
+4. Republish webapp and restart tomcat.
 
 
 == Troubleshooting: portal.properties ==
@@ -323,6 +320,15 @@ Nov 9, 2011 6:26:14 PM org.apache.coyote.AbstractProtocol start
 This means that you do not have portal.properties in WISE-Portal project. Go create one and edit it.
 
 == Ignore the following for now ==
+== compile and deploy to tomcat ==
+{{{mvn compile war:exploded}}}
+
+== Increase heap size for Tomcat == 
+  # In Eclipse's Run Configurations Window (Run->Run Configurations...), specify a larger heap size limit for Tomcat in the VM arguments section, for example, by adding 
+{{{
+-Xms256m -Xmx512m -XX:PermSize=256m -XX:MaxPermSize=512m
+}}}
+
 
 === Get Maven 3+ ===
   # Go here and download Maven 3+.  Unzip it and add it to your system path.
