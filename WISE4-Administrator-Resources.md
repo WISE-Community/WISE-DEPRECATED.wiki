@@ -20,7 +20,7 @@ If you'd like to contribute to the open source effort or ask questions to develo
   # For "Project Name", enter "Plate Tectonics", and for "Project Zip File", click "browse..." and select the zip file you downloaded in step 1.
   # Hit "save", and note the success message, along with the new project id. This confirms that the project is now available for teachers to preview.
   # To preview the project, go back to the admin portal. Click on "Manage All Projects" link under the "Project Management" section. The new project should be listed here.
-  # In the "Exiting Tags" column for the new projet, add a "library" tag. In the "Create A New Tag" input box, type  "library" and click on the create button.  This will make this project accessible for other non-admin users. (note: if you are using a pre v4.0 release, you will also need to add a "tels" tag)
+  # In the "Exiting Tags" column for the new projet, add a "library" tag. In the "Create A New Tag" input box, type  "library" and click on the create button.  This will make this project accessible in the Project Library page for other non-admin users. If you would also like project to show up in the main home, add an additional "public" tag.(note: if you are using a pre v4.0 release, you will also need to add a "tels" tag).
   # Click on the "Preview" link under "Other Actions" column. This will start the VLE and load the project.
   # Alternatively, go back to the main home page (not the admin home page) and click on "Preview a Project" button. The new project should be listed there because you added the "library" tag above. Click on the "Preview Project" link to preview the project. This method is suitable for people who do not have admin privileges.
 
