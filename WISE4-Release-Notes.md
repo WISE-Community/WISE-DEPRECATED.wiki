@@ -8,6 +8,7 @@ Release dates:\\
 ==== Major additions/changes ====
   # new step type: Flash
   # Step tagging feature (https://groups.google.com/d/topic/wise4-dev/Zwyqmni-f2k/discussion)
+  # Navigation bar icons that change depending on student work
 
 ==== Minor additions/changes ====
   #
