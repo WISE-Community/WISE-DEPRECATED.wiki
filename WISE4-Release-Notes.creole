@@ -5,8 +5,8 @@ If you have questions about this page, email us here: http://groups.google.com/g
 
 == Version 4.4 ==
 Release dates:\\
-Stable: Nov. 30, 2011\\
-RC1: Sep. 30, 2011
+Stable: Nov. 30, 2011 (https://groups.google.com/d/topic/wise4-dev/Bhf2AbT9aZU/discussion)\\
+RC1: Sep. 30, 2011 (https://groups.google.com/d/topic/wise4-dev/2hOIXS0ejaI/discussion)
 
 ==== Major additions/changes ====
   # XMPP Support https://groups.google.com/d/topic/wise4-dev/-raTdIrVtFM/discussion
