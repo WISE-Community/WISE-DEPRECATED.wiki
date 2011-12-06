@@ -16,6 +16,23 @@ Release dates:\\
   #
 
 ====Updating instructions (for people upgrading from v4.4)====
+{{{
+#delete all the stepwork child tables
+drop table stepwork_al;
+drop table stepwork_branch;
+drop table stepwork_bs;
+drop table stepwork_challenge;
+drop table stepwork_fillin;
+drop table stepwork_glue;
+drop table stepwork_html;
+drop table stepwork_matchsequence;
+drop table stepwork_mc;
+drop table stepwork_note;
+drop table stepwork_or;
+drop table stepwork_sensor;
+drop table stepwork_svgdraw;
+drop table stepwork_template;
+}}}
 
 == Version 4.4 ==
 Release dates:\\
