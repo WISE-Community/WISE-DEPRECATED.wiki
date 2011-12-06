@@ -114,6 +114,11 @@ org.telscenter.sail.webapp.spring.impl.SpringConfigurationImpl
 == Get Tomcat 7 ==
   # Download Core (.zip or .tar.gz) from here: http://tomcat.apache.org/download-70.cgi
   # Unzip/Untar it
+  # Allocate appropriate memory for Tomcat to use. Add the line below in /path_to_downloaded_tomcat_directory/bin/catalina.sh and edit as appropriate. Add the line before {{{"exec $_RUNJDB ... $JAVA_OPTS ..."}}}  is called in the file.
+{{{
+  JAVA_OPTS="$JAVA_OPTS -Xms128m -Xmx256m -XX:PermSize=128m -XX:MaxPermSize=256m"
+}}}
+
 
 == Add Tomcat 7 Server to Eclipse ==
   # In Eclipse, open the "Servers" tab (should be near the bottom).
