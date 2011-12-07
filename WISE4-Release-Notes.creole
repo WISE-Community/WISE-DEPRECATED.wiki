@@ -7,7 +7,7 @@ Release dates:\\
 RC1: Dec. 6, 2011\\
 
 ==== Major additions/changes ====
-  # Remove child StepWork classes from hibernate.cfg.mxl
+  # Removed child StepWork classes from hibernate.cfg.mxl
   # Removed child StepWork tables from database because all student work is saved in the parent StepWork table
   # Removed child StepWork Java files because the parent StepWork class can handle all step types
   # new step type: Flash
