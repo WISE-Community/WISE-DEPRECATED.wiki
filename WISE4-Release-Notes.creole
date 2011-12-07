@@ -20,6 +20,23 @@ RC1: Dec. 6, 2011\\
 
 ====Updating instructions (for people upgrading from v4.4)====
 {{{
+#remove all these child StepWork class entries from your hibernate.cfg.xml file
+<mapping class="vle.domain.work.StepWorkMC" />
+<mapping class="vle.domain.work.StepWorkChallenge"/>
+<mapping class="vle.domain.work.StepWorkBranch"/>
+<mapping class="vle.domain.work.StepWorkOR" />
+<mapping class="vle.domain.work.StepWorkNote" />
+<mapping class="vle.domain.work.StepWorkHtml" />
+<mapping class="vle.domain.work.StepWorkFillin" />
+<mapping class="vle.domain.work.StepWorkMatchSequence" />
+<mapping class="vle.domain.work.StepWorkBS" />
+<mapping class="vle.domain.work.StepWorkSVGDraw" />
+<mapping class="vle.domain.work.StepWorkAssessmentList" />
+<mapping class="vle.domain.work.StepWorkSensor" />
+<mapping class="vle.domain.work.StepWorkTemplate" />
+}}}
+
+{{{
 #delete all the stepwork child tables
 drop table stepwork_al;
 drop table stepwork_branch;
@@ -35,23 +52,6 @@ drop table stepwork_or;
 drop table stepwork_sensor;
 drop table stepwork_svgdraw;
 drop table stepwork_template;
-}}}
-
-{{{
-#remove all these child StepWork class entries from your hibernate.cfg.xml file
-<mapping class="vle.domain.work.StepWorkMC" />
-<mapping class="vle.domain.work.StepWorkChallenge"/>
-<mapping class="vle.domain.work.StepWorkBranch"/>
-<mapping class="vle.domain.work.StepWorkOR" />
-<mapping class="vle.domain.work.StepWorkNote" />
-<mapping class="vle.domain.work.StepWorkHtml" />
-<mapping class="vle.domain.work.StepWorkFillin" />
-<mapping class="vle.domain.work.StepWorkMatchSequence" />
-<mapping class="vle.domain.work.StepWorkBS" />
-<mapping class="vle.domain.work.StepWorkSVGDraw" />
-<mapping class="vle.domain.work.StepWorkAssessmentList" />
-<mapping class="vle.domain.work.StepWorkSensor" />
-<mapping class="vle.domain.work.StepWorkTemplate" />
 }}}
 
 == Version 4.4 ==
