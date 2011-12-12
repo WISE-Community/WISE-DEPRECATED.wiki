@@ -324,10 +324,6 @@ Nov 9, 2011 6:26:14 PM org.apache.coyote.AbstractProtocol start
 }}}
 This means that you do not have portal.properties in WISE-Portal project. Go create one and edit it.
 
-== Ignore the following for now ==
-== compile and deploy to tomcat ==
-{{{mvn compile war:exploded}}}
-
 == Increase heap size for Tomcat == 
   # In Eclipse's Run Configurations Window (Run->Run Configurations...), specify a larger heap size limit for Tomcat in the VM arguments section, for example, by adding 
 {{{
@@ -335,6 +331,3 @@ This means that you do not have portal.properties in WISE-Portal project. Go cre
 }}}
 
 
-=== Get Maven 3+ ===
-  # Go here and download Maven 3+.  Unzip it and add it to your system path.
-  # Unset M2_HOME environment variable, if you have it set.  This conflicts with maven3
