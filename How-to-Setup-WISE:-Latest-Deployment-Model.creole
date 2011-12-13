@@ -1,6 +1,14 @@
 == Introduction
 
-The method for deploying the latest version of WISE is mostly the same as [[WISE Stable Deployment Model|How-to-Setup-WISE:-Stable-Deployment-Model]], but instead of downloading the war files in step 5, you will be checking out the latest codebase and building them yourself.
+The method for deploying the latest version of WISE is mostly the same as [[WISE Stable Deployment Model|How-to-Setup-WISE:-Stable-Deployment-Model]], but instead of downloading the war files in step 5, you will be checking out the latest codebase and building them yourself.  You can also choose to have maven deploy the webapps directly onto your tomcat by configuring your maven's .settings.xml file (see section called "Deploy Directly to Tomcat").
+
+If you'd like to contribute to the open source effort or ask questions to developers about programming or about this page, email us here: http://groups.google.com/group/wise4-dev
+
+== You will need:
+# Git. http://git-scm.com/download.
+# Maven.  http://maven.apache.org/download.html. Unzip it and add it to your system path. If you have set a M2_HOME environment variable, you should unset it. This conflicts with Maven3.
+# Patience. Always good to have.
+
 
 == Steps 
 
@@ -35,3 +43,30 @@ The method for deploying the latest version of WISE is mostly the same as [[WISE
 }}}
 
 3. Use these war files for step 5 in [[WISE Stable Deployment Model|How-to-Setup-WISE:-Stable-Deployment-Model]].
+
+== Deploy Directly to Tomcat
+
+Once you've checked out the source files using the steps above, you can make changes to the files using editors of your choosing and deploy to tomcat by running the "mvn war:exploded" command. You will need to create and modify the ${user.home}/.m2/settings.xml file to make this work.
+
+=== Step 0: set up ${user.home}/.m2/settings.xml (You only need to do this the first time)
+Look at the "Create and edit ~/.m2/settings.xml" section here: https://github.com/WISE-Community/WISE/wiki/How-to-Setup-WISE:-Local-Development-Environment-using-Eclipse \\\\
+Edit maven.war.webapp.webappDirectory and maven.war.vlewrapper.webappDirectory blocks to point to your /tomcat_install_dir/webapps/ directory.
+
+=== Step 1: Make changes to files
+Make changes to files, save.
+
+=== Step 2: Use maven to compile and deploy the web applications to the webappDirectory
+If you made changes to the WISE-VLE project:
+{{{
+  $ cd /PATH-TO/WISE-VLE
+  $ mvn war:exploded
+}}}
+\\
+If you made changes to the WISE-Portal project:
+{{{
+  $ cd /PATH-TO/WISE-Portal
+  $ mvn war:exploded
+}}}
+
+=== Step 3: Restart Tomcat
+Restart Tomcat.
