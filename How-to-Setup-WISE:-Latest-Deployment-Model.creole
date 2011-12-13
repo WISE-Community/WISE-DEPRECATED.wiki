@@ -67,6 +67,8 @@ If you made changes to the WISE-Portal project:
   $ cd /PATH-TO/WISE-Portal
   $ mvn war:exploded
 }}}
+\\
+This will compile the vlewrapper (WISE-VLE) and webapp (WISE-Portal) web application and deploy it to maven.war.vlewrapper.webappDirectory and maven.war.webapp.webappDirectory directories, respectively.
 
 === Step 3: Restart Tomcat
 Restart Tomcat.
