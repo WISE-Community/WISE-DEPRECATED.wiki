@@ -54,7 +54,7 @@ In settings.xml, edit the "maven.war.webapp.webappDirectory" and "maven.war.vlew
 
 == Deploy Directly to Tomcat
 
-Once you've checked out the source files using the steps above, you can make changes to the files using editors of your choosing and deploy to tomcat by running the "mvn war:exploded" command. Make sure that you've created and modified the ${user.home}/.m2/settings.xml file (see above).
+Once you've checked out the source files using the steps above, you can make changes to the files using editors of your choosing and deploy to tomcat by running the "mvn compile war:exploded" command. Make sure that you've created and modified the ${user.home}/.m2/settings.xml file (see above).
 
 === Step 1: Make changes to files
 Make changes to files, save.
@@ -63,13 +63,13 @@ Make changes to files, save.
 If you made changes to the WISE-VLE project:
 {{{
   $ cd /PATH-TO/WISE-VLE
-  $ mvn war:exploded
+  $ mvn compile war:exploded
 }}}
 \\
 If you made changes to the WISE-Portal project:
 {{{
   $ cd /PATH-TO/WISE-Portal
-  $ mvn war:exploded
+  $ mvn compile war:exploded
 }}}
 \\
 This will compile the vlewrapper (WISE-VLE) and webapp (WISE-Portal) web application and deploy it to maven.war.vlewrapper.webappDirectory and maven.war.webapp.webappDirectory directories, respectively.
@@ -87,9 +87,17 @@ You can set up your Tomcat to autoDeploy the modified webapps without having to 
 Once you've set this up, your local development workflow will be something like this:\\
 1. Start tomcat.\\
 2. Make changes to the files using an editor, save.\\
-3. Run mvn war:exploded.  Tomcat will autoDeploy your changes.\\
+3. Run "mvn compile war:exploded".  Tomcat will autoDeploy your changes.\\
 4. Test your changes in the browser.\\
 5. Repeat steps 2-4.\\
+
+===Notes on AutoDeploy:
+1. If you only made changes to jsp, js, css files, you can run \\
+{{{mvn war:exploded}}} \\
+instead of \\
+{{{mvn compile war:exploded}}}.\\
+This runs a bit faster and prevents Tomcat from running out of memory on autoDeploy.\\\\
+2. Sometimes Tomcat runs out of memory during autoDeploy, especially when you run "mvn compile war:exploded".  When this happens, the web page just hangs and will not load.  We're trying to fix this, but for now, you'll need to restart Tomcat when this happens.\\
 
 You can read more about this in the "Deploying on a running Tomcat server" section here: http://tomcat.apache.org/tomcat-7.0-doc/deployer-howto.html
 
