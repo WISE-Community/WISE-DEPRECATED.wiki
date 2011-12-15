@@ -35,10 +35,13 @@ Download the StepTypeCreator.jar by visiting the link below and clicking on 'Vie
 http://code.google.com/p/wise4/source/browse/utils/stepTypeCreator/StepTypeCreator.jar
 
 ===3. Run the StepTypeCreator.jar===
+Note: $NODE_DIR refers to either:\\
+1. /WISE-VLE_git_checkout_dir/src/main/webapp/vle/node, if you've checked out the WISE-VLE via git and are building the project from source, or \\
+2. $CATALINA_HOME/webapps/vlewrapper/vle/node, if you've already deployed the vlewrapper.war project onto Tomcat and are making changes directly in this directory.
 
-Move the StepTypeCreator.jar to your *vlewrapper/WebContent/vle/node* folder.
+Move the StepTypeCreator.jar to your $NODE_DIR folder.
 
-Open your command prompt and navigate to the *vlewrapper/WebContent/vle/node* folder.
+Open your command prompt and navigate to the $NODE_DIR folder.
 
 Run the StepTypeCreator.jar by running the command below
 {{{
