@@ -11,8 +11,14 @@ If you'd like to contribute to the open source effort or ask questions to develo
 
 
 == Steps 
+1. (You will only need to do this the first time) Work through steps 1-4 on [[WISE Stable Deployment Model|How-to-Setup-WISE:-Stable-Deployment-Model]] to set up tomcat.  
 
-0. Get the latest codebase from git. (You only need to do this the first time.) 
+2. (You only need to do this the first time) Set up ${user.home}/.m2/settings.xml. 
+Look at the "Create and edit ~/.m2/settings.xml" section here: 
+[[WISE Local Development Environment Using Eclipse|How-to-Setup-WISE:-Local-Development-Environment-using-Eclipse]].\\\\
+In settings.xml, edit the "maven.war.webapp.webappDirectory" and "maven.war.vlewrapper.webappDirectory" blocks to point to your /tomcat_install_dir/webapps/ directory.
+
+3. (You only need to do this the first time) Get the latest codebase from git.  
 {{{
   # Clone vlewrapper
   $ git clone git://github.com/WISE-Community/WISE-VLE.git
@@ -26,12 +32,12 @@ If you'd like to contribute to the open source effort or ask questions to develo
   $ emacs /PATH-TO/WISE-Portal/src/main/resources/portal.properties
 }}}
 
-1. Update both vlewrapper and webapp codebases with latest changes (commit local changes beforehand and resolve any conflicts if necessary):
+4. Update both vlewrapper and webapp codebases with latest changes (commit local changes beforehand and resolve any conflicts if necessary):
 {{{
   $ git pull
 }}}
 
-2. Use maven to compile and package the web applications into war files.
+5. Use maven to compile and package the web applications into war files.
 {{{
   # Make vlewrapper.war.  This will make a vlewrapper.war in vlewrapper/target directory.
   $ cd /PATH-TO/WISE-VLE
@@ -42,15 +48,13 @@ If you'd like to contribute to the open source effort or ask questions to develo
   $ mvn -Dmaven.test.skip=true package
 }}}
 
-3. Use these war files for step 5 in [[WISE Stable Deployment Model|How-to-Setup-WISE:-Stable-Deployment-Model]].
+6. Use these war files for step 5 in [[WISE Stable Deployment Model|How-to-Setup-WISE:-Stable-Deployment-Model]].
+
+7. Work through the remaining steps in [[WISE Stable Deployment Model|How-to-Setup-WISE:-Stable-Deployment-Model]].
 
 == Deploy Directly to Tomcat
 
-Once you've checked out the source files using the steps above, you can make changes to the files using editors of your choosing and deploy to tomcat by running the "mvn war:exploded" command. You will need to create and modify the ${user.home}/.m2/settings.xml file to make this work.
-
-=== Step 0: set up ${user.home}/.m2/settings.xml (You only need to do this the first time)
-Look at the "Create and edit ~/.m2/settings.xml" section here: https://github.com/WISE-Community/WISE/wiki/How-to-Setup-WISE:-Local-Development-Environment-using-Eclipse \\\\
-Edit maven.war.webapp.webappDirectory and maven.war.vlewrapper.webappDirectory blocks to point to your /tomcat_install_dir/webapps/ directory.
+Once you've checked out the source files using the steps above, you can make changes to the files using editors of your choosing and deploy to tomcat by running the "mvn war:exploded" command. Make sure that you've created and modified the ${user.home}/.m2/settings.xml file (see above).
 
 === Step 1: Make changes to files
 Make changes to files, save.
@@ -72,3 +76,12 @@ This will compile the vlewrapper (WISE-VLE) and webapp (WISE-Portal) web applica
 
 === Step 3: Restart Tomcat
 Restart Tomcat.
+
+== Troubleshooting
+=== Changing Logging output Levels in Tomcat
+For Tomcat v7.0, change conf/logging.properties. 
+For WISE-Portal and WISE-VLE: change WEB-INF/classes/log4j.properties. For example, change value for "log4j.rootLogger" from "INFO"/"ERROR" to "DEBUG, stdout". "DEBUG" gives you maximum logging.\\
+{{{log4j.rootLogger=DEBUG, stdout}}}
+
+
+For more info on Tomcat logging, see this page: http://tomcat.apache.org/tomcat-7.0-doc/logging.html
