@@ -74,10 +74,12 @@ If you made changes to the WISE-Portal project:
 \\
 This will compile the vlewrapper (WISE-VLE) and webapp (WISE-Portal) web application and deploy it to maven.war.vlewrapper.webappDirectory and maven.war.webapp.webappDirectory directories, respectively.
 
-=== Step 3: Restart Tomcat
-Restart Tomcat.\\\\
+=== Step 3 version 1: Restart Tomcat
+Restart Tomcat.
 
-Note: You can set up your Tomcat to autoDeploy the modified webapps without having to explicitly restart Tomcat. To do this, add {{{autoDeploy="true"}}} to the "Host" block in /tomcat_install_dir/conf/server.xml: \\
+=== Step 3 version 2: Enable AutoDeploy
+
+You can set up your Tomcat to autoDeploy the modified webapps without having to explicitly restart Tomcat each time you make a change. To do this, add {{{autoDeploy="true"}}} to the "Host" block in /tomcat_install_dir/conf/server.xml: \\
 {{{
 <Host appBase="webapps" autoDeploy="true" name="localhost" unpackWARs="true">
 }}}\\
@@ -85,7 +87,7 @@ Note: You can set up your Tomcat to autoDeploy the modified webapps without havi
 Once you've set this up, your local development workflow will be something like this:\\
 1. Start tomcat.\\
 2. Make changes to the files using an editor, save.\\
-3. Run mvn war:exploded.\\
+3. Run mvn war:exploded.  Tomcat will autoDeploy your changes.\\
 4. Test your changes in the browser.\\
 5. Repeat steps 2-4.\\
 
