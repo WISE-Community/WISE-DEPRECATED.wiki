@@ -85,7 +85,7 @@ If you'd like to contribute to the open source effort or ask questions to develo
   $ chmod u+x $CATALINA_HOME/bin/shutdown.sh
 }}}
 
-8. Modify $CATALINA_HOME/webapps/webapp/WEB-INF/classes/portal.properties to match your settings. See comments within file for details. *Note: Be sure to change curriculum_base_dir to point to the absolute path to your $CATALINA_HOME/webapps/curriculum directory.*
+8. Modify $CATALINA_HOME/webapps/webapp/WEB-INF/classes/portal.properties to match your settings. See comments within file for details.\\ *Note 1: Be sure to change curriculum_base_dir to point to the absolute path to your $CATALINA_HOME/webapps/curriculum directory.\\ *Note 2: If you're running on a public server and want the public to be able to see your instance of WISE, be sure to change "localhost:8080" with your appropriate hostname, like "wise4.xyz.edu:8080"
 
 9. Create new user and databases in MySQL. For this example, we'll create a new mysql user username/password=wise4user/wise4pass.  databases are "vle_database" (for vlewrapper) and "sail_database" (for webapp). You can name them whatever you want, but remember to replace them accordingly in settings files (see below).
 {{{
