@@ -245,6 +245,17 @@ xmppServerBaseUrl=http://localhost:5285     # <- set to your ipaddress:5285
   {"isIdeaManagerEnabled":true,"isXMPPEnabled":true}
 }}}
 
+The mysql commands to achieve the above might look like the following.  First, 
+{{{
+mysql sail_database -u root -p     
+}}}
+to log in; then...
+{{{
+update runs set info='{"isIdeaManagerEnabled":true,"isXMPPEnabled":true}' where id=N;  
+}}}
+to change the row (in this command, replacing N with the run ID you want to change.
+
+
 9. Log in as a teacher of the run that you edited above. You should now see a "Classroom monitor" link in the run tools column. Clicking on this will start up the classroom monitor tool and connect to your students.
 
 == Useful Resources
