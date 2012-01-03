@@ -247,7 +247,7 @@ xmppServerBaseUrl=http://localhost:5285     # <- set to your ipaddress:5285
 
 The mysql commands to achieve the above might look like the following.  First, 
 {{{
-mysql sail_database -u root -p     
+mysql sail_database -u wise4user -p     
 }}}
 to log in; then...
 {{{
