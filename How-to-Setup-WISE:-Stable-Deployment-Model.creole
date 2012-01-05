@@ -199,6 +199,9 @@ Follow these steps to install ejabberd and enable XMPP in WISE:
 3. Edit ejabberd.cfg file.
 {{{
 ...
+# make sure that you have the correct host(s) in the "hosts" clause. For example, if working locally, add "localhost". If ejabberdy is setup on a server, add the server name or IP address
+{hosts, ["localhost","wise.xyz.com","macbook-pro.local"]}.
+...
 # add mod_rest and make it listen to port 5285.  You can add this below the 5280 clause
   {5285, ejabberd_http, [                                                                                                                                                                                                                                                                                                                                                 
                          {request_handlers, [ {["rest"], mod_rest} ]}                                                                                                                                                                                                                                                                                                     
