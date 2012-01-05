@@ -227,9 +227,23 @@ Follow these steps to install ejabberd and enable XMPP in WISE:
 
 4. If you have a firewall (e.g. using iptables) or proxy (apache mod_proxy), make sure to allow port 5280 and 5285
 
-5. Start ejabberd server (run "ejabberd-2.x.x/bin/ejabberdctl start")
+5. Add Apache ProxyPass and ProxyPassReverse rules to forward requests to http://server_host/http-bind to http://server_host:5280/http-bind.  For example, if you're using a mac, make a file called /private/etc/apache2/other/wise4.conf and add the following:
+{{{
+ProxyRequests Off
+ProxyPass /http-bind http://localhost:5280/http-bind retry=0
+ProxyPassReverse /http-bind http://localhost:5280/http-bind retry=0
 
-6. Edit portal.properties (the portal.properties file should be located here "catalina_base/webapps/webapp/WEB-INF/classes/portal.properties")
+ProxyPass /xmpp-httpbind http://localhost:5280/http-bind retry=0
+ProxyPassReverse /xmpp-httpbind http://localhost:5280/http-bind retry=0
+}}}
+
+Replace "localhost" above with the appropriate hostname or ip address.
+
+Then (re)start Apache to read in those settings.  If using mac, go to System Preferences->Sharing, and turn on "Web Sharing".
+
+6. Start ejabberd server (run "ejabberd-2.x.x/bin/ejabberdctl start")
+
+7. Edit portal.properties (the portal.properties file should be located here "catalina_base/webapps/webapp/WEB-INF/classes/portal.properties")
 {{{
 ...
 isXMPPEnabled=true   # <- set to true 
@@ -237,9 +251,9 @@ xmppServerBaseUrl=http://localhost:5285     # <- set to your ipaddress:5285
 ...
 }}}
 
-7. Restart tomcat
+8. Restart tomcat
 
-8. At the moment, you must enable XMPP for each run.  For runs that you want to enable real-time tools, edit its row in the database. Look in sail_database.runs table, find the run by id, and edit the "info" column by adding
+9. At the moment, you must enable XMPP for each run.  For runs that you want to enable real-time tools, edit its row in the database. Look in sail_database.runs table, find the run by id, and edit the "info" column by adding
 {{{
 "isXMPPEnabled":true
 }}} 
@@ -259,7 +273,7 @@ update runs set info='{"isIdeaManagerEnabled":true,"isXMPPEnabled":true}' where 
 to change the row (in this command, replacing N with the run ID you want to change.
 
 
-9. Log in as a teacher of the run that you edited above. You should now see a "Classroom monitor" link in the run tools column. Clicking on this will start up the classroom monitor tool and connect to your students.
+10. Log in as a teacher of the run that you edited above. You should now see a "Classroom monitor" link in the run tools column. Clicking on this will start up the classroom monitor tool and connect to your students.
 
 == Useful Resources
   * Tomcat deployment guide http://tomcat.apache.org/tomcat-6.0-doc/deployer-howto.html
