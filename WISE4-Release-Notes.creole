@@ -7,9 +7,8 @@ Release dates:\\
 RC1: Dec. 6, 2011\\
 
 ==== Major additions/changes ====
-  # Removed child StepWork classes from hibernate.cfg.mxl
-  # Removed child StepWork tables from database because all student work is saved in the parent StepWork table
-  # Removed child StepWork Java files because the parent StepWork class can handle all step types
+  # Removed child Annotation tables
+  # Removed child StepWork tables
   # new step type: Flash
   # Step tagging feature (https://groups.google.com/d/topic/wise4-dev/Zwyqmni-f2k/discussion)
   # Navigation bar icons that change depending on student work
@@ -19,6 +18,114 @@ RC1: Dec. 6, 2011\\
   # Cleaned up Java Warnings
 
 ====Updating instructions (for people upgrading from v4.4)====
+{{{
+#remove all these child Annotation class entries from your hibernate.cfg.xml file
+<mapping class="vle.domain.annotation.AnnotationComment" />
+<mapping class="vle.domain.annotation.AnnotationFlag" />
+<mapping class="vle.domain.annotation.AnnotationScore" />
+}}}
+
+{{{
+#add the type column to the Annotation table
+ALTER TABLE `vle_database`.`annotation` ADD COLUMN `type` VARCHAR(25) NULL DEFAULT NULL  AFTER `runId` ;
+
+#add the data column to the Annotation table
+ALTER TABLE `vle_database`.`annotation` ADD COLUMN `data` MEDIUMTEXT NULL DEFAULT NULL  AFTER `type` ;
+
+#add an index on the type column
+ALTER TABLE `vle_database`.`annotation` ADD INDEX `typeIndex` (`type` ASC) ;
+
+#merge the data from the child Annotation comment table to the parent Annotation table
+DELIMITER $$
+DROP PROCEDURE IF EXISTS importAnnotationComment$$
+CREATE PROCEDURE importAnnotationComment()
+BEGIN
+  DECLARE done INT DEFAULT FALSE;
+  DECLARE a INT;
+  DECLARE b MEDIUMTEXT;
+  DECLARE cur1 CURSOR FOR SELECT ac.id,ac.data FROM annotation a, annotation_comment ac where a.id=ac.id and a.data is null and ac.data is not null;
+  DECLARE CONTINUE HANDLER FOR NOT FOUND SET done = TRUE;
+
+  OPEN cur1;
+
+  read_loop: LOOP
+    FETCH cur1 INTO a, b;
+    IF done THEN
+      LEAVE read_loop;
+    END IF;
+    UPDATE annotation SET data=b, type="comment" WHERE id=a;
+  END LOOP;
+
+  CLOSE cur1;
+END$$
+
+DELIMITER ;
+
+call importAnnotationComment();
+
+#merge the data from the child Annotation score table to the parent Annotation table
+DELIMITER $$
+DROP PROCEDURE IF EXISTS importAnnotationScore$$
+CREATE PROCEDURE importAnnotationScore()
+BEGIN
+  DECLARE done INT DEFAULT FALSE;
+  DECLARE a INT;
+  DECLARE b MEDIUMTEXT;
+  DECLARE cur1 CURSOR FOR SELECT ac.id,ac.data FROM annotation a, annotation_score ac where a.id=ac.id and a.data is null and ac.data is not null;
+  DECLARE CONTINUE HANDLER FOR NOT FOUND SET done = TRUE;
+
+  OPEN cur1;
+
+  read_loop: LOOP
+    FETCH cur1 INTO a, b;
+    IF done THEN
+      LEAVE read_loop;
+    END IF;
+    UPDATE annotation SET data=b, type="score" WHERE id=a;
+  END LOOP;
+
+  CLOSE cur1;
+END$$
+
+DELIMITER ;
+
+call importAnnotationScore();
+
+#merge the data from the child Annotation flag table to the parent Annotation table
+DELIMITER $$
+DROP PROCEDURE IF EXISTS importAnnotationFlag$$
+CREATE PROCEDURE importAnnotationFlag()
+BEGIN
+  DECLARE done INT DEFAULT FALSE;
+  DECLARE a INT;
+  DECLARE b MEDIUMTEXT;
+  DECLARE cur1 CURSOR FOR SELECT ac.id,ac.data FROM annotation a, annotation_flag ac where a.id=ac.id and a.data is null and ac.data is not null;
+  DECLARE CONTINUE HANDLER FOR NOT FOUND SET done = TRUE;
+
+  OPEN cur1;
+
+  read_loop: LOOP
+    FETCH cur1 INTO a, b;
+    IF done THEN
+      LEAVE read_loop;
+    END IF;
+    UPDATE annotation SET data=b, type="flag" WHERE id=a;
+  END LOOP;
+
+  CLOSE cur1;
+END$$
+
+DELIMITER ;
+
+call importAnnotationFlag();
+
+#drop the child tables
+DROP TABLE `vle_database`.`annotation_comment`
+DROP TABLE `vle_database`.`annotation_flag`
+DROP TABLE `vle_database`.`annotation_score`
+}}}
+
+
 {{{
 #remove all these child StepWork class entries from your hibernate.cfg.xml file
 <mapping class="vle.domain.work.StepWorkMC" />
