@@ -25,6 +25,7 @@ RC1: Dec. 6, 2011\\
 <mapping class="vle.domain.annotation.AnnotationScore" />
 }}}
 
+Note, if you are running mysql v5.5 or higher and you get an error (#1548 - Cannot load from mysql.proc. The table is probably corrupted), you may need to run mysql_upgrade before running these database updates.
 {{{
 #add the type column to the Annotation table
 ALTER TABLE `vle_database`.`annotation` ADD COLUMN `type` VARCHAR(25) NULL DEFAULT NULL  AFTER `runId` ;
