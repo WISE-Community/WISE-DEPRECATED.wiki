@@ -120,9 +120,9 @@ DELIMITER ;
 call importAnnotationFlag();
 
 #drop the child tables
-DROP TABLE `vle_database`.`annotation_comment`
-DROP TABLE `vle_database`.`annotation_flag`
-DROP TABLE `vle_database`.`annotation_score`
+DROP TABLE `vle_database`.`annotation_comment`;
+DROP TABLE `vle_database`.`annotation_flag`;
+DROP TABLE `vle_database`.`annotation_score`;
 }}}
 
 
