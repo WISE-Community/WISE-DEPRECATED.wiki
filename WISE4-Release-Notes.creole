@@ -7,6 +7,7 @@ Release dates:\\
 RC1: Dec. 6, 2011\\
 
 ==== Major additions/changes ====
+  # Added CRater auto scoring
   # Removed child Annotation tables
   # Removed child StepWork tables
   # new step type: Flash
