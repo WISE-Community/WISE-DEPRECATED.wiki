@@ -12,13 +12,19 @@ RC1: Dec. 6, 2011\\
   # Removed child StepWork tables
   # new step type: Flash
   # Step tagging feature (https://groups.google.com/d/topic/wise4-dev/Zwyqmni-f2k/discussion)
-  # Navigation bar icons that change depending on student work
+  # Navigation menu status icons that change depending on student work
   # VLE added check to see POSTs in progress
+  # New VLE project and navigation theming architecture and sample WISE themes
 
 ==== Minor additions/changes ====
   # Cleaned up Java Warnings
 
 ====Updating instructions (for people upgrading from v4.4)====
+{{{
+ALTER TABLE 'vle_database'.'project_metadata' ADD COLUMN 'theme' VARCHAR(255) NULL DEFAULT NULL;
+ALTER TABLE 'vle_database'.'project_metadata' ADD COLUMN 'nav_mode' VARCHAR(255) NULL DEFAULT NULL;
+}}}
+
 {{{
 #remove all these child Annotation class entries from your hibernate.cfg.xml file
 <mapping class="vle.domain.annotation.AnnotationComment" />
