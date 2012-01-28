@@ -21,9 +21,12 @@ RC1: Dec. 6, 2011\\
 
 ====Updating instructions (for people upgrading from v4.4)====
 {{{
+#add the theme column to the Project Metadata table
 ALTER TABLE 'vle_database'.'project_metadata' ADD COLUMN 'theme' VARCHAR(255) NULL DEFAULT NULL;
+#add the nav_mode column to the Project Metadata table
 ALTER TABLE 'vle_database'.'project_metadata' ADD COLUMN 'nav_mode' VARCHAR(255) NULL DEFAULT NULL;
 }}}
+
 
 {{{
 #remove all these child Annotation class entries from your hibernate.cfg.xml file
