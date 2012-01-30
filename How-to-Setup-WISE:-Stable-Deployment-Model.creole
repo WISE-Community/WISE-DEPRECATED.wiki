@@ -187,7 +187,7 @@ Modify $CATALINA_HOME/webapps/webapp/WEB-INF/classes/portal.properties to match 
 
 9. Updated WISE4 can now be accessed via the browser. Go to http://your_ip_address_here:8080/webapp/index.html
 
-= Installing ejabberd and XMPP tools in WISE =
+= Installing ejabberd and XMPP tools in WISE (Need WISE4.4 or later) =
 WISE has support for real-time communication between teachers and students using ejabberd, an instant messaging server built on top of the eXtensible Messaging and Presence Protocol (XMPP).  Tools like classroom monitor and pause-all-screens utilize this feature and provide a more rich experience for all WISE users.  You can read more about the tools here: https://groups.google.com/forum/#!topic/educoder/caQOPCPetQA
 
 Follow these steps to install ejabberd and enable XMPP in WISE:
