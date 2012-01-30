@@ -2,7 +2,7 @@
 This document shows WISE4 release notes and tasks that the server admins must do to upgrade from on version to the next.
 
 If you have questions about this page, email us here: http://groups.google.com/group/wise4-dev
-== Version 4.5 ==
+== Version 4.5 (In Development) ==
 Release dates:\\
 RC1: Dec. 6, 2011\\
 
