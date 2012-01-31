@@ -222,7 +222,8 @@ Follow these steps to install ejabberd and enable XMPP in WISE:
 # in the line below you need to replace the x,x,x,x with the ip of your server
 {mod_rest, [ {allowed_ips, [ {127,0,0,1},{x,x,x,x} ]} ]},
 ...
-#
+# make sure access register is allowed all in your file (some OS's, like Debian, defaults to {access, register, [{deny, all}]}.):
+{access, register, [{allow, all}]}.
 }}}
 
 4. If you have a firewall (e.g. using iptables) or proxy (apache mod_proxy), make sure to allow port 5280 and 5285
