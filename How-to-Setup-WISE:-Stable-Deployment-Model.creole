@@ -246,8 +246,11 @@ Then (re)start Apache to read in those settings.  If using mac, go to System Pre
 7. Edit portal.properties (the portal.properties file should be located here "catalina_base/webapps/webapp/WEB-INF/classes/portal.properties")
 {{{
 ...
-isXMPPEnabled=true   # <- set to true 
-xmppServerBaseUrl=http://localhost:5285     # <- set to your ipaddress:5285
+# set isXMPPEnabled to true
+isXMPPEnabled=true
+
+# set xmppServerBaseUrl to your_ipaddress:5285. your_ipaddress should be same as portal_baseurl and vlewrapper_baseurl
+xmppServerBaseUrl=http://localhost:5285
 ...
 }}}
 
