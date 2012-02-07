@@ -31,7 +31,8 @@ http://download.oracle.com/javase/tutorial/essential/environment/paths.html
 
 ===2. Obtain the StepTypeCreator.jar===
 
-Download the StepTypeCreator.jar by visiting the link below and clicking on 'View Raw'<br>
+Download the StepTypeCreator.jar by visiting the link below and clicking on 'View Raw'
+\\
 https://github.com/WISE-Community/WISE-StepTypeCreator/blob/master/StepTypeCreator.jar
 
 ===3. Run the StepTypeCreator.jar===
