@@ -29,7 +29,7 @@ ALTER TABLE `sail_database`.`project_metadata` ADD COLUMN `nav_mode` VARCHAR(50)
 
 
 {{{
-#remove all these child Annotation class entries from your hibernate.cfg.xml file
+#remove all these child Annotation class entries from your CATALINA_HOME/vlewrapper/WEB-INF/classes/hibernate.cfg.xml file
 <mapping class="vle.domain.annotation.AnnotationComment" />
 <mapping class="vle.domain.annotation.AnnotationFlag" />
 <mapping class="vle.domain.annotation.AnnotationScore" />
