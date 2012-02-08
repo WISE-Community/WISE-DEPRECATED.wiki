@@ -172,6 +172,13 @@ drop table stepwork_svgdraw;
 drop table stepwork_template;
 }}}
 
+{{{
+# Change default character encoding of schemas and tables to support foreign language project titles
+ALTER SCHEMA sail_database DEFAULT CHARACTER SET utf8;
+ALTER TABLE sail_database.project_metadata CONVERT TO CHARACTER SET utf8;
+ALTER TABLE sail_database.projects CONVERT TO CHARACTER SET utf8;
+ALTER TABLE sail_database.runs CONVERT TO CHARACTER SET utf8;
+}}}
 == Version 4.4 ==
 Release dates:\\
 Stable: Nov. 30, 2011 (announcement: https://groups.google.com/d/topic/wise4-dev/Bhf2AbT9aZU/discussion) \\
