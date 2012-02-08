@@ -17,6 +17,7 @@ RC1: Dec. 6, 2011\\
   # New VLE project and navigation theming architecture and sample WISE themes
 
 ==== Minor additions/changes ====
+  # Disable Constraints option in preview mode for faster previewing
   # Cleaned up Java Warnings
 
 ====Updating instructions (for people upgrading from v4.4)====
