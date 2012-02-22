@@ -33,6 +33,8 @@ This page contains the list of projects that need to be converted or have been c
 |18379|Mitosis and Meiosis|1487|Camillia Matuk|
 |20598|Moon Phases - Hebrew|2286|Doug Kirkpatrick|
 |4575|The Next Shake|2320|Doug Kirkpatrick|
+|16126|Rock Cycle: Igneous Rocks|2752|Doug Kirkpatrick|
+|31239|Improving Your Community's Asthma Problem|2753|Doug Kirkpatrick|
 \\
 
 ==How to make a request to convert a WISE2 Project into a WISE4 Project==
