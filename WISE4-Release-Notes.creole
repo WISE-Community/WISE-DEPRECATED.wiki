@@ -23,10 +23,8 @@ RC1: Dec. 6, 2011\\
 
 ====Updating instructions (for people upgrading from v4.4)====
 {{{
-#add the reset_password_key column
-ALTER TABLE `sail_database`.`user_details` ADD COLUMN `reset_password_key` VARCHAR(255) NULL DEFAULT NULL  AFTER `recent_number_of_failed_login_attempts`;
-#add the rest_password_request_time column
-ADD COLUMN `reset_password_request_time` DATETIME NULL DEFAULT NULL  AFTER `reset_password_key`;
+#add the reset_password_key and rest_password_request_time columns
+ALTER TABLE `sail_database`.`user_details` ADD COLUMN `reset_password_key` VARCHAR(255) NULL DEFAULT NULL  AFTER `recent_number_of_failed_login_attempts` , ADD COLUMN `reset_password_request_time` DATETIME NULL DEFAULT NULL  AFTER `reset_password_key` ;
 }}}
 {{{
 #add the theme column to the Project Metadata table
