@@ -1,5 +1,5 @@
 Step by step instructions on how to create a new WISE4 step
-[http://www.oracle.com/technetwork/java/javase/downloads/index.html]
+
 =How to create a new step type in WISE4=
 
 Table of Contents
