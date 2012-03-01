@@ -131,4 +131,4 @@ use the Access Code from your run.
 6.5. Find the row that corresponds to the student you used to perform work.\\
 6.6. If the work that you performed as the student shows up, it means your step works properly in the grading tool.\\
 
-[[Test|https://github.com/WISE-Community/WISE/wiki/WISE4-Developer-Documentation#bottom]]
+[[Test|https://github.com/WISE-Community/WISE/wiki/WISE4-Developer-Documentation#wiki-bottom]]
