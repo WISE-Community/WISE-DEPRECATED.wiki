@@ -130,3 +130,5 @@ use the Access Code from your run.
 6.4. Once the grading tool loads, click on your new step. This will load the grading view for your step.\\
 6.5. Find the row that corresponds to the student you used to perform work.\\
 6.6. If the work that you performed as the student shows up, it means your step works properly in the grading tool.\\
+
+[[Test|http://www.wikicreole.org/wiki/Creole1.0#section-Creole1.0-LinksInternalExternalAndInterwiki|#myanchor]]
