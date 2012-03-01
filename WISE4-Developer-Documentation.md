@@ -46,4 +46,4 @@ Test
 <br>
 Test
 
-## Subject {{anchor|subject}} ##
+## Bottom headline<a name="bottom">&nbsp;</a>
