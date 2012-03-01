@@ -47,4 +47,4 @@ Test
 Test
 
 ## Bottom Headline ##
-<a href="#bottom">bottom</a>
+<a name="bottom">bottom</a>
