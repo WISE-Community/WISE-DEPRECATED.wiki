@@ -132,3 +132,4 @@ use the Access Code from your run.
 6.6. If the work that you performed as the student shows up, it means your step works properly in the grading tool.\\
 
 [[Test|WISE4-Developer-Documentation|#myanchor]]
+<<Anchor(myanchor2)>>
