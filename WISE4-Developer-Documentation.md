@@ -46,4 +46,4 @@ Test
 <br>
 Test
 
-## Subject <a href="subject">a</a> ##
+## Subject {{anchor|subject}} ##
