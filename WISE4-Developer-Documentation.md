@@ -46,4 +46,4 @@ Test
 <br>
 Test
 
-## Bottom headline<a name="bottom">&nbsp;</a>
+## Bottom Headline ##
