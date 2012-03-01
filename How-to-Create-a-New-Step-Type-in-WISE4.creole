@@ -131,5 +131,5 @@ use the Access Code from your run.
 6.5. Find the row that corresponds to the student you used to perform work.\\
 6.6. If the work that you performed as the student shows up, it means your step works properly in the grading tool.\\
 
-[[Test|WISE4-Developer-Documentation|#myanchor]]
+[[Test|WISE4-Developer-Documentation|#subject]]
 <a href="myanchor2">hello</a>
