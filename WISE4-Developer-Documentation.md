@@ -30,10 +30,35 @@
 * [NodeVisit]()
 * [NodeState]()
 * [Hints]()
-* [Internation Language Support]()
+* [International Language Support]()
 
 ## [Grading Tool]() ##
+* [Startup]()
+* [Grade By Step/Team]()
+* [Comments]()
+* [Scores]()
+* [Flags]()
+* [CRater]()
+* [Excel Exports]()
+* [XMPP]()
 
 ## [Authoring Tool]() ##
+* [Startup]()
+* [Projects]()
+* [Activities]()
+* [Steps]()
+* [Assets (aka Project Files)]()
+* [Project Information (aka Metadata)]()
 
 ## [Portal]() ##
+* [Accounts & Permissions]()
+* [Projects]()
+* [Runs]()
+* [Workgroups]()
+* [Periods]()
+* [Premade Comments]()
+* [Compatibility Checker]()
+* [Contact Us Form]()
+* [Teacher Guides]()
+* [International Language Support]()
+
