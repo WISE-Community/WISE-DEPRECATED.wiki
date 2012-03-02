@@ -47,8 +47,8 @@
 * [Projects]()
 * [Activities]()
 * [Steps]()
-* [Assets (aka Project Files)]()
-* [Project Information (aka Metadata)]()
+* [Assets]()
+* [Project Information]()
 
 ## [Portal]() ##
 * [Accounts & Permissions]()
