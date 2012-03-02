@@ -1,2 +1,1 @@
-<br>
 # Table of Contents #
