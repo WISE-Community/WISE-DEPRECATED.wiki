@@ -1,7 +1,7 @@
 <br>
 # Table of Contents #
 
-## [VLE]() ##
+## [VLE](#wiki-vle) ##
 * [Startup]()
 * [Step Types]()
 * [Student Work]()
@@ -36,7 +36,7 @@
 * [International Language Support]()
 * [VLE Statistics]()
 
-## [Grading Tool]() ##
+## [Grading Tool](#wiki-gradingTool) ##
 * [Startup]()
 * [Grade By Step/Team]()
 * [Comments]()
@@ -49,7 +49,7 @@
 * [Premade Comments]()
 
 
-## [Authoring Tool]() ##
+## [Authoring Tool](#wiki-authoringTool) ##
 * [Startup]()
 * [Projects]()
 * [Activities]()
@@ -57,7 +57,7 @@
 * [Assets]()
 * [Project Information]()
 
-## [Portal]() ##
+## [Portal](#wiki-portal) ##
 * [Accounts & Permissions]()
 * [Projects]()
 * [Runs]()
@@ -71,3 +71,16 @@
 * [International Language Support]()
 * [ReCaptcha]()
 * [Portal Statistics]()
+
+<a name="vle"></a>
+## VLE ##
+
+<a name="gradingTool"></a>
+## Grading Tool ##
+
+<a name="authoringTool"></a>
+## Authoring Tool ##
+
+<a name="portal"></a>
+## Portal ##
+
