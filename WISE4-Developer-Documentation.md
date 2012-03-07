@@ -124,6 +124,9 @@
 <a name="componentLoader"></a>
 ### Component Loader ###
 
+<a name="connectionmanager"></a>
+### Connection Manager ###
+
 <a name="scriptLoader"></a>
 ### Script Loader ###
 
