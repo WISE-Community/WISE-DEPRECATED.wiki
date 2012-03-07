@@ -166,9 +166,7 @@
 ### Projects ###
 
 ### Activities ###
-
 ### Steps ###
-
 ### Assets ###
 
 ### Project Information ###
