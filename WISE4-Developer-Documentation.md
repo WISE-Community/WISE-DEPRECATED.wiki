@@ -37,7 +37,7 @@
 
 ## [Grading Tool](#wiki-gradingTool) ##
 * [Startup](#wiki-gradingToolStartup)
-* [Grade By Step/Team](#wiki-gradebystepteam)
+* [Grade By Step/Team](#wiki-gradeByStepTeam)
 * [Comments](#wiki-comments)
 * [Scores](#wiki-scores)
 * [Flags](#wiki-flags)
