@@ -62,7 +62,6 @@
 * [Runs]()
 * [Workgroups]()
 * [Periods]()
-* [Premade Comments]()
 * [Compatibility Checker]()
 * [Contact Us Form]()
 * [Announcements]()
@@ -139,8 +138,62 @@
 <a name="gradingTool"></a>
 ## Grading Tool ##
 
+### Startup ###
+
+### Grade By Step/Team ###
+
+### Comments ###
+
+### Scores ###
+
+### Flags ###
+
+### C Rater ###
+
+### Max Scores ###
+
+### Excel Export ###
+
+### XMPP ###
+
+### Premade Comments ###
+
 <a name="authoringTool"></a>
 ## Authoring Tool ##
 
+### Startup ###
+
+### Projects ###
+
+### Activities ###
+
+### Steps ###
+
+### Assets ###
+
+### Project Information ###
+
 <a name="portal"></a>
 ## Portal ##
+
+### Accounts & Permissions ###
+
+### Projects ###
+
+### Runs ###
+
+### Workgroups ###
+
+### Periods ###
+
+### Compatibility Checker ###
+
+### Contact Us Form ###
+
+### Teacher Guides ###
+
+### International Language Support ###
+
+### ReCaptcha ###
+
+### Portal Statistics ###
