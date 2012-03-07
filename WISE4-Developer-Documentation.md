@@ -13,10 +13,12 @@
 * [Theming]()
 * [Tag Maps]()
 * [Constraints]()
+* [Branching]()
 * [XMPP]()
 * [Peer Review Sequence]()
 * [Config]()
 * [UserAndClassInfo]()
+* [Config]()
 * [ComponentLoader]()
 * [ConnectionManager]()
 * [ScriptLoader]()
@@ -30,7 +32,9 @@
 * [NodeVisit]()
 * [NodeState]()
 * [Hints]()
+* [VLE Utils]()
 * [International Language Support]()
+* [VLE Statistics]()
 
 ## [Grading Tool]() ##
 * [Startup]()
@@ -39,8 +43,11 @@
 * [Scores]()
 * [Flags]()
 * [CRater]()
+* [Max Scores]()
 * [Excel Exports]()
 * [XMPP]()
+* [Premade Comments]()
+
 
 ## [Authoring Tool]() ##
 * [Startup]()
@@ -59,6 +66,8 @@
 * [Premade Comments]()
 * [Compatibility Checker]()
 * [Contact Us Form]()
+* [Announcements]()
 * [Teacher Guides]()
 * [International Language Support]()
-
+* [ReCaptcha]()
+* [Portal Statistics]()
