@@ -14,7 +14,7 @@
 * [Tag Maps](#wiki-tagMaps)
 * [Constraints](#wiki-constraints)
 * [Branching](#wiki-branching)
-* [XMPP](#wiki-xmpp)
+* [XMPP](#wiki-vleXMPP)
 * [Peer Review Sequence](#wiki-peerReviewSequence)
 * [Config](#wiki-config)
 * [UserAndClassInfo](#wiki-userAndClassInfo)
@@ -44,7 +44,7 @@
 * [CRater](#wiki-cRater)
 * [Max Scores](#wiki-maxScores)
 * [Excel Exports](#wiki-excelExports)
-* [XMPP](#wiki-xmpp)
+* [XMPP](#wiki-gradingToolXMPP)
 * [Premade Comments](#wiki-premadeComments)
 
 
@@ -73,127 +73,185 @@
 <a name="vle"></a>
 ## VLE ##
 
+<a name="vleStartup"></a>
 ### Startup ###
 
+<a name="stepTypes"></a>
 ### Step Types ###
 
+<a name="studentWork"></a>
 ### Student Work ###
 
+<a name="ideaBasket"></a>
 ### Idea Basket ###
 
+<a name="showAllWork"></a>
 ### Show All Work ###
 
+<a name="showFlaggedWork"></a>
 ### Show Flagged Work ###
 
+<a name="studentAssetUploader"></a>
 ### Student Asset Uploader ###
 
+<a name="navigationMenu"></a>
 ### Navigation Menu ###
 
+<a name="theming"></a>
 ### Theming ###
 
+<a name="tagMaps"></a>
 ### Tag Maps ###
 
+<a name="constraints"></a>
 ### Constraints ###
 
+<a name="branching"></a>
 ### Branching ###
 
+<a name="vleXMPP"></a>
 ### XMPP ###
 
+<a name="peerReviewSequence"></a>
 ### Peer Review Sequence ###
 
+<a name="config"></a>
 ### Config ###
 
+<a name="userAndClassInfo"></a>
 ### User and Class Info ###
 
+<a name="componentLoader"></a>
 ### Component Loader ###
 
+<a name="scriptLoader"></a>
 ### Script Loader ###
 
+<a name="sessionManager"></a>
 ### Session Manager ###
 
+<a name="eventManager"></a>
 ### Event Manager ###
 
+<a name="notificationManager"></a>
 ### Notification Manager ###
 
+<a name="content"></a>
 ### Content ###
 
+<a name="project"></a>
 ### Project ###
 
+<a name="node"></a>
 ### Node ###
 
+<a name="vleState"></a>
 ### VLE State ###
 
+<a name="nodeVisit"></a>
 ### Node Visit ###
 
+<a name="nodeState"></a>
 ### Node State ###
 
+<a name="hints"></a>
 ### Hints ###
 
+<a name="vleUtils"></a>
 ### VLE Utils ###
 
+<a name="vleInternationalLanguageSupport"></a>
 ### International Language Support ###
 
+<a name="vleStatistics"></a>
 ### VLE Statistics ###
 
 <a name="gradingTool"></a>
 ## Grading Tool ##
 
+<a name="gradingToolStartup"></a>
 ### Startup ###
 
+<a name="gradeByStepTeam"></a>
 ### Grade By Step/Team ###
 
+<a name="comments"></a>
 ### Comments ###
 
+<a name="scores"></a>
 ### Scores ###
 
+<a name="flags"></a>
 ### Flags ###
 
+<a name="cRater"></a>
 ### C Rater ###
 
+<a name="maxScores"></a>
 ### Max Scores ###
 
+<a name="excelExport"></a>
 ### Excel Export ###
 
+<a name="gradingToolXMPP"></a>
 ### XMPP ###
 
+<a name="premadeComments"></a>
 ### Premade Comments ###
 
 <a name="authoringTool"></a>
 ## Authoring Tool ##
 
+<a name="authoringToolStartup"></a>
 ### Startup ###
 
+<a name="authoringProjects"></a>
 ### Projects ###
 
+<a name="authoringActivities"></a>
 ### Activities ###
 
+<a name="authoringSteps"></a>
 ### Steps ###
 
+<a name="assets"></a>
 ### Assets ###
 
+<a name="projectInformation"></a>
 ### Project Information ###
 
 <a name="portal"></a>
 ## Portal ##
 
+<a name="accountsAndPermissions"></a>
 ### Accounts & Permissions ###
 
+<a name="portalProjects"></a>
 ### Projects ###
 
+<a name="runs"></a>
 ### Runs ###
 
+<a name="workgroups"></a>
 ### Workgroups ###
 
+<a name="periods"></a>
 ### Periods ###
 
+<a name="compatibilityChecker"></a>
 ### Compatibility Checker ###
 
+<a name="contactUsForm"></a>
 ### Contact Us Form ###
 
+<a name="teacherGuides"></a>
 ### Teacher Guides ###
 
+<a name="portalInternationalLanguageSupport"></a>
 ### International Language Support ###
 
+<a name="reCaptcha"></a>
 ### ReCaptcha ###
 
+<a name="portalStatistics"></a>
 ### Portal Statistics ###
