@@ -18,7 +18,6 @@
 * [Peer Review Sequence]()
 * [Config]()
 * [UserAndClassInfo]()
-* [Config]()
 * [ComponentLoader]()
 * [ConnectionManager]()
 * [ScriptLoader]()
@@ -75,6 +74,68 @@
 <a name="vle"></a>
 ## VLE ##
 
+### Startup ###
+
+### Step Types ###
+
+### Student Work ###
+
+### Idea Basket ###
+
+### Show All Work ###
+
+### Show Flagged Work ###
+
+### Student Asset Uploader ###
+
+### Navigation Menu ###
+
+### Theming ###
+
+### Tag Maps ###
+
+### Constraints ###
+
+### Branching ###
+
+### XMPP ###
+
+### Peer Review Sequence ###
+
+### Config ###
+
+### User and Class Info ###
+
+### Component Loader ###
+
+### Script Loader ###
+
+### Session Manager ###
+
+### Event Manager ###
+
+### Notification Manager ###
+
+### Content ###
+
+### Project ###
+
+### Node ###
+
+### VLE State ###
+
+### Node Visit ###
+
+### Node State ###
+
+### Hints ###
+
+### VLE Utils ###
+
+### International Language Support ###
+
+### VLE Statistics ###
+
 <a name="gradingTool"></a>
 ## Grading Tool ##
 
@@ -83,4 +144,3 @@
 
 <a name="portal"></a>
 ## Portal ##
-
