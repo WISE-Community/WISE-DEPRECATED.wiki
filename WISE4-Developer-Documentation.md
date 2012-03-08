@@ -5,31 +5,30 @@
 * [Startup](#wiki-vleStartup)
 * [Step Types](#wiki-stepTypes)
  * [Brainstorm](#wiki-brainstorm)
- * [Branching]()
- * [Car Graph]()
- * [Challenge Question]()
- * [Data Graph]()
- * [Draw]()
- * [Explanation Builder]()
- * [Fill In]()
- * [Flash]()
- * [Graph/Sensor]()
- * [Idea Basket]()
- * [Match Sequence]()
- * [Molecular Workbench]()
- * [Multiple Choice]()
- * [My System 2]()
- * [NetLogo]()
- * [Open Response]()
- * [Outside URL]()
- * [Questionnaire]()
- * [Reflection Note]()
- * [Seasons]()
- * [SURGE]()
- * [Table]()
- * [Template]()
- * [Text/HTML Page]()
-
+ * [Branching](#wiki-branching)
+ * [Car Graph](#wiki-carGraph)
+ * [Challenge Question](#wiki-challengeQuestion)
+ * [Data Graph](#wiki-dataGraph)
+ * [Draw](#wiki-draw)
+ * [Explanation Builder](#wiki-explanationBuilder)
+ * [Fill In](#wiki-fillIn)
+ * [Flash](#wiki-flash)
+ * [Graph/Sensor](#wiki-graphSensor)
+ * [Idea Basket](#wiki-ideaBasketStep)
+ * [Match Sequence](#wiki-matchSequence)
+ * [Molecular Workbench](#wiki-molecularWorkbench)
+ * [Multiple Choice](#wiki-multipleChoice)
+ * [My System 2](#wiki-mySystem2)
+ * [NetLogo](#wiki-netLogo)
+ * [Open Response](#wiki-openResponse)
+ * [Outside URL](#wiki-outsideUrl)
+ * [Questionnaire](#wiki-questionnaire)
+ * [Reflection Note](#wiki-reflectionNote)
+ * [Seasons](#wiki-seasons)
+ * [SURGE](#wiki-surge)
+ * [Table](#wiki-table)
+ * [Template](#wiki-template)
+ * [Text/HTML Page](#wiki-textHtmlPage)
 * [Student Work](#wiki-studentWork)
 * [Idea Basket (aka Idea Manager)](#wiki-ideaBasket)
 * [Show All Work (aka My Work)](#wiki-showAllWork)
@@ -218,7 +217,7 @@ Students are presented a topic to discuss. They type up their response and submi
 
 **How the code works**  
 
-<a name="ideaBasket"></a>
+<a name="ideaBasketStep"></a>
 
 > Idea Basket  
 
@@ -268,7 +267,7 @@ Students are presented a topic to discuss. They type up their response and submi
 
 **How the code works**  
 
-<a name="netlogo"></a>
+<a name="netLogo"></a>
 
 > NetLogo  
 
