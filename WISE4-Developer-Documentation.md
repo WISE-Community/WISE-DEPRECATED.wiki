@@ -142,6 +142,7 @@ Students are presented a topic to discuss. They type up their response and submi
 > Car Graph  
 
 **Description**  
+Students are presented with a position vs. time graph which they can click on to plot points. When they click the play button, a small image of a car is moved along a line with distance points to imitate the data from the student’s graph. This allows the student to visually compare how the points on the position vs. time graph affect the movement of an object in real time.  
 
 **Important folders/files and the important functions/variables in them**  
 
@@ -152,6 +153,7 @@ Students are presented a topic to discuss. They type up their response and submi
 > Challenge Question  
 
 **Description**  
+Students are presented with a multiple choice question. If the workgroup answers incorrectly, they will need to visit an author-specified previous step before they can try answering again. This helps guide students to the information that will help them figure out what the correct answer is. Authors can also specify point values for challenge questions depending on how many tries it takes students to answer correctly.  
 
 **Important folders/files and the important functions/variables in them**  
 
@@ -162,6 +164,7 @@ Students are presented a topic to discuss. They type up their response and submi
 > Data Graph  
 
 **Description**  
+Students enter numerical values into a table and then click a button to automatically generate a graph from those values. This helps students view their values in a graph to allow them to analyze a visual representation of their data.  
 
 **Important folders/files and the important functions/variables in them**  
 
@@ -172,6 +175,7 @@ Students are presented a topic to discuss. They type up their response and submi
 > Draw  
 
 **Description**  
+Students are presented with a customized Javascript drawing tool (based on SVG-Edit). Students can create drawings and animations using basic drawing tools, as well as “stamps” (author-specified images). Authors can also include a background image to guide student drawing and/or animation. Animations are created by taking snapshots of their drawings which act as frames and can be played back at varying framerates. Students can write descriptions/explanations for their drawings/snapshots. Curriculum authors can enable or disable, descriptions, snapshots, and prompts for each WISE Draw step.  
 
 **Important folders/files and the important functions/variables in them**  
 
@@ -182,6 +186,7 @@ Students are presented a topic to discuss. They type up their response and submi
 > Explanation Builder  
 
 **Description**  
+Students are asked a question or phenomenon to explain and use ideas that they have added to their Idea Basket to generate an answer/explanation. The step provides an organizing space with an author-specified background image to help the student organize the ideas they choose to use in their explanation.  Students drag and drop ideas from their basket to the organizing space. After they have chosen all the ideas they want to use in their explanation, they type up their explanation or answer. This allows students to use ideas they have come up or evidence they have collected with while working through the project to generate a reasoned argument. If students revise or trash an idea that is being used in an explanation, they are alerted and told to review the explanation, as changing an idea may change their answer too. Revised and trashed ideas are identified in the explanation builder steps with an icon and students are given options to deal with the change (accept/revise/remove, etc.).  
 
 **Important folders/files and the important functions/variables in them**  
 
@@ -192,6 +197,7 @@ Students are presented a topic to discuss. They type up their response and submi
 > Fill In  
 
 **Description**  
+Students are given a sentence of paragraph with blank spaces.  They enter words they think correctly complete the passage.  Authors can specify multiple correct answers for each blank.  Students must work in order and have to get the first blank correct before proceeding on the next and so on.  
 
 **Important folders/files and the important functions/variables in them**  
 
@@ -222,6 +228,7 @@ Students are presented a topic to discuss. They type up their response and submi
 > Idea Basket  
 
 **Description**  
+Students can collect ideas or pieces of evidence they encounter during a project (or have coming into the project).  Ideas are limited to text inputs of 150 characters for now.  Students can identify the source of their idea (Simulation/Visualization, Evidence Page, etc.), add tags or keywords to their ideas, and flag their ideas with an icon (as of now: question mark, exclamation point, checkmark). Ideas are collected in a table and can be sorted by any of the categories or manually by drag-and-drop.  Students can edit/revise their ideas and move ideas to and from the trash. *The Idea Basket is a persistent tool that available to students throughout a project (see below) but can also be instantiated as a step which displays the students’ Idea Basket along with an optional prompt.  
 
 **Important folders/files and the important functions/variables in them**  
 
@@ -252,6 +259,7 @@ Students are presented a topic to discuss. They type up their response and submi
 > Multiple Choice  
 
 **Description**  
+Students are presented with a question and possible answers and must choose the correct answer to get credit.  Authors can specify feedback to give students if they choose a corresponding incorrect answer.  
 
 **Important folders/files and the important functions/variables in them**  
 
@@ -282,6 +290,7 @@ Students are presented a topic to discuss. They type up their response and submi
 > Open Response  
 
 **Description**  
+Students are presented with a question or prompt and respond by writing a text answer (usually in complete sentences).  
 
 **Important folders/files and the important functions/variables in them**  
 
@@ -292,6 +301,7 @@ Students are presented a topic to discuss. They type up their response and submi
 > Outside URL  
 
 **Description**  
+Students are presented with an author-specified webpage (from outside WISE) that is embedded in the step display.  
 
 **Important folders/files and the important functions/variables in them**  
 
@@ -302,6 +312,7 @@ Students are presented a topic to discuss. They type up their response and submi
 > Questionnaire  
 
 **Description**  
+Students are presented with a series of assessment questions.  These can be a mix of multiple choice and open response questions.  Authors can require students to complete each section of the questionnaire before moving on in the project.  
 
 **Important folders/files and the important functions/variables in them**  
 
@@ -312,6 +323,7 @@ Students are presented a topic to discuss. They type up their response and submi
 > Reflection Note  
 
 **Description**  
+Students are presented with a pop-up (jQuery dialog) with one or multiple questions or instructions for reflection. They respond by writing text answers (usually in complete sentences).  
 
 **Important folders/files and the important functions/variables in them**  
 
@@ -352,6 +364,7 @@ Students are presented a topic to discuss. They type up their response and submi
 > Template  
 
 **Description**  
+Used for developers when creating new step types (see Developing with WISE section).  
 
 **Important folders/files and the important functions/variables in them**  
 
@@ -362,6 +375,7 @@ Students are presented a topic to discuss. They type up their response and submi
 > Text/HTML Page  
 
 **Description**  
+Students are presented with an authored html page. Usually used to present students with information, including multimedia (images, videos, etc.). Often also used to embed interactive media such as Flash applets and Java applets (Molecular Workbench simulations, Netlogo models) when student data logging is not needed.  
 
 **Important folders/files and the important functions/variables in them**  
 
