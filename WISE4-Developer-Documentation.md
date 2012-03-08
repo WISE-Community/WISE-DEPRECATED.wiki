@@ -1,4 +1,3 @@
-
 <br>
 # Table of Contents #
 
@@ -149,12 +148,10 @@ The Idea Basket is a tool that allows students to create and save ideas as they 
 
 **Important folders/files and the important functions/variables in them**
 
-> vlewrapper/WebContent/vle/ideaBasket
-
+`vlewrapper/WebContent/vle/ideaBasket`  
 The folder where the files for the Idea Basket are located when it is opened from the global Idea Basket button
 
-> vlewrapper/WebContent/vle/ideaBasket/basket.js  
-
+`vlewrapper/WebContent/vle/ideaBasket/basket.js`  
 Contains the logic for the Idea Basket which includes loading the basket, adding ideas, editing ideas, deleting ideas, and saving the basket. This is used regardless of whether it was opened from the global Idea Basket button or from an Idea Basket step.  
 load() - used when loading the Idea Basket from the global Idea Basket button  
 loadIdeaBasket() - used when loading the Idea Basket for an Idea Basket step  
@@ -163,26 +160,19 @@ edit() - used when an idea is changed
 remove() - used when an idea is moved to the trash  
 saveIdeaBasket() - saves the Idea Basket
 
-
-> vlewrapper/WebContent/vle/node/ideabasket  
-
+`vlewrapper/WebContent/vle/node/ideabasket`  
 The folder where the files for the Idea Basket step are located
   
-
-> vlewrapper/WebContent/vle/node/ideabasket/ideaBasket.html  
-
+`vlewrapper/WebContent/vle/node/ideabasket/ideaBasket.html`  
 The html that is used to display the Idea Basket when it is opened from an Idea Basket step
 
-> vlewrapper/WebContent/vle/ideaManager.html  
-
+`vlewrapper/WebContent/vle/ideaManager.html`  
 The html that is used to display the Idea Basket when it is opened from the global Idea Basket button
 
-> vlewrapper/src/vle/web/VLEIdeaBasketController.java  
-
+`vlewrapper/src/vle/web/VLEIdeaBasketController.java`  
 The servlet that handles sending the Idea Basket data to the client and also saving the Idea Basket when the client sends the Idea Basket back to the server to be saved.
 
-> portal/src/main/java/org/telscenter/sail/webapp/presentation/web/controllers/BridgeController.java  
-
+`portal/src/main/java/org/telscenter/sail/webapp/presentation/web/controllers/BridgeController.java`  
 The servlet that handles forwarding the request from the portal context to the vlewrapper context.
 
 **How the code works**  
