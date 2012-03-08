@@ -71,6 +71,8 @@
 * [ReCaptcha](#wiki-reCaptcha)
 * [Portal Statistics](#wiki-portalStatistics)
 
+## [FAQ](#wiki-faq) ##
+
 <br>
 <br>
 <br>
@@ -1039,3 +1041,10 @@ The Portal is where users log in to WISE4 and can launch the VLE, Grading Tool, 
 <a name="portalStatistics"></a>
 ### Portal Statistics ###
 ---
+
+<br>
+<br>
+<br>
+<a name="faq"></a>
+## FAQ ##
+Frequently Asked Questions
