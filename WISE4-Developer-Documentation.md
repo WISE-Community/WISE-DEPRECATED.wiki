@@ -70,9 +70,9 @@
 * [ReCaptcha](#wiki-reCaptcha)
 * [Portal Statistics](#wiki-portalStatistics)
 
-  
-  
-  
+<br>
+<br>
+<br>
 <a name="vle"></a>
 ## VLE ##
 The VLE (Virtual Learning Environment) is where students learn information and answer questions.
@@ -321,9 +321,9 @@ The Idea Basket data is saved in the vle_database.ideabasket table. Each row in 
 ### VLE Statistics ###
 <hr>
 
-  
-  
-  
+<br>
+<br>
+<br>
 <a name="gradingTool"></a>
 ## Grading Tool ##
 The Grading Tool is where teachers can view student work and give feedback to student work.
@@ -399,9 +399,9 @@ The Authoring Tool is where researchers and teachers create projects and edit co
 ### Project Information ###
 <hr>
 
-  
-  
-  
+<br>
+<br>
+<br>
 <a name="portal"></a>
 ## Portal ##
 The Portal is where users log in to WISE4 and can launch the VLE, Grading Tool, or Authoring Tool.
