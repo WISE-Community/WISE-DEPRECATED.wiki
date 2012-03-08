@@ -393,6 +393,42 @@ When the left arrow is clicked, the “renderPrevNode” event is fired which te
 <a name="sessionManager"></a>
 ### Session Manager ###
 ---
+When a student is using the VLE or a teacher is using the gradingtool, WISE4 session is monitored and maintained by the SessionManager (http://code.google.com/p/sail-web/source/browse/trunk/vlewrapper/WebContent/vle/session/SessionManager.js).   
+
+SessionManager manages sessions. When the VLE client starts up, the SessionManager is initialized with the session that was created when they logged into the WISE4 portal. The SessionManager will warn the user several minutes (calculated by taking the % of the timeout interval) before the session is about to expire. In the warning dialog, the user can choose to ignore the warning or renew the session. If the user ignores the warning and the session is about to time out, the SessionManager will:  
+1) save the student's current work (by invoking view.onWindowUnload)  
+2) force log out of the session  
+3) close the VLE and  
+4) take the user back to the homepage.  
+
+Steps that require students to spend a long time without renewing a session (for example, a drawing step, or an essay step, where the student stays on the same page for an extended duration) can request to renew the session programatically by firing a “renewSession” event:  
+
+    eventManager.fire(‘renewSession’)
+
+    function SessionManager(em, view) {
+    // session timeout limit, in milliseconds.
+    this.sessionTimeoutInterval;
+	
+    // how often session should be checked, in milliseconds
+    this.sessionTimeoutCheckInterval;
+
+    // how many milliseconds to wait before warning the user about a session timeout
+    this.sessionTimeoutWarning;
+
+    // timestamp of last successful request to renew the session.
+    this.lastSuccessfulRequest;
+
+    // Updates lastSuccessfulRequest timestamp after the session was successfully renewed.
+    SessionManager.prototype.maintainConnection = function(){...}
+
+    /**
+     * Checks if the session is still valid, invoked periodically via setInterval.
+     * There are three main cases:
+     * 1) User was inactive for too long and ignored the renew session dialog.
+     * Need to save work and close VLE
+     * 2) User was inactive for longer than this.sessionTimeoutWarning milliseconds.
+     * Need to warn them and let them renew the session.
+     **/  
 
 <br>
 <a name="eventManager"></a>
