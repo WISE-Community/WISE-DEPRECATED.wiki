@@ -75,26 +75,26 @@
 * [XMPP](#wiki-gradingToolXMPP)
 
 ## [Authoring Tool](#wiki-authoringTool) ##
-* [Startup](#wiki-authoringToolStartup)
-* [Projects](#wiki-authoringProjects)
 * [Activities](#wiki-authoringActivities)
-* [Steps](#wiki-authoringSteps)
 * [Assets](#wiki-assets)
 * [Project Information (aka Metadata)](#wiki-projectInformation)
+* [Projects](#wiki-authoringProjects)
+* [Startup](#wiki-authoringToolStartup)
+* [Steps](#wiki-authoringSteps)
 
 ## [Portal](#wiki-portal) ##
 * [Accounts & Permissions](#wiki-accountsAndPermissions)
-* [Projects](#wiki-portalProjects)
-* [Runs](#wiki-runs)
-* [Workgroups](#wiki-workgroups)
-* [Periods](#wiki-periods)
+* [Announcements](#wiki-announcements)
 * [Compatibility Checker](#wiki-compatibilityChecker)
 * [Contact Us Form](#wiki-contactUsForm)
-* [Announcements](#wiki-announcements)
-* [Teacher Guides](#wiki-teacherGuides)
 * [International Language Support](#wiki-portalInternationalLanguageSupport)
-* [ReCaptcha](#wiki-reCaptcha)
+* [Periods](#wiki-periods)
 * [Portal Statistics](#wiki-portalStatistics)
+* [Projects](#wiki-portalProjects)
+* [ReCaptcha](#wiki-reCaptcha)
+* [Runs](#wiki-runs)
+* [Teacher Guides](#wiki-teacherGuides)
+* [Workgroups](#wiki-workgroups)
 
 ## [FAQ](#wiki-faq) ##
 
