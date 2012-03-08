@@ -697,7 +697,7 @@ The page that lets users preview a project in the VLE. The preview.html page map
 The controller that loads variables into the preview.jsp page so that it can launch the project in preview mode.  
 handleRequestInternal() - function that injects variables into the preview.jsp page  
 
-`/vlewrapper/WebContent/vle/view/authoring/authorview_dispatchers.js`  
+`vlewrapper/WebContent/vle/view/authoring/authorview_dispatchers.js`  
 Contains the dispatcher functions that are called when an authoring event is fired. These functions look at the name of the event that was fired and then run the appropriate code to handle the event. The appropriate code will usually be another function call.  
 
 **How the code works**  
@@ -781,18 +781,18 @@ The folder where all the authoring js files are located.
 `vlewrapper/WebContent/vle/view/authoring/authorview_dialog.js`  
 initializeCreateSequenceDialog() - creates the popup to create a new activity and also contains the code that makes the request to the server to create the new activity  
 
-`/portal/src/main/java/org/telscenter/sail/webapp/presentation/web/controllers/author/project/AuthorProjectController.java`  
+`portal/src/main/java/org/telscenter/sail/webapp/presentation/web/controllers/author/project/AuthorProjectController.java`  
 The file that receives the requests to the server when authoring  
 handleRequestInternal() - the main function that handles all the requests and calls the appropriate functions according to the arguments  
 
-`/vlewrapper/src/utils/FileManager.java`  
+`vlewrapper/src/utils/FileManager.java`  
 createSequence() - tries to add a new activity to the project  
 addSequenceToProject() - retrieves the JSON from the project file and adds the new activity to the sequences in the JSON project file  
 
-`/vlewrapper/WebContent/vle/view/coreview.js`  
+`vlewrapper/WebContent/vle/view/coreview.js`  
 loadProject() - loads the project into the Authoring Tool  
 
-`/vlewrapper/WebContent/vle/view/authoring/authorview_selection.js`  
+`vlewrapper/WebContent/vle/view/authoring/authorview_selection.js`  
 moveSelected() - changes the UI to allow the user to move the selected item to a new location  
 moveCallback() - called when the user clicks on the new location to move the selected item. This performs the move of the selected node and saves the change within the project.  
 deleteSelected() - removes the selected nodes from the project  
@@ -801,7 +801,7 @@ deleteSelected() - removes the selected nodes from the project
 saveProject() - saves the project back to the server  
 generateAuthoring() - generates the HTML that will display the project in the Authoring Tool. this includes the elements that displays the project title, project id, “Add Activity” button, “Add Step” button, and the activities and steps within the project.  
 
-`/vlewrapper/WebContent/vle/view/authoring/authorview_dispatchers.js`  
+`vlewrapper/WebContent/vle/view/authoring/authorview_dispatchers.js`  
 Contains the dispatcher functions that are called when an authoring event is fired. These functions look at the name of the event that was fired and then run the appropriate code to handle the event. The appropriate code will usually be another function call.  
 
 **How the code works**  
@@ -832,22 +832,22 @@ The folder where all the authoring js files are located.
 `vlewrapper/WebContent/vle/view/authoring/authorview_dialog.js`  
 initializeCreateNodeDialog() - creates the popup that allows the user to name their new step and choose the step type. Also contains the code that makes the request to the server to create the new step.  
 
-`/vlewrapper/WebContent/vle/view/authoring/authorview_dispatchers.js`  
+`vlewrapper/WebContent/vle/view/authoring/authorview_dispatchers.js`  
 Contains the dispatcher functions that are called when an authoring event is fired. These functions look at the name of the event that was fired and then run the appropriate code to handle the event. The appropriate code will usually be another function call.  
 
-`/vlewrapper/WebContent/vle/view/authoring/authorview_main.js`  
+`vlewrapper/WebContent/vle/view/authoring/authorview_main.js`  
 createNewNode() - opens the popup to create a new step  
 saveProject() - save the project to the server  
 author() - sets the activeNode to the step the user wants to author and then calls showAuthorStepDialog() to open up the step authoring popup  
 
-`/vlewrapper/WebContent/vle/view/coreview.js`  
+`vlewrapper/WebContent/vle/view/coreview.js`  
 loadProject() - loads the project into the Authoring Tool  
 
-`/vlewrapper/WebContent/vle/view/authoring/authorview_selection.js`  
+`vlewrapper/WebContent/vle/view/authoring/authorview_selection.js`  
 moveSelected() - sets the Authoring Tool into the mode where the user needs to decide where to put the step by clicking somewhere on the project  
 moveCallback() - called when the user has clicked on where they want to put the new step  
 
-`/vlewrapper/WebContent/vle/view/authoring/authorview_authorstep.js`  
+`vlewrapper/WebContent/vle/view/authoring/authorview_authorstep.js`  
 showAuthorStepDialog() - opens up the edit step popup that has the author window on the left and the preview step window on the right  
 setInitialAuthorStepState() - retrieves the step content when the author wants to edit a step  
 previewStep() - generates the step preview in the right window  
@@ -874,7 +874,7 @@ http://wise4.berkeley.edu/webapp/author/authorproject.html?forward=filemanager&p
 The user can edit the content of the step in the left window while viewing a preview of the step in the right window. previewStep() is called to generate the preview. The left window that contains the authoring tools for the step is populated by the step type. Each step type provides its own step authoring interface.  
 
 For example OpenResponse provides its authoring interface here  
-/vlewrapper/WebContent/vle/node/openresponse/authorview_openresponse.js  
+vlewrapper/WebContent/vle/node/openresponse/authorview_openresponse.js  
 
 Once the user is done editing the step, they will click “Save & Close” which will fire the “saveAndCloseStep” event which calls saveStep().  
 
@@ -899,6 +899,68 @@ http://wise4.berkeley.edu/webapp/author/authorproject.html?command=updateFile&da
 <a name="assets"></a>
 ### Assets ###
 ---
+**Description**  
+The author can add asset files, such as images and movies, to their project. These files will be saved into the /assets folder of the project. There is an assets folder size limitation we place on each project which is 10 MBs.  
+
+**Important folders/files and the important functions/variables in them**  
+`vlewrapper/WebContent/vle/view/authoring`  
+The folder where all the authoring js files are located.  
+
+`vlewrapper/WebContent/vle/view/authoring/authorview_main.js`  
+viewAssets() - retrieves the list of assets that are currently in the project and displays them in the popup  
+uploadAsset() - retrieves the size of the /assets folder in the project  
+submitUpload() -  
+
+`vlewrapper/WebContent/vle/view/authoring/authorview_dispatchers.js`  
+Contains the dispatcher functions that are called when an authoring event is fired. These functions look at the name of the event that was fired and then run the appropriate code to handle the event. The appropriate code will usually be another function call.  
+
+`vlewrapper/WebContent/vle/view/authoring/authorview_dialog.js`  
+initializeAssetEditorDialog() - creates the upload asset popup  
+
+`vlewrapper/WebContent/vle/view/view_utils.js`  
+assetUploaded() - the callback function that is run after an asset file is uploaded to the server  
+
+**How the code works**  
+*View Assets* - the user can click the “Manage Art/Files” button which will fire the “viewAssets” event. This calls viewAssets() which retrieves the list of asset files already in the project.  
+
+The request to retrieve the list of asset files will look like this  
+http://wise4.berkeley.edu/webapp/author/authorproject.html?command=assetList&forward=assetmanager&projectId=684  
+
+The response will look like this  
+["hotcold.jpg","thermal_energy.mov"]  
+
+Once the list of asset files is retrieved, the popup is displayed and the asset files are listed in the popup. The folder size of the /assets folder is then retrieved by calling uploadAsset().  
+
+The request to retrieve the /assets folder size looks like this  
+http://wise4.berkeley.edu/webapp/author/authorproject.html?command=getSize&forward=assetmanager&path=&projectId=684  
+
+The response will be the size of the folder in bytes and will look like this  
+8980559  
+
+This popup displays all the asset files that are in the project and allows the author to add or delete asset files.  
+
+*Add Asset* - the user can add an asset to their project by clicking the “Browse...” button in the asset files popup. This will display the user’s system file chooser popup so they can choose which file they want to upload to their project. Once they have chosen the file they want to upload, the “submitUpload” event will fire and submitUpload() is called. This sends the file to the server.  
+
+Once the file is uploaded, the response will look like this  
+energy_transfer.jpg was successfully uploaded!  
+
+The callback function that is called is assetUploaded(). This function fires the “viewAssets” event to retrieve the files in the assets folder so that the assets list is refreshed.  
+
+*Delete Asset* - the user can delete an asset from within the asset files popup. They will need to highlight one of the files in the popup and then click the “Remove Selected File” button. This calls remove() within the initializeAssetEditorDialog() function.  
+
+The request to delete the file will look like this  
+http://wise4.berkeley.edu/webapp/author/authorproject.html?asset=energy_transfer.jpg&command=remove&forward=assetmanager&path=&projectId=684
+
+Once the file has been deleted on the server, the response will look like this  
+energy_transfer.jpg successfully deleted from server.  
+
+After the response is received, it retrieves the new size of the /assets folder.  
+
+The request to retrieve the /assets folder size looks like this  
+http://wise4.berkeley.edu/webapp/author/authorproject.html?command=getSize&forward=assetmanager&path=&projectId=684  
+
+The response will be the size of the folder in bytes and will look like this  
+8980559  
 
 <br>
 <a name="projectInformation"></a>
