@@ -505,6 +505,28 @@ If the teacher chose to load “All Revisions” then getRevisions=false
 <a name="comments"></a>
 ### Comments ###
 ---
+**Description**  
+In the Grading Tool, the teacher can give comments to student work.  
+
+**Important folders/files and the important functions/variables in them**  
+`vlewrapper/WebContent/vle/view/grading`  
+The folder where all the grading js files are located.  
+
+`vlewrapper/WebContent/vle/view/grading/gradingview_display.js`  
+initiateGradingDisplay() - once all the necessary data is retrieved from the server (such as the project file, student work, annotations, etc.), this function is called and begins generating the HTML for the grading tool.  
+getScoringAndCommentingTdHtml() - this is where the comment textarea is generated. the teacher will type their comment in the textarea.  
+
+`vlewrapper/WebContent/vle/view/grading/gradingview_annotations.js`  
+saveComment() - called when the teacher gives a comment to a student work. this sends the comment to the server to be saved.  
+
+**How the code works**  
+When the teacher gives a comment to a student work, the textarea sends the comment back to the server onblur. This means after the textarea loses focus, such as when the teacher clicks on anything else in the Grading Tool, the comment will be saved back to the server. We also check to make sure the comment has actually changed before saving back to the server in order to prevent any unnecessary data transfer.  
+
+Example of a comment annotation  
+{"stepWorkId":"1438864","nodeId":"node_34.al","fromWorkgroup":"34640","value":"Good work! You are showing some good thinking.","runId":"823","type":"comment","toWorkgroup":"34646"}  
+
+The database tables for scores are automatically created by Hibernate.  
+The score data is saved in the vle_database.annotation and vle_database.annotation_score tables.  
 
 <br>
 <a name="scores"></a>
