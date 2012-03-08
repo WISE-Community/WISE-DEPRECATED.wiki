@@ -447,6 +447,52 @@ When the left arrow is clicked, the “renderPrevNode” event is fired which te
 <a name="vleInternationalLanguageSupport"></a>
 ### International Language Support ###
 ---
+**Description**  
+The VLE have been internationalized so that it can be displayed in different languages.  WISE looks at the user’s browser’s language setting to see if a translation for that language already exists.  If not, WISE will default to English (en_US).  
+
+In order to translate the VLE in another language, you needs to  
+1) translate the text in i18n_en_US.json and save it as a new file, e.g. i18n_en_XX.json, where XX is the language code (“ja”=Japanese, “de”=German, “ko”=Korean, etc)  
+2) add a new entry “XX” in the View.prototype.i18n.supportedLocales array in view_i18n.js.  
+
+**Important folders/files, along with list of important functions and variable names**  
+`vlewrapper/WebContent/vle/view/i18n/*`  
+`vlewrapper/WebContent/vle/view/i18n/view_i18n.js`  
+View.prototype.i18n.defaultLocale          // what the default locale  
+View.prototype.i18n.supportedLocales  // array of supported locales  
+View.prototype.getI18NString()  
+View.prototype.getStringWithParams()  
+`vlewrapper/WebContent/vle/view/i18n/i18n_en_US.json      English translation mapping file`  
+`vlewrapper/WebContent/vle/view/i18n/i18n_XX.json      Translation mapping file for XX language`  
+
+**How the code works**  
+The i18n_XX.json files contain key:value mappings of translated text, like this:  
+
+    i18n_en_US.json:
+    	"top_toolbar_file_button_text":{
+    		"value":"Files",
+    		"description":"Text on the File Manager button on Top Toolbar"
+    	},
+    i18n_ja.json:
+    	"top_toolbar_file_button_text":{
+    		"value":"ファイル",
+    		"description":"Text on the File Manager button on Top Toolbar"
+    	},  
+
+i18n_en_US.json is always loaded by default on VLE startup.  If the user’s browser’s language setting is not english, but is Japanese (ja), for example, the VLE will also fetch i18n_ja.json.  Code that builds page elements calls view.getI18NString(KEY_NAME) or view.getStringWithParams(KEY_NAME, PARAMS) to retrieve the translated text that is mapped to the KEY.  For example calling,  
+view.getI18NString(“top_toolbar_file_button_text”)
+
+will return the string “Files” if the user’s browser setting is set to English, or "ファイル" if it is set to Japanese.  
+
+view.getStringWithParams(KEY_NAME,PARAMS) is used to look up values with parameters, like:  
+
+    "student_assets_student_usage_message":{
+    	"value":"You are using {0} of your {1} storage space.",
+    	"description":"Text on a button in Student Asset Manager to delete a selected file"
+    },  
+
+in this case, you might call view.getStringWithParams("student_assets_student_usage_message", [“1 MB”,”5 MB”]) and get a return string of “You are using 1 MB of your 5 MB storage space.”  
+
+If a specific mapping cannot be found in i18n_ja.json, the VLE will use the mapping in i18n_en_US.json.  
 
 <br>
 <a name="vleStatistics"></a>
