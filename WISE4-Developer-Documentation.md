@@ -38,7 +38,7 @@
 
 ## [Grading Tool](#wiki-gradingTool) ##
 * [Startup](#wiki-gradingToolStartup)
-* [Grade By Step/Team](#wiki-gradeByStepTeam)
+* [Grade By Step/Grade By Team](#wiki-gradeByStepGradeByTeam)
 * [Comments](#wiki-comments)
 * [Scores](#wiki-scores)
 * [Flags](#wiki-flags)
@@ -406,6 +406,7 @@ When the left arrow is clicked, the “renderPrevNode” event is fired which te
 ### Content ###
 ---
 
+<br>
 <a name="project"></a>
 ### Project ###
 ---
@@ -415,6 +416,7 @@ When the left arrow is clicked, the “renderPrevNode” event is fired which te
 ### Node ###
 ---
 
+<br>
 <a name="vleState"></a>
 ### VLE State ###
 ---
@@ -456,42 +458,85 @@ When the left arrow is clicked, the “renderPrevNode” event is fired which te
 ## Grading Tool ##
 The Grading Tool is where teachers can view student work and give feedback to student work.
 
+<br>
 <a name="gradingToolStartup"></a>
 ### Startup ###
 ---
 
-<a name="gradeByStepTeam"></a>
-### Grade By Step/Team ###
+<br>
+<a name="gradeByStepGradeByTeam"></a>
+### Grade By Step/Grade By Team ###
 ---
+**Description**  
+This tool allows the teacher to view all the work the students have submitted. Teachers can also give scores and comments to the student work. There are two views available for the grading tool, “Grade By Step” and “Grade By Team”. In “Grade By Step”, all the steps in the project are listed and when the teacher clicks on one of the steps, all of the student work for that step is displayed. In “Grade By Team”, all of the workgroups for the run are listed and when the teacher clicks on one of the workgroups, all of the work for that workgroup is displayed. There is also the option of loading only the “Latest Work” or “All Revisions”. The “Latest Work” option is used when the teacher only needs to view the latest work from the students. This reduces the wait time since only the latest work is retrieved from the server. The “All Revisions” option is used when the teacher wants to see all the work revisions from the students.
 
+**Important folders/files and the important functions/variables in them**
+`portal/src/main/webapp/WEB-INF/jsp/tels/teacher/grading/gradework.jsp`  
+This portal page contains an iframe that we use to load the grading tool. The gradework.html page gets loaded into the iframe which starts the process of loading the grading tool.
+
+`vlewrapper/WebContent/vle/gradework.html`  
+This HTML page gets loaded into the gradework.jsp iframe. When this HTML page is loaded, it begins the process of loading the grading tool.
+
+`vlewrapper/WebContent/vle/view/grading`  
+The folder where all the grading .js files are located.
+
+`vlewrapper/WebContent/vle/view/grading/gradingview_display.js`  
+initiateGradingDisplay() - once all the necessary data is retrieved from the server (such as the project file, student work, annotations, etc.), this function is called and begins generating the HTML for the grading tool.
+
+**How the code works**  
+The grading tool is launched from the portal but all of the code and logic is actually in the vlewrapper. We do this because we use the portal for authentication. Once the user is authenticated through the portal, we hand off the logic to the vlewrapper.  
+
+The portal loads gradework.jsp and that file loads gradework.html into its iframe. When gradework.html is loaded, the following chain of events occur  
+
+“gradingConfigUrlReceived” event is fired and getGradingConfig() is called  
+“getGradingConfigComplete” event is fired and loadProject() is called  
+“loadingProjectComplete” event is fired and getStudentUserInfo() is called  
+“processUserAndClassInfoComplete” event is fired and getProjectMetaData() is called  
+“getProjectMetaDataComplete” event is fired and getAnnotations() is called  
+“getAnnotationsComplete” event is fired and getIdeaBaskets() is called  
+“getIdeaBasketsComplete” event is fired and initiateGradingDisplay() is called  
+
+When initiateGradingDisplay() is called, the HTML for the grading tool is generated and inserted into the popup.  
+
+If the teacher chose to load “Latest Work” then getRevisions=true.  
+If the teacher chose to load “All Revisions” then getRevisions=false  
+
+<br>
 <a name="comments"></a>
 ### Comments ###
 ---
 
+<br>
 <a name="scores"></a>
 ### Scores ###
 ---
 
+<br>
 <a name="flags"></a>
 ### Flags ###
 ---
 
+<br>
 <a name="cRater"></a>
 ### C Rater ###
 ---
 
+<br>
 <a name="maxScores"></a>
 ### Max Scores ###
 ---
 
+<br>
 <a name="excelExport"></a>
 ### Excel Export ###
 ---
 
+<br>
 <a name="gradingToolXMPP"></a>
 ### XMPP ###
 ---
 
+<br>
 <a name="premadeComments"></a>
 ### Premade Comments ###
 ---
@@ -503,26 +548,32 @@ The Grading Tool is where teachers can view student work and give feedback to st
 ## Authoring Tool ##
 The Authoring Tool is where researchers and teachers create projects and edit content.
 
+<br>
 <a name="authoringToolStartup"></a>
 ### Startup ###
 ---
 
+<br>
 <a name="authoringProjects"></a>
 ### Projects ###
 ---
 
+<br>
 <a name="authoringActivities"></a>
 ### Activities ###
 ---
 
+<br>
 <a name="authoringSteps"></a>
 ### Steps ###
 ---
 
+<br>
 <a name="assets"></a>
 ### Assets ###
 ---
 
+<br>
 <a name="projectInformation"></a>
 ### Project Information ###
 ---
@@ -534,46 +585,57 @@ The Authoring Tool is where researchers and teachers create projects and edit co
 ## Portal ##
 The Portal is where users log in to WISE4 and can launch the VLE, Grading Tool, or Authoring Tool.
 
+<br>
 <a name="accountsAndPermissions"></a>
 ### Accounts & Permissions ###
 ---
 
+<br>
 <a name="portalProjects"></a>
 ### Projects ###
 ---
 
+<br>
 <a name="runs"></a>
 ### Runs ###
 ---
 
+<br>
 <a name="workgroups"></a>
 ### Workgroups ###
 ---
 
+<br>
 <a name="periods"></a>
 ### Periods ###
 ---
 
+<br>
 <a name="compatibilityChecker"></a>
 ### Compatibility Checker ###
 ---
 
+<br>
 <a name="contactUsForm"></a>
 ### Contact Us Form ###
 ---
 
+<br>
 <a name="teacherGuides"></a>
 ### Teacher Guides ###
 ---
 
+<br>
 <a name="portalInternationalLanguageSupport"></a>
 ### International Language Support ###
 ---
 
+<br>
 <a name="reCaptcha"></a>
 ### ReCaptcha ###
 ---
 
+<br>
 <a name="portalStatistics"></a>
 ### Portal Statistics ###
 ---
