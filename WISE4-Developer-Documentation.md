@@ -644,6 +644,128 @@ The Authoring Tool is launched from the Portal but all of the code and logic is 
 <a name="authoringProjects"></a>
 ### Projects ###
 ---
+**Description**  
+The Authoring Tool can open existing projects, create new projects, copy projects, preview projects and update projects from their parent.  
+
+**Important folders/files and the important functions/variables in them**  
+`vlewrapper/WebContent/vle/view/authoring`  
+The folder where all the authoring js files are located.  
+
+`vlewrapper/WebContent/vle/view/authoring/authorview_startup.js`  
+startPortalMode() - loads the project into the Authoring Tool  
+createPortalProject() - registers a project with the portal  
+
+`vlewrapper/WebContent/vle/view/coreview.js`  
+loadProject() - retrieves and loads a project given the url for the project  
+
+`vlewrapper/WebContent/vle/view/authoring/authorview_main.js`  
+The file where a lot of the Authoring Tool logic is located.  
+generateAuthoring() - generates the HTML that will display the project in the Authoring Tool. this includes the elements that displays the project title, project id, “Add Activity” button, “Add Step” button, and the activities and steps within the project.  
+openProject() - retrieves the list of projects that the current user can author  
+populatePortalProjects() - loads the list of projects into the drop down box  
+projectOptionSelected() - loads the project that the user has selected from the “Open Project” popup  
+copyProject() - retrieves the list of projects that the current user can copy  
+previewProject() - allows the user to preview the project in the VLE  
+reviewUpdateProject() - generates the project comparison between child and parent project for the user to review.  
+onProjectLoaded() - called when the project is loaded. this calls generateAuthoring()  
+createNewProject() - displays the “createProjectDialog” popup  
+reviewUpdateProject() - makes a request to the server to calculate the difference between the parent project and the child project  
+
+`vlewrapper/WebContent/vle/view/authoring/authorview_dialog.js`  
+initializeCreateProjectDialog() - creates the popup that allows the user to enter the name of their new project. makes the request to the server to create the new project.  
+initializeCopyProjectDialog() - creates the popup that allows the user to copy a project. also makes the request to copy the project once a project is chosen.  
+initializeReviewUpdateProjectDialog() - creates the popup that allows the user to update the project from the parent project. makes the request to update the project if the user decides to do so.  
+
+`portal/src/main/webapp/WEB-INF/jsp/tels/author/authorproject.jsp`  
+The Portal page that is loaded when the user wants to launch the Authoring Tool. The authorproject.html page maps to this jsp page. This page contains an iframe which is loaded with author.html.  
+
+`vlewrapper/WebContent/vle/author.html`  
+This HTML page gets loaded into the authorproject.jsp iframe. When this HTML page is loaded, it begins the process of loading the Authoring Tool.  
+
+`portal/src/main/java/org/telscenter/sail/webapp/presentation/web/controllers/author/project/AuthorProjectController.java`  
+The controller that handles Authoring Tool requests.  
+handleRequestInternal() - the function that handles the requests on the server  
+
+`porta/src/main/java/org/telscenter/sail/webapp/service/project/impl/LdProjectServiceImpl.java`  
+The service that injects the parameters for automatically loading a project when the Authoring Tool is loaded.  
+authorProject() - the function that injects the parameters into the authorproject.jsp file if the user is automatically loading a project into the Authoring Tool  
+
+`portal/src/main/webapp/WEB-INF/jsp/tels/vle/preview.jsp`  
+The page that lets users preview a project in the VLE. The preview.html page maps to this jsp page.  
+
+`portal/src/main/java/org/telscenter/sail/webapp/presentation/web/controllers/PreviewLDProjectController.java`  
+The controller that loads variables into the preview.jsp page so that it can launch the project in preview mode.  
+handleRequestInternal() - function that injects variables into the preview.jsp page  
+
+`/vlewrapper/WebContent/vle/view/authoring/authorview_dispatchers.js`  
+Contains the dispatcher functions that are called when an authoring event is fired. These functions look at the name of the event that was fired and then run the appropriate code to handle the event. The appropriate code will usually be another function call.  
+
+**How the code works**  
+Open Project - There are two ways to open a project in the authoring tool. One is to load a project automatically when the Authoring Tool opens (such as when a teacher clicks on the “Edit/Customize” or “Edit Content” link for a specific project from the Portal). The other way is to click the “Open Project” button within the Authoring Tool to choose which project you want to open.  
+
+Here is how the automatic project loading method works  
+The authorproject.jsp has these parameters injected into it from the server  
+portalAuthorUrl  
+command  
+relativeProjectUrl  
+projectId  
+projectTitle  
+The function authorProject() injects these parameters into the authorproject.jsp page. When the authorproject.jsp and author.html files are loaded, the “portalMode” event is fired. This event then calls startPortalMode() which reads all of the injected parameters and and uses them to call loadProject() to load the project. When the project is done loading, the “loadingProjectComplete” is fired and onProjectLoaded() is called which calls generateAuthoring() to display the project in the Authoring Tool.  
+
+Here is how the “Open Project” button method works  
+The user clicks on the “Open Project” button and “openProject” event is fired. This event then calls openProject() which retrieves the list of projects that the current user can author. Once the list of projects is received, populatePortalProjects() is called to load the projects into the drop down box for the user to choose. When the user chooses a project and clicks “Open”, the “projectSelected” event is fired which calls projectOptionSelected(). projectOptionSelected() then calls loadProject(). When the project is done loading, the “loadingProjectComplete” is fired and onProjectLoaded() is called which calls generateAuthoring() to display the project in the Authoring Tool.  
+
+*Create New Project* - The user can create a new project from the Authoring Tool. To do this, they need to click on the “Create Project” button which fires the “createNewProject” event. This calls createNewProject() which displays the “createProjectDialog” popup. This popup is created in initializeCreateProjectDialog(). When the user clicks the “Submit” button to create the new project, a request is sent to create the files for the new project on the server.  
+
+The request to create a new project looks like this  
+http://wise4.berkeley.edu/webapp/author/authorproject.html?forward=filemanager&projectId=none&command=createProject&projectName=CoolNewProject  
+This will create a new project folder and project file on the server inside the curriculum folder like this  
+http://wise4.berkeley.edu/curriculum/1230/wise4.project.json  
+The response to this request will be a string containing the relative project path like this
+/1230/wise4.project.json  
+
+When we receive the relative project path, the Authoring Tool will call createPortalProject() to make a request to register the project with the portal like this  
+http://wise4.berkeley.edu/webapp/author/authorproject.html?command=createProject&projectName=CoolNewProject&projectPath=/1230/wise4.project.json&parentProjectId=undefined  
+The response to this request will be the project id of the new project like this  
+1247  
+
+Once we retrieve the project id, the Authoring Tool calls loadProject() and the new project is then loaded into the VLE.  
+
+*Copy Project* - The user can copy a project that they have access to author. To do this they click on the “Copy Project” button which fires the “copyProject” event. This calls copyProject() which retrieves the list of projects the user has access to.  
+
+Th request to retrieve the list of projects looks like this  
+http://wise4.berkeley.edu/webapp/author/authorproject.html?command=projectList  
+The list of project names is placed in the drop down box in the “copyProjectDialog” popup. When the user chooses a project and clicks “Copy”, the submit() function inside initializeCopyProjectDialog() is called to copy the project on the server.  
+
+The request to copy the project looks like this  
+http://wise4.berkeley.edu/webapp/author/authorproject.html?forward=filemanager&projectId=684&command=copyProject&fileName=/wise4.project.json  
+The response is the name of the new project folder like this  
+1234  
+
+When we retrieve the project folder name, the Authoring Tool will call createPortalProject() to make a request to register the project with the portal like this  
+http://wise4.berkeley.edu/webapp/author/authorproject.html?command=createProject&projectName=MyProject2&projectPath=/1234/wise4.project.json&parentProjectId=684  
+The response to this request will be the project id of the new project like this  
+1251  
+
+Once we retrieve the project id, the Authoring Tool calls loadProject() and the new project is then loaded into the VLE.  
+
+*Preview Project* - The user can preview the whole project in the VLE. When they click on the “Preview Project” button, the “previewProject” event is fired. This calls previewProject() which opens a new window and loads the path to the preview project url like this  
+http://wise4.berkeley.edu/webapp/vle/preview.html?projectId=684  
+
+The preview.jsp page is backed by the PreviewLDProjectController. The PreviewLDProjectController loads the necessary variables into the preview.jsp page so that it can launch the project in preview mode.  
+
+*Update Project* - Here is an example of when a user might want to update their project. A user wants to use a WISE Library project but they would like to remove one of the activities to make the project shorter due to time constraints. The user can’t modify the WISE Library project because it is a public project available to everyone and only admins can modify it. What the user can do is copy the project. Once they copy it, they become the owner of the copied project and they can modify the project however they like, such as deleting an activity. Perhaps a year goes by and the admins have made some improvements to the WISE Library project that the user has copied. If the user would like to retrieve those changes, they can update their project. Performing update project will copy the parent project over the child project. Any previous changes to the child project will be removed (in this example, the deleted activity will re-appear). To update a project, a user can hover over the “Extras” button on the top right of the Authoring Tool and then choose “Update Project” from the menu.  
+
+When “Update Project” is clicked, the “reviewUpdateProject” event is fired which calls reviewUpdateProject(). This makes a request to the server to calculate the difference between the parent project and the child project. The request looks like this  
+http://wise4.berkeley.edu/webapp/author/authorproject.html?command=reviewUpdateProject&forward=filemanager&projectId=684  
+The response is a JSON array whose elements contains an object for every node in the project like this (I’m only going to display one of the elements in the array below)  
+[...,{"nodeId":"node_29.or","title":"step1or","status":"moved","nodeType":"OpenResponseNode","stepNumber":"1.2","modified":"false"},...]  
+Each element in the array contains data as to how a node has changed between the parent project and the child project. In the example above, the “step1or” step has been moved.  
+
+The Authoring Tool takes this JSON array and creates a visual UI for the user to review. The HTML is generated in the success() inside reviewUpdateProject(). This will allow the user to determine if they want to update their project or not. If they click on the “Update” button, the request will be made to update the child project with the content from the parent project. The request will look like this  
+http://wise4.berkeley.edu/webapp/author/authorproject.html?command=updateProject&forward=filemanager&projectId=1253&contentPath=  
+
+The server will copy the parent project content to the child project and will overwrite any previous changes in the child project.  
 
 <br>
 <a name="authoringActivities"></a>
