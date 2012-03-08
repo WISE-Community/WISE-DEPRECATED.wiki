@@ -964,8 +964,19 @@ The response will be the size of the folder in bytes and will look like this
 
 <br>
 <a name="projectInformation"></a>
-### Project Information ###
+### Project Information (aka Metadata) ###
 ---
+**Description**  
+The author can view and edit the metadata for the project. The metadata contains fields such as subject, grade level, total time, computer time, language, project summary, keywords, technical needs, tech details, etc.  
+
+**Important folders/files and the important functions/variables in them**  
+`vlewrapper/WebContent/vle/view/authoring`  
+The folder where all the authoring js files are located.  
+
+How the code works  
+N/A  
+
+http://wise4.berkeley.edu/webapp/author/authorproject.html?projectId=684&command=getMetadata  
 
 <br>
 <br>
