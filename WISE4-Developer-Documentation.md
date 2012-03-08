@@ -6,7 +6,7 @@
 * [Step Types](#wiki-stepTypes)
 * [Student Work](#wiki-studentWork)
 * [Idea Basket (aka Idea Manager)](#wiki-ideaBasket)
-* [Show All Work](#wiki-showAllWork)
+* [Show All Work (aka My Work)](#wiki-showAllWork)
 * [Show Flagged Work](#wiki-showFlaggedWork)
 * [Student Asset Uploader](#wiki-studentAssetUploader)
 * [Navigation Menu](#wiki-navigationMenu)
@@ -196,8 +196,54 @@ The Idea Basket data is saved in the vle_database.ideabasket table. Each row in 
 
 
 <a name="showAllWork"></a>
-### Show All Work ###
+### Show All Work (aka My Work) ###
 ---
+**Description**  
+The Show All Work page allows the student to easily view all the work they have completed for the project and also any feedback they have received from their teacher. All the steps in the project that the student can perform work on are listed on the page. If the student has completed work for a step, it will be displayed under that step. If the teacher has provided the student with score or comment feedback, it will also be displayed under that step. In addition to this, the total accumulated score and project percentage completion are displayed at the top of the Show All Work page.
+
+**Important folders/files and the important functions/variables in them**  
+
+`vlewrapper/WebContent/vle/view/vle/vleview_topmenu.js`  
+Contains the logic for a lot of the buttons that are displayed in the top bar of the VLE
+showAllWork() - this is called when the student clicks on the “My Work” button. it retrieves the teacher annotations and project meta data. then it loads the Show All Work page.
+getShowAllWorkData() - retrieves the teacher annotations and project meta data
+getAnnotations() - retrieves the teacher annotations from the server
+displayShowAllWork() - starts generating the HTML to display in the Show All Work page
+
+`vlewrapper/src/vle/web/VLEAnnotationController.java`  
+The servlet that handles the requests for annotations
+
+`vlewrapper/WebContent/vle/view/view_utils.js`  
+getProjectMetaData() - retrieves the project meta data from the server
+
+`portal/src/main/java/org/telscenter/sail/webapp/presentation/web/controllers/ProjectMetadataController.java`  
+The servlet that handles the request for project meta data
+
+`portal/src/main/java/org/telscenter/sail/webapp/presentation/web/controllers/BridgeController.java`  
+The Java servlet that handles forwarding the request from the portal context to the vlewrapper context.
+
+`vlewrapper/WebContent/vle/project/Project.js`  
+Contains the logic for the project
+getShowAllWorkHtml() - generates the HTML for all the steps, student work, and teacher feedback that is displayed in the Show All Work page
+
+**How the code works**  
+When the student clicks on the “My Work” button, the “showAllWork” event is fired which then calls the showAllWork() function. This function makes a request for the teacher feedback and project meta data.
+
+The request to the annotations servlet looks like this  
+http://wise4.berkeley.edu/webapp/bridge/request.html?type=annotation&runId=639&runId=639&toWorkgroup=27371&fromWorkgroups=27368&periodId=29185  
+This request is internally forwarded by the BridgeController servlet to the url below which maps to the VLEAnnotationController servlet.  
+http://wise4.berkeley.edu/vlewrapper/annotations.html  
+This needs to be forwarded to the vlewrapper context because the annotation data is saved in the vle_database.
+
+The annotation data is saved in the vle_database.annotation table.
+
+The request to the project meta data servlet looks like this  
+http://wise4.berkeley.edu/webapp/metadata.html?command=getProjectMetaData&projectId=684
+
+The project meta data is saved in the sail_database.project_metadata table.
+
+After the VLE successfully receives the teacher feedback and project meta data, it calls displayShowAllWork() to start generating the HTML for the Show All Work page. This function calls getShowAllWorkHtml() to handle the generating of the HTML for the steps, student work, and teacher feedback. Once the HTML is generated, the VLE insert the HTML into the Show All Work popup and then makes the popup visible.
+
 
 <a name="showFlaggedWork"></a>
 ### Show Flagged Work ###
