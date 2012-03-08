@@ -79,11 +79,11 @@ The VLE (Virtual Learning Environment) is where students learn information and a
 
 <a name="vleStartup"></a>
 ### Startup ###
-<hr>
+---
 
 <a name="stepTypes"></a>
 ### Step Types ###
-<hr>
+---
 
 **Brainstorm**
 
@@ -146,64 +146,59 @@ The VLE (Virtual Learning Environment) is where students learn information and a
 **Description**  
 The Idea Basket is a tool that allows students to create and save ideas as they navigate through the project. The Idea Basket is a global tool within a run but not across runs. This means that a separate Idea Basket is created for each workgroup for each run. The Idea Basket can be accessed at any time during a run by clicking on the Idea Basket button at the top of the VLE. This is as long as the teacher has enabled the Idea Basket for the run. The Idea Basket can also be loaded from within a step by using the Idea Basket step. The ideas that students create can be used in Explanation Builder steps.
 
-**Important folders/files and the important functions/variables in them**  
-vlewrapper/WebContent/vle/ideaBasket  
+**Important folders/files and the important functions/variables in them**
+
+> vlewrapper/WebContent/vle/ideaBasket
+
 The folder where the files for the Idea Basket are located when it is opened from the global Idea Basket button
 
-vlewrapper/WebContent/vle/ideaBasket/basket.js  
+> vlewrapper/WebContent/vle/ideaBasket/basket.js  
+
 Contains the logic for the Idea Basket which includes loading the basket, adding ideas, editing ideas, deleting ideas, and saving the basket. This is used regardless of whether it was opened from the global Idea Basket button or from an Idea Basket step.  
 load() - used when loading the Idea Basket from the global Idea Basket button  
 loadIdeaBasket() - used when loading the Idea Basket for an Idea Basket step  
 add() - used when an idea is added to the Idea Basket  
-edit() - used when an idea is changed
-
-remove() - used when an idea is moved to the trash
-
+edit() - used when an idea is changed  
+remove() - used when an idea is moved to the trash  
 saveIdeaBasket() - saves the Idea Basket
 
-vlewrapper/WebContent/vle/node/ideabasket
+
+> vlewrapper/WebContent/vle/node/ideabasket  
 
 The folder where the files for the Idea Basket step are located
+  
 
-vlewrapper/WebContent/vle/node/ideabasket/ideaBasket.html
+> vlewrapper/WebContent/vle/node/ideabasket/ideaBasket.html  
 
 The html that is used to display the Idea Basket when it is opened from an Idea Basket step
 
-vlewrapper/WebContent/vle/ideaManager.html
+> vlewrapper/WebContent/vle/ideaManager.html  
 
 The html that is used to display the Idea Basket when it is opened from the global Idea Basket button
 
-vlewrapper/src/vle/web/VLEIdeaBasketController.java
+> vlewrapper/src/vle/web/VLEIdeaBasketController.java  
 
 The servlet that handles sending the Idea Basket data to the client and also saving the Idea Basket when the client sends the Idea Basket back to the server to be saved.
 
-portal/src/main/java/org/telscenter/sail/webapp/presentation/web/controllers/BridgeController.java
+> portal/src/main/java/org/telscenter/sail/webapp/presentation/web/controllers/BridgeController.java  
 
 The servlet that handles forwarding the request from the portal context to the vlewrapper context.
 
-**How the code works**
+**How the code works**  
 When the Idea Basket button is clicked, the “displayIdeaBasket” event is fired which then calls displayIdeaBasket(). The ideaManager.html page is then loaded into the Idea Basket popup. When the Idea Basket is opened from an Idea Basket step, the ideaBasket.html page is loaded into the step ifrm like all other steps. Once the html is loaded, the logic from basket.js handles all the logic of loading the ideas, adding ideas, editing ideas, deleting ideas, and saving the basket.
 
 The Idea Basket is loaded and saved to the server by making GET and POST requests to the VLEIdeaBasketController servlet.
 
-The request to retrieve the Idea Basket looks like
-
-http://wise4.berkeley.edu/webapp/bridge/request.html?type=ideaBasket&runId=639&action=getIdeaBasket
-
-This request is internally forwarded by the BridgeController servlet to the url below which maps to the VLEIdeaBasketController servlet.
-
-http://wise4.berkeley.edu/vlewrapper/ideaBasket.html
-
+The request to retrieve the Idea Basket looks like  
+http://wise4.berkeley.edu/webapp/bridge/request.html?type=ideaBasket&runId=639&action=getIdeaBasket  
+This request is internally forwarded by the BridgeController servlet to the url below which maps to the VLEIdeaBasketController servlet.  
+http://wise4.berkeley.edu/vlewrapper/ideaBasket.html  
 This needs to be forwarded to the vlewrapper context because the Idea Basket data is saved in the vle_database.
 
-The request to retrieve the Idea Basket looks like
-
-http://wise4.berkeley.edu/webapp/bridge/request.html?type=ideaBasket&runId=639&action=saveIdeaBasket
-
-This request is internally forwarded by the BridgeController servlet to the url below which maps to the VLEIdeaBasketController servlet.
-
-http://wise4.berkeley.edu/vlewrapper/ideaBasket.html
-
+The request to retrieve the Idea Basket looks like  
+http://wise4.berkeley.edu/webapp/bridge/request.html?type=ideaBasket&runId=639&action=saveIdeaBasket  
+This request is internally forwarded by the BridgeController servlet to the url below which maps to the VLEIdeaBasketController servlet.  
+http://wise4.berkeley.edu/vlewrapper/ideaBasket.html  
 This needs to be forwarded to the vlewrapper context because the Idea Basket data is saved in the vle_database.
 
 The Idea Basket data is saved in the vle_database.ideabasket table. Each row in the table represents a revision of a workgroup’s Idea Basket. Every time an Idea Basket is changed and saved, a new row is created. This allows us to maintain a history of how a workgroup’s Idea Basket has changed over time.
