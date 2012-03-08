@@ -4,7 +4,7 @@
 ## [VLE](#wiki-vle) ##
 * [Startup](#wiki-vleStartup)
 * [Step Types](#wiki-stepTypes)
- * [Brainstorm]()
+ * [Brainstorm](#wiki-brainstorm)
  * [Branching]()
  * [Car Graph]()
  * [Challenge Question]()
@@ -117,6 +117,8 @@ The VLE (Virtual Learning Environment) is where students learn information and a
 ### Step Types ###
 ---
 
+<a name="brainstorm"></a>
+
 > Brainstorm  
 
 **Description**  
@@ -126,6 +128,8 @@ Students are presented a topic to discuss. They type up their response and submi
 
 **How the code works**  
 
+<a name="branching"></a>
+
 > Branching  
 
 **Description**  
@@ -133,6 +137,8 @@ Students are presented a topic to discuss. They type up their response and submi
 **Important folders/files and the important functions/variables in them**  
 
 **How the code works**  
+
+<a name="carGraph"></a>
 
 > Car Graph  
 
@@ -142,6 +148,8 @@ Students are presented a topic to discuss. They type up their response and submi
 
 **How the code works**  
 
+<a name="challengeQuestion"></a>
+
 > Challenge Question  
 
 **Description**  
@@ -149,6 +157,8 @@ Students are presented a topic to discuss. They type up their response and submi
 **Important folders/files and the important functions/variables in them**  
 
 **How the code works**  
+
+<a name="dataGraph"></a>
 
 > Data Graph  
 
@@ -158,6 +168,8 @@ Students are presented a topic to discuss. They type up their response and submi
 
 **How the code works**  
 
+<a name="draw"></a>
+
 > Draw  
 
 **Description**  
@@ -165,6 +177,8 @@ Students are presented a topic to discuss. They type up their response and submi
 **Important folders/files and the important functions/variables in them**  
 
 **How the code works**  
+
+<a name="explanationBuilder"></a>
 
 > Explanation Builder  
 
@@ -174,6 +188,8 @@ Students are presented a topic to discuss. They type up their response and submi
 
 **How the code works**  
 
+<a name="fillIn"></a>
+
 > Fill In  
 
 **Description**  
@@ -181,6 +197,8 @@ Students are presented a topic to discuss. They type up their response and submi
 **Important folders/files and the important functions/variables in them**  
 
 **How the code works**  
+
+<a name="flash"></a>
 
 > Flash  
 
@@ -190,6 +208,8 @@ Students are presented a topic to discuss. They type up their response and submi
 
 **How the code works**  
 
+<a name="graphSensor"></a>
+
 > Graph/Sensor  
 
 **Description**  
@@ -197,6 +217,8 @@ Students are presented a topic to discuss. They type up their response and submi
 **Important folders/files and the important functions/variables in them**  
 
 **How the code works**  
+
+<a name="ideaBasket"></a>
 
 > Idea Basket  
 
@@ -206,6 +228,8 @@ Students are presented a topic to discuss. They type up their response and submi
 
 **How the code works**  
 
+<a name="matchSequence"></a>
+
 > Match Sequence  
 
 **Description**  
@@ -213,6 +237,8 @@ Students are presented a topic to discuss. They type up their response and submi
 **Important folders/files and the important functions/variables in them**  
 
 **How the code works**  
+
+<a name="molecularWorkbench"></a>
 
 > Molecular Workbench  
 
@@ -222,13 +248,17 @@ Students are presented a topic to discuss. They type up their response and submi
 
 **How the code works**  
 
->Multiple Choice  
+<a name="multipleChoice"></a>
+
+> Multiple Choice  
 
 **Description**  
 
 **Important folders/files and the important functions/variables in them**  
 
 **How the code works**  
+
+<a name="mySystem2"></a>
 
 > My System 2  
 
@@ -238,6 +268,8 @@ Students are presented a topic to discuss. They type up their response and submi
 
 **How the code works**  
 
+<a name="netlogo"></a>
+
 > NetLogo  
 
 **Description**  
@@ -245,6 +277,8 @@ Students are presented a topic to discuss. They type up their response and submi
 **Important folders/files and the important functions/variables in them**  
 
 **How the code works**  
+
+<a name="openResponse"></a>
 
 > Open Response  
 
@@ -254,6 +288,8 @@ Students are presented a topic to discuss. They type up their response and submi
 
 **How the code works**  
 
+<a name="outsideUrl"></a>
+
 > Outside URL  
 
 **Description**  
@@ -261,6 +297,8 @@ Students are presented a topic to discuss. They type up their response and submi
 **Important folders/files and the important functions/variables in them**  
 
 **How the code works**  
+
+<a name="questionnaire"></a>
 
 > Questionnaire  
 
@@ -270,6 +308,8 @@ Students are presented a topic to discuss. They type up their response and submi
 
 **How the code works**  
 
+<a name="reflectionNote"></a>
+
 > Reflection Note  
 
 **Description**  
@@ -277,6 +317,8 @@ Students are presented a topic to discuss. They type up their response and submi
 **Important folders/files and the important functions/variables in them**  
 
 **How the code works**  
+
+<a name="seasons"></a>
 
 > Seasons
 
@@ -286,6 +328,8 @@ Students are presented a topic to discuss. They type up their response and submi
 
 **How the code works**  
 
+<a name="surge"></a>
+
 > Surge  
 
 **Description**  
@@ -293,6 +337,8 @@ Students are presented a topic to discuss. They type up their response and submi
 **Important folders/files and the important functions/variables in them**  
 
 **How the code works**  
+
+<a name="table"></a>
 
 > Table  
 
@@ -302,6 +348,8 @@ Students are presented a topic to discuss. They type up their response and submi
 
 **How the code works**  
 
+<a name="template"></a>
+
 > Template  
 
 **Description**  
@@ -309,6 +357,8 @@ Students are presented a topic to discuss. They type up their response and submi
 **Important folders/files and the important functions/variables in them**  
 
 **How the code works**  
+
+<a name="textHtmlPage"></a>
 
 > Text/HTML Page  
 
