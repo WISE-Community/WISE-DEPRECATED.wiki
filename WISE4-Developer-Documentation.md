@@ -771,6 +771,52 @@ The server will copy the parent project content to the child project and will ov
 <a name="authoringActivities"></a>
 ### Activities ###
 ---
+**Description**  
+The author can add, move, and delete activities from a project. There can be multiple activities in a project. Each activity can contain multiple steps.  
+
+**Important folders/files and the important functions/variables in them**  
+`vlewrapper/WebContent/vle/view/authoring`  
+The folder where all the authoring js files are located.  
+
+`vlewrapper/WebContent/vle/view/authoring/authorview_dialog.js`  
+initializeCreateSequenceDialog() - creates the popup to create a new activity and also contains the code that makes the request to the server to create the new activity  
+
+`/portal/src/main/java/org/telscenter/sail/webapp/presentation/web/controllers/author/project/AuthorProjectController.java`  
+The file that receives the requests to the server when authoring  
+handleRequestInternal() - the main function that handles all the requests and calls the appropriate functions according to the arguments  
+
+`/vlewrapper/src/utils/FileManager.java`  
+createSequence() - tries to add a new activity to the project  
+addSequenceToProject() - retrieves the JSON from the project file and adds the new activity to the sequences in the JSON project file  
+
+`/vlewrapper/WebContent/vle/view/coreview.js`  
+loadProject() - loads the project into the Authoring Tool  
+
+`/vlewrapper/WebContent/vle/view/authoring/authorview_selection.js`  
+moveSelected() - changes the UI to allow the user to move the selected item to a new location  
+moveCallback() - called when the user clicks on the new location to move the selected item. This performs the move of the selected node and saves the change within the project.  
+deleteSelected() - removes the selected nodes from the project  
+
+`/vlewrapper/WebContent/vle/view/authoring/authorview_main.js`  
+saveProject() - saves the project back to the server  
+generateAuthoring() - generates the HTML that will display the project in the Authoring Tool. this includes the elements that displays the project title, project id, “Add Activity” button, “Add Step” button, and the activities and steps within the project.  
+
+`/vlewrapper/WebContent/vle/view/authoring/authorview_dispatchers.js`  
+Contains the dispatcher functions that are called when an authoring event is fired. These functions look at the name of the event that was fired and then run the appropriate code to handle the event. The appropriate code will usually be another function call.  
+
+**How the code works**  
+Add Activity - when the user wants to add an activity, they will click on the “Add Activity” button which fires the “createNewSequence” event. This displays the popup that allows the user to name the new activity. When the user clicks “Submit”, a request is sent back to the server to add an activity to the project.  
+
+The request to add a new activity to the project looks like this  
+http://wise4.berkeley.edu/webapp/author/authorproject.html?forward=filemanager&projectId=684&command=createSequence&projectFileName=/wise4.project.json&name=activity4&id=seq_4  
+The response will be the id of the sequence which will look like this  
+seq_4  
+
+Once we receive the response, the Authoring Tool will reload the project so that the new activity shows up. This is performed by calling loadProject().  
+
+*Move Activity* - the user can move activities around if they decide to change the order them. They first need to select an activity in the project by checking the checkbox for an activity. Then they need to click on the “Move” button which fires the “moveSelected” event. This calls moveSelected() which changes the UI to allow the user to move the selecteed item to a new location. The user clicks on the new location to move the selected item to. When they perform this click, moveCallback() is called and updates the project to reflect the move. saveProject() is called to save the project back to the server.  
+
+*Delete Activity* - the user can delete an activity from the project if they decide they no longer want it. They need to select an activity in the project by checking the checkbox for an activity. Then they need to click on the “Delete” button which fires the “deleteSelected” event. This calls deleteSelected() which removes the activity from the project. If the activity has any steps in it, the steps will be moved to the “Inactive Steps” section at the bottom of the Authoring Tool. saveProject() is called to save the project back to the server and generateAuthoring() is called to refresh the Authoring Tool to reflect the change in the project.  
 
 <br>
 <a name="authoringSteps"></a>
