@@ -91,55 +91,206 @@ The VLE (Virtual Learning Environment) is where students learn information and a
 ### Step Types ###
 ---
 
-**Brainstorm**
+> Brainstorm  
 
-**Branching**
+**Description**  
+Students are presented a topic to discuss. They type up their response and submit it. Whenever their classmates visit that same step, they will see their classmate’s responses to read and discuss. This step is similar to a forum thread.  
 
-**Car Graph**
+**Important folders/files and the important functions/variables in them**  
 
-**Challenge Question**
+**How the code works**  
 
-**Data Graph**
+> Branching  
 
-**Draw**
+**Description**  
 
-**Explanation Builder**
+**Important folders/files and the important functions/variables in them**  
 
-**Fill In**
+**How the code works**  
 
-**Flash**
+> Car Graph  
 
-**Graph/Sensor**
+**Description**  
 
-**Idea Basket**
+**Important folders/files and the important functions/variables in them**  
 
-**Match Sequence**
+**How the code works**  
 
-**Molecular Workbench**
+> Challenge Question  
 
-**Multiple Choice**
+**Description**  
 
-**My System 2**
+**Important folders/files and the important functions/variables in them**  
 
-**NetLogo**
+**How the code works**  
 
-**Open Response**
+> Data Graph  
 
-**Outside URL**
+**Description**  
 
-**Questionnaire**
+**Important folders/files and the important functions/variables in them**  
 
-**Reflection Note**
+**How the code works**  
 
-**Seasons**
+> Draw  
 
-**Surge**
+**Description**  
 
-**Table**
+**Important folders/files and the important functions/variables in them**  
 
-**Template**
+**How the code works**  
 
-**Text/HTML Page**
+> Explanation Builder  
+
+**Description**  
+
+**Important folders/files and the important functions/variables in them**  
+
+**How the code works**  
+
+> Fill In  
+
+**Description**  
+
+**Important folders/files and the important functions/variables in them**  
+
+**How the code works**  
+
+> Flash  
+
+**Description**  
+
+**Important folders/files and the important functions/variables in them**  
+
+**How the code works**  
+
+> Graph/Sensor  
+
+**Description**  
+
+**Important folders/files and the important functions/variables in them**  
+
+**How the code works**  
+
+> Idea Basket  
+
+**Description**  
+
+**Important folders/files and the important functions/variables in them**  
+
+**How the code works**  
+
+> Match Sequence  
+
+**Description**  
+
+**Important folders/files and the important functions/variables in them**  
+
+**How the code works**  
+
+> Molecular Workbench  
+
+**Description**  
+
+**Important folders/files and the important functions/variables in them**  
+
+**How the code works**  
+
+>Multiple Choice  
+
+**Description**  
+
+**Important folders/files and the important functions/variables in them**  
+
+**How the code works**  
+
+> My System 2  
+
+**Description**  
+
+**Important folders/files and the important functions/variables in them**  
+
+**How the code works**  
+
+> NetLogo  
+
+**Description**  
+
+**Important folders/files and the important functions/variables in them**  
+
+**How the code works**  
+
+> Open Response  
+
+**Description**  
+
+**Important folders/files and the important functions/variables in them**  
+
+**How the code works**  
+
+> Outside URL  
+
+**Description**  
+
+**Important folders/files and the important functions/variables in them**  
+
+**How the code works**  
+
+> Questionnaire  
+
+**Description**  
+
+**Important folders/files and the important functions/variables in them**  
+
+**How the code works**  
+
+> Reflection Note  
+
+**Description**  
+
+**Important folders/files and the important functions/variables in them**  
+
+**How the code works**  
+
+> Seasons
+
+**Description**  
+
+**Important folders/files and the important functions/variables in them**  
+
+**How the code works**  
+
+> Surge  
+
+**Description**  
+
+**Important folders/files and the important functions/variables in them**  
+
+**How the code works**  
+
+> Table  
+
+**Description**  
+
+**Important folders/files and the important functions/variables in them**  
+
+**How the code works**  
+
+> Template  
+
+**Description**  
+
+**Important folders/files and the important functions/variables in them**  
+
+**How the code works**  
+
+> Text/HTML Page  
+
+**Description**  
+
+**Important folders/files and the important functions/variables in them**  
+
+**How the code works**  
 
 <br>
 <a name="studentWork"></a>
