@@ -27,6 +27,7 @@
 * [NotificationManager](#wiki-notificationManager)
 * [Content](#wiki-content)
 * [Project](#wiki-project)
+* [Project Structure](#wiki-projectStructure)
 * [Node](#wiki-node)
 * [VLE State](#wiki-vleState)
 * [Node Visit](#wiki-nodeVisit)
@@ -412,6 +413,126 @@ When the left arrow is clicked, the “renderPrevNode” event is fired which te
 <a name="project"></a>
 ### Project ###
 ---
+
+<br>
+<a name="projectStructure"></a>
+### Project Structure ###
+---
+Each project or content is stored in its own folder and has a main file called wise4.project.json file that stores the structure of the project as well as references to the nodes and sequences within the project.  Each node is defined in its own file and is referenced by its identifier.  The sequence defines how the nodes and other sequences are grouped within the project.  This idea was loosely modeled off of the IMS Learning Design standard for content representation (http://www.imsglobal.org/learningdesign/).  
+
+You can check out a sample Plate Tectonics project (platetectonics.zip) from here: http://wise4.org/downloads/projects/pt_w4.zip. You will see that an entire project (sans external resources that are being referenced from within the project) can be stored in a folder. All of the resources like images, swf files, and audio files are stored in the “assets” folder within the project folder.  
+
+Partial contents of the pt_w4 directory:  
+
+    assets/                         // assets directory. contains images, swf files, audio files, etc.
+    assets/Mt Hood.png
+    assets/convection-intro.swf
+    css/ 
+    images/
+    lib/
+    wise4.project.json      // main file
+    node_4.ht          // html node file, contains link to display1.html
+    node_4.html      // html content page
+    node_0.or                  // open response node file
+ 
+what pt_w4/wise4.project.json looks like:  
+
+    {
+       …
+       “nodes”:[
+          …
+          {
+             "class": "intro",
+             "identifier": "node_4.ht",
+             "links": [],
+             "previousWorkNodeIds": [],
+             "ref": "node_4.ht",
+             "title": "Introduction",
+             "type": "HtmlNode"
+          },
+          ...
+       ],
+       “sequences”:[
+           {
+             "identifier": "startsequence",
+             "refs": [
+                "seq_1",
+                "activity2",
+                "activity4",
+                "activity5",
+                "seq_3",
+                "activity7",
+                "seq_2"
+             ],
+             "title": "",
+             "type": "sequence",
+             "view": ""
+          },
+          {
+             "identifier": "seq_1",
+             "refs": [
+                "node_4.ht",
+                "node_20.or",
+                "node_23.or",
+                "node_65.al",
+                "node_74.al",
+                "node_25.ht"
+             ],
+             "title": "Initial Ideas",
+             "type": "sequence",
+             "view": "normal"
+          },
+          ...
+       ],
+       "startPoint": "startsequence",
+       "stepLevelNum": true,
+       "stepTerm": "",
+       "title": "Plate Tectonics"
+    }
+
+The “startPoint” indicates the first sequence in this project.  In this case, it is the sequenced with the “startsequence” identifier (see above).  The “startsequence” sequence block contains references to other sequences like “seq_1”, “activity2”, “activity4”, and so forth.  The “seq_1” sequence block (see above) contains references to “node_4.ht”, “node_20.or”, and so on.  You can find the node definition blocks like “node_4.ht” and “node_20.or” in the “nodes” array in wise4.project.json.  In the case of node_4.ht, you can see that it has a reference to “node_4.ht”.  This means that this node’s content can be found in a file called node_4.ht, which you can find in the pt_w4 directory.
+
+contents of node_4.ht (html node):  
+
+    {
+       "src": "node_4.html",
+       "type": "Html"
+    }
+
+node_4.ht is another JSON file with a reference to the actual html file, node_4.html.  
+
+contents of node_20.or (open response node):  
+
+    {
+       "assessmentItem":{
+          "adaptive":false,
+          "identifier":"OpenResponse",
+          "interaction":{
+             "expectedLines":"5",
+             "hasInlineFeedback":false,
+             "placeholderText":"",
+             "prompt":"<img src=\"assets/Mt%20Hood.png\">\u000a<br><br>This is Mount Hood. It is a part of the mountain range called the Cascades on the West Coast in Oregon.<br /><br />Write a story to explain how the mountain formed.  <br /><br />Be as specific and detailed as you can!",
+             "responseIdentifier":"OR"
+          },
+          "responseDeclaration":{
+             "baseType":"string",
+             "cardinality":"single",
+             "identifier":"OR"
+          },
+          "timeDependent":false
+       },
+       "isRichTextEditorAllowed":false,
+       "starterSentence":{
+          "display":"0",
+          "sentence":""
+       },
+       "type":"OpenResponse"
+    }
+
+node_20.or is a JSON file containing the contents of an open response node.  Note the “\<img src=\"assets/Mt%20Hood.png\"\>” html element in the “prompt” field.  This is referencing the “Mt Hood.png” file that is in the pt_w4/assets directory.  
+
+
+WISE projects are usually authored using the WISE Authoring Tool, but it can also be authored using a simple text editor.  
 
 <br>
 <a name="node"></a>
