@@ -10,6 +10,7 @@
 * [Show Flagged Work](#wiki-showFlaggedWork)
 * [Student Asset Uploader](#wiki-studentAssetUploader)
 * [Navigation Menu](#wiki-navigationMenu)
+* [Navigation Arrows](#wiki-navigationArrows)
 * [Theming](#wiki-theming)
 * [Tag Maps](#wiki-tagMaps)
 * [Constraints](#wiki-constraints)
@@ -77,10 +78,12 @@
 ## VLE ##
 The VLE (Virtual Learning Environment) is where students learn information and answer questions.
 
+<br>
 <a name="vleStartup"></a>
 ### Startup ###
 ---
 
+<br>
 <a name="stepTypes"></a>
 ### Step Types ###
 ---
@@ -135,11 +138,12 @@ The VLE (Virtual Learning Environment) is where students learn information and a
 
 **Text/HTML Page**
 
-
+<br>
 <a name="studentWork"></a>
 ### Student Work ###
 ---
 
+<br>
 <a name="ideaBasket"></a>
 ### Idea Basket (aka Idea Manager) ###
 ---
@@ -194,7 +198,7 @@ This needs to be forwarded to the vlewrapper context because the Idea Basket dat
 
 The Idea Basket data is saved in the vle_database.ideabasket table. Each row in the table represents a revision of a workgroup’s Idea Basket. Every time an Idea Basket is changed and saved, a new row is created. This allows us to maintain a history of how a workgroup’s Idea Basket has changed over time.
 
-
+<br>
 <a name="showAllWork"></a>
 ### Show All Work (aka My Work) ###
 ---
@@ -244,7 +248,7 @@ The project meta data is saved in the sail_database.project_metadata table.
 
 After the VLE successfully receives the teacher feedback and project meta data, it calls displayShowAllWork() to start generating the HTML for the Show All Work page. This function calls getShowAllWorkHtml() to handle the generating of the HTML for the steps, student work, and teacher feedback. Once the HTML is generated, the VLE insert the HTML into the Show All Work popup and then makes the popup visible.
 
-
+<br>
 <a name="showFlaggedWork"></a>
 ### Show Flagged Work ###
 ---
@@ -278,18 +282,62 @@ This needs to be forwarded to the vlewrapper context because the flag data is sa
 
 The flag data is saved in the vle_database.annotation and vle_database.annotation_flag tables.
 
+<br>
 <a name="studentAssetUploader"></a>
 ### Student Asset Uploader ###
 ---
 
+<br>
 <a name="navigationMenu"></a>
 ### Navigation Menu ###
 ---
+**Description**  
+The navigation menu shows up on the left of the VLE and allows students to navigate throughout the project. The menu has two levels, activity and step. There can be multiple activities and each activity can contain multiple steps. The activities can be collapsed to save space. When a step is clicked on within the menu, the VLE loads that step. The current step the student is on is highlighted in the menu.
 
+**Important folders/files and the important functions/variables in them**  
+`vlewrapper/WebContent/vle/ui/menu/sdmenu.js`  
+init() - initializes the menu  
+expandMenu() - expands an activity  
+collapseMenu() - collapses an activity  
+
+`vlewrapper/WebContent/vle/ui/menu/NavigationPanel.js`  
+render() - creates the HTML for the navigation menu  
+createSequenceHtml() - creates the HTML for an activity in the menu  
+createStepHtml() - creates the HTML for a step in the menu  
+
+`vlewrapper/WebContent/vle/css/sdmenu.css`  
+Contains the styling for the menu
+
+`vlewrapper/WebContent/vle/view/vle/vleview_core.js`  
+renderNode() - opens the step in the VLE  
+
+**How the code works**  
+After the VLE retrieves the project file, the navigation menu is created. When an activity in the menu is clicked, a “toggleMenu” event will be fired. This will expand or collapse the activity. When a step in the menu is clicked, a “renderNode” event will be fired. This event opens up the corresponding step in the VLE.
+
+<br>
+<a name="navigationArrows"></a>
+### Navigation Arrows ###
+---
+**Description**  
+The green left and right arrows at the top of the VLE allow the student to navigate backwards and forwards within the project. These arrows are an alternative to using the navigation menu on the left of the VLE.
+
+**Important folders/files and the important functions/variables in them**  
+`vlewrapper/WebContent/vle/view/vle/vleview_navigation.js`  
+renderPrevNode() - tells the VLE to open the previous step  
+renderNextNode() - tells the VLE to open the next step  
+
+`vlewrapper/WebContent/vle/view/vle/vleview_core.js`  
+displayGlobalTools() - generates the HTML arrow buttons and inserts them into the VLE when the VLE starts up  
+
+**How the code works**  
+When the left arrow is clicked, the “renderPrevNode” event is fired which tells the VLE to open the previous step. When the right arrow is clicked, the “renderNextNode” event is fired which tells the VLE to open the next step.
+
+<br>
 <a name="theming"></a>
 ### Theming ###
 ---
 
+<br>
 <a name="tagMaps"></a>
 ### Tag Maps ###
 ---
@@ -298,50 +346,62 @@ The flag data is saved in the vle_database.annotation and vle_database.annotatio
 ### Constraints ###
 ---
 
+<br>
 <a name="branching"></a>
 ### Branching ###
 ---
 
+<br>
 <a name="vleXMPP"></a>
 ### XMPP ###
 ---
 
+<br>
 <a name="peerReviewSequence"></a>
 ### Peer Review Sequence ###
 ---
 
+<br>
 <a name="config"></a>
 ### Config ###
 ---
 
+<br>
 <a name="userAndClassInfo"></a>
 ### User and Class Info ###
 ---
 
+<br>
 <a name="componentLoader"></a>
 ### Component Loader ###
 ---
 
+<br>
 <a name="connectionManager"></a>
 ### Connection Manager ###
 ---
 
+<br>
 <a name="scriptLoader"></a>
 ### Script Loader ###
 ---
 
+<br>
 <a name="sessionManager"></a>
 ### Session Manager ###
 ---
 
+<br>
 <a name="eventManager"></a>
 ### Event Manager ###
 ---
 
+<br>
 <a name="notificationManager"></a>
 ### Notification Manager ###
 ---
 
+<br>
 <a name="content"></a>
 ### Content ###
 ---
@@ -350,6 +410,7 @@ The flag data is saved in the vle_database.annotation and vle_database.annotatio
 ### Project ###
 ---
 
+<br>
 <a name="node"></a>
 ### Node ###
 ---
@@ -358,26 +419,32 @@ The flag data is saved in the vle_database.annotation and vle_database.annotatio
 ### VLE State ###
 ---
 
+<br>
 <a name="nodeVisit"></a>
 ### Node Visit ###
 ---
 
+<br>
 <a name="nodeState"></a>
 ### Node State ###
 ---
 
+<br>
 <a name="hints"></a>
 ### Hints ###
 ---
 
+<br>
 <a name="vleUtils"></a>
 ### VLE Utils ###
 ---
 
+<br>
 <a name="vleInternationalLanguageSupport"></a>
 ### International Language Support ###
 ---
 
+<br>
 <a name="vleStatistics"></a>
 ### VLE Statistics ###
 ---
