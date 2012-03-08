@@ -63,17 +63,16 @@
 * [XMPP](#wiki-vleXMPP)
 
 ## [Grading Tool](#wiki-gradingTool) ##
-* [Startup](#wiki-gradingToolStartup)
-* [Grade By Step/Grade By Team](#wiki-gradeByStepGradeByTeam)
+* [C Rater](#wiki-cRater)
 * [Comments](#wiki-comments)
-* [Scores](#wiki-scores)
-* [Flags](#wiki-flags)
-* [CRater](#wiki-cRater)
-* [Max Scores](#wiki-maxScores)
 * [Excel Exports](#wiki-excelExports)
-* [XMPP](#wiki-gradingToolXMPP)
+* [Flags](#wiki-flags)
+* [Grade By Step/Grade By Team](#wiki-gradeByStepGradeByTeam)
+* [Max Scores](#wiki-maxScores)
 * [Premade Comments](#wiki-premadeComments)
-
+* [Scores](#wiki-scores)
+* [Startup](#wiki-gradingToolStartup)
+* [XMPP](#wiki-gradingToolXMPP)
 
 ## [Authoring Tool](#wiki-authoringTool) ##
 * [Startup](#wiki-authoringToolStartup)
