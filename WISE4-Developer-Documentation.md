@@ -822,6 +822,78 @@ Once we receive the response, the Authoring Tool will reload the project so that
 <a name="authoringSteps"></a>
 ### Steps ###
 ---
+**Description**  
+The author can add, edit, move, and delete steps in the project. There can be multiple steps in an activity.  
+
+**Important folders/files and the important functions/variables in them**  
+`vlewrapper/WebContent/vle/view/authoring`  
+The folder where all the authoring js files are located.  
+
+`vlewrapper/WebContent/vle/view/authoring/authorview_dialog.js`  
+initializeCreateNodeDialog() - creates the popup that allows the user to name their new step and choose the step type. Also contains the code that makes the request to the server to create the new step.  
+
+`/vlewrapper/WebContent/vle/view/authoring/authorview_dispatchers.js`  
+Contains the dispatcher functions that are called when an authoring event is fired. These functions look at the name of the event that was fired and then run the appropriate code to handle the event. The appropriate code will usually be another function call.  
+
+`/vlewrapper/WebContent/vle/view/authoring/authorview_main.js`  
+createNewNode() - opens the popup to create a new step  
+saveProject() - save the project to the server  
+author() - sets the activeNode to the step the user wants to author and then calls showAuthorStepDialog() to open up the step authoring popup  
+
+`/vlewrapper/WebContent/vle/view/coreview.js`  
+loadProject() - loads the project into the Authoring Tool  
+
+`/vlewrapper/WebContent/vle/view/authoring/authorview_selection.js`  
+moveSelected() - sets the Authoring Tool into the mode where the user needs to decide where to put the step by clicking somewhere on the project  
+moveCallback() - called when the user has clicked on where they want to put the new step  
+
+`/vlewrapper/WebContent/vle/view/authoring/authorview_authorstep.js`  
+showAuthorStepDialog() - opens up the edit step popup that has the author window on the left and the preview step window on the right  
+setInitialAuthorStepState() - retrieves the step content when the author wants to edit a step  
+previewStep() - generates the step preview in the right window  
+saveStep() - saves the step content back to the server  
+
+**How the code works**  
+*Add Step* - the user can add a new step to their project by clicking the “Add Step” button. This will fire the “createNewNode” event which will call createNewNode(). This will display the popup that was created in initializeCreateNodeDialog(). When the user types in the step name, chooses the step type, and click “Submit”, the code within the submit() inside initializeCreateNodeDialog() will be run. When the user clicks “Submit” a request will be made to create the new step on the server.  
+
+The request to create the new step will look like this  
+http://wise4.berkeley.edu/webapp/author/authorproject.html?forward=filemanager&projectId=1235&command=createNode&nodeClass=openresponse&title=awesomestep&type=OpenResponseNode&nodeTemplateParams=   [{"nodeTemplateFilePath":"node/openresponse/openResponseTemplate.or","nodeExtension":"or","nodeTemplateContent":"{...}"}]  
+The response will be the node id of the new step like this  
+node_12.or  
+
+When the response is received, the the new node id is set into the placeNodeId variable and the project is reloaded by calling loadProject(). When the project is loaded, it will check if the variable placeNodeId is set and if it is, it will ask the user to choose where to place the new step by calling moveSelected(). When the user clicks on the position to place the new node, moveCallback() is called. This inserts the step into the project and then calls saveProject().  
+
+The request to save the project looks like this  
+http://wise4.berkeley.edu/webapp/author/authorproject.html?command=updateFile&data=...&fileName=wise4.project.json&forward=filemanager&projectId=1233  
+
+*Edit Step* - authors can edit the content in steps by clicking on the “Edit” button or double clicking on the step. This will fire the “author” event which calls author(). author() will set the activeNode to the node the user wants to edit and then will call showAuthorStepDialog() to open up the edit step popup. showAuthorStepDialog() is called to display the edit step popup and setInitialAuthorStepState() is called to retrieve the step content.  
+
+The request to retrieve the step content looks like this  
+http://wise4.berkeley.edu/webapp/author/authorproject.html?forward=filemanager&projectId=1233&command=retrieveFile&fileName=/node_10.or  
+
+The user can edit the content of the step in the left window while viewing a preview of the step in the right window. previewStep() is called to generate the preview. The left window that contains the authoring tools for the step is populated by the step type. Each step type provides its own step authoring interface.  
+
+For example OpenResponse provides its authoring interface here  
+/vlewrapper/WebContent/vle/node/openresponse/authorview_openresponse.js  
+
+Once the user is done editing the step, they will click “Save & Close” which will fire the “saveAndCloseStep” event which calls saveStep().  
+
+The request to save the step content looks like this  
+http://wise4.berkeley.edu/webapp/author/authorproject.html?command=updateFile&data=...&fileName=node_10.or&forward=filemanager&projectId=1233  
+
+*Move Step* - users can move steps around in the project. To move a step, the user needs to select a step by checking its checkbox. Multiple steps can be moved at the same time if multiple steps are checked. Then they need to click on the “Move” button which fires the “moveSelected” event. This calls moveSelected() which asks the user where they want to move the step to. When the user clicks on the position to put the step, moveCallback() is called. This inserts the step into the new position and then calls saveProject().  
+
+The request to save the project looks like this  
+http://wise4.berkeley.edu/webapp/author/authorproject.html?command=updateFile&data=...&fileName=wise4.project.json&forward=filemanager&projectId=1233  
+
+
+*Delete Step* - users can delete a step if the decide they no longer want it. To delete a step, the user needs to select a step by checking its checkbox. Multiple steps can be deleted at the same time if multiple steps are checked. Once the step is checked, the user needs to click the “Delete” button which fires the “deleteSelected” event. This calls deleteSelected() which removes the step from the project and saves the project.  
+
+The request to remove the step file from the server looks like this  
+http://wise4.berkeley.edu/webapp/author/authorproject.html?command=removeFile&fileName=node_8.al&forward=filemanager&projectId=1233&projectPath=  
+
+The request to save the project looks like this  
+http://wise4.berkeley.edu/webapp/author/authorproject.html?command=updateFile&data=...&fileName=wise4.project.json&forward=filemanager&projectId=1233  
 
 <br>
 <a name="assets"></a>
