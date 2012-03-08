@@ -248,6 +248,35 @@ After the VLE successfully receives the teacher feedback and project meta data, 
 <a name="showFlaggedWork"></a>
 ### Show Flagged Work ###
 ---
+**Description**  
+Teachers can choose specific student work that they would like to share with the whole class. Once the teacher flags some student work, all of the students in the same period as that work can visit the Flagged Work section to view it. This allows teachers to share a student’s work with the whole class and start a discussion.
+
+This section describes the student side of the interaction. If you would like to read about the teacher side, you should navigate to the “Grading Tool: Flags” section of this document.
+
+**Important folders/files and the important functions/variables in them**  
+`vlewrapper/WebContent/vle/view/vle/vleview_topmenu.js`  
+Contains the logic for a lot of the buttons that are displayed in the top bar of the VLE
+showFlaggedWork() - this is called when the “showFlaggedWork” event is fired, which calls getShowFlaggedWorkData()
+getShowFlaggedWorkData() - gets the flagged work data by calling getFlaggedWork()
+getFlaggedWork() - retrieves the flagged work and then calls displayFlaggedWork()
+displayFlaggedWork() - displays the flagged work in the popup
+
+`vlewrapper/src/vle/web/VLEGetData.java`  
+The servlet that retrieves the flagged work for the period that the student is in.
+
+`portal/src/main/java/org/telscenter/sail/webapp/presentation/web/controllers/BridgeController.java`  
+The Java servlet that handles forwarding the request from the portal context to the vlewrapper context.
+
+**How the code works**  
+When the student clicks the “Flagged” button, the “showFlaggedWork” event is fired which then calls showFlaggedWork(). The flagged work is then retrieved by making a request to the server.
+
+The request looks liks this  
+http://wise4.berkeley.edu/webapp/bridge/getdata.html?type=flag&runId=639&userId=27371&periodId=29185&isStudent=true  
+This request is internally forwarded by the BridgeController servlet to the url below which maps to the VLEAnnotationController servlet.  
+http://wise4.berkeley.edu/vlewrapper/getdata.html  
+This needs to be forwarded to the vlewrapper context because the flag data is saved in the vle_database.
+
+The flag data is saved in the vle_database.annotation and vle_database.annotation_flag tables.
 
 <a name="studentAssetUploader"></a>
 ### Student Asset Uploader ###
