@@ -532,11 +532,58 @@ The score data is saved in the vle_database.annotation and vle_database.annotati
 <a name="scores"></a>
 ### Scores ###
 ---
+**Description**  
+In the Grading Tool, the teacher can give a score to student work.  
+
+**Important folders/files and the important functions/variables in them**  
+`vlewrapper/WebContent/vle/view/grading`  
+The folder where all the grading js files are located.  
+
+`vlewrapper/WebContent/vle/view/grading/gradingview_display.js`  
+initiateGradingDisplay() - once all the necessary data is retrieved from the server (such as the project file, student work, annotations, etc.), this function is called and begins generating the HTML for the grading tool.  
+getScoringAndCommentingTdHtml() - this is where the score input is generated. the teacher will type their score in the input.  
+
+`vlewrapper/WebContent/vle/view/grading/gradingview_annotations.js`  
+saveScore() - called when the teacher gives a score to a student work. this sends the score to the server to be saved.  
+
+**How the code works**  
+When the teacher gives a score to a student work, the input sends the score back to the server onblur. This means after the input loses focus, such as when the teacher clicks on anything else in the Grading Tool, the score will be saved back to the server. We also check to make sure the score has actually changed before saving back to the server in order to prevent any unnecessary data transfer.  
+
+Example of a score annotation  
+{"stepWorkId":"1440316","nodeId":"node_1.or","fromWorkgroup":"34784","value":"10","runId":"875","type":"score","toWorkgroup":"34785"}  
+
+The database tables for comments are automatically created by Hibernate.  
+The comment data is saved in the vle_database.annotation and vle_database.annotation_comment tables.  
 
 <br>
 <a name="flags"></a>
 ### Flags ###
 ---
+**Description**  
+In the Grading Tool, the teacher can flag specific student work if they would like to share it with the rest of the class.  
+
+**Important folders/files and the important functions/variables in them**  
+`vlewrapper/WebContent/vle/view/grading`  
+The folder where all the grading js files are located.  
+
+`vlewrapper/WebContent/vle/view/grading/gradingview_display.js`  
+initiateGradingDisplay() - once all the necessary data is retrieved from the server (such as the project file, student work, annotations, etc.), this function is called and begins generating the HTML for the grading tool.  
+getFlaggingTdHtml() - this is where the flagging checkbox is generated. the teacher will check this checkbox when they want to flag the associated student work.  
+
+`vlewrapper/WebContent/vle/view/grading/gradingview_annotations.js`  
+saveFlag() - called when the teacher flags or unflags a student work. this sends the flag or unflag to the server to be saved.  
+
+**How the code works**  
+When the teacher checks or unchecks the flag checkbox, we save the flag or unflag annotation back to the server. The JSON data that is sent back to the server has the “value” field set to “flagged”. A flag is an annotation and we never overwrite or delete annotations from the database, we only create new ones. This means that if a flag for a specific student work is created, it will forever exist in the database. If we want to unflag that specific student work, we need to create a new flag annotation with the JSON “value” field set to “unflagged” and save it back to the server.  
+
+Example of a flag annotation  
+{"stepWorkId":"1439530","nodeId":"node_163.al","fromWorkgroup":"34730","value":"flagged","runId":"858","type":"flag","toWorkgroup":"34742"}  
+
+Example of an unflag annotation  
+{"stepWorkId":"1375269","nodeId":"node_84.al","fromWorkgroup":"31790","value":"unflagged","runId":"773","type":"flag","toWorkgroup":"32402"}  
+
+The database tables for flags are automatically created by Hibernate.  
+The flag data is saved in the vle_database.annotation and vle_database.annotation_flag tables.  
 
 <br>
 <a name="cRater"></a>
@@ -574,6 +621,24 @@ The Authoring Tool is where researchers and teachers create projects and edit co
 <a name="authoringToolStartup"></a>
 ### Startup ###
 ---
+**Description**  
+The Authoring Tool allows users to create and author projects. They can add and author activities and steps within projects. Any project they create can then be used to set up a run.
+
+**Important folders/files and the important functions/variables in them**
+`portal/src/main/webapp/WEB-INF/jsp/tels/author/authorproject.jsp`  
+The Portal page that is loaded when the user wants to launch the Authoring Tool. The authorproject.html page maps to this jsp page. This page contains an iframe which is loaded with author.html.  
+
+`vlewrapper/WebContent/vle/author.html`  
+This HTML page gets loaded into the authorproject.jsp iframe. When this HTML page is loaded, it begins the process of loading the Authoring Tool.  
+
+`vlewrapper/WebContent/vle/view/authoring`  
+The folder where all the authoring .js files are located.  
+
+`vlewrapper/WebContent/vle/view/authoring/authorview_startup.js`  
+startPortalMode() - loads the authoring tool. if the Authoring Tool is being loaded with a specific project, the parameters for that project will be passed into this function and that project will automatically be loaded into the Authoring Tool.  
+
+**How the code works**  
+The Authoring Tool is launched from the Portal but all of the code and logic is actually in the vlewrapper. We do this because we use the portal for authentication. Once the user is authenticated through the portal, we hand off the logic to the vlewrapper.  
 
 <br>
 <a name="authoringProjects"></a>
