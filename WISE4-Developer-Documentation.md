@@ -79,6 +79,57 @@
 <a name="stepTypes"></a>
 ### Step Types ###
 
+**Brainstorm**
+
+**Branching**
+
+**Car Graph**
+
+**Challenge Question**
+
+**Data Graph**
+
+**Draw**
+
+**Explanation Builder**
+
+**Fill In**
+
+**Flash**
+
+**Graph/Sensor**
+
+**Idea Basket**
+
+**Match Sequence**
+
+**Molecular Workbench**
+
+**Multiple Choice**
+
+**My System 2**
+
+**NetLogo**
+
+**Open Response**
+
+**Outside URL**
+
+**Questionnaire**
+
+**Reflection Note**
+
+**Seasons**
+
+**Surge**
+
+**Table**
+
+**Template**
+
+**Text/HTML Page**
+
+
 <a name="studentWork"></a>
 ### Student Work ###
 
