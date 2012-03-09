@@ -132,12 +132,15 @@ Specifies which components to load for the vle, grading, or authoring views. Som
 The file where all the components are defined and also where the views specify which components they use.  
 views - an object that contains the views and which components each of those views use  
 components - an object that contains all the components and where their variables, events, methods, and initialization are defined  
-variables - where a component specifies global variables that will be available in the view
-events - where a component declares events so that the Event Manager knows what events to listen for
-methods - where a component declares any global functions
-initialization - where a component performs any necessary initialization when the view starts up. This is where event handlers subscribe to events.
+variables - where a component specifies global variables that will be available in the view  
+events - where a component declares events so that the Event Manager knows what events to listen for  
+methods - where a component declares any global functions  
+initialization - where a component performs any necessary initialization when the view starts up. This is where event handlers subscribe to events.  
 
 **How the code works**  
+The Component Loader is created when the componentloader.js file is loaded by the [Script Loader](#wiki-scriptLoader) when the [Script Loader](#wiki-scriptLoader) loads the bootstrap scripts.  
+Components are loaded when env.startView('vle') is called in the bootstrapListener() function in the vle.html, author.html, or gradework.html.  
+The startView() function calls the componentLoader.loadView() function 
 
 <br>
 <a name="config"></a>
