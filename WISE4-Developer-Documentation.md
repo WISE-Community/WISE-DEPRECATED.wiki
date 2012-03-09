@@ -1062,27 +1062,138 @@ The flag data is saved in the vle_database.annotation and vle_database.annotatio
 The Authoring Tool is where researchers and teachers create projects and edit content.
 
 <br>
-<a name="authoringToolStartup"></a>
-### Startup ###
+<a name="authoringActivities"></a>
+### Activities ###
 ---
 **Description**  
-The Authoring Tool allows users to create and author projects. They can add and author activities and steps within projects. Any project they create can then be used to set up a run.
+The author can add, move, and delete activities from a project. There can be multiple activities in a project. Each activity can contain multiple steps.  
 
-**Important folders/files and the important functions/variables in them**
-`portal/src/main/webapp/WEB-INF/jsp/tels/author/authorproject.jsp`  
-The Portal page that is loaded when the user wants to launch the Authoring Tool. The authorproject.html page maps to this jsp page. This page contains an iframe which is loaded with author.html.  
-
-`vlewrapper/WebContent/vle/author.html`  
-This HTML page gets loaded into the authorproject.jsp iframe. When this HTML page is loaded, it begins the process of loading the Authoring Tool.  
-
+**Important folders/files and the important functions/variables in them**  
 `vlewrapper/WebContent/vle/view/authoring`  
-The folder where all the authoring .js files are located.  
+The folder where all the authoring js files are located.  
 
-`vlewrapper/WebContent/vle/view/authoring/authorview_startup.js`  
-startPortalMode() - loads the authoring tool. if the Authoring Tool is being loaded with a specific project, the parameters for that project will be passed into this function and that project will automatically be loaded into the Authoring Tool.  
+`vlewrapper/WebContent/vle/view/authoring/authorview_dialog.js`  
+initializeCreateSequenceDialog() - creates the popup to create a new activity and also contains the code that makes the request to the server to create the new activity  
+
+`portal/src/main/java/org/telscenter/sail/webapp/presentation/web/controllers/author/project/AuthorProjectController.java`  
+The file that receives the requests to the server when authoring  
+handleRequestInternal() - the main function that handles all the requests and calls the appropriate functions according to the arguments  
+
+`vlewrapper/src/utils/FileManager.java`  
+createSequence() - tries to add a new activity to the project  
+addSequenceToProject() - retrieves the JSON from the project file and adds the new activity to the sequences in the JSON project file  
+
+`vlewrapper/WebContent/vle/view/coreview.js`  
+loadProject() - loads the project into the Authoring Tool  
+
+`vlewrapper/WebContent/vle/view/authoring/authorview_selection.js`  
+moveSelected() - changes the UI to allow the user to move the selected item to a new location  
+moveCallback() - called when the user clicks on the new location to move the selected item. This performs the move of the selected node and saves the change within the project.  
+deleteSelected() - removes the selected nodes from the project  
+
+`/vlewrapper/WebContent/vle/view/authoring/authorview_main.js`  
+saveProject() - saves the project back to the server  
+generateAuthoring() - generates the HTML that will display the project in the Authoring Tool. this includes the elements that displays the project title, project id, “Add Activity” button, “Add Step” button, and the activities and steps within the project.  
+
+`vlewrapper/WebContent/vle/view/authoring/authorview_dispatchers.js`  
+Contains the dispatcher functions that are called when an authoring event is fired. These functions look at the name of the event that was fired and then run the appropriate code to handle the event. The appropriate code will usually be another function call.  
 
 **How the code works**  
-The Authoring Tool is launched from the Portal but all of the code and logic is actually in the vlewrapper. We do this because we use the portal for authentication. Once the user is authenticated through the portal, we hand off the logic to the vlewrapper.  
+Add Activity - when the user wants to add an activity, they will click on the “Add Activity” button which fires the “createNewSequence” event. This displays the popup that allows the user to name the new activity. When the user clicks “Submit”, a request is sent back to the server to add an activity to the project.  
+
+The request to add a new activity to the project looks like this  
+http://wise4.berkeley.edu/webapp/author/authorproject.html?forward=filemanager&projectId=684&command=createSequence&projectFileName=/wise4.project.json&name=activity4&id=seq_4  
+The response will be the id of the sequence which will look like this  
+seq_4  
+
+Once we receive the response, the Authoring Tool will reload the project so that the new activity shows up. This is performed by calling loadProject().  
+
+*Move Activity* - the user can move activities around if they decide to change the order them. They first need to select an activity in the project by checking the checkbox for an activity. Then they need to click on the “Move” button which fires the “moveSelected” event. This calls moveSelected() which changes the UI to allow the user to move the selecteed item to a new location. The user clicks on the new location to move the selected item to. When they perform this click, moveCallback() is called and updates the project to reflect the move. saveProject() is called to save the project back to the server.  
+
+*Delete Activity* - the user can delete an activity from the project if they decide they no longer want it. They need to select an activity in the project by checking the checkbox for an activity. Then they need to click on the “Delete” button which fires the “deleteSelected” event. This calls deleteSelected() which removes the activity from the project. If the activity has any steps in it, the steps will be moved to the “Inactive Steps” section at the bottom of the Authoring Tool. saveProject() is called to save the project back to the server and generateAuthoring() is called to refresh the Authoring Tool to reflect the change in the project.  
+
+<br>
+<a name="assets"></a>
+### Assets ###
+---
+**Description**  
+The author can add asset files, such as images and movies, to their project. These files will be saved into the /assets folder of the project. There is an assets folder size limitation we place on each project which is 10 MBs.  
+
+**Important folders/files and the important functions/variables in them**  
+`vlewrapper/WebContent/vle/view/authoring`  
+The folder where all the authoring js files are located.  
+
+`vlewrapper/WebContent/vle/view/authoring/authorview_main.js`  
+viewAssets() - retrieves the list of assets that are currently in the project and displays them in the popup  
+uploadAsset() - retrieves the size of the /assets folder in the project  
+submitUpload() -  
+
+`vlewrapper/WebContent/vle/view/authoring/authorview_dispatchers.js`  
+Contains the dispatcher functions that are called when an authoring event is fired. These functions look at the name of the event that was fired and then run the appropriate code to handle the event. The appropriate code will usually be another function call.  
+
+`vlewrapper/WebContent/vle/view/authoring/authorview_dialog.js`  
+initializeAssetEditorDialog() - creates the upload asset popup  
+
+`vlewrapper/WebContent/vle/view/view_utils.js`  
+assetUploaded() - the callback function that is run after an asset file is uploaded to the server  
+
+**How the code works**  
+*View Assets* - the user can click the “Manage Art/Files” button which will fire the “viewAssets” event. This calls viewAssets() which retrieves the list of asset files already in the project.  
+
+The request to retrieve the list of asset files will look like this  
+http://wise4.berkeley.edu/webapp/author/authorproject.html?command=assetList&forward=assetmanager&projectId=684  
+
+The response will look like this  
+["hotcold.jpg","thermal_energy.mov"]  
+
+Once the list of asset files is retrieved, the popup is displayed and the asset files are listed in the popup. The folder size of the /assets folder is then retrieved by calling uploadAsset().  
+
+The request to retrieve the /assets folder size looks like this  
+http://wise4.berkeley.edu/webapp/author/authorproject.html?command=getSize&forward=assetmanager&path=&projectId=684  
+
+The response will be the size of the folder in bytes and will look like this  
+8980559  
+
+This popup displays all the asset files that are in the project and allows the author to add or delete asset files.  
+
+*Add Asset* - the user can add an asset to their project by clicking the “Browse...” button in the asset files popup. This will display the user’s system file chooser popup so they can choose which file they want to upload to their project. Once they have chosen the file they want to upload, the “submitUpload” event will fire and submitUpload() is called. This sends the file to the server.  
+
+Once the file is uploaded, the response will look like this  
+energy_transfer.jpg was successfully uploaded!  
+
+The callback function that is called is assetUploaded(). This function fires the “viewAssets” event to retrieve the files in the assets folder so that the assets list is refreshed.  
+
+*Delete Asset* - the user can delete an asset from within the asset files popup. They will need to highlight one of the files in the popup and then click the “Remove Selected File” button. This calls remove() within the initializeAssetEditorDialog() function.  
+
+The request to delete the file will look like this  
+http://wise4.berkeley.edu/webapp/author/authorproject.html?asset=energy_transfer.jpg&command=remove&forward=assetmanager&path=&projectId=684
+
+Once the file has been deleted on the server, the response will look like this  
+energy_transfer.jpg successfully deleted from server.  
+
+After the response is received, it retrieves the new size of the /assets folder.  
+
+The request to retrieve the /assets folder size looks like this  
+http://wise4.berkeley.edu/webapp/author/authorproject.html?command=getSize&forward=assetmanager&path=&projectId=684  
+
+The response will be the size of the folder in bytes and will look like this  
+8980559  
+
+<br>
+<a name="projectInformation"></a>
+### Project Information (aka Metadata) ###
+---
+**Description**  
+The author can view and edit the metadata for the project. The metadata contains fields such as subject, grade level, total time, computer time, language, project summary, keywords, technical needs, tech details, etc.  
+
+**Important folders/files and the important functions/variables in them**  
+`vlewrapper/WebContent/vle/view/authoring`  
+The folder where all the authoring js files are located.  
+
+How the code works  
+N/A  
+
+http://wise4.berkeley.edu/webapp/author/authorproject.html?projectId=684&command=getMetadata  
 
 <br>
 <a name="authoringProjects"></a>
@@ -1212,55 +1323,27 @@ http://wise4.berkeley.edu/webapp/author/authorproject.html?command=updateProject
 The server will copy the parent project content to the child project and will overwrite any previous changes in the child project.  
 
 <br>
-<a name="authoringActivities"></a>
-### Activities ###
+<a name="authoringToolStartup"></a>
+### Startup ###
 ---
 **Description**  
-The author can add, move, and delete activities from a project. There can be multiple activities in a project. Each activity can contain multiple steps.  
+The Authoring Tool allows users to create and author projects. They can add and author activities and steps within projects. Any project they create can then be used to set up a run.
 
-**Important folders/files and the important functions/variables in them**  
+**Important folders/files and the important functions/variables in them**
+`portal/src/main/webapp/WEB-INF/jsp/tels/author/authorproject.jsp`  
+The Portal page that is loaded when the user wants to launch the Authoring Tool. The authorproject.html page maps to this jsp page. This page contains an iframe which is loaded with author.html.  
+
+`vlewrapper/WebContent/vle/author.html`  
+This HTML page gets loaded into the authorproject.jsp iframe. When this HTML page is loaded, it begins the process of loading the Authoring Tool.  
+
 `vlewrapper/WebContent/vle/view/authoring`  
-The folder where all the authoring js files are located.  
+The folder where all the authoring .js files are located.  
 
-`vlewrapper/WebContent/vle/view/authoring/authorview_dialog.js`  
-initializeCreateSequenceDialog() - creates the popup to create a new activity and also contains the code that makes the request to the server to create the new activity  
-
-`portal/src/main/java/org/telscenter/sail/webapp/presentation/web/controllers/author/project/AuthorProjectController.java`  
-The file that receives the requests to the server when authoring  
-handleRequestInternal() - the main function that handles all the requests and calls the appropriate functions according to the arguments  
-
-`vlewrapper/src/utils/FileManager.java`  
-createSequence() - tries to add a new activity to the project  
-addSequenceToProject() - retrieves the JSON from the project file and adds the new activity to the sequences in the JSON project file  
-
-`vlewrapper/WebContent/vle/view/coreview.js`  
-loadProject() - loads the project into the Authoring Tool  
-
-`vlewrapper/WebContent/vle/view/authoring/authorview_selection.js`  
-moveSelected() - changes the UI to allow the user to move the selected item to a new location  
-moveCallback() - called when the user clicks on the new location to move the selected item. This performs the move of the selected node and saves the change within the project.  
-deleteSelected() - removes the selected nodes from the project  
-
-`/vlewrapper/WebContent/vle/view/authoring/authorview_main.js`  
-saveProject() - saves the project back to the server  
-generateAuthoring() - generates the HTML that will display the project in the Authoring Tool. this includes the elements that displays the project title, project id, “Add Activity” button, “Add Step” button, and the activities and steps within the project.  
-
-`vlewrapper/WebContent/vle/view/authoring/authorview_dispatchers.js`  
-Contains the dispatcher functions that are called when an authoring event is fired. These functions look at the name of the event that was fired and then run the appropriate code to handle the event. The appropriate code will usually be another function call.  
+`vlewrapper/WebContent/vle/view/authoring/authorview_startup.js`  
+startPortalMode() - loads the authoring tool. if the Authoring Tool is being loaded with a specific project, the parameters for that project will be passed into this function and that project will automatically be loaded into the Authoring Tool.  
 
 **How the code works**  
-Add Activity - when the user wants to add an activity, they will click on the “Add Activity” button which fires the “createNewSequence” event. This displays the popup that allows the user to name the new activity. When the user clicks “Submit”, a request is sent back to the server to add an activity to the project.  
-
-The request to add a new activity to the project looks like this  
-http://wise4.berkeley.edu/webapp/author/authorproject.html?forward=filemanager&projectId=684&command=createSequence&projectFileName=/wise4.project.json&name=activity4&id=seq_4  
-The response will be the id of the sequence which will look like this  
-seq_4  
-
-Once we receive the response, the Authoring Tool will reload the project so that the new activity shows up. This is performed by calling loadProject().  
-
-*Move Activity* - the user can move activities around if they decide to change the order them. They first need to select an activity in the project by checking the checkbox for an activity. Then they need to click on the “Move” button which fires the “moveSelected” event. This calls moveSelected() which changes the UI to allow the user to move the selecteed item to a new location. The user clicks on the new location to move the selected item to. When they perform this click, moveCallback() is called and updates the project to reflect the move. saveProject() is called to save the project back to the server.  
-
-*Delete Activity* - the user can delete an activity from the project if they decide they no longer want it. They need to select an activity in the project by checking the checkbox for an activity. Then they need to click on the “Delete” button which fires the “deleteSelected” event. This calls deleteSelected() which removes the activity from the project. If the activity has any steps in it, the steps will be moved to the “Inactive Steps” section at the bottom of the Authoring Tool. saveProject() is called to save the project back to the server and generateAuthoring() is called to refresh the Authoring Tool to reflect the change in the project.  
+The Authoring Tool is launched from the Portal but all of the code and logic is actually in the vlewrapper. We do this because we use the portal for authentication. Once the user is authenticated through the portal, we hand off the logic to the vlewrapper.  
 
 <br>
 <a name="authoringSteps"></a>
@@ -1340,89 +1423,6 @@ The request to save the project looks like this
 http://wise4.berkeley.edu/webapp/author/authorproject.html?command=updateFile&data=...&fileName=wise4.project.json&forward=filemanager&projectId=1233  
 
 <br>
-<a name="assets"></a>
-### Assets ###
----
-**Description**  
-The author can add asset files, such as images and movies, to their project. These files will be saved into the /assets folder of the project. There is an assets folder size limitation we place on each project which is 10 MBs.  
-
-**Important folders/files and the important functions/variables in them**  
-`vlewrapper/WebContent/vle/view/authoring`  
-The folder where all the authoring js files are located.  
-
-`vlewrapper/WebContent/vle/view/authoring/authorview_main.js`  
-viewAssets() - retrieves the list of assets that are currently in the project and displays them in the popup  
-uploadAsset() - retrieves the size of the /assets folder in the project  
-submitUpload() -  
-
-`vlewrapper/WebContent/vle/view/authoring/authorview_dispatchers.js`  
-Contains the dispatcher functions that are called when an authoring event is fired. These functions look at the name of the event that was fired and then run the appropriate code to handle the event. The appropriate code will usually be another function call.  
-
-`vlewrapper/WebContent/vle/view/authoring/authorview_dialog.js`  
-initializeAssetEditorDialog() - creates the upload asset popup  
-
-`vlewrapper/WebContent/vle/view/view_utils.js`  
-assetUploaded() - the callback function that is run after an asset file is uploaded to the server  
-
-**How the code works**  
-*View Assets* - the user can click the “Manage Art/Files” button which will fire the “viewAssets” event. This calls viewAssets() which retrieves the list of asset files already in the project.  
-
-The request to retrieve the list of asset files will look like this  
-http://wise4.berkeley.edu/webapp/author/authorproject.html?command=assetList&forward=assetmanager&projectId=684  
-
-The response will look like this  
-["hotcold.jpg","thermal_energy.mov"]  
-
-Once the list of asset files is retrieved, the popup is displayed and the asset files are listed in the popup. The folder size of the /assets folder is then retrieved by calling uploadAsset().  
-
-The request to retrieve the /assets folder size looks like this  
-http://wise4.berkeley.edu/webapp/author/authorproject.html?command=getSize&forward=assetmanager&path=&projectId=684  
-
-The response will be the size of the folder in bytes and will look like this  
-8980559  
-
-This popup displays all the asset files that are in the project and allows the author to add or delete asset files.  
-
-*Add Asset* - the user can add an asset to their project by clicking the “Browse...” button in the asset files popup. This will display the user’s system file chooser popup so they can choose which file they want to upload to their project. Once they have chosen the file they want to upload, the “submitUpload” event will fire and submitUpload() is called. This sends the file to the server.  
-
-Once the file is uploaded, the response will look like this  
-energy_transfer.jpg was successfully uploaded!  
-
-The callback function that is called is assetUploaded(). This function fires the “viewAssets” event to retrieve the files in the assets folder so that the assets list is refreshed.  
-
-*Delete Asset* - the user can delete an asset from within the asset files popup. They will need to highlight one of the files in the popup and then click the “Remove Selected File” button. This calls remove() within the initializeAssetEditorDialog() function.  
-
-The request to delete the file will look like this  
-http://wise4.berkeley.edu/webapp/author/authorproject.html?asset=energy_transfer.jpg&command=remove&forward=assetmanager&path=&projectId=684
-
-Once the file has been deleted on the server, the response will look like this  
-energy_transfer.jpg successfully deleted from server.  
-
-After the response is received, it retrieves the new size of the /assets folder.  
-
-The request to retrieve the /assets folder size looks like this  
-http://wise4.berkeley.edu/webapp/author/authorproject.html?command=getSize&forward=assetmanager&path=&projectId=684  
-
-The response will be the size of the folder in bytes and will look like this  
-8980559  
-
-<br>
-<a name="projectInformation"></a>
-### Project Information (aka Metadata) ###
----
-**Description**  
-The author can view and edit the metadata for the project. The metadata contains fields such as subject, grade level, total time, computer time, language, project summary, keywords, technical needs, tech details, etc.  
-
-**Important folders/files and the important functions/variables in them**  
-`vlewrapper/WebContent/vle/view/authoring`  
-The folder where all the authoring js files are located.  
-
-How the code works  
-N/A  
-
-http://wise4.berkeley.edu/webapp/author/authorproject.html?projectId=684&command=getMetadata  
-
-<br>
 <br>
 <br>
 <a name="portal"></a>
@@ -1432,26 +1432,6 @@ The Portal is where users log in to WISE4 and can launch the VLE, Grading Tool, 
 <br>
 <a name="accountsAndPermissions"></a>
 ### Accounts & Permissions ###
----
-
-<br>
-<a name="portalProjects"></a>
-### Projects ###
----
-
-<br>
-<a name="runs"></a>
-### Runs ###
----
-
-<br>
-<a name="workgroups"></a>
-### Workgroups ###
----
-
-<br>
-<a name="periods"></a>
-### Periods ###
 ---
 
 <br>
@@ -1465,13 +1445,23 @@ The Portal is where users log in to WISE4 and can launch the VLE, Grading Tool, 
 ---
 
 <br>
-<a name="teacherGuides"></a>
-### Teacher Guides ###
+<a name="portalInternationalLanguageSupport"></a>
+### International Language Support ###
 ---
 
 <br>
-<a name="portalInternationalLanguageSupport"></a>
-### International Language Support ###
+<a name="periods"></a>
+### Periods ###
+---
+
+<br>
+<a name="portalStatistics"></a>
+### Portal Statistics ###
+---
+
+<br>
+<a name="portalProjects"></a>
+### Projects ###
 ---
 
 <br>
@@ -1480,8 +1470,18 @@ The Portal is where users log in to WISE4 and can launch the VLE, Grading Tool, 
 ---
 
 <br>
-<a name="portalStatistics"></a>
-### Portal Statistics ###
+<a name="runs"></a>
+### Runs ###
+---
+
+<br>
+<a name="teacherGuides"></a>
+### Teacher Guides ###
+---
+
+<br>
+<a name="workgroups"></a>
+### Workgroups ###
 ---
 
 <br>
