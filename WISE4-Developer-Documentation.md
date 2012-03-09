@@ -1,6 +1,45 @@
 <br>
 # Table of Contents #
+Quick Links: [ [Authoring Tool](#wiki-authoringToolTOC) ] [ [Grading Tool](#wiki-gradingToolTOC) ] [ [Portal](#wiki-portalTOC) ] [ [VLE](#wiki-vleTOC) ]
 
+<a name="authoringToolTOC"></a>
+## [Authoring Tool](#wiki-authoringTool) ##
+* [Activities](#wiki-authoringActivities)
+* [Assets](#wiki-assets)
+* [Project Information (aka Metadata)](#wiki-projectInformation)
+* [Projects](#wiki-authoringProjects)
+* [Startup](#wiki-authoringToolStartup)
+* [Steps](#wiki-authoringSteps)
+
+<a name="gradingToolTOC"></a>
+## [Grading Tool](#wiki-gradingTool) ##
+* [C Rater](#wiki-cRater)
+* [Comments](#wiki-comments)
+* [Excel Exports](#wiki-excelExports)
+* [Flags](#wiki-flags)
+* [Grade By Step/Grade By Team](#wiki-gradeByStepGradeByTeam)
+* [Max Scores](#wiki-maxScores)
+* [Premade Comments](#wiki-premadeComments)
+* [Scores](#wiki-scores)
+* [Startup](#wiki-gradingToolStartup)
+* [XMPP](#wiki-gradingToolXMPP)
+
+<a name="portalTOC"></a>
+## [Portal](#wiki-portal) ##
+* [Accounts & Permissions](#wiki-accountsAndPermissions)
+* [Announcements](#wiki-announcements)
+* [Compatibility Checker](#wiki-compatibilityChecker)
+* [Contact Us Form](#wiki-contactUsForm)
+* [International Language Support](#wiki-portalInternationalLanguageSupport)
+* [Periods](#wiki-periods)
+* [Portal Statistics](#wiki-portalStatistics)
+* [Projects](#wiki-portalProjects)
+* [ReCaptcha](#wiki-reCaptcha)
+* [Runs](#wiki-runs)
+* [Teacher Guides](#wiki-teacherGuides)
+* [Workgroups](#wiki-workgroups)
+
+<a name="vleTOC"></a>
 ## [VLE](#wiki-vle) ##
 * [Branching](#wiki-branching)
 * [Component Loader](#wiki-componentLoader)
@@ -61,40 +100,6 @@
 * [VLE Statistics](#wiki-vleStatistics)
 * [VLE Utils](#wiki-vleUtils)
 * [XMPP](#wiki-vleXMPP)
-
-## [Grading Tool](#wiki-gradingTool) ##
-* [C Rater](#wiki-cRater)
-* [Comments](#wiki-comments)
-* [Excel Exports](#wiki-excelExports)
-* [Flags](#wiki-flags)
-* [Grade By Step/Grade By Team](#wiki-gradeByStepGradeByTeam)
-* [Max Scores](#wiki-maxScores)
-* [Premade Comments](#wiki-premadeComments)
-* [Scores](#wiki-scores)
-* [Startup](#wiki-gradingToolStartup)
-* [XMPP](#wiki-gradingToolXMPP)
-
-## [Authoring Tool](#wiki-authoringTool) ##
-* [Activities](#wiki-authoringActivities)
-* [Assets](#wiki-assets)
-* [Project Information (aka Metadata)](#wiki-projectInformation)
-* [Projects](#wiki-authoringProjects)
-* [Startup](#wiki-authoringToolStartup)
-* [Steps](#wiki-authoringSteps)
-
-## [Portal](#wiki-portal) ##
-* [Accounts & Permissions](#wiki-accountsAndPermissions)
-* [Announcements](#wiki-announcements)
-* [Compatibility Checker](#wiki-compatibilityChecker)
-* [Contact Us Form](#wiki-contactUsForm)
-* [International Language Support](#wiki-portalInternationalLanguageSupport)
-* [Periods](#wiki-periods)
-* [Portal Statistics](#wiki-portalStatistics)
-* [Projects](#wiki-portalProjects)
-* [ReCaptcha](#wiki-reCaptcha)
-* [Runs](#wiki-runs)
-* [Teacher Guides](#wiki-teacherGuides)
-* [Workgroups](#wiki-workgroups)
 
 ## [FAQ](#wiki-faq) ##
 
