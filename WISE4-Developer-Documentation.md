@@ -114,16 +114,40 @@ The VLE (Virtual Learning Environment) is where students learn information and a
 <a name="branching"></a>
 ### Branching ###
 ---
+**Description**  
+
+**Important folders/files and the important functions/variables in them**  
+
+**How the code works**  
 
 <br>
 <a name="componentLoader"></a>
 ### Component Loader ###
 ---
+**Description**  
+Specifies which components to load for the vle, grading, or authoring views. Some examples of components are 'core', 'config', 'vle', 'hint', 'annotations'. Each component specifies what variables, events, and methods it will use and can specify what needs to be done to initialize the component. Each component also has an entry in the [Script Loader](#wiki-scriptLoader) that specifies which .js files need to be loaded.
+
+**Important folders/files and the important functions/variables in them**  
+`vlewrapper/src/main/webapp/vle/util/componentloader.js`  
+The file where all the components are defined and also where the views specify which components they use.  
+views - an object that contains the views and which components each of those views use  
+components - an object that contains all the components and where their variables, events, methods, and initialization are defined  
+variables - where a component specifies global variables that will be available in the view
+events - where a component declares events so that the Event Manager knows what events to listen for
+methods - where a component declares any global functions
+initialization - where a component performs any necessary initialization when the view starts up. This is where event handlers subscribe to events.
+
+**How the code works**  
 
 <br>
 <a name="config"></a>
 ### Config ###
 ---
+**Description**  
+
+**Important folders/files and the important functions/variables in them**  
+
+**How the code works**  
 
 <br>
 <a name="connectionManager"></a>
@@ -157,7 +181,7 @@ The VLE (Virtual Learning Environment) is where students learn information and a
 **Description**  
 The Idea Basket is a tool that allows students to create and save ideas as they navigate through the project. The Idea Basket is a global tool within a run but not across runs. This means that a separate Idea Basket is created for each workgroup for each run. The Idea Basket can be accessed at any time during a run by clicking on the Idea Basket button at the top of the VLE. This is as long as the teacher has enabled the Idea Basket for the run. The Idea Basket can also be loaded from within a step by using the Idea Basket step. The ideas that students create can be used in Explanation Builder steps.
 
-**Important folders/files and the important functions/variables in them**
+**Important folders/files and the important functions/variables in them**  
 
 `vlewrapper/WebContent/vle/ideaBasket`  
 The folder where the files for the Idea Basket are located when it is opened from the global Idea Basket button
