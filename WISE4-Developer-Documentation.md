@@ -106,6 +106,477 @@
 The VLE (Virtual Learning Environment) is where students learn information and answer questions.
 
 <br>
+<a name="branching"></a>
+### Branching ###
+---
+
+<br>
+<a name="componentLoader"></a>
+### Component Loader ###
+---
+
+<br>
+<a name="config"></a>
+### Config ###
+---
+
+<br>
+<a name="connectionManager"></a>
+### Connection Manager ###
+---
+
+<br>
+<a name="constraints"></a>
+### Constraints ###
+---
+
+<br>
+<a name="content"></a>
+### Content ###
+---
+
+<br>
+<a name="eventManager"></a>
+### Event Manager ###
+---
+
+<br>
+<a name="hints"></a>
+### Hints ###
+---
+
+<br>
+<a name="ideaBasket"></a>
+### Idea Basket (aka Idea Manager) ###
+---
+**Description**  
+The Idea Basket is a tool that allows students to create and save ideas as they navigate through the project. The Idea Basket is a global tool within a run but not across runs. This means that a separate Idea Basket is created for each workgroup for each run. The Idea Basket can be accessed at any time during a run by clicking on the Idea Basket button at the top of the VLE. This is as long as the teacher has enabled the Idea Basket for the run. The Idea Basket can also be loaded from within a step by using the Idea Basket step. The ideas that students create can be used in Explanation Builder steps.
+
+**Important folders/files and the important functions/variables in them**
+
+`vlewrapper/WebContent/vle/ideaBasket`  
+The folder where the files for the Idea Basket are located when it is opened from the global Idea Basket button
+
+`vlewrapper/WebContent/vle/ideaBasket/basket.js`  
+Contains the logic for the Idea Basket which includes loading the basket, adding ideas, editing ideas, deleting ideas, and saving the basket. This is used regardless of whether it was opened from the global Idea Basket button or from an Idea Basket step.  
+load() - used when loading the Idea Basket from the global Idea Basket button  
+loadIdeaBasket() - used when loading the Idea Basket for an Idea Basket step  
+add() - used when an idea is added to the Idea Basket  
+edit() - used when an idea is changed  
+remove() - used when an idea is moved to the trash  
+saveIdeaBasket() - saves the Idea Basket
+
+`vlewrapper/WebContent/vle/node/ideabasket`  
+The folder where the files for the Idea Basket step are located
+  
+`vlewrapper/WebContent/vle/node/ideabasket/ideaBasket.html`  
+The html that is used to display the Idea Basket when it is opened from an Idea Basket step
+
+`vlewrapper/WebContent/vle/ideaManager.html`  
+The html that is used to display the Idea Basket when it is opened from the global Idea Basket button
+
+`vlewrapper/src/vle/web/VLEIdeaBasketController.java`  
+The servlet that handles sending the Idea Basket data to the client and also saving the Idea Basket when the client sends the Idea Basket back to the server to be saved.
+
+`portal/src/main/java/org/telscenter/sail/webapp/presentation/web/controllers/BridgeController.java`  
+The servlet that handles forwarding the request from the portal context to the vlewrapper context.
+
+**How the code works**  
+When the Idea Basket button is clicked, the “displayIdeaBasket” event is fired which then calls displayIdeaBasket(). The ideaManager.html page is then loaded into the Idea Basket popup. When the Idea Basket is opened from an Idea Basket step, the ideaBasket.html page is loaded into the step ifrm like all other steps. Once the html is loaded, the logic from basket.js handles all the logic of loading the ideas, adding ideas, editing ideas, deleting ideas, and saving the basket.
+
+The Idea Basket is loaded and saved to the server by making GET and POST requests to the VLEIdeaBasketController servlet.
+
+The request to retrieve the Idea Basket looks like  
+http://wise4.berkeley.edu/webapp/bridge/request.html?type=ideaBasket&runId=639&action=getIdeaBasket  
+This request is internally forwarded by the BridgeController servlet to the url below which maps to the VLEIdeaBasketController servlet.  
+http://wise4.berkeley.edu/vlewrapper/ideaBasket.html  
+This needs to be forwarded to the vlewrapper context because the Idea Basket data is saved in the vle_database.
+
+The request to retrieve the Idea Basket looks like  
+http://wise4.berkeley.edu/webapp/bridge/request.html?type=ideaBasket&runId=639&action=saveIdeaBasket  
+This request is internally forwarded by the BridgeController servlet to the url below which maps to the VLEIdeaBasketController servlet.  
+http://wise4.berkeley.edu/vlewrapper/ideaBasket.html  
+This needs to be forwarded to the vlewrapper context because the Idea Basket data is saved in the vle_database.
+
+The Idea Basket data is saved in the vle_database.ideabasket table. Each row in the table represents a revision of a workgroup’s Idea Basket. Every time an Idea Basket is changed and saved, a new row is created. This allows us to maintain a history of how a workgroup’s Idea Basket has changed over time.
+
+<br>
+<a name="vleInternationalLanguageSupport"></a>
+### International Language Support ###
+---
+**Description**  
+The VLE have been internationalized so that it can be displayed in different languages.  WISE looks at the user’s browser’s language setting to see if a translation for that language already exists.  If not, WISE will default to English (en_US).  
+
+In order to translate the VLE in another language, you needs to  
+1) translate the text in i18n_en_US.json and save it as a new file, e.g. i18n_en_XX.json, where XX is the language code (“ja”=Japanese, “de”=German, “ko”=Korean, etc)  
+2) add a new entry “XX” in the View.prototype.i18n.supportedLocales array in view_i18n.js.  
+
+**Important folders/files, along with list of important functions and variable names**  
+`vlewrapper/WebContent/vle/view/i18n/*`  
+`vlewrapper/WebContent/vle/view/i18n/view_i18n.js`  
+View.prototype.i18n.defaultLocale          // what the default locale  
+View.prototype.i18n.supportedLocales  // array of supported locales  
+View.prototype.getI18NString()  
+View.prototype.getStringWithParams()  
+`vlewrapper/WebContent/vle/view/i18n/i18n_en_US.json      English translation mapping file`  
+`vlewrapper/WebContent/vle/view/i18n/i18n_XX.json      Translation mapping file for XX language`  
+
+**How the code works**  
+The i18n_XX.json files contain key:value mappings of translated text, like this:  
+
+    i18n_en_US.json:
+    	"top_toolbar_file_button_text":{
+    		"value":"Files",
+    		"description":"Text on the File Manager button on Top Toolbar"
+    	},
+    i18n_ja.json:
+    	"top_toolbar_file_button_text":{
+    		"value":"ファイル",
+    		"description":"Text on the File Manager button on Top Toolbar"
+    	},  
+
+i18n_en_US.json is always loaded by default on VLE startup.  If the user’s browser’s language setting is not english, but is Japanese (ja), for example, the VLE will also fetch i18n_ja.json.  Code that builds page elements calls view.getI18NString(KEY_NAME) or view.getStringWithParams(KEY_NAME, PARAMS) to retrieve the translated text that is mapped to the KEY.  For example calling,  
+view.getI18NString(“top_toolbar_file_button_text”)
+
+will return the string “Files” if the user’s browser setting is set to English, or "ファイル" if it is set to Japanese.  
+
+view.getStringWithParams(KEY_NAME,PARAMS) is used to look up values with parameters, like:  
+
+    "student_assets_student_usage_message":{
+    	"value":"You are using {0} of your {1} storage space.",
+    	"description":"Text on a button in Student Asset Manager to delete a selected file"
+    },  
+
+in this case, you might call view.getStringWithParams("student_assets_student_usage_message", [“1 MB”,”5 MB”]) and get a return string of “You are using 1 MB of your 5 MB storage space.”  
+
+If a specific mapping cannot be found in i18n_ja.json, the VLE will use the mapping in i18n_en_US.json.  
+
+<br>
+<a name="navigationArrows"></a>
+### Navigation Arrows ###
+---
+**Description**  
+The green left and right arrows at the top of the VLE allow the student to navigate backwards and forwards within the project. These arrows are an alternative to using the navigation menu on the left of the VLE.
+
+**Important folders/files and the important functions/variables in them**  
+`vlewrapper/WebContent/vle/view/vle/vleview_navigation.js`  
+renderPrevNode() - tells the VLE to open the previous step  
+renderNextNode() - tells the VLE to open the next step  
+
+`vlewrapper/WebContent/vle/view/vle/vleview_core.js`  
+displayGlobalTools() - generates the HTML arrow buttons and inserts them into the VLE when the VLE starts up  
+
+**How the code works**  
+When the left arrow is clicked, the “renderPrevNode” event is fired which tells the VLE to open the previous step. When the right arrow is clicked, the “renderNextNode” event is fired which tells the VLE to open the next step.
+
+<br>
+<a name="navigationMenu"></a>
+### Navigation Menu ###
+---
+**Description**  
+The navigation menu shows up on the left of the VLE and allows students to navigate throughout the project. The menu has two levels, activity and step. There can be multiple activities and each activity can contain multiple steps. The activities can be collapsed to save space. When a step is clicked on within the menu, the VLE loads that step. The current step the student is on is highlighted in the menu.
+
+**Important folders/files and the important functions/variables in them**  
+`vlewrapper/WebContent/vle/ui/menu/sdmenu.js`  
+init() - initializes the menu  
+expandMenu() - expands an activity  
+collapseMenu() - collapses an activity  
+
+`vlewrapper/WebContent/vle/ui/menu/NavigationPanel.js`  
+render() - creates the HTML for the navigation menu  
+createSequenceHtml() - creates the HTML for an activity in the menu  
+createStepHtml() - creates the HTML for a step in the menu  
+
+`vlewrapper/WebContent/vle/css/sdmenu.css`  
+Contains the styling for the menu
+
+`vlewrapper/WebContent/vle/view/vle/vleview_core.js`  
+renderNode() - opens the step in the VLE  
+
+**How the code works**  
+After the VLE retrieves the project file, the navigation menu is created. When an activity in the menu is clicked, a “toggleMenu” event will be fired. This will expand or collapse the activity. When a step in the menu is clicked, a “renderNode” event will be fired. This event opens up the corresponding step in the VLE.
+
+<br>
+<a name="node"></a>
+### Node ###
+---
+
+<br>
+<a name="nodeState"></a>
+### Node State ###
+---
+
+<br>
+<a name="nodeVisit"></a>
+### Node Visit ###
+---
+
+<br>
+<a name="notificationManager"></a>
+### Notification Manager ###
+---
+
+<br>
+<a name="peerReviewSequence"></a>
+### Peer Review Sequence ###
+---
+
+<br>
+<a name="project"></a>
+### Project ###
+---
+
+<br>
+<a name="projectStructure"></a>
+### Project Structure ###
+---
+Each project or content is stored in its own folder and has a main file called wise4.project.json file that stores the structure of the project as well as references to the nodes and sequences within the project.  Each node is defined in its own file and is referenced by its identifier.  The sequence defines how the nodes and other sequences are grouped within the project.  This idea was loosely modeled off of the IMS Learning Design standard for content representation (http://www.imsglobal.org/learningdesign/).  
+
+You can check out a sample Plate Tectonics project (platetectonics.zip) from here: http://wise4.org/downloads/projects/pt_w4.zip. You will see that an entire project (sans external resources that are being referenced from within the project) can be stored in a folder. All of the resources like images, swf files, and audio files are stored in the “assets” folder within the project folder.  
+
+Partial contents of the pt_w4 directory:  
+
+    assets/                         // assets directory. contains images, swf files, audio files, etc.
+    assets/Mt Hood.png
+    assets/convection-intro.swf
+    css/ 
+    images/
+    lib/
+    wise4.project.json      // main file
+    node_4.ht          // html node file, contains link to display1.html
+    node_4.html      // html content page
+    node_0.or                  // open response node file
+ 
+what pt_w4/wise4.project.json looks like:  
+
+    {
+       …
+       “nodes”:[
+          …
+          {
+             "class": "intro",
+             "identifier": "node_4.ht",
+             "links": [],
+             "previousWorkNodeIds": [],
+             "ref": "node_4.ht",
+             "title": "Introduction",
+             "type": "HtmlNode"
+          },
+          ...
+       ],
+       “sequences”:[
+           {
+             "identifier": "startsequence",
+             "refs": [
+                "seq_1",
+                "activity2",
+                "activity4",
+                "activity5",
+                "seq_3",
+                "activity7",
+                "seq_2"
+             ],
+             "title": "",
+             "type": "sequence",
+             "view": ""
+          },
+          {
+             "identifier": "seq_1",
+             "refs": [
+                "node_4.ht",
+                "node_20.or",
+                "node_23.or",
+                "node_65.al",
+                "node_74.al",
+                "node_25.ht"
+             ],
+             "title": "Initial Ideas",
+             "type": "sequence",
+             "view": "normal"
+          },
+          ...
+       ],
+       "startPoint": "startsequence",
+       "stepLevelNum": true,
+       "stepTerm": "",
+       "title": "Plate Tectonics"
+    }
+
+The “startPoint” indicates the first sequence in this project.  In this case, it is the sequenced with the “startsequence” identifier (see above).  The “startsequence” sequence block contains references to other sequences like “seq_1”, “activity2”, “activity4”, and so forth.  The “seq_1” sequence block (see above) contains references to “node_4.ht”, “node_20.or”, and so on.  You can find the node definition blocks like “node_4.ht” and “node_20.or” in the “nodes” array in wise4.project.json.  In the case of node_4.ht, you can see that it has a reference to “node_4.ht”.  This means that this node’s content can be found in a file called node_4.ht, which you can find in the pt_w4 directory.
+
+contents of node_4.ht (html node):  
+
+    {
+       "src": "node_4.html",
+       "type": "Html"
+    }
+
+node_4.ht is another JSON file with a reference to the actual html file, node_4.html.  
+
+contents of node_20.or (open response node):  
+
+    {
+       "assessmentItem":{
+          "adaptive":false,
+          "identifier":"OpenResponse",
+          "interaction":{
+             "expectedLines":"5",
+             "hasInlineFeedback":false,
+             "placeholderText":"",
+             "prompt":"<img src=\"assets/Mt%20Hood.png\">\u000a<br><br>This is Mount Hood. It is a part of the mountain range called the Cascades on the West Coast in Oregon.<br /><br />Write a story to explain how the mountain formed.  <br /><br />Be as specific and detailed as you can!",
+             "responseIdentifier":"OR"
+          },
+          "responseDeclaration":{
+             "baseType":"string",
+             "cardinality":"single",
+             "identifier":"OR"
+          },
+          "timeDependent":false
+       },
+       "isRichTextEditorAllowed":false,
+       "starterSentence":{
+          "display":"0",
+          "sentence":""
+       },
+       "type":"OpenResponse"
+    }
+
+node_20.or is a JSON file containing the contents of an open response node.  Note the “\<img src=\"assets/Mt%20Hood.png\"\>” html element in the “prompt” field.  This is referencing the “Mt Hood.png” file that is in the pt_w4/assets directory.  
+
+
+WISE projects are usually authored using the WISE Authoring Tool, but it can also be authored using a simple text editor.  
+
+<br>
+<a name="scriptLoader"></a>
+### Script Loader ###
+---
+
+<br>
+<a name="sessionManager"></a>
+### Session Manager ###
+---
+When a student is using the VLE or a teacher is using the gradingtool, WISE4 session is monitored and maintained by the SessionManager (http://code.google.com/p/sail-web/source/browse/trunk/vlewrapper/WebContent/vle/session/SessionManager.js).   
+
+SessionManager manages sessions. When the VLE client starts up, the SessionManager is initialized with the session that was created when they logged into the WISE4 portal. The SessionManager will warn the user several minutes (calculated by taking the % of the timeout interval) before the session is about to expire. In the warning dialog, the user can choose to ignore the warning or renew the session. If the user ignores the warning and the session is about to time out, the SessionManager will:  
+1) save the student's current work (by invoking view.onWindowUnload)  
+2) force log out of the session  
+3) close the VLE and  
+4) take the user back to the homepage.  
+
+Steps that require students to spend a long time without renewing a session (for example, a drawing step, or an essay step, where the student stays on the same page for an extended duration) can request to renew the session programatically by firing a “renewSession” event:  
+
+    eventManager.fire(‘renewSession’)
+
+    function SessionManager(em, view) {
+    // session timeout limit, in milliseconds.
+    this.sessionTimeoutInterval;
+	
+    // how often session should be checked, in milliseconds
+    this.sessionTimeoutCheckInterval;
+
+    // how many milliseconds to wait before warning the user about a session timeout
+    this.sessionTimeoutWarning;
+
+    // timestamp of last successful request to renew the session.
+    this.lastSuccessfulRequest;
+
+    // Updates lastSuccessfulRequest timestamp after the session was successfully renewed.
+    SessionManager.prototype.maintainConnection = function(){...}
+
+    /**
+     * Checks if the session is still valid, invoked periodically via setInterval.
+     * There are three main cases:
+     * 1) User was inactive for too long and ignored the renew session dialog.
+     * Need to save work and close VLE
+     * 2) User was inactive for longer than this.sessionTimeoutWarning milliseconds.
+     * Need to warn them and let them renew the session.
+     **/  
+
+<br>
+<a name="showAllWork"></a>
+### Show All Work (aka My Work) ###
+---
+**Description**  
+The Show All Work page allows the student to easily view all the work they have completed for the project and also any feedback they have received from their teacher. All the steps in the project that the student can perform work on are listed on the page. If the student has completed work for a step, it will be displayed under that step. If the teacher has provided the student with score or comment feedback, it will also be displayed under that step. In addition to this, the total accumulated score and project percentage completion are displayed at the top of the Show All Work page.
+
+**Important folders/files and the important functions/variables in them**  
+
+`vlewrapper/WebContent/vle/view/vle/vleview_topmenu.js`  
+Contains the logic for a lot of the buttons that are displayed in the top bar of the VLE
+showAllWork() - this is called when the student clicks on the “My Work” button. it retrieves the teacher annotations and project meta data. then it loads the Show All Work page.
+getShowAllWorkData() - retrieves the teacher annotations and project meta data
+getAnnotations() - retrieves the teacher annotations from the server
+displayShowAllWork() - starts generating the HTML to display in the Show All Work page
+
+`vlewrapper/src/vle/web/VLEAnnotationController.java`  
+The servlet that handles the requests for annotations
+
+`vlewrapper/WebContent/vle/view/view_utils.js`  
+getProjectMetaData() - retrieves the project meta data from the server
+
+`portal/src/main/java/org/telscenter/sail/webapp/presentation/web/controllers/ProjectMetadataController.java`  
+The servlet that handles the request for project meta data
+
+`portal/src/main/java/org/telscenter/sail/webapp/presentation/web/controllers/BridgeController.java`  
+The Java servlet that handles forwarding the request from the portal context to the vlewrapper context.
+
+`vlewrapper/WebContent/vle/project/Project.js`  
+Contains the logic for the project
+getShowAllWorkHtml() - generates the HTML for all the steps, student work, and teacher feedback that is displayed in the Show All Work page
+
+**How the code works**  
+When the student clicks on the “My Work” button, the “showAllWork” event is fired which then calls the showAllWork() function. This function makes a request for the teacher feedback and project meta data.
+
+The request to the annotations servlet looks like this  
+http://wise4.berkeley.edu/webapp/bridge/request.html?type=annotation&runId=639&runId=639&toWorkgroup=27371&fromWorkgroups=27368&periodId=29185  
+This request is internally forwarded by the BridgeController servlet to the url below which maps to the VLEAnnotationController servlet.  
+http://wise4.berkeley.edu/vlewrapper/annotations.html  
+This needs to be forwarded to the vlewrapper context because the annotation data is saved in the vle_database.
+
+The annotation data is saved in the vle_database.annotation table.
+
+The request to the project meta data servlet looks like this  
+http://wise4.berkeley.edu/webapp/metadata.html?command=getProjectMetaData&projectId=684
+
+The project meta data is saved in the sail_database.project_metadata table.
+
+After the VLE successfully receives the teacher feedback and project meta data, it calls displayShowAllWork() to start generating the HTML for the Show All Work page. This function calls getShowAllWorkHtml() to handle the generating of the HTML for the steps, student work, and teacher feedback. Once the HTML is generated, the VLE insert the HTML into the Show All Work popup and then makes the popup visible.
+
+<br>
+<a name="showFlaggedWork"></a>
+### Show Flagged Work ###
+---
+**Description**  
+Teachers can choose specific student work that they would like to share with the whole class. Once the teacher flags some student work, all of the students in the same period as that work can visit the Flagged Work section to view it. This allows teachers to share a student’s work with the whole class and start a discussion.
+
+This section describes the student side of the interaction. If you would like to read about the teacher side, you should navigate to the “Grading Tool: Flags” section of this document.
+
+**Important folders/files and the important functions/variables in them**  
+`vlewrapper/WebContent/vle/view/vle/vleview_topmenu.js`  
+Contains the logic for a lot of the buttons that are displayed in the top bar of the VLE
+showFlaggedWork() - this is called when the “showFlaggedWork” event is fired, which calls getShowFlaggedWorkData()
+getShowFlaggedWorkData() - gets the flagged work data by calling getFlaggedWork()
+getFlaggedWork() - retrieves the flagged work and then calls displayFlaggedWork()
+displayFlaggedWork() - displays the flagged work in the popup
+
+`vlewrapper/src/vle/web/VLEGetData.java`  
+The servlet that retrieves the flagged work for the period that the student is in.
+
+`portal/src/main/java/org/telscenter/sail/webapp/presentation/web/controllers/BridgeController.java`  
+The Java servlet that handles forwarding the request from the portal context to the vlewrapper context.
+
+**How the code works**  
+When the student clicks the “Flagged” button, the “showFlaggedWork” event is fired which then calls showFlaggedWork(). The flagged work is then retrieved by making a request to the server.
+
+The request looks liks this  
+http://wise4.berkeley.edu/webapp/bridge/getdata.html?type=flag&runId=639&userId=27371&periodId=29185&isStudent=true  
+This request is internally forwarded by the BridgeController servlet to the url below which maps to the VLEAnnotationController servlet.  
+http://wise4.berkeley.edu/vlewrapper/getdata.html  
+This needs to be forwarded to the vlewrapper context because the flag data is saved in the vle_database.
+
+The flag data is saved in the vle_database.annotation and vle_database.annotation_flag tables.
+
+<br>
 <a name="vleStartup"></a>
 ### Startup ###
 ---
@@ -381,202 +852,13 @@ Students are presented with an authored html page. Usually used to present stude
 **How the code works**  
 
 <br>
-<a name="studentWork"></a>
-### Student Work ###
----
-
-<br>
-<a name="ideaBasket"></a>
-### Idea Basket (aka Idea Manager) ###
----
-**Description**  
-The Idea Basket is a tool that allows students to create and save ideas as they navigate through the project. The Idea Basket is a global tool within a run but not across runs. This means that a separate Idea Basket is created for each workgroup for each run. The Idea Basket can be accessed at any time during a run by clicking on the Idea Basket button at the top of the VLE. This is as long as the teacher has enabled the Idea Basket for the run. The Idea Basket can also be loaded from within a step by using the Idea Basket step. The ideas that students create can be used in Explanation Builder steps.
-
-**Important folders/files and the important functions/variables in them**
-
-`vlewrapper/WebContent/vle/ideaBasket`  
-The folder where the files for the Idea Basket are located when it is opened from the global Idea Basket button
-
-`vlewrapper/WebContent/vle/ideaBasket/basket.js`  
-Contains the logic for the Idea Basket which includes loading the basket, adding ideas, editing ideas, deleting ideas, and saving the basket. This is used regardless of whether it was opened from the global Idea Basket button or from an Idea Basket step.  
-load() - used when loading the Idea Basket from the global Idea Basket button  
-loadIdeaBasket() - used when loading the Idea Basket for an Idea Basket step  
-add() - used when an idea is added to the Idea Basket  
-edit() - used when an idea is changed  
-remove() - used when an idea is moved to the trash  
-saveIdeaBasket() - saves the Idea Basket
-
-`vlewrapper/WebContent/vle/node/ideabasket`  
-The folder where the files for the Idea Basket step are located
-  
-`vlewrapper/WebContent/vle/node/ideabasket/ideaBasket.html`  
-The html that is used to display the Idea Basket when it is opened from an Idea Basket step
-
-`vlewrapper/WebContent/vle/ideaManager.html`  
-The html that is used to display the Idea Basket when it is opened from the global Idea Basket button
-
-`vlewrapper/src/vle/web/VLEIdeaBasketController.java`  
-The servlet that handles sending the Idea Basket data to the client and also saving the Idea Basket when the client sends the Idea Basket back to the server to be saved.
-
-`portal/src/main/java/org/telscenter/sail/webapp/presentation/web/controllers/BridgeController.java`  
-The servlet that handles forwarding the request from the portal context to the vlewrapper context.
-
-**How the code works**  
-When the Idea Basket button is clicked, the “displayIdeaBasket” event is fired which then calls displayIdeaBasket(). The ideaManager.html page is then loaded into the Idea Basket popup. When the Idea Basket is opened from an Idea Basket step, the ideaBasket.html page is loaded into the step ifrm like all other steps. Once the html is loaded, the logic from basket.js handles all the logic of loading the ideas, adding ideas, editing ideas, deleting ideas, and saving the basket.
-
-The Idea Basket is loaded and saved to the server by making GET and POST requests to the VLEIdeaBasketController servlet.
-
-The request to retrieve the Idea Basket looks like  
-http://wise4.berkeley.edu/webapp/bridge/request.html?type=ideaBasket&runId=639&action=getIdeaBasket  
-This request is internally forwarded by the BridgeController servlet to the url below which maps to the VLEIdeaBasketController servlet.  
-http://wise4.berkeley.edu/vlewrapper/ideaBasket.html  
-This needs to be forwarded to the vlewrapper context because the Idea Basket data is saved in the vle_database.
-
-The request to retrieve the Idea Basket looks like  
-http://wise4.berkeley.edu/webapp/bridge/request.html?type=ideaBasket&runId=639&action=saveIdeaBasket  
-This request is internally forwarded by the BridgeController servlet to the url below which maps to the VLEIdeaBasketController servlet.  
-http://wise4.berkeley.edu/vlewrapper/ideaBasket.html  
-This needs to be forwarded to the vlewrapper context because the Idea Basket data is saved in the vle_database.
-
-The Idea Basket data is saved in the vle_database.ideabasket table. Each row in the table represents a revision of a workgroup’s Idea Basket. Every time an Idea Basket is changed and saved, a new row is created. This allows us to maintain a history of how a workgroup’s Idea Basket has changed over time.
-
-<br>
-<a name="showAllWork"></a>
-### Show All Work (aka My Work) ###
----
-**Description**  
-The Show All Work page allows the student to easily view all the work they have completed for the project and also any feedback they have received from their teacher. All the steps in the project that the student can perform work on are listed on the page. If the student has completed work for a step, it will be displayed under that step. If the teacher has provided the student with score or comment feedback, it will also be displayed under that step. In addition to this, the total accumulated score and project percentage completion are displayed at the top of the Show All Work page.
-
-**Important folders/files and the important functions/variables in them**  
-
-`vlewrapper/WebContent/vle/view/vle/vleview_topmenu.js`  
-Contains the logic for a lot of the buttons that are displayed in the top bar of the VLE
-showAllWork() - this is called when the student clicks on the “My Work” button. it retrieves the teacher annotations and project meta data. then it loads the Show All Work page.
-getShowAllWorkData() - retrieves the teacher annotations and project meta data
-getAnnotations() - retrieves the teacher annotations from the server
-displayShowAllWork() - starts generating the HTML to display in the Show All Work page
-
-`vlewrapper/src/vle/web/VLEAnnotationController.java`  
-The servlet that handles the requests for annotations
-
-`vlewrapper/WebContent/vle/view/view_utils.js`  
-getProjectMetaData() - retrieves the project meta data from the server
-
-`portal/src/main/java/org/telscenter/sail/webapp/presentation/web/controllers/ProjectMetadataController.java`  
-The servlet that handles the request for project meta data
-
-`portal/src/main/java/org/telscenter/sail/webapp/presentation/web/controllers/BridgeController.java`  
-The Java servlet that handles forwarding the request from the portal context to the vlewrapper context.
-
-`vlewrapper/WebContent/vle/project/Project.js`  
-Contains the logic for the project
-getShowAllWorkHtml() - generates the HTML for all the steps, student work, and teacher feedback that is displayed in the Show All Work page
-
-**How the code works**  
-When the student clicks on the “My Work” button, the “showAllWork” event is fired which then calls the showAllWork() function. This function makes a request for the teacher feedback and project meta data.
-
-The request to the annotations servlet looks like this  
-http://wise4.berkeley.edu/webapp/bridge/request.html?type=annotation&runId=639&runId=639&toWorkgroup=27371&fromWorkgroups=27368&periodId=29185  
-This request is internally forwarded by the BridgeController servlet to the url below which maps to the VLEAnnotationController servlet.  
-http://wise4.berkeley.edu/vlewrapper/annotations.html  
-This needs to be forwarded to the vlewrapper context because the annotation data is saved in the vle_database.
-
-The annotation data is saved in the vle_database.annotation table.
-
-The request to the project meta data servlet looks like this  
-http://wise4.berkeley.edu/webapp/metadata.html?command=getProjectMetaData&projectId=684
-
-The project meta data is saved in the sail_database.project_metadata table.
-
-After the VLE successfully receives the teacher feedback and project meta data, it calls displayShowAllWork() to start generating the HTML for the Show All Work page. This function calls getShowAllWorkHtml() to handle the generating of the HTML for the steps, student work, and teacher feedback. Once the HTML is generated, the VLE insert the HTML into the Show All Work popup and then makes the popup visible.
-
-<br>
-<a name="showFlaggedWork"></a>
-### Show Flagged Work ###
----
-**Description**  
-Teachers can choose specific student work that they would like to share with the whole class. Once the teacher flags some student work, all of the students in the same period as that work can visit the Flagged Work section to view it. This allows teachers to share a student’s work with the whole class and start a discussion.
-
-This section describes the student side of the interaction. If you would like to read about the teacher side, you should navigate to the “Grading Tool: Flags” section of this document.
-
-**Important folders/files and the important functions/variables in them**  
-`vlewrapper/WebContent/vle/view/vle/vleview_topmenu.js`  
-Contains the logic for a lot of the buttons that are displayed in the top bar of the VLE
-showFlaggedWork() - this is called when the “showFlaggedWork” event is fired, which calls getShowFlaggedWorkData()
-getShowFlaggedWorkData() - gets the flagged work data by calling getFlaggedWork()
-getFlaggedWork() - retrieves the flagged work and then calls displayFlaggedWork()
-displayFlaggedWork() - displays the flagged work in the popup
-
-`vlewrapper/src/vle/web/VLEGetData.java`  
-The servlet that retrieves the flagged work for the period that the student is in.
-
-`portal/src/main/java/org/telscenter/sail/webapp/presentation/web/controllers/BridgeController.java`  
-The Java servlet that handles forwarding the request from the portal context to the vlewrapper context.
-
-**How the code works**  
-When the student clicks the “Flagged” button, the “showFlaggedWork” event is fired which then calls showFlaggedWork(). The flagged work is then retrieved by making a request to the server.
-
-The request looks liks this  
-http://wise4.berkeley.edu/webapp/bridge/getdata.html?type=flag&runId=639&userId=27371&periodId=29185&isStudent=true  
-This request is internally forwarded by the BridgeController servlet to the url below which maps to the VLEAnnotationController servlet.  
-http://wise4.berkeley.edu/vlewrapper/getdata.html  
-This needs to be forwarded to the vlewrapper context because the flag data is saved in the vle_database.
-
-The flag data is saved in the vle_database.annotation and vle_database.annotation_flag tables.
-
-<br>
 <a name="studentAssetUploader"></a>
 ### Student Asset Uploader ###
 ---
 
 <br>
-<a name="navigationMenu"></a>
-### Navigation Menu ###
----
-**Description**  
-The navigation menu shows up on the left of the VLE and allows students to navigate throughout the project. The menu has two levels, activity and step. There can be multiple activities and each activity can contain multiple steps. The activities can be collapsed to save space. When a step is clicked on within the menu, the VLE loads that step. The current step the student is on is highlighted in the menu.
-
-**Important folders/files and the important functions/variables in them**  
-`vlewrapper/WebContent/vle/ui/menu/sdmenu.js`  
-init() - initializes the menu  
-expandMenu() - expands an activity  
-collapseMenu() - collapses an activity  
-
-`vlewrapper/WebContent/vle/ui/menu/NavigationPanel.js`  
-render() - creates the HTML for the navigation menu  
-createSequenceHtml() - creates the HTML for an activity in the menu  
-createStepHtml() - creates the HTML for a step in the menu  
-
-`vlewrapper/WebContent/vle/css/sdmenu.css`  
-Contains the styling for the menu
-
-`vlewrapper/WebContent/vle/view/vle/vleview_core.js`  
-renderNode() - opens the step in the VLE  
-
-**How the code works**  
-After the VLE retrieves the project file, the navigation menu is created. When an activity in the menu is clicked, a “toggleMenu” event will be fired. This will expand or collapse the activity. When a step in the menu is clicked, a “renderNode” event will be fired. This event opens up the corresponding step in the VLE.
-
-<br>
-<a name="navigationArrows"></a>
-### Navigation Arrows ###
----
-**Description**  
-The green left and right arrows at the top of the VLE allow the student to navigate backwards and forwards within the project. These arrows are an alternative to using the navigation menu on the left of the VLE.
-
-**Important folders/files and the important functions/variables in them**  
-`vlewrapper/WebContent/vle/view/vle/vleview_navigation.js`  
-renderPrevNode() - tells the VLE to open the previous step  
-renderNextNode() - tells the VLE to open the next step  
-
-`vlewrapper/WebContent/vle/view/vle/vleview_core.js`  
-displayGlobalTools() - generates the HTML arrow buttons and inserts them into the VLE when the VLE starts up  
-
-**How the code works**  
-When the left arrow is clicked, the “renderPrevNode” event is fired which tells the VLE to open the previous step. When the right arrow is clicked, the “renderNextNode” event is fired which tells the VLE to open the next step.
-
-<br>
-<a name="theming"></a>
-### Theming ###
+<a name="studentWork"></a>
+### Student Work ###
 ---
 
 <br>
@@ -584,28 +866,9 @@ When the left arrow is clicked, the “renderPrevNode” event is fired which te
 ### Tag Maps ###
 ---
 
-<a name="constraints"></a>
-### Constraints ###
----
-
 <br>
-<a name="branching"></a>
-### Branching ###
----
-
-<br>
-<a name="vleXMPP"></a>
-### XMPP ###
----
-
-<br>
-<a name="peerReviewSequence"></a>
-### Peer Review Sequence ###
----
-
-<br>
-<a name="config"></a>
-### Config ###
+<a name="theming"></a>
+### Theming ###
 ---
 
 <br>
@@ -614,224 +877,13 @@ When the left arrow is clicked, the “renderPrevNode” event is fired which te
 ---
 
 <br>
-<a name="componentLoader"></a>
-### Component Loader ###
----
-
-<br>
-<a name="connectionManager"></a>
-### Connection Manager ###
----
-
-<br>
-<a name="scriptLoader"></a>
-### Script Loader ###
----
-
-<br>
-<a name="sessionManager"></a>
-### Session Manager ###
----
-When a student is using the VLE or a teacher is using the gradingtool, WISE4 session is monitored and maintained by the SessionManager (http://code.google.com/p/sail-web/source/browse/trunk/vlewrapper/WebContent/vle/session/SessionManager.js).   
-
-SessionManager manages sessions. When the VLE client starts up, the SessionManager is initialized with the session that was created when they logged into the WISE4 portal. The SessionManager will warn the user several minutes (calculated by taking the % of the timeout interval) before the session is about to expire. In the warning dialog, the user can choose to ignore the warning or renew the session. If the user ignores the warning and the session is about to time out, the SessionManager will:  
-1) save the student's current work (by invoking view.onWindowUnload)  
-2) force log out of the session  
-3) close the VLE and  
-4) take the user back to the homepage.  
-
-Steps that require students to spend a long time without renewing a session (for example, a drawing step, or an essay step, where the student stays on the same page for an extended duration) can request to renew the session programatically by firing a “renewSession” event:  
-
-    eventManager.fire(‘renewSession’)
-
-    function SessionManager(em, view) {
-    // session timeout limit, in milliseconds.
-    this.sessionTimeoutInterval;
-	
-    // how often session should be checked, in milliseconds
-    this.sessionTimeoutCheckInterval;
-
-    // how many milliseconds to wait before warning the user about a session timeout
-    this.sessionTimeoutWarning;
-
-    // timestamp of last successful request to renew the session.
-    this.lastSuccessfulRequest;
-
-    // Updates lastSuccessfulRequest timestamp after the session was successfully renewed.
-    SessionManager.prototype.maintainConnection = function(){...}
-
-    /**
-     * Checks if the session is still valid, invoked periodically via setInterval.
-     * There are three main cases:
-     * 1) User was inactive for too long and ignored the renew session dialog.
-     * Need to save work and close VLE
-     * 2) User was inactive for longer than this.sessionTimeoutWarning milliseconds.
-     * Need to warn them and let them renew the session.
-     **/  
-
-<br>
-<a name="eventManager"></a>
-### Event Manager ###
----
-
-<br>
-<a name="notificationManager"></a>
-### Notification Manager ###
----
-
-<br>
-<a name="content"></a>
-### Content ###
----
-
-<br>
-<a name="project"></a>
-### Project ###
----
-
-<br>
-<a name="projectStructure"></a>
-### Project Structure ###
----
-Each project or content is stored in its own folder and has a main file called wise4.project.json file that stores the structure of the project as well as references to the nodes and sequences within the project.  Each node is defined in its own file and is referenced by its identifier.  The sequence defines how the nodes and other sequences are grouped within the project.  This idea was loosely modeled off of the IMS Learning Design standard for content representation (http://www.imsglobal.org/learningdesign/).  
-
-You can check out a sample Plate Tectonics project (platetectonics.zip) from here: http://wise4.org/downloads/projects/pt_w4.zip. You will see that an entire project (sans external resources that are being referenced from within the project) can be stored in a folder. All of the resources like images, swf files, and audio files are stored in the “assets” folder within the project folder.  
-
-Partial contents of the pt_w4 directory:  
-
-    assets/                         // assets directory. contains images, swf files, audio files, etc.
-    assets/Mt Hood.png
-    assets/convection-intro.swf
-    css/ 
-    images/
-    lib/
-    wise4.project.json      // main file
-    node_4.ht          // html node file, contains link to display1.html
-    node_4.html      // html content page
-    node_0.or                  // open response node file
- 
-what pt_w4/wise4.project.json looks like:  
-
-    {
-       …
-       “nodes”:[
-          …
-          {
-             "class": "intro",
-             "identifier": "node_4.ht",
-             "links": [],
-             "previousWorkNodeIds": [],
-             "ref": "node_4.ht",
-             "title": "Introduction",
-             "type": "HtmlNode"
-          },
-          ...
-       ],
-       “sequences”:[
-           {
-             "identifier": "startsequence",
-             "refs": [
-                "seq_1",
-                "activity2",
-                "activity4",
-                "activity5",
-                "seq_3",
-                "activity7",
-                "seq_2"
-             ],
-             "title": "",
-             "type": "sequence",
-             "view": ""
-          },
-          {
-             "identifier": "seq_1",
-             "refs": [
-                "node_4.ht",
-                "node_20.or",
-                "node_23.or",
-                "node_65.al",
-                "node_74.al",
-                "node_25.ht"
-             ],
-             "title": "Initial Ideas",
-             "type": "sequence",
-             "view": "normal"
-          },
-          ...
-       ],
-       "startPoint": "startsequence",
-       "stepLevelNum": true,
-       "stepTerm": "",
-       "title": "Plate Tectonics"
-    }
-
-The “startPoint” indicates the first sequence in this project.  In this case, it is the sequenced with the “startsequence” identifier (see above).  The “startsequence” sequence block contains references to other sequences like “seq_1”, “activity2”, “activity4”, and so forth.  The “seq_1” sequence block (see above) contains references to “node_4.ht”, “node_20.or”, and so on.  You can find the node definition blocks like “node_4.ht” and “node_20.or” in the “nodes” array in wise4.project.json.  In the case of node_4.ht, you can see that it has a reference to “node_4.ht”.  This means that this node’s content can be found in a file called node_4.ht, which you can find in the pt_w4 directory.
-
-contents of node_4.ht (html node):  
-
-    {
-       "src": "node_4.html",
-       "type": "Html"
-    }
-
-node_4.ht is another JSON file with a reference to the actual html file, node_4.html.  
-
-contents of node_20.or (open response node):  
-
-    {
-       "assessmentItem":{
-          "adaptive":false,
-          "identifier":"OpenResponse",
-          "interaction":{
-             "expectedLines":"5",
-             "hasInlineFeedback":false,
-             "placeholderText":"",
-             "prompt":"<img src=\"assets/Mt%20Hood.png\">\u000a<br><br>This is Mount Hood. It is a part of the mountain range called the Cascades on the West Coast in Oregon.<br /><br />Write a story to explain how the mountain formed.  <br /><br />Be as specific and detailed as you can!",
-             "responseIdentifier":"OR"
-          },
-          "responseDeclaration":{
-             "baseType":"string",
-             "cardinality":"single",
-             "identifier":"OR"
-          },
-          "timeDependent":false
-       },
-       "isRichTextEditorAllowed":false,
-       "starterSentence":{
-          "display":"0",
-          "sentence":""
-       },
-       "type":"OpenResponse"
-    }
-
-node_20.or is a JSON file containing the contents of an open response node.  Note the “\<img src=\"assets/Mt%20Hood.png\"\>” html element in the “prompt” field.  This is referencing the “Mt Hood.png” file that is in the pt_w4/assets directory.  
-
-
-WISE projects are usually authored using the WISE Authoring Tool, but it can also be authored using a simple text editor.  
-
-<br>
-<a name="node"></a>
-### Node ###
----
-
-<br>
 <a name="vleState"></a>
 ### VLE State ###
 ---
 
 <br>
-<a name="nodeVisit"></a>
-### Node Visit ###
----
-
-<br>
-<a name="nodeState"></a>
-### Node State ###
----
-
-<br>
-<a name="hints"></a>
-### Hints ###
+<a name="vleStatistics"></a>
+### VLE Statistics ###
 ---
 
 <br>
@@ -840,59 +892,8 @@ WISE projects are usually authored using the WISE Authoring Tool, but it can als
 ---
 
 <br>
-<a name="vleInternationalLanguageSupport"></a>
-### International Language Support ###
----
-**Description**  
-The VLE have been internationalized so that it can be displayed in different languages.  WISE looks at the user’s browser’s language setting to see if a translation for that language already exists.  If not, WISE will default to English (en_US).  
-
-In order to translate the VLE in another language, you needs to  
-1) translate the text in i18n_en_US.json and save it as a new file, e.g. i18n_en_XX.json, where XX is the language code (“ja”=Japanese, “de”=German, “ko”=Korean, etc)  
-2) add a new entry “XX” in the View.prototype.i18n.supportedLocales array in view_i18n.js.  
-
-**Important folders/files, along with list of important functions and variable names**  
-`vlewrapper/WebContent/vle/view/i18n/*`  
-`vlewrapper/WebContent/vle/view/i18n/view_i18n.js`  
-View.prototype.i18n.defaultLocale          // what the default locale  
-View.prototype.i18n.supportedLocales  // array of supported locales  
-View.prototype.getI18NString()  
-View.prototype.getStringWithParams()  
-`vlewrapper/WebContent/vle/view/i18n/i18n_en_US.json      English translation mapping file`  
-`vlewrapper/WebContent/vle/view/i18n/i18n_XX.json      Translation mapping file for XX language`  
-
-**How the code works**  
-The i18n_XX.json files contain key:value mappings of translated text, like this:  
-
-    i18n_en_US.json:
-    	"top_toolbar_file_button_text":{
-    		"value":"Files",
-    		"description":"Text on the File Manager button on Top Toolbar"
-    	},
-    i18n_ja.json:
-    	"top_toolbar_file_button_text":{
-    		"value":"ファイル",
-    		"description":"Text on the File Manager button on Top Toolbar"
-    	},  
-
-i18n_en_US.json is always loaded by default on VLE startup.  If the user’s browser’s language setting is not english, but is Japanese (ja), for example, the VLE will also fetch i18n_ja.json.  Code that builds page elements calls view.getI18NString(KEY_NAME) or view.getStringWithParams(KEY_NAME, PARAMS) to retrieve the translated text that is mapped to the KEY.  For example calling,  
-view.getI18NString(“top_toolbar_file_button_text”)
-
-will return the string “Files” if the user’s browser setting is set to English, or "ファイル" if it is set to Japanese.  
-
-view.getStringWithParams(KEY_NAME,PARAMS) is used to look up values with parameters, like:  
-
-    "student_assets_student_usage_message":{
-    	"value":"You are using {0} of your {1} storage space.",
-    	"description":"Text on a button in Student Asset Manager to delete a selected file"
-    },  
-
-in this case, you might call view.getStringWithParams("student_assets_student_usage_message", [“1 MB”,”5 MB”]) and get a return string of “You are using 1 MB of your 5 MB storage space.”  
-
-If a specific mapping cannot be found in i18n_ja.json, the VLE will use the mapping in i18n_en_US.json.  
-
-<br>
-<a name="vleStatistics"></a>
-### VLE Statistics ###
+<a name="vleXMPP"></a>
+### XMPP ###
 ---
 
 <br>
