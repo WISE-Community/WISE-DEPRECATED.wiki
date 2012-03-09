@@ -903,9 +903,71 @@ If a specific mapping cannot be found in i18n_ja.json, the VLE will use the mapp
 The Grading Tool is where teachers can view student work and give feedback to student work.
 
 <br>
-<a name="gradingToolStartup"></a>
-### Startup ###
+<a name="cRater"></a>
+### C Rater ###
 ---
+
+<br>
+<a name="comments"></a>
+### Comments ###
+---
+**Description**  
+In the Grading Tool, the teacher can give comments to student work.  
+
+**Important folders/files and the important functions/variables in them**  
+`vlewrapper/WebContent/vle/view/grading`  
+The folder where all the grading js files are located.  
+
+`vlewrapper/WebContent/vle/view/grading/gradingview_display.js`  
+initiateGradingDisplay() - once all the necessary data is retrieved from the server (such as the project file, student work, annotations, etc.), this function is called and begins generating the HTML for the grading tool.  
+getScoringAndCommentingTdHtml() - this is where the comment textarea is generated. the teacher will type their comment in the textarea.  
+
+`vlewrapper/WebContent/vle/view/grading/gradingview_annotations.js`  
+saveComment() - called when the teacher gives a comment to a student work. this sends the comment to the server to be saved.  
+
+**How the code works**  
+When the teacher gives a comment to a student work, the textarea sends the comment back to the server onblur. This means after the textarea loses focus, such as when the teacher clicks on anything else in the Grading Tool, the comment will be saved back to the server. We also check to make sure the comment has actually changed before saving back to the server in order to prevent any unnecessary data transfer.  
+
+Example of a comment annotation  
+{"stepWorkId":"1438864","nodeId":"node_34.al","fromWorkgroup":"34640","value":"Good work! You are showing some good thinking.","runId":"823","type":"comment","toWorkgroup":"34646"}  
+
+The database tables for scores are automatically created by Hibernate.  
+The score data is saved in the vle_database.annotation and vle_database.annotation_score tables.  
+
+<br>
+<a name="excelExport"></a>
+### Excel Export ###
+---
+
+<br>
+<a name="flags"></a>
+### Flags ###
+---
+**Description**  
+In the Grading Tool, the teacher can flag specific student work if they would like to share it with the rest of the class.  
+
+**Important folders/files and the important functions/variables in them**  
+`vlewrapper/WebContent/vle/view/grading`  
+The folder where all the grading js files are located.  
+
+`vlewrapper/WebContent/vle/view/grading/gradingview_display.js`  
+initiateGradingDisplay() - once all the necessary data is retrieved from the server (such as the project file, student work, annotations, etc.), this function is called and begins generating the HTML for the grading tool.  
+getFlaggingTdHtml() - this is where the flagging checkbox is generated. the teacher will check this checkbox when they want to flag the associated student work.  
+
+`vlewrapper/WebContent/vle/view/grading/gradingview_annotations.js`  
+saveFlag() - called when the teacher flags or unflags a student work. this sends the flag or unflag to the server to be saved.  
+
+**How the code works**  
+When the teacher checks or unchecks the flag checkbox, we save the flag or unflag annotation back to the server. The JSON data that is sent back to the server has the “value” field set to “flagged”. A flag is an annotation and we never overwrite or delete annotations from the database, we only create new ones. This means that if a flag for a specific student work is created, it will forever exist in the database. If we want to unflag that specific student work, we need to create a new flag annotation with the JSON “value” field set to “unflagged” and save it back to the server.  
+
+Example of a flag annotation  
+{"stepWorkId":"1439530","nodeId":"node_163.al","fromWorkgroup":"34730","value":"flagged","runId":"858","type":"flag","toWorkgroup":"34742"}  
+
+Example of an unflag annotation  
+{"stepWorkId":"1375269","nodeId":"node_84.al","fromWorkgroup":"31790","value":"unflagged","runId":"773","type":"flag","toWorkgroup":"32402"}  
+
+The database tables for flags are automatically created by Hibernate.  
+The flag data is saved in the vle_database.annotation and vle_database.annotation_flag tables.  
 
 <br>
 <a name="gradeByStepGradeByTeam"></a>
@@ -946,31 +1008,14 @@ If the teacher chose to load “Latest Work” then getRevisions=true.
 If the teacher chose to load “All Revisions” then getRevisions=false  
 
 <br>
-<a name="comments"></a>
-### Comments ###
+<a name="maxScores"></a>
+### Max Scores ###
 ---
-**Description**  
-In the Grading Tool, the teacher can give comments to student work.  
 
-**Important folders/files and the important functions/variables in them**  
-`vlewrapper/WebContent/vle/view/grading`  
-The folder where all the grading js files are located.  
-
-`vlewrapper/WebContent/vle/view/grading/gradingview_display.js`  
-initiateGradingDisplay() - once all the necessary data is retrieved from the server (such as the project file, student work, annotations, etc.), this function is called and begins generating the HTML for the grading tool.  
-getScoringAndCommentingTdHtml() - this is where the comment textarea is generated. the teacher will type their comment in the textarea.  
-
-`vlewrapper/WebContent/vle/view/grading/gradingview_annotations.js`  
-saveComment() - called when the teacher gives a comment to a student work. this sends the comment to the server to be saved.  
-
-**How the code works**  
-When the teacher gives a comment to a student work, the textarea sends the comment back to the server onblur. This means after the textarea loses focus, such as when the teacher clicks on anything else in the Grading Tool, the comment will be saved back to the server. We also check to make sure the comment has actually changed before saving back to the server in order to prevent any unnecessary data transfer.  
-
-Example of a comment annotation  
-{"stepWorkId":"1438864","nodeId":"node_34.al","fromWorkgroup":"34640","value":"Good work! You are showing some good thinking.","runId":"823","type":"comment","toWorkgroup":"34646"}  
-
-The database tables for scores are automatically created by Hibernate.  
-The score data is saved in the vle_database.annotation and vle_database.annotation_score tables.  
+<br>
+<a name="premadeComments"></a>
+### Premade Comments ###
+---
 
 <br>
 <a name="scores"></a>
@@ -1000,58 +1045,13 @@ The database tables for comments are automatically created by Hibernate.
 The comment data is saved in the vle_database.annotation and vle_database.annotation_comment tables.  
 
 <br>
-<a name="flags"></a>
-### Flags ###
----
-**Description**  
-In the Grading Tool, the teacher can flag specific student work if they would like to share it with the rest of the class.  
-
-**Important folders/files and the important functions/variables in them**  
-`vlewrapper/WebContent/vle/view/grading`  
-The folder where all the grading js files are located.  
-
-`vlewrapper/WebContent/vle/view/grading/gradingview_display.js`  
-initiateGradingDisplay() - once all the necessary data is retrieved from the server (such as the project file, student work, annotations, etc.), this function is called and begins generating the HTML for the grading tool.  
-getFlaggingTdHtml() - this is where the flagging checkbox is generated. the teacher will check this checkbox when they want to flag the associated student work.  
-
-`vlewrapper/WebContent/vle/view/grading/gradingview_annotations.js`  
-saveFlag() - called when the teacher flags or unflags a student work. this sends the flag or unflag to the server to be saved.  
-
-**How the code works**  
-When the teacher checks or unchecks the flag checkbox, we save the flag or unflag annotation back to the server. The JSON data that is sent back to the server has the “value” field set to “flagged”. A flag is an annotation and we never overwrite or delete annotations from the database, we only create new ones. This means that if a flag for a specific student work is created, it will forever exist in the database. If we want to unflag that specific student work, we need to create a new flag annotation with the JSON “value” field set to “unflagged” and save it back to the server.  
-
-Example of a flag annotation  
-{"stepWorkId":"1439530","nodeId":"node_163.al","fromWorkgroup":"34730","value":"flagged","runId":"858","type":"flag","toWorkgroup":"34742"}  
-
-Example of an unflag annotation  
-{"stepWorkId":"1375269","nodeId":"node_84.al","fromWorkgroup":"31790","value":"unflagged","runId":"773","type":"flag","toWorkgroup":"32402"}  
-
-The database tables for flags are automatically created by Hibernate.  
-The flag data is saved in the vle_database.annotation and vle_database.annotation_flag tables.  
-
-<br>
-<a name="cRater"></a>
-### C Rater ###
----
-
-<br>
-<a name="maxScores"></a>
-### Max Scores ###
----
-
-<br>
-<a name="excelExport"></a>
-### Excel Export ###
+<a name="gradingToolStartup"></a>
+### Startup ###
 ---
 
 <br>
 <a name="gradingToolXMPP"></a>
 ### XMPP ###
----
-
-<br>
-<a name="premadeComments"></a>
-### Premade Comments ###
 ---
 
 <br>
