@@ -125,7 +125,7 @@ The VLE (Virtual Learning Environment) is where students learn information and a
 ### Component Loader ###
 ---
 **Description**  
-Specifies which components to load for the vle, grading, or authoring views. Some examples of components are 'core', 'config', 'vle', 'hint', 'annotations'. Each component specifies what variables, events, and methods it will use and can specify what needs to be done to initialize the component. Each component also has an entry in the [Script Loader](#wiki-scriptLoader) that specifies which .js files need to be loaded.
+Specifies which components to load for the vle, grading, or authoring views. Some examples of components are 'core', 'config', 'vle', 'hint', 'annotations'. Each component specifies what variables, events, and methods it will use and can specify what needs to be done to initialize the component. Each component also has an entry in the [Script Loader](#wiki-scriptLoader) that specifies which .js files need to be loaded for that component.
 
 **Important folders/files and the important functions/variables in them**  
 `vlewrapper/src/main/webapp/vle/util/componentloader.js`  
