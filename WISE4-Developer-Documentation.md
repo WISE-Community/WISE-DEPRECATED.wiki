@@ -141,7 +141,7 @@ initialization - where a component performs any necessary initialization when th
 The Component Loader is created when the componentloader.js file is loaded by the [Script Loader](#wiki-scriptLoader) when the [Script Loader](#wiki-scriptLoader) loads the bootstrap scripts.  
 
 Here is how the components are loaded  
-Depending on which view you are loading, you will load the vle.html, author.html, or gradework.html and in the window.onload() or loaded() function it will call  
+Depending on which view you are loading, you will load the vle.html, author.html, or gradework.html and in that file, the window.onload() or loaded() function will call bootstrap()  
 
     scriptloader.bootstrap(this, bootstrapListener);  
 
@@ -158,21 +158,39 @@ when the last bootstrap script is loaded, the listener() function in scriptloade
 
 the bootstrapListener in the .html file will receive the scriptsLoaded event and call the startView() function  
 
+    env.startView('vle');
+
 the startView() function calls the loadView() function  
 
-the loadView() function calls the loadComponent() function to load the first component. loadComponent() inserts all the variables, events, and methods into the view.  
+    componentloader.loadView(window[name], view, document, compress);
 
-when all the scripts from the first component are loaded, the scriptloader will fire the 'scriptsLoaded' event and the listener() function in the componentloader will receive 'scriptsLoaded' event and fire the 'loadingComponentComplete' event  
+the loadView() function calls the loadComponent() function to load the first component in the array of component names specified for the view you are loading. loadComponent() inserts all the variables, events, and methods into the view.  
+
+    loadComponent(comp[0], comp[1], comp[2], comp[3], comp[4]);
+
+when all the scripts from the first component are loaded, the scriptloader will fire the 'scriptsLoaded' event  
+
+    eventManager.fire('scriptsLoaded', [callerId, currentName]);
+
+the listener() function in the componentloader will receive the 'scriptsLoaded' event and fire the 'loadingComponentComplete' event  
+
+    eventManager.fire('loadingComponentComplete', [args[1]]);
 
 the listener() function in the componentloader receives the 'loadingComponentComplete' event and calls the initializeComponent() function. the initializeComponent() function calls all the functions in the initialize field of the component.  
 
+    initializeComponent(args[0]);
+
 at the end of the initializeComponent() function, the 'componentInitializationComplete' event is fired  
+
+    eventManager.fire('componentInitializationComplete', [name]);
 
 the listener() function in the componentloader receives the 'componentInitializationComplete' event and calls loadComponent() on the next component  
 
-this continues until all the components for that view are loaded  
+    loadComponent(comp[0], comp[1], comp[2], comp[3], comp[4]);
 
-once all the components are loaded, the 'loadingViewComplete' event is fired  
+this continues until all the components for that view are loaded. once all the components are loaded, the 'loadingViewComplete' event is fired  
+
+    eventManager.fire('loadingViewComplete', [args[0]]);
 
 <br>
 <a name="config"></a>
