@@ -138,10 +138,10 @@ methods - where a component declares any global functions
 initialization - where a component performs any necessary initialization when the view starts up. This is where event handlers subscribe to events.  
 
 **How the code works**  
-The Component Loader is created when the componentloader.js file is loaded by the [Script Loader](#wiki-scriptLoader) when the [Script Loader](#wiki-scriptLoader) loads the bootstrap scripts.  
+The Component Loader is created when the [Script Loader](#wiki-scriptLoader) loads the bootstrap scripts which includes the componentloader.js file. When the componentloader.js file is loaded, the componentloader is created as a global variable.  
 
 Here is how the components are loaded  
-Depending on which view you are loading, you will load the vle.html, author.html, or gradework.html and in that file, the window.onload() or loaded() function will call bootstrap()  
+Depending on which view you are loading, you will load vle.html, author.html, or gradework.html and in that file, the window.onload() or loaded() function will call bootstrap()  
 
     scriptloader.bootstrap(this, bootstrapListener);  
 
