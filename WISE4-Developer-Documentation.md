@@ -544,6 +544,23 @@ WISE projects are usually authored using the WISE Authoring Tool, but it can als
 <a name="scriptLoader"></a>
 ### Script Loader ###
 ---
+**Description**  
+Loads all the necessary .js files.  
+
+**Important folders/files and the important functions/variables in them**  
+`vlewrapper/src/main/webapp/vle/util/scriptloader.js`  
+The file where all the .js file paths are defined. Also contains the functions that retrieve the .js files and injects them into the .html page.  
+scripts - contains the .js file paths for all components  
+css - contains the .css file paths for all components  
+dependencies - specifies which files need to be loaded before other files  
+loadScripts() - loads the .js files for a specific component  
+loadScript() - injects the .js file content into the head of the document  
+listener() - listens for 'scriptLoaded' events which are fired when a .js file has loaded  
+bootstrap() - loads the bootstrap .js files  
+insertSetupPaths() - looks at the project and determines which step types we need to load  
+addScriptToComponent() - adds a .js path to a given component. this is mainly used after determining which step types we need to load.  
+
+**How the code works**  
 
 <br>
 <a name="sessionManager"></a>
