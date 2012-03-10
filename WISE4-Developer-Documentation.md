@@ -160,11 +160,11 @@ the bootstrapListener in the .html file will receive the scriptsLoaded event and
 
 the startView() function calls the loadView() function  
 
-the loadView() function calls the loadComponent() function to load the first component  
+the loadView() function calls the loadComponent() function to load the first component. loadComponent() inserts all the variables, events, and methods into the view.  
 
-when all the scripts from the first component are loaded, the scriptloader will fire the 'scriptsLoaded' event and the listener() function in the componentloader will receive this event and fire the 'loadingComponentComplete' event  
+when all the scripts from the first component are loaded, the scriptloader will fire the 'scriptsLoaded' event and the listener() function in the componentloader will receive 'scriptsLoaded' event and fire the 'loadingComponentComplete' event  
 
-the listener() function in the componentloader receives the 'loadingComponentComplete' event and calls the initializeComponent() function  
+the listener() function in the componentloader receives the 'loadingComponentComplete' event and calls the initializeComponent() function. the initializeComponent() function calls all the functions in the initialize field of the component.  
 
 at the end of the initializeComponent() function, the 'componentInitializationComplete' event is fired  
 
