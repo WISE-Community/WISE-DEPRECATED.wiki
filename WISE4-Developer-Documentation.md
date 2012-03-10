@@ -136,6 +136,18 @@ variables - where a component specifies global variables that will be available 
 events - where a component declares events so that the Event Manager knows what events to listen for  
 methods - where a component declares any global functions  
 initialization - where a component performs any necessary initialization when the view starts up. This is where event handlers subscribe to events.  
+listener() - the function that loads components  
+initializeComponent() - calls the initialize functions for a component  
+loadComponent() - loads the variables, events, and methods for a component and also tells the scriptloader to load the .js files for the component  
+
+`vlewrapper/src/main/webapp/vle/util/scriptloader.js`  
+The file that loads the necessary .js files for a given component. The scriptloader and componentloader work together to start the view up.  
+bootstrap() - the function that loads all the bootstrap .js files  
+listener() - the function that listens for 'scriptLoaded' events  
+
+`vlewrapper/src/main/webapp/vle/environment/environment.js`  
+The file that creates a view.  
+startView() - tells the componentloader to load a view
 
 **How the code works**  
 The Component Loader is created when the [Script Loader](#wiki-scriptLoader) loads the bootstrap scripts which includes the componentloader.js file. When the componentloader.js file is loaded, the componentloader is created as a global variable.  
