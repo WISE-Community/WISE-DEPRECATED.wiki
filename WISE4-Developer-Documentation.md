@@ -234,12 +234,20 @@ Content objects allow us to easily retrieve project content files in the format 
 
 **Important folders/files and the important functions/variables in them**  
 `vlewrapper/src/main/webapp/vle/content/content.js`  
+The file that creates content objects and retrieves content for us  
 createContent() - creates a content object that is directly linked to a specific content file on the server which we can then retrieve content from  
 getContentJSON() - get the content for the file as a JSON object (this is assuming the content inside the file is a JSON string)  
 getContentString() - get the content for the file as a string
 setContent() - update the contents of the content file (this does not automatically save back to the server, you must make a special request to do so)  
 
+`vlewrapper/src/main/webapp/vle/view/coreview.js`  
+The file where we create the content object for the project  
+
+`vlewrapper/src/main/webapp/vle/project/Project.js`  
+The file where we create the content objects for the steps in the project  
+
 **How the code works**  
+*Here is how we create content objects*   
 Whenever we want to access a project file or a step content file, we will call createContent() and pass it the url to the content.
 
 For example if we want access to a project file we would do something like this
@@ -259,6 +267,16 @@ Then if we wanted the JSON object representation of that content, we would call 
 and then we would be able to access the fields of the JSON object like this
 
     var projectTitle = projectJSON.title;
+
+*Here is where we create the content for the project*  
+In coreview.js we call loadProject() and that calls createContent()
+
+    o.project = createProject(createContent(url), contentBase, lazyLoading, o);
+
+*Here is where we create the content for the steps*   
+When we call createProject() in Project.js, we call generateProjectNodes(). In generateProjectNodes(), we loop through all the steps in the project and call createContent() for each of the steps.
+
+    thisNode.content = createContent(makeUrl(currNode.ref, thisNode), contentBaseUrl);
 
 <br>
 <a name="eventManager"></a>
