@@ -46,7 +46,7 @@ Quick Links: [ [Authoring Tool](#wiki-authoringToolTOC) ] [ [Grading Tool](#wiki
 * [Config](#wiki-config)
 * [Connection Manager](#wiki-connectionManager)
 * [Constraints](#wiki-constraints)
-* [Content](#wiki-content)
+* [Content](#wiki-content2)
 * [Event Manager](#wiki-eventManager)
 * [Hints](#wiki-hints)
 * [Idea Basket (aka Idea Manager)](#wiki-ideaBasket)
@@ -226,9 +226,39 @@ this continues until all the components for that view are loaded. once all the c
 ---
 
 <br>
-<a name="content"></a>
+<a name="content2"></a>
 ### Content ###
 ---
+**Description**  
+Content objects allow us to easily retrieve project content files in the format we want. Project content files consist of the project json file as well as step files. 
+
+**Important folders/files and the important functions/variables in them**  
+`vlewrapper/src/main/webapp/vle/content/content.js`  
+createContent() - creates a content object that is directly linked to a specific content file on the server which we can then retrieve content from  
+getContentJSON() - get the content for the file as a JSON object (this is assuming the content inside the file is a JSON string)  
+getContentString() - get the content for the file as a string
+setContent() - update the contents of the content file (this does not automatically save back to the server, you must make a special request to do so)  
+
+**How the code works**  
+Whenever we want to access a project file or a step content file, we will call createContent() and pass it the url to the content.
+
+For example if we want access to a project file we would do something like this
+
+    var url = 'http://wise4.berkeley.edu/curriculum/1080/wise4.project.json';
+    var projectContent = createContent(url);
+
+or if we want access to a step content file we would do something like this
+
+    var url = 'http://wise4.berkeley.edu/curriculum/1080/node_37.or';
+    var stepContent = createContent(url);
+
+Then if we wanted the JSON object representation of that content, we would call getContentJSON() like this
+
+    var projectJSON = projectContent.getContentJSON();
+
+and then we would be able to access the fields of the JSON object like this
+
+    var projectTitle = projectJSON.title;
 
 <br>
 <a name="eventManager"></a>
