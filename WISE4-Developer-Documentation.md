@@ -157,7 +157,7 @@ Depending on which view you are loading, you will load vle.html, author.html, or
 
     scriptloader.bootstrap(this, bootstrapListener);  
 
-this function will load the bootstrap scripts by calling  
+this function will load the bootstrap .js files by calling  
 
     scriptloader.loadScripts('bootstrap', win.document, 'bootstrap', win.eventManager);
 
@@ -176,7 +176,7 @@ the startView() function calls the loadView() function
 
     componentloader.loadView(window[name], view, document, compress);
 
-the loadView() function calls the loadComponent() function to load the first component in the array of component names specified for the view you are loading. loadComponent() inserts all the variables, events, and methods into the view.  
+the loadView() function calls the loadComponent() function to load the first component in the array of component names specified for the view you are loading. loadComponent() inserts all the variables, events, and methods into the view and also tells scriptloader to load all the .js and .css files for that component.  
 
     loadComponent(comp[0], comp[1], comp[2], comp[3], comp[4]);
 
@@ -560,7 +560,97 @@ bootstrap() - loads the bootstrap .js files
 insertSetupPaths() - looks at the project and determines which step types we need to load  
 addScriptToComponent() - adds a .js path to a given component. this is mainly used after determining which step types we need to load.  
 
+`vlewrapper/src/main/webapp/vle/util/componentloader.js`  
+The file where we define which components are to be loaded for each view.  
+views - an object that contains the views and which components each of those views use  
+components - an object that contains all the components and where their variables, events, methods, and initialization are defined  
+
+`vlewrapper/src/main/webapp/vle/environment/environment.js`  
+The file that creates a view.  
+startView() - tells the componentloader to load a view  
+
 **How the code works**  
+The scriptloader global object is created when the scriptloader.js file is loaded. Depending on which view you are loading, you will load the vle.html, author.html, or gradework.html. The scriptloader.js file will be imported using a script tag at the top of one of those .html file.
+
+    <script type='text/javascript' src='util/scriptloader.js'></script>
+
+Here is how we make the scriptloader load the necessary .js files.  
+Depending on which view you are loading, you will load vle.html, author.html, or gradework.html and in that file, the window.onload() or loaded() function will call bootstrap()
+
+    scriptloader.bootstrap(this, bootstrapListener);
+
+this function will load the bootstrap .js files by calling
+
+    scriptloader.loadScripts('bootstrap', win.document, 'bootstrap', win.eventManager);
+
+this function will loop through all the .js file paths in the bootstrap array, that can be found in componentloader.js, and inject them into the .html page. when the last bootstrap script is loaded, the listener() function in scriptloader will receive the 'scriptLoaded' event and check that all the scripts for the bootstrap have been loaded and then fire a 'scriptsLoaded' event
+
+    if(queue.length<1){
+        resetTimer();
+        eventManager.fire('scriptsLoaded', [callerId, currentName]);
+    }
+
+the bootstrapListener in the .html file will receive the scriptsLoaded event and call the startView() function  
+
+    env.startView('vle');
+
+the startView() function calls the loadView() function  
+
+    componentloader.loadView(window[name], view, document, compress);
+
+the loadView() function calls the loadComponent() function to load the first component in the array of component names specified for the view you are loading. these components can be found in the componentloader.js file in the views array. loadComponent() inserts all the variables, events, and methods into the view and also tells scriptloader to load all the .js and .css files for that component.  
+
+    loadComponent(comp[0], comp[1], comp[2], comp[3], comp[4]);
+
+loadComponent calls loadScripts
+
+    scriptloader.loadScripts(name, doc, 'componentloader', eventManager);
+
+scriptloader obtains the .js file paths that we need to load into the .html for the current component that we are loading. for example if we are currently loading the 'annotations' component we would be loading these files
+
+    'vle/grading/Annotations.js'
+    'vle/grading/Annotation.js'
+
+loadScripts() loops through all the file paths we need to load for the current component and injects them into the document by calling loadScript once for each file path.
+
+    var loadScript = function(url){
+        currentDoc.getElementsByTagName('head')[0].appendChild(createElement(currentDoc, 'script', {type: 'text/javascript', src: baseUrl + url}));
+    };
+
+when a .js file is injected into the document, the .js file will be parsed. at the bottom of every .js file you will see a call to fire a 'scriptLoaded' event. here is the code that is at the bottom of the OpenResponseNode.js file.
+
+    //used to notify scriptloader that this script has finished loading
+    if(typeof eventManager != 'undefined'){
+    	eventManager.fire('scriptLoaded', 'vle/node/openresponse/OpenResponseNode.js');
+    };
+
+the listener function in the scriptloader will receive this 'scriptLoaded' event and check if there are other .js files that depend on the .js file we just loaded. if there are, it will load those other files. it also checks if there are any more .js files to load in the queue. if there are no more .js files to load for the current component, it fires a 'scriptsLoaded' event
+
+    if(queue.length<1){
+        resetTimer();
+        eventManager.fire('scriptsLoaded', [callerId, currentName]);
+    }
+
+the listener() function in the componentloader will receive the 'scriptsLoaded' event and fire the 'loadingComponentComplete' event  
+
+    eventManager.fire('loadingComponentComplete', [args[1]]);
+
+the listener() function in the componentloader receives the 'loadingComponentComplete' event and calls the initializeComponent() function. the initializeComponent() function calls all the functions in the initialize field of the component.  
+
+    initializeComponent(args[0]);
+
+at the end of the initializeComponent() function, the 'componentInitializationComplete' event is fired  
+
+    eventManager.fire('componentInitializationComplete', [name]);
+
+the listener() function in the componentloader receives the 'componentInitializationComplete' event and calls loadComponent() on the next component  
+
+    loadComponent(comp[0], comp[1], comp[2], comp[3], comp[4]);
+
+this continues until all the components for that view are loaded. once all the components are loaded, the 'loadingViewComplete' event is fired  
+
+    eventManager.fire('loadingViewComplete', [args[0]]);
+
 
 <br>
 <a name="sessionManager"></a>
