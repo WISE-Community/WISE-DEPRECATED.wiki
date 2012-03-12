@@ -64,6 +64,7 @@ Quick Links: [ [Authoring Tool](#wiki-authoringToolTOC) ] [ [Grading Tool](#wiki
 * [Show All Work (aka My Work)](#wiki-showAllWork)
 * [Show Flagged Work](#wiki-showFlaggedWork)
 * [Session Manager](#wiki-sessionManager)
+* [Setup Nodes](#wiki-setupNodes)
 * [Startup](#wiki-vleStartup)
 * [Step Types](#wiki-stepTypes)
  * [Brainstorm](#wiki-brainstorm)
@@ -574,7 +575,7 @@ The scriptloader global object is created when the scriptloader.js file is loade
 
     <script type='text/javascript' src='util/scriptloader.js'></script>
 
-Here is how we make the scriptloader load the necessary .js files.  
+*Here is how we make the scriptloader load the necessary .js files.*  
 Depending on which view you are loading, you will load vle.html, author.html, or gradework.html and in that file, the window.onload() or loaded() function will call bootstrap()
 
     scriptloader.bootstrap(this, bootstrapListener);
@@ -651,7 +652,6 @@ this continues until all the components for that view are loaded. once all the c
 
     eventManager.fire('loadingViewComplete', [args[0]]);
 
-
 <br>
 <a name="sessionManager"></a>
 ### Session Manager ###
@@ -692,6 +692,34 @@ Steps that require students to spend a long time without renewing a session (for
      * 2) User was inactive for longer than this.sessionTimeoutWarning milliseconds.
      * Need to warn them and let them renew the session.
      **/  
+
+<br>
+<a name="setupNodes"></a>
+### Setup Nodes ###
+---
+**Description**  
+Dynamically loads the necessary step types.
+
+**Important folders/files and the important functions/variables in them**  
+`vlewrapper/src/main/webapp/vle/node/setupNodes.js`  
+The file that contains references to all step types. A step type must be defined in this file in order for the vle, authoring tool, or grading tool to have knowledge of that step type.  
+SetupNodes.setupFiles - the array that contains references to all the step types  
+
+`vlewrapper/src/main/webapp/vle/util/scriptloader.js`  
+The file that loads the .js files for the step types.  
+insertSetupPaths() - looks at the project and determines which step types we need to load  
+addScriptToComponent() - adds a .js path to a given component. this is mainly used after determining which step types we need to load.  
+
+**How the code works**  
+setupNodes.js is one of the bootstrap files and is one of the first files to be loaded when the vle, authoring tool, or grading tool, is launched. At the end of the file, we call insertSetupPaths() to load the step types into the scriptloader.
+
+    scriptloader.insertSetupPaths(SetupNodes.setupFiles);
+
+If we are loading the vle or grading tool, we will only load the step types that are in the project. If we are loading the authoring tool, we will load all the step types. When we are loading the vle or grading tool, insertSetupPaths() retrieves the the project and determines what step types are used. Then for each one of those step types it adds it to the setup component.
+
+    scriptloader.addScriptToComponent('setup', nodeSetupPath);
+
+The .js files for the step types are then loaded when the setup component is loaded by the componentloader.
 
 <br>
 <a name="showAllWork"></a>
