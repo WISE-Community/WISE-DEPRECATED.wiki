@@ -316,6 +316,108 @@ When we call createProject() in Project.js, we call generateProjectNodes(). In g
 <a name="eventManager"></a>
 ### Event Manager ###
 ---
+**Description**  
+The Event Manager handles event subscribing and event firing.
+
+**Important folders/files and the important functions/variables in them**  
+`vlewrapper/src/main/webapp/vle/events/eventmanager.js`  
+The file where the Event Manager is defined as well as Event objects
+
+EventManager
+subscribe() - subscribes an event handler to listen for a specific event
+fire() - notifies all the event handlers that a specific event has been fired
+
+Event
+fire() - notifies all handlers that have subscribed to this event that this event has been fired
+
+`vlewrapper/src/main/webapp/vle/util/scriptloader.js`  
+The file where the Event Manger is created
+bootstrap() - the function where the Event Manager is created
+
+`vlewrapper/src/main/webapp/vle/util/componentloader.js`  
+The file where events are usually declared and subscribed
+addEvent() - the function that declares an event and subscribes a handler to listen to that event
+
+**How the code works**  
+The Event Manager is created in the bootstrap function of the scriptloader.
+
+    bootstrap:function(win, fun, isMinifiedEnabled){
+        win.eventManager = new EventManager(false);
+        ...
+    }
+
+The bootstrap() function is called in the vle.html, author.html, or gradework.html depending on which view you are loading.
+
+*How an event is declared*  
+Events are usually declared in the events section of a component in the Component Loader. For example, the 'loadingProjectComplete' event is declared in the core component and can be found here components.core.events
+
+    var components = {
+        core: {
+            variables: {
+                ...
+            },
+            events: {
+                ...
+                'loadingProjectComplete':[null, null],
+                ...
+            }
+        }
+    }
+
+*How an event is subscribed to*  
+Handlers usually subscribe to an event in the initialize section of a component in the Component Loader. For example, the vleDispatcher subscribes to the 'loadingProjectComplete' event in components.vle.initialize
+
+    var components = {
+        vle: {
+            variables: {
+                ...
+            },
+            events: {
+                ...
+            },
+            methods: {
+                ...
+            },
+            initialize: {
+                ...
+                view.eventManager.subscribe('loadingProjectComplete', view.vleDispatcher, view);
+                ...
+            }
+        }
+    }
+
+Multiple handlers can subscribe to a single event. You will notice that the gradingDispatcher and navigationDispatcher also subscribe to the 'loadingProjectComplete' event.
+
+*How an event is fired*  
+An event is fired simply by calling the fire() function of the eventManager. For example, here is how we would fire the 'loadingProjectComplete' event.
+
+    eventManager.fire('loadingProjectComplete');
+
+*How an event is handled*  
+When an event is fired, all of the handlers that have subscribed to that event will be called. For example, when the 'loadingProjectComplete' event is fired, the vleDispatcher, gradingDispatcher, and navigationDispatcher will all be called. This is what the vleDispatcher looks like
+
+    View.prototype.vleDispatcher = function(type,args,obj){
+        if(...) {
+            ...
+        } else if(type=='loadingProjectComplete') {
+            obj.onProjectLoad();
+            obj.setProjectPostLevel();
+            obj.setDialogEvents();
+        }
+    }
+
+When the vleDispatcher is called, we will pass in the event name as the type. Then it will run whatever code it plans to run when that event has been fired. In this case it will call 
+
+    obj.onProjectLoad();
+    obj.setProjectPostLevel();
+    obj.setDialogEvents();
+
+where obj is the view because when the event is fired we are no longer in the context of the view and we need to pass the view in as an argument.
+
+*Passing arguments when firing an event*  
+
+
+*Creating events for step authoring*  
 
 <br>
 <a name="hints"></a>
