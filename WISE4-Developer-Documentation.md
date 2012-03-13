@@ -238,12 +238,6 @@ The Connection Manager is created in the initialize of the core component
 
 Whenever we want to make a request to the server we will call the request() function of the Connection Manager. Here is an example where we send student data back to the server.  
 
-url - this points to the servlet page on the server that saves student data  
-postStudentDataUrlParams - this contains all the student information and work that we will save to the server 
-this.processPostResponse - this is a function that is called when the request is completed and we receive a success response from the server  
-this.processPostFailResponse - this is a function that is called when the request fails to complete  
-{vle: this, nodeVisit:nodeVisit} - this is an object that is passed to the this.processPostResponse and this.processPostFailResponse functions. when we are in the context of this.processPostResponse or this.processPostFailResponse we are not in the view so we need to pass the view (in this case 'this' is the view) into it so we can have access to the view.  
-
     var url = this.getConfig().getConfigParam('postStudentDataUrl');
     var postStudentDataUrlParams = {
         id: nodeVisit.id,
@@ -253,6 +247,12 @@ this.processPostFailResponse - this is a function that is called when the reques
         data: postData
     };
     this.connectionManager.request('POST', 3, url, postStudentDataUrlParams, this.processPostResponse, {vle: this, nodeVisit:nodeVisit}, this.processPostFailResponse, sync, null);
+
+url - this points to the servlet page on the server that saves student data  
+postStudentDataUrlParams - this contains all the student information and work that we will save to the server  
+this.processPostResponse - this is a function that is called when the request is completed and we receive a success response from the server  
+this.processPostFailResponse - this is a function that is called when the request fails to complete  
+{vle: this, nodeVisit:nodeVisit} - this is an object that is passed to the this.processPostResponse and this.processPostFailResponse functions. when we are in the context of this.processPostResponse or this.processPostFailResponse we are not in the view so we need to pass the view (in this case 'this' is the view) into it so we can have access to the view.  
 
 <br>
 <a name="constraints"></a>
