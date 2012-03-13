@@ -1,6 +1,6 @@
 <br>
 # Table of Contents #
-Quick Links: [ [Authoring Tool](#wiki-authoringToolTOC) ] [ [Grading Tool](#wiki-gradingToolTOC) ] [ [Portal](#wiki-portalTOC) ] [ [VLE](#wiki-vleTOC) ]
+Quick Links: [ [Authoring Tool](#wiki-authoringToolTOC) ] [ [Grading Tool](#wiki-gradingToolTOC) ] [ [Portal](#wiki-portalTOC) ] [ [VLE](#wiki-vleTOC) ] [ [FAQ](#wiki-faq) ]
 
 <a name="authoringToolTOC"></a>
 ## [Authoring Tool](#wiki-authoringTool) ##
@@ -219,6 +219,40 @@ this continues until all the components for that view are loaded. once all the c
 <a name="connectionManager"></a>
 ### Connection Manager ###
 ---
+**Description**  
+The Connection Manager is what we use to make almost all AJAX requests to the server. Whether we are retrieving or sending data, we will almost always use the Connection Manager to make the request for us.
+
+**Important folders/files and the important functions/variables in them**  
+`vlewrapper/src/main/webapp/vle/io/ConnectionManager.js`  
+The file where the Connection Manager is defined
+request() - the function that will make requests to the server for us  
+
+`vlewrapper/src/main/webapp/vle/util/componentloader.js`  
+The file where the Connection Manager is created
+components.core.initialize - this is where the Connection Manager is created and set into the view
+
+**How the code works**  
+The Connection Manager is created in the initialize of the core component
+
+    connectionManager:function(){return new ConnectionManager(eventManager);}
+
+Whenever we want to make a request to the server we will call the request() function of the Connection Manager. Here is an example where we send student data back to the server.  
+
+url - this points to the servlet page on the server that saves student data  
+postStudentDataUrlParams - this contains all the student information and work that we will save to the server 
+this.processPostResponse - this is a function that is called when the request is completed and we receive a success response from the server  
+this.processPostFailResponse - this is a function that is called when the request fails to complete  
+{vle: this, nodeVisit:nodeVisit} - this is an object that is passed to the this.processPostResponse and this.processPostFailResponse functions. when we are in the context of this.processPostResponse or this.processPostFailResponse we are not in the view so we need to pass the view (in this case 'this' is the view) into it so we can have access to the view.  
+
+    var url = this.getConfig().getConfigParam('postStudentDataUrl');
+    var postStudentDataUrlParams = {
+        id: nodeVisit.id,
+        runId: this.getConfig().getConfigParam('runId'),
+        periodId: this.getUserAndClassInfo().getPeriodId(),
+        userId: this.getUserAndClassInfo().getWorkgroupId(),
+        data: postData
+    };
+    this.connectionManager.request('POST', 3, url, postStudentDataUrlParams, this.processPostResponse, {vle: this, nodeVisit:nodeVisit}, this.processPostFailResponse, sync, null);
 
 <br>
 <a name="constraints"></a>
