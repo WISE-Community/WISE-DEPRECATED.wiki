@@ -493,12 +493,25 @@ getConstraints() - get the constraints in the project
 addConstraint() - add a constraint to the project (used when authoring)  
 removeConstraint() - remove a constraint fromt the project (used when authoring)  
 getStepNumberAndTitle() - get the step number and title for a step (e.g. 1.1: What is a Tectonic Plate?)  
+populateSequences() - inserts step Nodes into the sequence Node  
 and many more  
+
+`vlewrapper/src/main/webapp/vle/node/nodefactory.js`  
+The file that creates Node objects for the steps in the project.  
+createNode() - creates Node objects  
+
+`vlewrapper/src/main/webapp/vle/view/vle/vleview_core.js`  
+The file where we start the VLE
+startVLE() - where we call loadProject()
+
+`vlewrapper/src/main/webapp/vle/view/coreview.js`  
+The file where we obtain the project
+loadProject() - obtains the project from the server and loads it into the view
 
 **How the code works**  
 We create a project object by calling createProject() and passing in the content object for the project (see [Content](#wiki-content2)). The createProject() function creates a private object. This means we can specify which project object functions we want to make public. It does this by declaring a function that immediately gets called. The return value of that function is an object that contains all the public functions.
 
-Here is how the Project.js file is structured  
+*Here is how the Project.js file is structured*  
 
     function createProject(content, contentBaseUrl, lazyLoading, view, totalProjectContent){
         return function(content, cbu, ll, view, totalProjectContent){
@@ -571,10 +584,42 @@ but we do have a public function called getTitle() that will retrieve the title 
 This allows us to provide a little abstraction and security to our project object.  
 
 *How we load the project*  
+Near the bottom of the Project.js file you will see code that is actually run when createProject() is called. It looks like this
+
     var project = content.getContentJSON();
     if(project){
         ...
+        generateProjectNodes();
+        generateSequences();
+        ...
     }
+
+The call to generateProjectNodes() is what creates the Node objects for the steps. We create one Node object for each step in the project. If the step is an Open Response step, we will create an OpenResponseNode. If the step is a Multiple Choice step, we will create a MultipleChoiceNode, etc.
+
+In generateProjectNodes() we create a Node by using the NodeFactory
+
+    var thisNode = NodeFactory.createNode(currNode, view);
+
+The call to generateSequences() will create the sequences (aka Activities) in the project. It does this by creating a sequence Node for each sequence and then inserting the appropriate step Nodes into the appropriate sequence Node.
+
+    var sequenceNode = NodeFactory.createNode(sequences[e], view);
+    ...
+    populateSequences(allSequenceNodes[s].id);
+
+*How the project gets created in the view*  
+Loading the project is one of the first tasks that is performed when the VLE starts up.
+
+    this.startVLE();
+
+In startVLE(), we call loadProject() and pass it the url to the project
+
+    this.loadProject(this.config.getConfigParam('getContentUrl'), this.config.getConfigParam('getContentBaseUrl'), true);
+
+In loadProject(), we call createProject() to retrieve and create the project object. Then we set the project into the project variable in the view
+
+    this.project = createProject(createContent(url), contentBase, lazyLoading, this);
+
+Once this is accomplished, the project object is accessible from the view.
 
 <br>
 <a name="projectStructure"></a>
