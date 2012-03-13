@@ -415,7 +415,21 @@ When the vleDispatcher is called, we will pass in the event name as the type. Th
 where obj is the view because when the event is fired we are no longer in the context of the view and we need to pass the view in as an argument.
 
 *Passing arguments when firing an event*  
+You can pass an argument when firing an event. For example, here is how we fire the 'saveScore' event in the Grading Tool.
 
+    eventManager.fire('saveScore', [nodeId, workgroupId, teacherId, runId, stepWorkId])
+
+The argument can be anything you want, an object, an array, a string, a number, etc. In this case it's an array. This argument gets passed along to the handler and is passed in as the args argument.
+
+    View.prototype.gradingDispatcher = function(type, args, obj) {
+        ...
+        } else if(type=='saveScore') {
+            obj.checkAndSaveScore(args[0], args[1], args[2], args[3], args[4]);
+        }
+        ...
+    }
+
+Then we use the values in the args array to call the checkAndSaveScore() function.
 
 *Creating events for step authoring*  
 
