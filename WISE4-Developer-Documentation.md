@@ -468,6 +468,97 @@ After the VLE retrieves the project file, the navigation menu is created. When a
 <a name="project"></a>
 ### Project ###
 ---
+**Description**  
+The project object is what we use to easily obtain content and information about the project.
+
+**Important folders/files and the important functions/variables in them**  
+`vlewrapper/src/main/webapp/vle/project/Project.js`  
+The file that creates the project object. Also contains functions that allow us to easily obtain content and information about the project.  
+createProject() - creates a project object  
+getTitle() - gets the title of the project  
+getNodeById() - get a step in the project given the id of the step  
+getNodeIds() - get all the step ids  
+
+**How the code works**  
+We create a project object by calling createProject() and passing in the content object for the project (see [Content](#wiki-content2)). The createProject() function creates a private object. This means we can specify which project object functions we want to make public. It does this by declaring a function that immediately gets called. The return value of that function is an object that contains all the public functions.
+
+Here is how the Project.js file is structured  
+
+    function createProject(content, contentBaseUrl, lazyLoading, view, totalProjectContent){
+        return function(content, cbu, ll, view, totalProjectContent){
+            //private fields
+            //private functions
+            return {
+                //public functions
+            }
+        }(content, contentBaseUrl, lazyLoading, view, totalProjectContent);
+    }
+
+Here is how it works  
+We call the createProject() function with the five arguments (content, contentBaseUrl, lazyLoading, view, totalProjectContent).
+
+    createProject(content, contentBaseUrl, lazyLoading, view, totalProjectContent)
+
+Then it declares the inner function here
+
+        function(content, cbu, ll, view, totalProjectContent){
+            ...
+        }
+
+This inner function gets called immediately with the five original arguments
+
+        function(content, cbu, ll, view, totalProjectContent){
+            ...
+        }(content, contentBaseUrl, lazyLoading, view, totalProjectContent);
+
+The return value of this function call is an object that is ultimately what our project object is
+
+            return {
+                //public functions
+            }
+
+Now lets look back at the inner function again. The inner function contains private fields and private functions. None of these are accessible from outside of the object that is returned. The only way to access any of these private fields or functions is to have a public function that accesses them.
+
+        function(content, cbu, ll, view, totalProjectContent){
+            //private fields
+            //private functions
+            return {
+                //public functions
+            }
+        }
+
+Here's an example  
+Say we want to obtain the title of the project. This is what our inner function looks like with the private title field and public getTitle() function.
+
+        function(content, cbu, ll, view, totalProjectContent){
+            //private fields
+            var title;
+            //private functions
+            return {
+                //public functions
+                getTitle:function(){return title;}
+            }
+        }
+    
+We can't directly access the title field because it is a private field
+
+    var project = createProject();
+    //we can not do this
+    var title = project.title;
+
+but we do have a public function called getTitle() that will retrieve the title for us
+
+    var project = createProject();
+    //we can do this
+    var title = project.getTitle();
+
+This allows us to provide a little abstraction and security to our project object.  
+
+*How we load the project*  
+    var project = content.getContentJSON();
+    if(project){
+        ...
+    }
 
 <br>
 <a name="projectStructure"></a>
