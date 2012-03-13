@@ -477,7 +477,23 @@ The file that creates the project object. Also contains functions that allow us 
 createProject() - creates a project object  
 getTitle() - gets the title of the project  
 getNodeById() - get a step in the project given the id of the step  
+getNodeByPosition() - get a step given its position in the project  
 getNodeIds() - get all the step ids  
+getShowAllWorkHtml() - get the html for show all work  
+getStartNodeId() - get the id of the first step in the project  
+removeNodeById() - removes the step with the given id (used when authoring)  
+addNodeToSequence() - adds a step to an activity (used when authoring)  
+getStartNodePosition() - get the position of the first step  
+getPositionById() - get the position of a step given its id  
+getContentBase() - get the content base url for the project (e.g. http://wise4.berkeley.edu/curriculum/1080/)  
+getLeafNodes() - get all the steps  
+getRootNode() - get the entry point into the project  
+getVLEPositionById() - get the position of the step as seen in the VLE (e.g. 1.1, or 2.1 etc.)  
+getConstraints() - get the constraints in the project  
+addConstraint() - add a constraint to the project (used when authoring)  
+removeConstraint() - remove a constraint fromt the project (used when authoring)  
+getStepNumberAndTitle() - get the step number and title for a step (e.g. 1.1: What is a Tectonic Plate?)  
+and many more  
 
 **How the code works**  
 We create a project object by calling createProject() and passing in the content object for the project (see [Content](#wiki-content2)). The createProject() function creates a private object. This means we can specify which project object functions we want to make public. It does this by declaring a function that immediately gets called. The return value of that function is an object that contains all the public functions.
