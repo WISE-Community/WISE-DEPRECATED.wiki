@@ -321,22 +321,22 @@ The Event Manager handles event subscribing and event firing.
 
 **Important folders/files and the important functions/variables in them**  
 `vlewrapper/src/main/webapp/vle/events/eventmanager.js`  
-The file where the Event Manager is defined as well as Event objects
+The file where the Event Manager and Event objects are defined
 
-EventManager
-subscribe() - subscribes an event handler to listen for a specific event
+EventManager  
+subscribe() - subscribes an event handler to listen for a specific event  
 fire() - notifies all the event handlers that a specific event has been fired
 
-Event
+Event  
 fire() - notifies all handlers that have subscribed to this event that this event has been fired
 
 `vlewrapper/src/main/webapp/vle/util/scriptloader.js`  
-The file where the Event Manger is created
+The file where the Event Manger is created  
 bootstrap() - the function where the Event Manager is created
 
 `vlewrapper/src/main/webapp/vle/util/componentloader.js`  
-The file where events are usually declared and subscribed
-addEvent() - the function that declares an event and subscribes a handler to listen to that event
+The file where events are declared and subscribed for step authoring events  
+addEvent() - the function that declares an event and subscribes a handler to listen to that event (usually only used for step authoring events)
 
 **How the code works**  
 The Event Manager is created in the bootstrap function of the scriptloader.
@@ -364,7 +364,7 @@ Events are usually declared in the events section of a component in the Componen
         }
     }
 
-*How an event is subscribed to*  
+*How a handler subscribes to an event*  
 Handlers usually subscribe to an event in the initialize section of a component in the Component Loader. For example, the vleDispatcher subscribes to the 'loadingProjectComplete' event in components.vle.initialize
 
     var components = {
@@ -386,15 +386,15 @@ Handlers usually subscribe to an event in the initialize section of a component 
         }
     }
 
-Multiple handlers can subscribe to a single event. You will notice that the gradingDispatcher and navigationDispatcher also subscribe to the 'loadingProjectComplete' event.
+Multiple handlers can subscribe to a single event. You will notice that the gradingDispatcher() and navigationDispatcher() also subscribe to the 'loadingProjectComplete' event.
 
 *How an event is fired*  
-An event is fired simply by calling the fire() function of the eventManager. For example, here is how we would fire the 'loadingProjectComplete' event.
+An event is fired by calling the fire() function of the eventManager. For example, here is how we would fire the 'loadingProjectComplete' event.
 
     eventManager.fire('loadingProjectComplete');
 
 *How an event is handled*  
-When an event is fired, all of the handlers that have subscribed to that event will be called. For example, when the 'loadingProjectComplete' event is fired, the vleDispatcher, gradingDispatcher, and navigationDispatcher will all be called. This is what the vleDispatcher looks like
+When an event is fired, all of the handlers that have subscribed to that event will be called. For example, when the 'loadingProjectComplete' event is fired, the vleDispatcher(), gradingDispatcher(), and navigationDispatcher() will all be called. This is what the vleDispatcher() looks like
 
     View.prototype.vleDispatcher = function(type,args,obj){
         if(...) {
@@ -406,7 +406,7 @@ When an event is fired, all of the handlers that have subscribed to that event w
         }
     }
 
-When the vleDispatcher is called, we will pass in the event name as the type. Then it will run whatever code it plans to run when that event has been fired. In this case it will call 
+When the vleDispatcher() is called, we will pass in the event name as the type. Then it will run whatever code it plans to run when that event has been fired. In this case it will call 
 
     obj.onProjectLoad();
     obj.setProjectPostLevel();
@@ -429,9 +429,29 @@ The argument can be anything you want, an object, an array, a string, a number, 
         ...
     }
 
-Then we use the values in the args array to call the checkAndSaveScore() function.
+Then we use the values in the argument that we passed in to call the checkAndSaveScore() function.
 
 *Creating events for step authoring*  
+The other location we declare events is for the step authoring. The events are declared in the \<insert step type name\>Events.js file because these events are specific to the step type and not the VLE. For example, for the Open Response step we have a file named openResponseEvents.js. In this file you will find the event handler function openResponseDispatcher(), and an events array that contains the names of all the events we use for Open Response authoring.
+
+    View.prototype.openResponseDispatcher = function(type,args,obj){
+        if(type=='openResponsePromptChanged'){
+            obj.OpenResponseNode.updatePrompt();
+        }
+        ...
+    }
+
+    var events = [
+        'openResponsePromptChanged',
+	...
+    ];
+
+At the bottom of the openResponseEvents.js file we register all these events by calling componentloader.addEvent() on all of the events which declares all the events and also subscribes the openResponseDispatcher to those events.
+
+    for(var x=0; x<events.length; x++) {
+        componentloader.addEvent(events[x], 'openResponseDispatcher');
+    };
+
 
 <br>
 <a name="hints"></a>
