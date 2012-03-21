@@ -10,11 +10,16 @@ RC1: Dec. 6, 2011\\
   # Added CRater auto scoring
   # Removed child Annotation tables
   # Removed child StepWork tables
-  # new step type: Flash
+  # New step type: Flash
   # Step tagging feature (https://groups.google.com/d/topic/wise4-dev/Zwyqmni-f2k/discussion)
   # Navigation menu status icons that change depending on student work
   # VLE added check to see POSTs in progress
-  # New VLE project and navigation theming architecture and sample WISE themes
+  # New VLE project and navigation theming architecture and sample WISE theme and navigation modes
+  # Idea Manager (v2):
+    * Idea attributes (data fields) are now configurable by project authors
+    * Authors can choose up to 3 attributes (in addition to text) for ideas in a project - any combination of 'source', 'icon', 'tags', and 'label' - and can customize whether the field is required and the choices available to students in the project for each field
+    * Terminology for Idea Manager tools ('idea', 'Idea Basket', 'Explanation Builder', etc.) can be customized per project
+    * Redesigned Explanation Builder step type with larger organizing space; students now required to organize ideas before writing explanation text; authors can require students to complete EB steps before moving on in project
 
 ==== Minor additions/changes ====
   # Disable Constraints option in preview mode for faster previewing
