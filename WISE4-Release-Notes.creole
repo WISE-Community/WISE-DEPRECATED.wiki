@@ -23,6 +23,7 @@ RC1: Dec. 6, 2011\\
   # Authoring improvements:
   ** Rich text editing for HTML content fields
   ** Media insertion/selection automated with project assets dialog integration
+  # Authoring Tool: added step importing from other projects
 
 ==== Minor additions/changes ====
   # Disable Constraints option in preview mode for faster previewing
