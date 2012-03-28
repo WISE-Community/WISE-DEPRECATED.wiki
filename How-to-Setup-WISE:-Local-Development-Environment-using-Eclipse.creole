@@ -181,6 +181,19 @@ For individual webapp, change its WEB-INF/classes/logging.properties.
 
 see: http://tomcat.apache.org/tomcat-7.0-doc/logging.html
 
+== Troubleshooting: General Solution (try this first) ==
+Sometimes the maven dependencies do not get picked up by eclipse, for various reasons. Run these commands:
+{{{
+cd git_checkout_of_vlewrapper;
+mvn eclipse:eclipse
+mvn clean compile resources:resources
+
+cd git_checkout_of_webapp;
+mvn eclipse:eclipse
+mvn clean compile resources:resources
+}}}
+then refresh both webapp and vlewrapper and try again.
+
 == Troubleshooting: java.lang.ClassNotFoundException: net.sf.sail.webapp.spring.impl.CustomContextLoaderListener  ==
 
 When you see an error in the log like this:
