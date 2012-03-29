@@ -33,6 +33,13 @@ RC1: Dec. 6, 2011\\
 
 ====Updating instructions (for people upgrading from v4.4)====
 {{{
+#add these values to portal.properties and set their values if you want to enable CRater scoring
+cRater_verification_url=
+cRater_scoring_url=
+cRater_client_id=
+}}}
+
+{{{
 #update the data type for the tools column in the Project Metadata table to TEXT to accomodate Idea Manager settings
 ALTER TABLE `sail_database`.`project_metadata` CHANGE `tools` `tools` TEXT CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL
 }}}
