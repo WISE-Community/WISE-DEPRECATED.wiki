@@ -31,7 +31,7 @@ RC1: Dec. 6, 2011\\
   # Cleaned up Java Warnings
   # Improved the way we reset teacher passwords
   # Brainstorm: added teacher moderation of inappropriate posts
-  # Moved VLE settings (e.g. project_max_total_assets_size, student_max_total_assets_size) into src/main/resources/vle.properties
+  # Moved VLE settings (e.g. project_max_total_assets_size, student_max_total_assets_size,student_max_work_size_default,etc) into src/main/resources/vle.properties
 
 ====Updating instructions (for people upgrading from v4.4)====
 {{{
