@@ -11,7 +11,7 @@ RC1: Dec. 6, 2011\\
   # Added Per-step feedback dialog
   # Removed child Annotation tables
   # Removed child StepWork tables
-  # New step type: Flash
+  # New step type: Flash (with ability to save student data - documentation forthcoming)
   # Step tagging feature (https://groups.google.com/d/topic/wise4-dev/Zwyqmni-f2k/discussion)
   # Navigation menu status icons that change depending on student work
   # VLE added check to see POSTs in progress
