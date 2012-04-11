@@ -4,18 +4,18 @@ Each WISE project theme is made up of a "vle_body.html" file, a "config.json" fi
 
 === Theme HTML (vle_body.html) ===
 
-The "vle_body.html" file provides the HTML specific to this theme. It will be inserted into the WISE core 'vle.html' file when a project loads.
+The "vle_body.html" file provides the HTML specific to a theme. It will be inserted into the WISE core 'vle.html' file when a project loads.
 
 Edit "vle_body.html", the theme's CSS, and the images in the 'images' folder to customize the WISE VLE styling and user interface to your liking.
 
 Required and suggested elements in "vle_body.html" are marked as such. These elements are necessary for core WISE features to function properly. Make sure to include these elements somewhere in the "vle_body.html" file, but feel free to move them around and style them to your liking unless otherwise noted.
 
-(Note: Any required CSS and/or Javascript files for this theme should be specified in the "config.json" file - see below).
+(Note: Any required CSS and/or Javascript files for a theme should be specified in the "config.json" file - see below).
 
 
 === Theme configuration (config.json) ===
 
-The "config.json" file in this theme's root directory is responsible for setting the theme's identifying information and configuration options.
+The "config.json" file in a theme's root directory is responsible for setting the theme's identifying information and configuration options.
 
 To utilize any CSS or javascript files for your theme, you must specify their file paths in the "config.json" file (see items 11 and 12 below) and include the corresponding files in the theme package.
 
@@ -23,9 +23,9 @@ To utilize any CSS or javascript files for your theme, you must specify their fi
 
 (For help creating your own jQuery UI themes, visit the jQuery UI ThemeRoller: http://jqueryui.com/themeroller/).
 
-If you are including a screenshot and/or thumbnail image for this theme, be sure to add the corresponding image files to the theme package as well.  Note: screenshots/thumbnails will be displayed in the project settings section of the WISE authoring tool where authors can select a theme and corresponding navigation mode to use for each project.
+If you are including a screenshot and/or thumbnail image for a theme, be sure to add the corresponding image files to the theme package as well.  Note: screenshots/thumbnails will be displayed in the project settings section of the WISE authoring tool where authors can select a theme and corresponding navigation mode to use for each project. **(Not yet implemented - coming summer 2012)**
 
-The following fields must be included in the theme's "config.json" file.  Modify each field to match your theme.
+The following fields must be included in a theme's "config.json" file.  Modify each field to match your theme.
 
 **Configuration Options:**
   # "id" - A unique identifier for this theme; MUST be the same as this theme's root folder name (String)
@@ -61,8 +61,8 @@ navigation mode's "id" attribute) in the "navigation" directory which is located
 the theme.
 
 Each navigation mode folder must include the following:
-  # "nav.js" file - This file specifies the HTML for navigation menu components (nodes and sequences), defines the navigation menu toggle event, and also specifies any navigation events to register with the VLE event dispatcher. REQUIRED items are noted as such in the sample "nav.js" files in this theme. Theme creators can also define customizations to add when both the navigation menu has been created in the DOM and a when new step has been opened by a student, and can also add any other custom events they would like. (See the "nav.js" files included with this theme's navigation modes for more details.)
-  # "nav.css" file - This files includes any navigation menu specific CSS and theme customizations.
+  # "nav.js" file - This file specifies the HTML for navigation menu components (nodes and sequences), defines the navigation menu toggle event, and also specifies any navigation events to register with the VLE event dispatcher. REQUIRED items are noted as such in the "nav.js" files in the sample 'wise' theme. Theme creators can also define customizations to add when both the navigation menu has been created in the DOM and a when new step has been opened by a student, and can also add any other custom events they would like. (See the "nav.js" files included with the sample 'wise' theme's navigation modes for more details.)
+  # "nav.css" file - This file includes any navigation menu specific CSS and theme customizations.
   # Any other assets (images, for example) that the navigation mode uses
 
 
@@ -95,4 +95,4 @@ will result in this HTML:
 <div id="sample">The text or html to insert<div>
 }}}
 
-**See the included "i18n" folder and "nav.js" files included in this theme for eamples.**
+**See the included "i18n" folder and "nav.js" files included in the sample 'wise' theme for examples.**
