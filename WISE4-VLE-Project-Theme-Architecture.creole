@@ -1,5 +1,3 @@
-== Introduction to the WISE Virtual Learning Environment (VLE) Project Theme Architecture ==
-
 Each WISE project theme is made up of a "vle_body.html" file, a "config.json" file, and folders for custom css, images, javascript, and navigation modes.
 
 == How to use: ==
