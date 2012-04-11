@@ -1,3 +1,5 @@
+The WISE VLE project theme architecture allows designers to create customized visual styles for WISE projects. Project authors can select from the installed themes in a WISE instance to use with their projects.
+
 Each WISE project theme is made up of a "vle_body.html" file, a "config.json" file, and folders for custom css, images, javascript, and navigation modes.
 
 == How to use: ==
