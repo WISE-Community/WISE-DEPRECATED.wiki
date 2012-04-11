@@ -56,7 +56,7 @@ Available navigation modes for a theme are defined in the theme's "config.json" 
   # "description" - A short text description of the theme's major features (String)
   # "screenshot" - Preview screenshot of theme (File path relative to this navigation mode's root folder)
 
-**Every WISE VLE theme MUST include at least 1 (one) navigationn mode.**
+**Every WISE VLE theme MUST include at least 1 (one) navigation mode.**
 
 For each navigation mode, you must include a corresponding folder (with the same name as the 
 navigation mode's "id" attribute) in the "navigation" directory which is located at the root level of 
