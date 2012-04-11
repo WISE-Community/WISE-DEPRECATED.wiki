@@ -15,7 +15,8 @@ RC1: Dec. 6, 2011\\
   # Step tagging feature (https://groups.google.com/d/topic/wise4-dev/Zwyqmni-f2k/discussion)
   # Navigation menu status icons that change depending on student work
   # VLE added check to see POSTs in progress
-  # New VLE project and navigation theming architecture and default WISE theme and navigation modes (Documentation available here: https://github.com/WISE-Community/WISE/wiki/WISE4-VLE-Project-Theme-Architecture and in the sample 'wise' theme's README.txt
+  # New VLE project and navigation theming architecture and default WISE theme and navigation modes
+  ** Documentation available here: https://github.com/WISE-Community/WISE/wiki/WISE4-VLE-Project-Theme-Architecture and in the sample 'wise' theme's README.txt
   # Idea Manager (v2):
   ** Idea attributes (data fields) are now configurable by project authors
   ** Authors can choose up to 3 attributes (in addition to text) for ideas in a project - any combination of 'source', 'icon', 'tags', and 'label' - and can customize whether a field is required and the choices available to students in the project for each field
