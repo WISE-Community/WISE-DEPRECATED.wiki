@@ -2,7 +2,18 @@
 This document shows WISE4 release notes and tasks that the server admins must do to upgrade from on version to the next.
 
 If you have questions about this page, email us here: http://groups.google.com/group/wise4-dev
-== Version 4.5 (In Development) ==
+
+== Version 4.6 (in Development) ==
+Release dates:\\
+RC1: not yet released. target: Summer 2012
+
+==== Major additions/changes ====
+
+==== Minor additions/changes ====
+
+====Updating instructions (for people upgrading from v4.5)====
+
+== Version 4.5 ==
 Release dates:\\
 RC1: Dec. 6, 2011\\
 RC2: Apr. 13, 2012\\
@@ -28,6 +39,7 @@ Stable: Apr. 20, 2012\\
   ** Rich text editing for HTML content fields
   ** Media insertion/selection automated with project assets dialog integration
   # Authoring Tool: added step importing from other projects
+  # Lots of UI improvements and bug fixes
 
 ==== Minor additions/changes ====
   # Disable Constraints option in preview mode for faster previewing
