@@ -5,7 +5,8 @@ If you have questions about this page, email us here: http://groups.google.com/g
 == Version 4.5 (In Development) ==
 Release dates:\\
 RC1: Dec. 6, 2011\\
-RC2: April. 13, 2012\\
+RC2: Apr. 13, 2012\\
+Stable: Apr. 20, 2012\\
 
 ==== Major additions/changes ====
   # Added CRater auto scoring
