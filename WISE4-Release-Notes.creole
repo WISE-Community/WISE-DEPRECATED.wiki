@@ -7,6 +7,9 @@ If you have questions about this page, email us here: http://groups.google.com/g
 Release dates:\\
 RC1: not yet released. target: Fall 2012
 
+Tentative Goals for this release:
+Upgrade Springframework from 2.5 to 3.0. http://static.springsource.org/spring/docs/3.0.5.RELEASE/reference/new-in-3.html
+
 ==== Major additions/changes ====
 
 ==== Minor additions/changes ====
