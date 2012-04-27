@@ -2152,7 +2152,6 @@ A: See here: https://groups.google.com/forum/?hl=en#!topic/wise4-dev/QD2hyd8hRPg
 **Q: What are the server requirements for hosting WISE4?**  
 
 **Q: What skills and knowledge does one need to deploy a WISE4 instance and develop new features for the WISE environment?**  
-
 A: The person who will be deploying and maintaining a WISE4 instance should be able to set up a server environment and install/update software on a server like Apache, MySQL, Java and Tomcat.  They should be able to follow the instructions on this page http://code.google.com/p/wise4/wiki/StableWISEDeploymentModel.  They should be able to respond to user and researchers’ needs in a timely matter.  Experience working with an eXtensible Messaging and Presence Protocol  (XMPP) or a similar technology is a plus.
 	
 Skills needed to develop new features for the WISE environment depends on what you are trying to develop.  WISE4 is built using Java, SpringFramework, Hibernate and MySQL for server-side, and Javascript, libraries like jQuery, CSS, and HTML for client-side. It also uses technologies like Asynchronous Javascript and XML (AJAX), JSON for content representation, and event-driven behaviors.  The developer must be able to read the developer documentation and understand how to start and complete the new feature and integrate it with WISE4, or ask appropriate questions on the WISE4 developer forum.  
