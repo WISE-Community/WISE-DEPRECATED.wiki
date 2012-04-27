@@ -2144,6 +2144,7 @@ A: See here: https://groups.google.com/forum/?hl=en#!topic/wise4-dev/QD2hyd8hRPg
 **Q: How do I access previous student work for the current step they are on?**  
 
 **Q: How can I create a new step type?**  
+A: See here: https://github.com/WISE-Community/WISE/wiki/How-to-Create-a-New-Step-Type-in-WISE4
 
 **Q: How do I display student work in the grading tool for my new step type?**  
 
