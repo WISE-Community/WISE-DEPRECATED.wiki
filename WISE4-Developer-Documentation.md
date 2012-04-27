@@ -2115,5 +2115,55 @@ The Portal is where users log in to WISE4 and can launch the VLE, Grading Tool, 
 <br>
 <br>
 <a name="faq"></a>
-## FAQ ##
-Frequently Asked Questions
+## FAQ ##  
+### Frequently Asked Questions ###  
+**Q: How does the VLE startup?**  
+A: When the VLE starts up, the wise4.project.json file is retrieved and parsed, and the VLE parses the file to identify the nodes and sequences in the project.  
+
+**Q: What are the files and functions involved in the VLE startup?**  
+
+**Q: How is a step rendered?**  
+
+**Q: How is student work saved? (talk about when it is saved)**  
+
+**Q: What is saved for the student work? (talk about revisions)**  
+
+**Q: Where is the student work saved?**  
+
+**Q: Where are the projects saved?**  
+
+**Q: How do events and dispatchers work?**  
+
+**Q: How are runs, projects, workgroups, and users related?**  
+
+**Q: How does the session timeout work?**  
+
+**Q: How can I make my Flash simulation into a WISE step and have it save data?**  
+A: See here: https://groups.google.com/forum/?hl=en#!topic/wise4-dev/QD2hyd8hRPg
+
+**Q: How can I change how the Portal looks?**  
+
+**Q: How can I translate WISE4 into different languages?**  
+
+**Q: What is the difference between the webapp and vlewrapper context?**  
+
+**Q: What is the BridgeController used for?**  
+
+**Q: What are the server requirements for hosting WISE4?**  
+
+**Q: What skills and knowledge does one need to deploy a WISE4 instance and develop new features for the WISE environment?**  
+
+A: The person who will be deploying and maintaining a WISE4 instance should be able to set up a server environment and install/update software on a server like Apache, MySQL, Java and Tomcat.  They should be able to follow the instructions on this page http://code.google.com/p/wise4/wiki/StableWISEDeploymentModel.  They should be able to respond to user and researchers’ needs in a timely matter.  Experience working with an eXtensible Messaging and Presence Protocol  (XMPP) or a similar technology is a plus.
+	
+Skills needed to develop new features for the WISE environment depends on what you are trying to develop.  WISE4 is built using Java, SpringFramework, Hibernate and MySQL for server-side, and Javascript, libraries like jQuery, CSS, and HTML for client-side. It also uses technologies like Asynchronous Javascript and XML (AJAX), JSON for content representation, and event-driven behaviors.  The developer must be able to read the developer documentation and understand how to start and complete the new feature and integrate it with WISE4, or ask appropriate questions on the WISE4 developer forum.  
+
+As an example, we’ve had people turn their existing flash animation into a WISE step type.  In this case, the developer had to follow the steps to create a new WISE step type (requires running commands on the command line and changing javascript files), and make changes to the flash animation to enable saving/loading data with WISE.
+
+As another example, we’ve had people write a new tool that would aggregate student’s work across the module run and display it in a present format, like a “student portfolio”.  In this case, the person wrote most of the code in a separate codebase using PHP and MySQL and modified parts of WISE4 (mainly parts in javascript) to communicate with the tool.
+
+
+**Q: What is needed in order to run WISE4 in schools?**  
+
+**Q: How can I make backups of WISE4?**  
+
+**Q: How can I ask for help if I have more questions?**  
