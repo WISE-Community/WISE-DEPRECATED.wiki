@@ -2141,6 +2141,18 @@ A: When the VLE starts up, the wise4.project.json file is retrieved and parsed, 
 **Q: How can I make my Flash simulation into a WISE step and have it save data?**  
 A: See here: https://groups.google.com/forum/?hl=en#!topic/wise4-dev/QD2hyd8hRPg
 
+**Q: How do I access previous student work for the current step they are on?**  
+
+**Q: How can I create a new step type?**  
+
+**Q: How do I display student work in the grading tool for my new step type?**  
+
+**Q: How do I display student work in the excel export for my new step type?**  
+
+**Q: How can I test if my instance of WISE4 is working properly?**  
+
+**Q: I'm working in Eclipse and my portal was working but now it doesn't, what can I try to fix it?**  
+
 **Q: How can I change how the Portal looks?**  
 
 **Q: How can I translate WISE4 into different languages?**  
