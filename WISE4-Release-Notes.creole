@@ -7,12 +7,36 @@ If you have questions about this page, email us here: http://groups.google.com/g
 Release dates:\\
 RC1: not yet released. target: Fall 2012
 
-Tentative Goals for this release:
-Upgrade Springframework from 2.5 to 3.0. http://static.springsource.org/spring/docs/3.0.5.RELEASE/reference/new-in-3.html
+Tentative Major Goals for this release:
+Upgrade Springframework from 2.5 to 3.0.\\ 
+http://static.springsource.org/spring/docs/3.0.5.RELEASE/reference/new-in-3.html
+
+Flash step documentation (with ability to save student data)
+
+Threaded discussion capability in brainstorm step.
+
+Authoring branching UI improvements and documentation.
+
+Authoring redesign with contextual help.
+
+(would be nice to have) Automated feedback of drawings and explanation builder step
+
+(nice to have) Convention for steps to output values that determine the status icons.
+
+AssessmentList add new checkbox item.
+
+Collaboration for idea manager step. Sharing of ideas between students.
+
+Data from table step can be graphed in the graph step.
+
+Use student work in explanation builder in other steps. via showing previous work
+
+Show+Import previous work so it could be used as starting point for all steps. Authorable.
 
 ==== Major additions/changes ====
 
 ==== Minor additions/changes ====
+  # Explanation Builder: you can resize ideas
 
 ====Updating instructions (for people upgrading from v4.5)====
 
