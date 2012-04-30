@@ -153,6 +153,49 @@ In the Portal project, copy src/main/resources/portal_sample.properties to src/m
 == Add projects to server ==
   # In eclipse's Server tab, right click on the "Tomcat 7.0" and click on "Add and Remove...".  Add the projects.  Click Finish.
 
+== Install MySQL ==
+  # Download and install MySQL Community Server from here http://www.mysql.com/downloads/mysql/
+  # For Mac, make sure to install the MySQLStartupItem so that MySQL starts up automatically when your computer starts
+  # Create new user and databases in MySQL. For this example, we'll create a new mysql user username/password=wise4user/wise4pass.  databases are "vle_database" (for vlewrapper) and "sail_database" (for webapp). You can name them whatever you want, but remember to replace them accordingly in settings files (see below).
+{{{
+   # log in as root
+   $ mysql -u root -p     
+   # create new user wise4user, password wise4pass
+   mysql> create user 'wise4user'@'localhost' identified by 'wise4pass';
+   # create new databases
+   mysql> create database sail_database default character set=utf8;
+   mysql> create database vle_database default character set=utf8;
+   # give wise4user access to the new databases
+   mysql> grant all privileges on sail_database.* to 'wise4user'@'localhost' identified by 'wise4pass';
+   mysql> grant all privileges on vle_database.* to 'wise4user'@'localhost' identified by 'wise4pass'; 
+   mysql> flush privileges;  
+   mysql> exit;
+}}}    
+  # Set mysql username/password for the apps to use to connect to the database. (If you are using the default values wise4user/wise4pass as username and sail_database/vle_database as schema names, you can skip this part)\\
+    10.1. modify $CATALINA_HOME/webapps/webapp/WEB-INF/classes/configurations/applicationContexts/pas/datasource.xml, setting these fields to match the new mysql user you created above:
+{{{
+  <property name="url" value="jdbc:mysql://localhost:3306/sail_database" />
+  <property name="username" value="wise4user" />
+  <property name="password" value="wise4pass" />
+}}}
+    10.2. modify $CATALINA_HOME/webapps/vlewrapper/WEB-INF/classes/hibernate.cfg.xml, setting these fields to match the new mysql user you created above:
+{{{
+  <property name="connection.url">jdbc:mysql://localhost:3306/vle_database</property>
+  <property name="connection.username">wise4user</property>
+  <property name="connection.password">wise4pass</property>
+}}}
+  # Create sail_database schemas by reading in the $CATALINA_HOME/webapps/webapp/WEB-INF/classes/tels/wise4-createtables.sql database schema file
+{{{
+  $ cd $CATALINA_HOME/webapps/webapp/WEB-INF/classes/tels/
+  # replace db name and db_username as needed below
+  $ mysql sail_database -u wise4user -p < wise4-createtables.sql
+}}}
+  # Insert default values into sail_database by reading in the $CATALINA_HOME/webapps/webapp/WEB-INF/classes/tels/wise4-initial-data.sql file
+{{{
+  $ cd $CATALINA_HOME/webapps/webapp/WEB-INF/classes/tels/
+  # replace db name and db_username as needed below
+  $ mysql sail_database -u wise4user -p < wise4-initial-data.sql
+}}}
 
 == Start the server ==
   # In Eclipse's Server tab, click on the Green "Play" icon, or right click on the "Tomcat 7.0" and click Start.
@@ -342,5 +385,4 @@ This means that you do not have portal.properties in WISE-Portal project. Go cre
 {{{
 -Xms256m -Xmx512m -XX:PermSize=256m -XX:MaxPermSize=512m
 }}}
-
 
