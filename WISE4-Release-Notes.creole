@@ -19,6 +19,8 @@ Authoring branching UI improvements and documentation.
 
 Authoring redesign with contextual help.
 
+Hints improvements: 1. renaming "hints" to something else (J), 2. modal dialog option (J), 3. require viewing all parts before closing (H).
+
 (would be nice to have) Automated feedback of drawings and explanation builder step
 
 (nice to have) Convention for steps to output values that determine the status icons.
