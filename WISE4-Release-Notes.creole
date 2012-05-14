@@ -42,6 +42,12 @@ Show+Import previous work so it could be used as starting point for all steps. A
 
 ====Updating instructions (for people upgrading from v4.5)====
 
+1. Run these queries to update your database
+{{{
+# convert newsitems to support UTF8 characters
+alter table sail_database.newsitem convert to character set utf8;
+}}}
+
 == Version 4.5 ==
 Release dates:\\
 RC1: Dec. 6, 2011\\
