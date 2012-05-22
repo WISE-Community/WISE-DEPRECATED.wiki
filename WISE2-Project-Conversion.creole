@@ -39,6 +39,7 @@ This page contains the list of projects that need to be converted or have been c
 |40430|The Case of Audrey [2012]|3269|Doug Kirkpatrick|
 |39125|Birds of a Feather Evolve Together|3634|Doug Kirkpatrick|
 |39708|温度与热-99苓雅 Copy-1/18/11|3805|Doug Kirkpatrick|
+|6325|How Far Does Light Go? Debate|3995|Doug Kirkpatrick|
 \\
 
 ==How to make a request to convert a WISE2 Project into a WISE4 Project==
