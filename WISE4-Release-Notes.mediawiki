@@ -36,6 +36,7 @@ Show+Import previous work so it could be used as starting point for all steps. A
 ==== Major additions/changes ====
 # Upgrade Springframework from 2.5 to 3.0. http://static.springsource.org/spring/docs/3.0.5.RELEASE/reference/new-in-3.html
 # Hints new features: 1. renaming "hints" to something else, 2. modal dialog option, 3. require viewing all parts before closing.
+# Implemented Special Exporting for SVGDraw and Mysystem2 steps which generates a zip file that contains all the student work
 
 ==== Minor additions/changes ====
 # Explanation Builder: you can resize ideas
@@ -46,6 +47,12 @@ Show+Import previous work so it could be used as starting point for all steps. A
 <pre>
 # convert newsitems to support UTF8 characters
 alter table sail_database.newsitem convert to character set utf8;
+</pre>
+
+<pre>
+# add this property to your portal.properties file to enable special exporting
+# e.g. vlewrapper_base_dir=/Users/geoffreykwan/dev/apache-tomcat-7.0.27/webapps/vlewrapper
+vlewrapper_base_dir=<replace with the path to your vlewrapper folder on your server>
 </pre>
 
 == Version 4.5 ==
