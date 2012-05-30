@@ -49,12 +49,6 @@ Show+Import previous work so it could be used as starting point for all steps. A
 alter table sail_database.newsitem convert to character set utf8;
 </pre>
 
-<pre>
-# add this property to your portal.properties file to enable special exporting
-# e.g. vlewrapper_base_dir=/Users/geoffreykwan/dev/apache-tomcat-7.0.27/webapps/vlewrapper
-vlewrapper_base_dir=<replace with the path to your vlewrapper folder on your server>
-</pre>
-
 == Version 4.5 ==
 Release dates:<br/>
 RC1: Dec. 6, 2011<br/>
