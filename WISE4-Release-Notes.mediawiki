@@ -49,7 +49,7 @@ Show+Import previous work so it could be used as starting point for all steps. A
 alter table sail_database.newsitem convert to character set utf8;
 </pre>
 
-2. Add this to your vle.properties file
+2. Add this to your vle.properties file to enable special exporting
 <pre>
 vlewrapperBaseDir=/path/to/apache/webapps/vlewrapper
 </pre>
