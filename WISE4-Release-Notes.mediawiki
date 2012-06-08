@@ -49,6 +49,11 @@ Show+Import previous work so it could be used as starting point for all steps. A
 alter table sail_database.newsitem convert to character set utf8;
 </pre>
 
+2. Add this to your vle.properties file
+<pre>
+vlewrapperBaseDir=/path/to/apache/webapps/vlewrapper
+</pre>
+
 == Version 4.5 ==
 Release dates:<br/>
 RC1: Dec. 6, 2011<br/>
