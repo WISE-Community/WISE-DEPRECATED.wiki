@@ -37,6 +37,7 @@ Show+Import previous work so it could be used as starting point for all steps. A
 # Upgrade Springframework from 2.5 to 3.0. http://static.springsource.org/spring/docs/3.0.5.RELEASE/reference/new-in-3.html
 # Hints new features: 1. renaming "hints" to something else, 2. modal dialog option, 3. require viewing all parts before closing.
 # Implemented Special Exporting for SVGDraw and Mysystem2 steps which generates a zip file that contains all the student work
+# Implemented export project as zip file from Authoring Tool
 # Implemented the delete project functionality
 
 ==== Minor additions/changes ====
