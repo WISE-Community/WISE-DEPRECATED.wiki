@@ -1,4 +1,3 @@
-
 == Introduction ==
 It is strongly recommended that you've stepped through the "Stable Deployment Model" (https://github.com/WISE-Community/WISE/wiki/How-to-Setup-WISE:-Stable-Deployment-Model) to familiarize yourself with WISE concepts and project layout before setting up your local development environment.
 
@@ -11,7 +10,7 @@ Once you've installed Eclipse in the next section, add it to your "installed JRE
 
 
 == Get Eclipse ==
-# Get Eclipse 3.7, "Eclipse IDE for Java EE Developers, 210 MB" here: http://www.eclipse.org/downloads/. (NOTE: If you are using eclipse 3.6 or earlier, you may need to run "mvn eclipse:eclipse" AFTER checking out the sourcecode below. The easiest thing to do is to download the lastest Eclipse)
+# Get Eclipse 3.7, "Eclipse IDE for Java EE Developers, 210 MB" here: http://www.eclipse.org/downloads/. (NOTE: If you are using eclipse 3.6 or earlier, you may need to run "mvn eclipse:eclipse" AFTER checking out the sourcecode below. The easiest thing to do is to download the latest Eclipse)
 # You might want to increase max heap size available to Eclipse: http://wiki.eclipse.org/FAQ_How_do_I_increase_the_heap_size_available_to_Eclipse%3F.  Recommended minimum settings in eclipse.ini:
 <pre>
 ...
@@ -122,7 +121,7 @@ org.telscenter.sail.webapp.spring.impl.SpringConfigurationImpl
 
 
 == Add Tomcat 7 Server to Eclipse ==
-# In Eclipse, open the "Servers" tab (should be near the bottom).
+# In Eclipse, open the "Servers" tab (should be near the bottom). (If you don't see it, you can open it by going to "Window"->"Show View"->"Other..." then click the down arrow next to the "Server" folder and then select "Servers" and click "OK")
 # Right click in the blank space within the tab pane and click on "New"->"Server..."
 # Open the "Apache" folder, and select "Tomcat v7.0 Server".  Click Next.
 # Specify the Tomcat installation directory.  This is the root folder of the unzipped/untar'ed tomcat folder from above. Click Finish.  Now the Tomcat server should show up in the Servers tab in Eclipse.
