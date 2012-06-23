@@ -224,6 +224,9 @@ For individual webapp, change its WEB-INF/classes/logging.properties.
 
 see: http://tomcat.apache.org/tomcat-7.0-doc/logging.html
 
+=== Useful Videos ===
+Become a Javascript Console Power-User http://www.youtube.com/watch?v=4mf_yNLlgic
+
 == Troubleshooting: General Solution (try this first) ==
 Sometimes the maven dependencies do not get picked up by eclipse, for various reasons. Run these commands:
 <pre>
