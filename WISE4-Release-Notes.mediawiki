@@ -53,7 +53,7 @@ alter table sail_database.newsitem convert to character set utf8;
 
 2. Add this to your vle.properties file to enable special exporting
 <pre>
-vlewrapperBaseDir=/path/to/apache/webapps/vlewrapper
+vlewrapperBaseDir=/path/to/webapps/vlewrapper
 </pre>
 
 3. Run this query on the database for the delete project functionality
