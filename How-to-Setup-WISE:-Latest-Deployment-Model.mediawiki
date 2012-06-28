@@ -1,6 +1,6 @@
 == Introduction ==
 
-The method for deploying the latest version of WISE is mostly the same as [[WISE Stable Deployment Model|How-to-Setup-WISE:-Stable-Deployment-Model]], but instead of downloading the war files in step 5, you will be checking out the latest codebase and building them yourself.  You can also choose to have maven deploy the webapps directly onto your tomcat by configuring your maven's .settings.xml file (see section called "Deploy Directly to Tomcat").
+The method for deploying the latest version of WISE is mostly the same as [[How-to-Setup-WISE:-Stable-Deployment-Model|WISE Stable Deployment Model]], but instead of downloading the war files in step 5, you will be checking out the latest codebase and building them yourself.  You can also choose to have maven deploy the webapps directly onto your tomcat by configuring your maven's .settings.xml file (see section called "Deploy Directly to Tomcat").
 
 If you'd like to contribute to the open source effort or ask questions to developers about programming or about this page, email us here: http://groups.google.com/group/wise4-dev
 
@@ -11,11 +11,11 @@ If you'd like to contribute to the open source effort or ask questions to develo
 
 
 == Steps ==
-1. (You will only need to do this the first time) Work through steps 1-4 on [[WISE Stable Deployment Model|How-to-Setup-WISE:-Stable-Deployment-Model]] to set up tomcat.  
+1. (You will only need to do this the first time) Work through steps 1-4 on [[How-to-Setup-WISE:-Stable-Deployment-Model|WISE Stable Deployment Model]] to set up tomcat.  
 
 2. (You only need to do this the first time) Set up ${user.home}/.m2/settings.xml. 
 Look at the "Create and edit ~/.m2/settings.xml" section here: 
-[[WISE Local Development Environment Using Eclipse|How-to-Setup-WISE:-Local-Development-Environment-using-Eclipse]].<br/><br/>
+[[How-to-Setup-WISE:-Local-Development-Environment-using-Eclipse|WISE Local Development Environment Using Eclipse]].<br/><br/>
 In settings.xml, edit the "maven.war.webapp.webappDirectory" and "maven.war.vlewrapper.webappDirectory" blocks to point to your /tomcat_install_dir/webapps/ directory.
 
 3. (You only need to do this the first time) Get the latest codebase from git.  
@@ -48,9 +48,9 @@ In settings.xml, edit the "maven.war.webapp.webappDirectory" and "maven.war.vlew
   $ mvn -Dmaven.test.skip=true package
 </pre>
 
-6. Use these war files for step 5 in [[WISE Stable Deployment Model|How-to-Setup-WISE:-Stable-Deployment-Model]].
+6. Use these war files for step 5 in [[How-to-Setup-WISE:-Stable-Deployment-Model|WISE Stable Deployment Model]].
 
-7. Work through the remaining steps in [[WISE Stable Deployment Model|How-to-Setup-WISE:-Stable-Deployment-Model]].
+7. Work through the remaining steps in [[How-to-Setup-WISE:-Stable-Deployment-Model|WISE Stable Deployment Model]].
 
 == Deploy Directly to Tomcat ==
 
