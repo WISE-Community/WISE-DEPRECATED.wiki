@@ -1,6 +1,6 @@
 = Introduction =
 
-This document shows how to set up a server with your own WISE4 instance and update it when a stable release becomes available.  This model suits most people.  If you want the latest and greatest WISE4 and/or would like to build WISE4 from source on the server, please see this page: [[WISE Latest Deployment Model|How-to-Setup-WISE:-Latest-Deployment-Model]]
+This document shows how to set up a server with your own WISE4 instance and update it when a stable release becomes available.  This model suits most people.  If you want the latest and greatest WISE4 and/or would like to build WISE4 from source on the server, please see this page: [[How-to-Setup-WISE:-Latest-Deployment-Model|WISE Latest Deployment Model]]
 
 If you'd like to contribute to the open source effort or ask questions to developers about programming or about this page, email us here: [[http://groups.google.com/group/wise4-dev|http://groups.google.com/group/wise4-dev]]
 
