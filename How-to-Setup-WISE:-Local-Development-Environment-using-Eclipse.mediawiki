@@ -148,7 +148,12 @@ org.telscenter.sail.webapp.spring.impl.SpringConfigurationImpl
 == Create and edit portal.properties ==
 In the Portal project, copy src/main/resources/portal_sample.properties to src/main/resources/portal.properties and edit portal.properties to match your settings. See comments within file for details. 
 
-*Note: Be sure to change curriculum_base_dir to point to the absolute path to your $CATALINA_HOME/webapps/curriculum directory.*
+*Note: Be sure to change curriculum_base_dir to point to the absolute path to your $CATALINA_HOME/webapps/curriculum directory.
+
+== Create and edit vle.properties ==
+In the VLE project, copy src/main/resources/vle_sample.properties to src/main/resources/vle.properties and edit vle.properties to match your settings. See comments within file for details. 
+
+*Note: Be sure to change vlewrapperBaseDir to point to the absolute path to your $CATALINA_HOME/webapps/vlewrapper directory.
 
 == Add projects to server ==
 # In eclipse's Server tab, right click on the "Tomcat 7.0" and click on "Add and Remove...".  Add the projects.  Click Finish.
