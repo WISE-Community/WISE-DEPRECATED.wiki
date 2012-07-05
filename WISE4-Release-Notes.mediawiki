@@ -39,6 +39,9 @@ Show+Import previous work so it could be used as starting point for all steps. A
 # Implemented Special Exporting for SVGDraw and Mysystem2 steps which generates a zip file that contains all the student work
 # Implemented export project as zip file from Authoring Tool
 # Implemented the delete project functionality
+# Implemented "Find Broken Links" in project
+# Implemented "Find Unused Assets" in project
+# Added labels to premade comments
 
 ==== Minor additions/changes ====
 # Explanation Builder: you can resize ideas
@@ -60,6 +63,11 @@ vlewrapperBaseDir=/path/to/webapps/vlewrapper
 <pre>
 # add the dateDeleted and isDeleted columns to the projects table
 ALTER TABLE `sail_database`.`projects` ADD COLUMN `isDeleted` BIT(1) NULL DEFAULT b'0'  AFTER `parentProjectId` , ADD COLUMN `dateDeleted` TIMESTAMP NULL DEFAULT NULL  AFTER `isDeleted` ;
+</pre>
+
+4. Run this query to add the labels column to the premade comments table
+<pre>
+ALTER TABLE `sail_database`.`premadecomments` ADD COLUMN `labels` VARCHAR(255) NULL DEFAULT NULL  AFTER `listposition` ;
 </pre>
 
 == Version 4.5 ==
