@@ -42,6 +42,7 @@ Show+Import previous work so it could be used as starting point for all steps. A
 # Implemented "Find Broken Links" in project
 # Implemented "Find Unused Assets" in project
 # Added labels to premade comments
+# Implemented premade comment lists for projects
 
 ==== Minor additions/changes ====
 # Explanation Builder: you can resize ideas
@@ -68,6 +69,11 @@ ALTER TABLE `sail_database`.`projects` ADD COLUMN `isDeleted` BIT(1) NULL DEFAUL
 4. Run this query to add the labels column to the premade comments table
 <pre>
 ALTER TABLE `sail_database`.`premadecomments` ADD COLUMN `labels` VARCHAR(255) NULL DEFAULT NULL  AFTER `listposition` ;
+</pre>
+
+5. Run this query to add the projectId column to the premade comment lists table
+<pre>
+ALTER TABLE `sail_database`.`premadecommentlists` ADD COLUMN `projectId` BIGINT(20) NULL DEFAULT NULL  AFTER `global` ;
 </pre>
 
 == Version 4.5 ==
