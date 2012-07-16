@@ -76,6 +76,12 @@ ALTER TABLE `sail_database`.`premadecomments` ADD COLUMN `labels` VARCHAR(255) N
 ALTER TABLE `sail_database`.`premadecommentlists` ADD COLUMN `projectId` BIGINT(20) NULL DEFAULT NULL  AFTER `global` ;
 </pre>
 
+6. Run this query to change the lesson_plan column from blob to medium text in the project_metadata table
+<pre>
+ALTER TABLE `sail_database`.`project_metadata` CHANGE COLUMN `lesson_plan` `lesson_plan` MEDIUMTEXT NULL DEFAULT NULL;
+</pre>
+
+
 == Version 4.5 ==
 Release dates:<br/>
 RC1: Dec. 6, 2011<br/>
