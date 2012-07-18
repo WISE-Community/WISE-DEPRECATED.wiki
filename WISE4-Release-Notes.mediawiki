@@ -43,6 +43,7 @@ Show+Import previous work so it could be used as starting point for all steps. A
 # Implemented "Find Unused Assets" in project
 # Added labels to premade comments
 # Implemented premade comment lists for projects
+# Can now open premade comment lists from teacher home page
 
 ==== Minor additions/changes ====
 # Explanation Builder: you can resize ideas
