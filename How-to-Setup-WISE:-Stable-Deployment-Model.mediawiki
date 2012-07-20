@@ -151,7 +151,9 @@ Modify $CATALINA_HOME/webapps/vlewrapper/WEB-INF/classes/vle.properties to match
 
 16. Log in and change your admin password. Also try adding a sample project to your WISE instance. Follow "First Time Getting Started" section on this page: https://github.com/WISE-Community/WISE/wiki/WISE4-Administrator-Resources
 
-17. (optional&experimental) If you'd also like to enable real-time tools in WISE (e.g. classroom monitor, pause-all screens), scroll down to "Installing ejabberd and XMPP tools in WISE" section below.
+17. (strongly recommended) Register your WISE4 instance with wise4.org to connect with other WISE4 instances and share projects and step types. Go to http://wise4.org/registerwise4
+
+18. (optional&experimental) If you'd also like to enable real-time tools in WISE (e.g. classroom monitor, pause-all screens), scroll down to "Installing ejabberd and XMPP tools in WISE" section below.
 
 = UPDATING WISE4 =
 1. Read the release notes to understand what has changed and what you will need to do specifically to upgrade to the new version: https://github.com/WISE-Community/WISE/wiki/WISE4-Release-Notes
