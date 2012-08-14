@@ -177,27 +177,27 @@ In the VLE project, copy src/main/resources/vle_sample.properties to src/main/re
    mysql> exit;
 </pre>    
 4. Set mysql username/password for the apps to use to connect to the database. (If you are using the default values wise4user/wise4pass as username and sail_database/vle_database as schema names, you can skip this part)<br/>
-4.1. modify $CATALINA_HOME/webapps/webapp/WEB-INF/classes/configurations/applicationContexts/pas/datasource.xml, setting these fields to match the new mysql user you created above:
+4.1. modify webapp/src/main/resources/configurations/applicationContexts/pas/datasource.xml, setting these fields to match the new mysql user you created above:
 <pre>
   <property name="url" value="jdbc:mysql://localhost:3306/sail_database" />
   <property name="username" value="wise4user" />
   <property name="password" value="wise4pass" />
 </pre>
-4.2. modify $CATALINA_HOME/webapps/vlewrapper/WEB-INF/classes/hibernate.cfg.xml, setting these fields to match the new mysql user you created above:
+4.2. modify vlewrapper/src/main/resources/hibernate.cfg.xml, setting these fields to match the new mysql user you created above:
 <pre>
   <property name="connection.url">jdbc:mysql://localhost:3306/vle_database</property>
   <property name="connection.username">wise4user</property>
   <property name="connection.password">wise4pass</property>
 </pre>
-5. Create sail_database schemas by reading in the $CATALINA_HOME/webapps/webapp/WEB-INF/classes/tels/wise4-createtables.sql database schema file
+5. Create sail_database schemas by reading in the webapp/src/main/resources/tels/wise4-createtables.sql database schema file
 <pre>
-  $ cd $CATALINA_HOME/webapps/webapp/WEB-INF/classes/tels/
+  $ cd webapp/src/main/resources/tels/
   # replace db name and db_username as needed below
   $ mysql sail_database -u wise4user -p < wise4-createtables.sql
 </pre>
-6. Insert default values into sail_database by reading in the $CATALINA_HOME/webapps/webapp/WEB-INF/classes/tels/wise4-initial-data.sql file
+6. Insert default values into sail_database by reading in the webapp/src/main/resources/tels/wise4-initial-data.sql file
 <pre>
-  $ cd $CATALINA_HOME/webapps/webapp/WEB-INF/classes/tels/
+  $ cd webapp/src/main/resources/tels/
   # replace db name and db_username as needed below
   $ mysql sail_database -u wise4user -p < wise4-initial-data.sql
 </pre>
