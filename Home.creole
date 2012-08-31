@@ -13,3 +13,5 @@ For more information plus nightly and stable release builds, visit http://wise4.
 To see WISE4 in action and for inquiry science curricula developed by the WISE research and teaching team, visit http://wise4.berkeley.edu.
 
 For contact info / tar download / developer documentation (javascript components) of the WISE-VLE: http://wise-community.github.com/WISE-VLE/
+
+If you're interested in hacking on the WISE server source, documentation for setting up the development environment can be found [[here|https://github.com/WISE-Community/WISE/wiki/How-to-Setup-WISE:-Local-Development-Environment-using-Eclipse]].
