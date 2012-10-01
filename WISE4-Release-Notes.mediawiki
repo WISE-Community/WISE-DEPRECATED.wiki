@@ -56,28 +56,33 @@ Show+Import previous work so it could be used as starting point for all steps. A
 alter table sail_database.newsitem convert to character set utf8;
 </pre>
 
-2. Add this to your vle.properties file to enable special exporting
+2. Add this to your path_to_vlewrapper/src/main/resources/vle.properties file to enable special exporting
 <pre>
 vlewrapperBaseDir=/path/to/webapps/vlewrapper
 </pre>
 
-3. Run this query on the database for the delete project functionality
+3. Add this to your path_to_webapp/src/main/resources/portal.properties file to specify maximum workgroup size
+<pre>
+maxWorkgroupSize=3
+</pre>
+
+4. Run this query on the database for the delete project functionality
 <pre>
 # add the dateDeleted and isDeleted columns to the projects table
 ALTER TABLE `sail_database`.`projects` ADD COLUMN `isDeleted` BIT(1) NULL DEFAULT b'0'  AFTER `parentProjectId` , ADD COLUMN `dateDeleted` TIMESTAMP NULL DEFAULT NULL  AFTER `isDeleted` ;
 </pre>
 
-4. Run this query to add the labels column to the premade comments table
+5. Run this query to add the labels column to the premade comments table
 <pre>
 ALTER TABLE `sail_database`.`premadecomments` ADD COLUMN `labels` VARCHAR(255) NULL DEFAULT NULL  AFTER `listposition` ;
 </pre>
 
-5. Run this query to add the projectId column to the premade comment lists table
+6. Run this query to add the projectId column to the premade comment lists table
 <pre>
 ALTER TABLE `sail_database`.`premadecommentlists` ADD COLUMN `projectId` BIGINT(20) NULL DEFAULT NULL  AFTER `global` ;
 </pre>
 
-6. Run this query to change the lesson_plan column from blob to medium text in the project_metadata table
+7. Run this query to change the lesson_plan column from blob to medium text in the project_metadata table
 <pre>
 ALTER TABLE `sail_database`.`project_metadata` CHANGE COLUMN `lesson_plan` `lesson_plan` MEDIUMTEXT NULL DEFAULT NULL;
 </pre>
