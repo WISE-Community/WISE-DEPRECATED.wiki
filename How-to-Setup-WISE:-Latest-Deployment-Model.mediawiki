@@ -41,10 +41,12 @@ In settings.xml, edit the "maven.war.webapp.webappDirectory" and "maven.war.vlew
 <pre>
 # Make vlewrapper.war.  This will make a vlewrapper.war in vlewrapper/target directory.
   $ cd /PATH-TO/WISE-VLE
+  $ git show --quiet --format="<pre>Date:%cd%nAuthor:%an%nCommit hash:%H%nCommit Message:%s%n</pre>" > src/main/webapp/vle/version.html
   $ mvn -Dmaven.test.skip=true package
 
 # Make webapp.war.  This will make a webapp.war in portal/target directory.
   $ cd /PATH-TO/WISE-Portal
+  $ git show --quiet --format="<pre>Date:%cd%nAuthor:%an%nCommit hash:%H%nCommit Message:%s%n</pre>" > src/main/webapp/WEB-INF/jsp/tels/version.jsp
   $ mvn -Dmaven.test.skip=true package
 </pre>
 
