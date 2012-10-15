@@ -8,7 +8,7 @@ If you are interested in using WISE in another language: https://github.com/WISE
 
 If you'd like to contribute to the open source effort or ask questions to developers: http://groups.google.com/group/wise4-dev
 
-For more information plus nightly and stable release builds, visit http://wise4.org.
+For more information plus nightly and stable release builds, visit http://wise4.org. You can read the release notes here: https://github.com/WISE-Community/WISE/wiki/WISE4-Release-Notes
 
 To see WISE4 in action and for inquiry science curricula developed by the WISE research and teaching team, visit http://wise4.berkeley.edu.
 
