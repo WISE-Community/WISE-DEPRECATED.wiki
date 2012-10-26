@@ -47,6 +47,7 @@ Show+Import previous work so it could be used as starting point for all steps. A
 
 ==== Minor additions/changes ====
 # Explanation Builder: you can resize ideas
+# Student Upload Folder Layout: /studentuploads/runId/workgroupId/(un)referenced/assetfilename
 
 ====Updating instructions (for people upgrading from v4.5)====
 
