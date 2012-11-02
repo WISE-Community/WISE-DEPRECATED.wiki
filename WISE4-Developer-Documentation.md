@@ -1480,6 +1480,22 @@ Students are presented with an authored html page. Usually used to present stude
 <br>
 <a name="studentAssetUploader"></a>
 ### Student Asset Uploader ###
+
+Note: you need to log into WISE first and get the JSESSIONID in the cookie for the following commands to work:
+
+How to GET a list of student assets for a particular run.
+
+curl -H "Cookie: JSESSIONID=1C36BF1E555613776DC4B3063EFE061B" -X GET "http://localhost:8080/webapp/bridge/request.html?type=studentAssetManager&runId=1&forward=assetmanager&command=assetList"
+
+
+How to GET the total size of student assets for a particular run.
+curl -H "Cookie: JSESSIONID=1C36BF1E555613776DC4B3063EFE061B" -X GET "http://localhost:8080/webapp/bridge/request.html?type=studentAssetManager&runId=1&forward=assetmanager&command=getSize"
+
+
+How to POST a new asset for the student for a particular run.
+
+curl -H "Cookie: JSESSIONID=1C36BF1E555613776DC4B3063EFE061B" -X POST -F aikido.png=@aikido.png -F type=studentAssetManager -F runId=1 -F forward=assetmanager -F cmd=studentAssetUpload  http://localhost:8080/webapp/bridge/request.html
+
 ---
 
 <br>
