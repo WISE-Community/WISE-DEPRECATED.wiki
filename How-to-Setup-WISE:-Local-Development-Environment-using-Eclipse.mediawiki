@@ -238,12 +238,10 @@ Become a Javascript Console Power-User http://www.youtube.com/watch?v=4mf_yNLlgi
 Sometimes the maven dependencies do not get picked up by eclipse, for various reasons. Run these commands:
 <pre>
 cd git_checkout_of_vlewrapper;
-mvn eclipse:eclipse
-mvn clean compile resources:resources
+mvn clean compile -Dwtpversion=2.0 eclipse:clean eclipse:eclipse
 
 cd git_checkout_of_webapp;
-mvn eclipse:eclipse
-mvn clean compile resources:resources
+mvn clean compile -Dwtpversion=2.0 eclipse:clean eclipse:eclipse
 </pre>
 then refresh both webapp and vlewrapper and try again.
 
