@@ -147,6 +147,8 @@ Add the line near the beginning of the file, make sure that it is placed before 
 # Right click on WISE-VLE, and click on "Import Projects"...Click on "Import Existing Projects", and Click Finish.  This will import the project to your Eclipse workspace and start the build of the project.
 # Repeat the steps above for the WISE-Portal project.  The url to use is https://YOUR_GITHUB_ACCOUNT@github.com/WISE-Community/WISE-Portal.git
 
+NOTE: during the build process, Eclipse will download maven dependencies and might hang with the message "Refreshing Maven Model" because of the large amount of dependencies that the WISE-Portal project has. If it does, do the following: close Eclipse, right click on the WISE-Portal project->Maven->Update Maven Dependencies
+
 == Create and edit portal.properties ==
 In the Portal project, copy src/main/resources/portal_sample.properties to src/main/resources/portal.properties and edit portal.properties to match your settings. See comments within file for details. 
 
