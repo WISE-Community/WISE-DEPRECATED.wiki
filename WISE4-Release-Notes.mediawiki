@@ -73,17 +73,22 @@ maxWorkgroupSize=3
 ALTER TABLE `sail_database`.`projects` ADD COLUMN `isDeleted` BIT(1) NULL DEFAULT b'0'  AFTER `parentProjectId` , ADD COLUMN `dateDeleted` TIMESTAMP NULL DEFAULT NULL  AFTER `isDeleted` ;
 </pre>
 
-5. Run this query to add the labels column to the premade comments table
+5. Run this query to allow project-specific maximum assets size
+<pre>
+ALTER TABLE `sail_database`.`projects` ADD COLUMN `maxTotalAssetsSize` BIGINT(20) NULL  AFTER `dateDeleted` ;
+</pre>
+
+6. Run this query to add the labels column to the premade comments table
 <pre>
 ALTER TABLE `sail_database`.`premadecomments` ADD COLUMN `labels` VARCHAR(255) NULL DEFAULT NULL  AFTER `listposition` ;
 </pre>
 
-6. Run this query to add the projectId column to the premade comment lists table
+7. Run this query to add the projectId column to the premade comment lists table
 <pre>
 ALTER TABLE `sail_database`.`premadecommentlists` ADD COLUMN `projectId` BIGINT(20) NULL DEFAULT NULL  AFTER `global` ;
 </pre>
 
-7. Run this query to change the lesson_plan column from blob to medium text in the project_metadata table
+8. Run this query to change the lesson_plan column from blob to medium text in the project_metadata table
 <pre>
 ALTER TABLE `sail_database`.`project_metadata` CHANGE COLUMN `lesson_plan` `lesson_plan` MEDIUMTEXT NULL DEFAULT NULL;
 </pre>
