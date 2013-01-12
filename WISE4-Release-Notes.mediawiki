@@ -5,7 +5,7 @@ If you have questions about this page, email us here: http://groups.google.com/g
 
 == Version 4.7 (in Development) ==
 Release dates:<br/>
-RC1: not yet released. target: Spring 2013
+RC1: not yet released. target: Summer 2013
 
 ====Unfinished Tentative Goals for this release:====
 
