@@ -11,21 +11,23 @@ RC1: not yet released. target: Spring 2013
 
 Flash step documentation (with ability to save student data)
 
-Authoring redesign with contextual help.
+Authoring redesign with contextual help
 
-Authoring branching UI and documentation.
+Authoring branching UI and documentation
 
 VLE Project Theming: New navigation mode (map-like display with dynamic updates), nav mode settings configurable in authoring tool
 
 Portal visual redesign based on new WISE logo and new authoring aesthetics + UI
 
-(would be nice to have) Automated feedback of drawings and explanation builder step.
+(would be nice to have) Automated feedback of drawings and explanation builder step
 
-(nice to have) Convention for steps to output values that determine the status icons.
+Improved Classroom Monitor
 
-Use student work in explanation builder in other steps. via showing previous work
+(nice to have) Convention for steps to output values that determine the status icons
 
-Show+Import previous work so it could be used as starting point for all steps. Authorable.
+Use student work in explanation builder in other steps via showing previous work
+
+Show+Import previous work so to be used as starting point for steps, authorable
 
 == Version 4.6 (in Development) ==
 Release dates:<br/>
