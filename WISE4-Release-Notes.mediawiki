@@ -60,7 +60,7 @@ Internationalization documentation.
 ## Portal i18n key-value pairs standardized (naming convention follows portal directory structures)
 ## Added description text to all portal i18n messages
 ## Continued to internationalize VLE text (authoring tool i18n will be completed in release 4.7)
-## Created automated web forms for both portal and VLE which allow anyone to easily translate WISE into other languages (see http://wise4.org/translate )
+## Created automated web forms for both portal and VLE which allow anyone to easily translate WISE into other languages (see http://wise4.org/translate/)
 ## Added internationalization for step types
 
 ==== Minor additions/changes ====
