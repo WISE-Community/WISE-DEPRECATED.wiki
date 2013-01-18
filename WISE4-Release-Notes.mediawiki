@@ -62,6 +62,7 @@ Internationalization documentation.
 ## Continued to internationalize VLE text (authoring tool i18n will be completed in release 4.7)
 ## Created automated web forms for both portal and VLE which allow anyone to easily translate WISE into other languages - http://wise4.org/translate
 ## Added internationalization for step types
+# Cleaned up tons of unused code and organized files
 
 ==== Minor additions/changes ====
 # Explanation Builder: you can resize ideas
