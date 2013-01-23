@@ -55,6 +55,7 @@ Internationalization documentation.
 # Data from table steps can now be graphed
 # Collaboration for Idea Baskets: Implemented first iteration of public idea basket (students can share ideas with class, pull from shared basket into personal baskets)
 # Admin can specify the maximum total assets size per project
+# Admin can see projects that are currently being authored
 # Major Internationalization Improvements:
 ## Portal almost completely internationalized (admin section and some Java files remain)
 ## Portal i18n key-value pairs standardized (naming convention follows portal directory structures)
@@ -67,6 +68,7 @@ Internationalization documentation.
 ==== Minor additions/changes ====
 # Explanation Builder: you can resize ideas
 # Student Upload Folder Layout: /studentuploads/runId/workgroupId/(un)referenced/assetfilename
+# Admin user statistics page improvements
 
 ====Updating instructions (for people upgrading from v4.5)====
 
