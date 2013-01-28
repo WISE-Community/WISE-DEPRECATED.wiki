@@ -114,6 +114,17 @@ ALTER TABLE `sail_database`.`premadecommentlists` ADD COLUMN `projectId` BIGINT(
 ALTER TABLE `sail_database`.`project_metadata` CHANGE COLUMN `lesson_plan` `lesson_plan` MEDIUMTEXT NULL DEFAULT NULL;
 </pre>
 
+9. Add the following properties to vlewrapper/WEB-INF/classes/hibernate.cfg.xml. Use this for reference: https://github.com/WISE-Community/WISE-VLE/blob/master/src/main/resources/hibernate.cfg.xml
+<pre>
+...
+<property name="connection.provider_class">org.hibernate.connection.C3P0ConnectionProvider</property>
+...
+<property name="c3p0.idle_test_period">100</property>
+...
+<property name="c3p0.preferredTestQuery">select 1;</property>
+</pre>
+
+
 
 == Version 4.5 ==
 Release dates:<br/>
