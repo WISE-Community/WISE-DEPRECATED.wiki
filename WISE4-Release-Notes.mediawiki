@@ -35,7 +35,7 @@ Show+Import previous work so to be used as starting point for steps, authorable
 
 == Version 4.6 "Gigantosaurus" ==
 Release dates:<br/>
-Stable: Jan. 28, 2013 (Announcement: https://groups.google.com/d/topic/wise4-dev/HZ_WfYIAZbo/discussion)
+Stable: Jan. 28, 2013 (Announcement: https://groups.google.com/d/topic/wise4-dev/HZ_WfYIAZbo/discussion)<br/>
 RC1: Jan. 11, 2013 (Announcement: https://groups.google.com/d/topic/wise4-dev/YGoCRxXtAzk/discussion)
 
 ==== Major additions/changes ====
