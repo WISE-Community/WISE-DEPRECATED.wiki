@@ -25,7 +25,7 @@ To utilize any CSS or javascript files for your theme, you must specify their fi
 
 (For help creating your own jQuery UI themes, visit the jQuery UI ThemeRoller: http://jqueryui.com/themeroller/).
 
-If you are including a screenshot and/or thumbnail image for a theme, be sure to add the corresponding image files to the theme package as well.  Note: screenshots/thumbnails will be displayed in the project settings section of the WISE authoring tool where authors can select a theme and corresponding navigation mode to use for each project. **(Not yet implemented - coming summer 2012)**
+If you are including a screenshot and/or thumbnail image for a theme, be sure to add the corresponding image files to the theme package as well.  Note: screenshots/thumbnails will be displayed in the project settings section of the WISE authoring tool where authors can select a theme and corresponding navigation mode to use for each project. **(Not yet implemented, but will be included with the new WISE authoring environment, spring 2013)**
 
 The following fields must be included in a theme's "config.json" file.  Modify each field to match your theme.
 
