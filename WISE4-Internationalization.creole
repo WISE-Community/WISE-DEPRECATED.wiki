@@ -3,7 +3,8 @@ WISE supports internationalization in both the user-management system and the le
 
 The following components are translatable:
 * Portal (user management, projects library, classroom run management, admin tools)
-* Virtual Learning Environment (Student project learning environment and the authoring tool)
+* Virtual Learning Environment (Student project environment and the authoring tool)
+** (Authoring tool coming soon)
 * WISE step types (coming soon)
 * Project themes (coming soon)
 * Projects (authored content)
