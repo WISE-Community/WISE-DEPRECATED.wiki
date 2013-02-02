@@ -2,13 +2,11 @@
 WISE supports internationalization in both the user-management system and the learning environment. Projects can also be authored and offered in different languages.
 
 The following components are translatable:
-* Portal (user management, projects library, classroom run management, admin tools)
-* Virtual Learning Environment (Student project environment and the authoring tool)
-** (Authoring tool coming soon)
+* Portal: Includes user management, projects library, classroom run management, admin tools
+* Virtual Learning Environment: Includes student project environment and the authoring tool (coming soon)
 * WISE step types (coming soon)
 * Project themes (coming soon)
-* Projects (authored content)
-   ** Using the Authoring Tool (which is part of the VLE), curriculum authors can create projects in their own language.
+* Projects (authored content): Using the Authoring Tool (which is part of the VLE), curriculum authors can create projects in their own language.
 
 
 == WISE Online Translation Form ==
