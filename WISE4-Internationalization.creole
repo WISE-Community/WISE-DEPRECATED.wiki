@@ -1,13 +1,31 @@
-= WISE4 Internationalization =
-WISE4 supports internationalization in both the user-management system and the learning environment. Projects can also be authored and offered in different languages.
+= WISE Internationalization =
+WISE supports internationalization in both the user-management system and the learning environment. Projects can also be authored and offered in different languages.
 
-  * Portal (user-management&course-management)
-  * Virtual Learning Environment (VLE. incl. student learning environment and the authoring tool)
-    * How to translate and view the VLE in a different language: need_link_here
-  * Projects (authored content)
-    * Using the Authoring Tool (which is part of the VLE), curriculum authors can to create projects in their own language. The curriculum can then be used in the classrooms.
+The following components are translatable:
+* Portal (user management, projects library, classroom run management, admin tools)
+* Virtual Learning Environment (Student project learning environment and the authoring tool)
+* WISE Step types (coming soon)
+* WISE themes (coming soon)
+* Projects (authored content)
+   ** Using the Authoring Tool (which is part of the VLE), curriculum authors can create projects in their own language.
 
-== WISE4 Portal translation ==
+
+== WISE Online Translation Form ==
+
+The WISE Translation Form v1.0 is available online! Now anyone can start translating WISE-Portal and WISE-VLE via a simple webform.
+
+To get started, follow these steps:
+# Go to  http://wise4.org/translate .
+# Type in your name and email address. Use your real name&email address, as we will use them to contact you.
+# Choose which project you want to translate. A form will appear with instructions on how to use it to translate.
+# Start translating.  If you encounter problems or questions, email us.
+# Remember to save your work often by pressing the "save" button. A dialog will appear with the contents of the translation file. You can copy and paste this into a local file for backup!  
+# When you are done, press "Save", then the "I am done" button. This will notify us, and we will review and add your translations to the future releases of WISE.
+
+We'll be adding translations for the authoring tool, WISE step types, and project themes in the near future.
+
+
+== WISE Portal translation (direct code editing method) ==
 
 1. If you do not have github.com account, [[sign up|https://github.com/signup]] for free. Fork the latest portal code from our github project (https://github.com/WISE-Community/WISE-Portal) by clicking the "Fork" button. Then clone the forked project to your local machine:
 {{{
@@ -41,7 +59,7 @@ git status; git commit -a
 {{{
 git push origin master
 }}}
-On your cloned github repository ( https://github.com/<<username>>/WISE-Portal ), click the "Pull Request" button. This way your translations will be distributed to other WISE4 users and we can all benefit from your work!
+On your cloned github repository ( https://github.com/<<username>>/WISE-Portal ), click the "Pull Request" button. This way your translations will be distributed to other WISE users and we can all benefit from your work!
 
 For more information about pull requests and contributing your changes, see http://help.github.com/send-pull-requests/.
 
@@ -59,9 +77,7 @@ resources/messages/pas/ui-html.properties
 {{{
 ...
 title.separator=-
-application.title=PAS Portal
-sail.logo.alttext=SAIL logo containing two stylized sails and the word SAIL.
-banner.heading=PAS Portal
+application.title=WISE
 welcome=Welcome:
 index.title=Home
 ...
@@ -70,7 +86,6 @@ index.title=Home
 In the jsp files, the content is retrieved using Spring's message tag:
 {{{
 <spring:message code="KEY" />
-jsp/pas/index.jsp
 ...
 <head>
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
@@ -80,7 +95,6 @@ jsp/pas/index.jsp
 </head>
 ...
 }}}
-
 
 You can read more about "Spring MVC internationalization support" here: http://static.springframework.org/spring/docs/2.0.x/reference/beans.html#context-functionality-messagesource
 
@@ -123,7 +137,7 @@ How to use prbeditor to translate:
   # type translations in your language column. 
   # when you want to save your work, hit the save icon (floppy disk icon) or File->save. you should now see a new file, ui-html_XX.properties, where XX is your locale.
 
-===Currently supported languages===
-In the TELS Portal, we currently support:
-  * en (resources/messages/tels/ui-html.properties)
-  * de (resources/messages/tels/ui-html_de.properties)
+
+== WISE VLE translation (direct code editing method) ==
+
+Documentation coming soon
