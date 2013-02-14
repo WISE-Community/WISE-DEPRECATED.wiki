@@ -42,6 +42,7 @@ This page contains the list of projects that need to be converted or have been c
 |6325|How Far Does Light Go? Debate|3995|Doug Kirkpatrick|
 |16999|Phases of Matter and Phase Change|4359|Doug Kirkpatrick|
 |40430|The Case of Audrey [2013]|5951|Doug Kirkpatrick|
+|27196|Modeling Static Electricity 2008|6208|Doug Kirkpatrick|
 \\
 
 ==How to make a request to convert a WISE2 Project into a WISE4 Project==
