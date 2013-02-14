@@ -26,16 +26,16 @@ If you'd like to contribute to the open source effort or ask questions to develo
 <table>
 <tr><th>Path on server</th><th>description</th></tr>
 <tr><td>$CATALINA_HOME</td><td>where you installed tomcat</td></tr>
-<tr><td>$$CATALINA_HOME/webapps</td><td>tomcat's webapps directory, where webapp.war and vlewrapper.war will go</td></tr>
-<tr><td>$$CATALINA_HOME/webapps/webapp.war</td><td>you will be downloading webapp.war here</td></tr>
-<tr><td>$$CATALINA_HOME/webapps/vlewrapper.war</td><td>you will be downloading vlewrapper.war here</td></tr>
-<tr><td>$$CATALINA_HOME/webapps/jnlp.war</td><td>you will be downloading jnlp.war here</td></tr>
-<tr><td>$$CATALINA_HOME/webapps/webapp</td><td>tomcat will put the exploded webapp project here</td></tr>
-<tr><td>$$CATALINA_HOME/webapps/vlewrapper</td><td>tomcat will put the exploded vlewrapper project here</td></tr>
-<tr><td>$$CATALINA_HOME/webapps/jnlp</td><td>tomcat will put the exploded jnlp project here</td></tr>
-<tr><td>$$CATALINA_HOME/webapps/curriculum</td><td>hosted directory for curriculum (authored-content) files</td></tr>
-<tr><td>$$CATALINA_HOME/webapps/studentuploads</td><td>hosted directory for files uploaded by students</td></tr>
-<tr><td>$$CATALINA_HOME/logs/catalina.out</td><td>log file</td></tr>
+<tr><td>$CATALINA_HOME/webapps</td><td>tomcat's webapps directory, where webapp.war and vlewrapper.war will go</td></tr>
+<tr><td>$CATALINA_HOME/webapps/webapp.war</td><td>you will be downloading webapp.war here</td></tr>
+<tr><td>$CATALINA_HOME/webapps/vlewrapper.war</td><td>you will be downloading vlewrapper.war here</td></tr>
+<tr><td>$CATALINA_HOME/webapps/jnlp.war</td><td>you will be downloading jnlp.war here</td></tr>
+<tr><td>$CATALINA_HOME/webapps/webapp</td><td>tomcat will put the exploded webapp project here</td></tr>
+<tr><td>$CATALINA_HOME/webapps/vlewrapper</td><td>tomcat will put the exploded vlewrapper project here</td></tr>
+<tr><td>$CATALINA_HOME/webapps/jnlp</td><td>tomcat will put the exploded jnlp project here</td></tr>
+<tr><td>$CATALINA_HOME/webapps/curriculum</td><td>hosted directory for curriculum (authored-content) files</td></tr>
+<tr><td>$CATALINA_HOME/webapps/studentuploads</td><td>hosted directory for files uploaded by students</td></tr>
+<tr><td>$CATALINA_HOME/logs/catalina.out</td><td>log file</td></tr>
 </table>
 
 = Deploying WISE4 (first time) =
