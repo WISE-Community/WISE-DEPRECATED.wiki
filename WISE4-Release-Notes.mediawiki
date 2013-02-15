@@ -33,6 +33,14 @@ Use student work in explanation builder in other steps via showing previous work
 
 Show+Import previous work so to be used as starting point for steps, authorable
 
+====Updating instructions (for people upgrading from v4.6)====
+
+1. Run these queries to update your database
+<pre>
+# Change sail_databse.project_metadata.max_scores column from varchar(255) to TEXT
+ALTER TABLE `sail_database`.`project_metadata` CHANGE COLUMN `max_scores` `max_scores` TEXT NULL DEFAULT NULL;
+</pre>
+
 == Version 4.6 "Gigantosaurus" ==
 Release dates:<br/>
 Stable: Jan. 28, 2013 (Announcement: https://groups.google.com/d/topic/wise4-dev/HZ_WfYIAZbo/discussion)<br/>
