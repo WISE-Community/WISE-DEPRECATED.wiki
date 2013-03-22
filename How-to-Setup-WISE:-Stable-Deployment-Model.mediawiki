@@ -20,7 +20,7 @@ If you'd like to contribute to the open source effort or ask questions to develo
 ** if running locally: at least 1GB.
 ** if running on a server, small group of users: at least 5 GB.
 ** if running on a server, large scale: at least 20GB.
-* at least 512 MB RAM
+* at least 1GB RAM
 
 = Server layout =
 <table>
@@ -48,7 +48,7 @@ If you'd like to contribute to the open source effort or ask questions to develo
 
 3. Set Tomcat memory size. Add the line below in $CATALINA_HOME/bin/catalina.sh and edit as appropriate. Add the line before <pre>"exec $_RUNJDB ... $JAVA_OPTS ..."</pre>  is called in the file.
 <pre>
-  JAVA_OPTS="$JAVA_OPTS -Xms128m -Xmx256m -XX:PermSize=128m -XX:MaxPermSize=256m"
+  JAVA_OPTS="$JAVA_OPTS -Xms512m -Xmx1024m -XX:PermSize=512m -XX:MaxPermSize=1024m"
 </pre>
 
 4. Create a curriculum and studentuploads directory in $CATALINA_HOME/webapps. This is where the curriculum (ie authored content) and files uploaded by students will go.
