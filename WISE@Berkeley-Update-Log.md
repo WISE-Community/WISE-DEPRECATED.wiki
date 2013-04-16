@@ -4,6 +4,7 @@ To contact us, please send an email to the [wise-berkeley@googlegroups.com](wise
 * VLE starmap navigation
 * Student work CSV export
 * HENRY text auto scoring integration
+* TEST
 
 # Server Update History
 ### Friday April 12, 2013 3:30PM
