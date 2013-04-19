@@ -2,6 +2,7 @@ To contact us, please send an email to the [wise-berkeley@googlegroups.com](wise
 
 # Stuff We're Working On
 * VLE starmap navigation
+* Activity Icons
 
 # Server Update History
 ### Friday April 19, 2013 4:00PM
