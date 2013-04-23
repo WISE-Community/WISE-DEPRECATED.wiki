@@ -25,7 +25,7 @@ To utilize any CSS or javascript files for your theme, you must specify their fi
 
 (For help creating your own jQuery UI themes, visit the jQuery UI ThemeRoller: http://jqueryui.com/themeroller/).
 
-If you are including a screenshot and/or thumbnail image for a theme, be sure to add the corresponding image files to the theme package as well.  Note: screenshots/thumbnails will be displayed in the project settings section of the WISE authoring tool where authors can select a theme and corresponding navigation mode to use for each project. **(Not yet implemented, but will be included with the new WISE authoring environment, spring 2013)**
+If you are including a screenshot and/or thumbnail image for a theme, be sure to add the corresponding image files to the theme package as well.  Note: screenshots/thumbnails will be displayed in the project settings section of the WISE authoring tool where authors can select a theme and corresponding navigation mode to use for each project. **(Not yet implemented, but will be included with the new WISE authoring environment, summer 2013)**
 
 The following fields must be included in a theme's "config.json" file.  Modify each field to match your theme.
 
@@ -52,7 +52,9 @@ Available navigation modes for a theme are defined in the theme's "config.json" 
   1. "id" - A unique identifier for this navigation mode; MUST match the name of a folder in the theme's "navigation" directory (String)
   2. "name" - A text identifier for the navigation mode; will be displayed when selecting the navigation mode in project authoring and/or run settings (String)
   3. "description" - A short text description of the theme's major features (String)
-  4. "screenshot" - Preview screenshot of theme (File path relative to this navigation mode's root folder)
+  4. "screenshot" - Preview screenshot of theme (File path relative to theme root)
+  5. "css" - Extra CSS files required by the navigation mode (Array of file paths relative to theme root)
+  6. "js" - Extra Javascript files required by the navigation mode (Array of file paths relative to theme root)
 
 **Every WISE VLE theme MUST include at least 1 (one) navigation mode.**
 
