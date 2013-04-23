@@ -21,7 +21,7 @@ The "config.json" file in a theme's root directory is responsible for setting th
 
 To utilize any CSS or javascript files for your theme, you must specify their file paths in the "config.json" file (see items 11 and 12 below) and include the corresponding files in the theme package.
 
-**NOTE:** WISE includes the jQuery (http://jquery.com) and jQuery UI (http://jqueryui.com) javascript libraries by default.  You do not need to include these files with your theme. WISE also provides a default theme for jQuery UI. If you would like to use a customized jQuery UI theme instead of the WISE default, indicate the file path to your custom CSS file in the configuration options (see item 13 below).  (You can also make minor modifications to any jQuery UI styles using any of the CSS files you include with this theme.)
+**NOTE:** WISE includes the jQuery 1.9+ (http://jquery.com) and jQuery UI 1.10+ (http://jqueryui.com) javascript libraries by default.  You do not need to include these files with your theme. WISE also provides a default theme for jQuery UI. If you would like to use a customized jQuery UI theme instead of the WISE default, indicate the file path to your custom CSS file in the configuration options (see item 13 below).  (You can also make minor modifications to any jQuery UI styles using any of the CSS files you include with this theme.)
 
 (For help creating your own jQuery UI themes, visit the jQuery UI ThemeRoller: http://jqueryui.com/themeroller/).
 
