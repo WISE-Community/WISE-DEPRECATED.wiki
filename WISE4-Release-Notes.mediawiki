@@ -41,6 +41,14 @@ Show+Import previous work so to be used as starting point for steps, authorable
 ALTER TABLE `sail_database`.`project_metadata` CHANGE COLUMN `max_scores` `max_scores` TEXT NULL DEFAULT NULL;
 </pre>
 
+2. Update portal.properties with new settings (look at portal_sample.properties)
+<pre>
+######### db properties #########
+db.username=wise4user
+db.password=wise4pass
+db.url=jdbc:mysql://localhost:3306/sail_database?autoReconnect=true&amp;useUnicode=true&amp;characterEncoding=UTF-8
+</pre>
+
 == Version 4.6 "Gigantosaurus" ==
 Release dates:<br/>
 Stable: Jan. 28, 2013 (Announcement: https://groups.google.com/d/topic/wise4-dev/HZ_WfYIAZbo/discussion)<br/>
