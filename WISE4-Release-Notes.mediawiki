@@ -35,13 +35,23 @@ Show+Import previous work so to be used as starting point for steps, authorable
 
 ====Updating instructions (for people upgrading from v4.6)====
 
-1. Run these queries to update your database
+1. We've changed the way some of the events get fired and handled.
+Change
+<pre>
+	eventManager.fire('pushStudentWork', nodeState);
+</pre>
+to:
+<pre>
+	view.pushStudentWork(nodeId, nodeState);
+</pre>
+
+2. Run these queries to update your database
 <pre>
 # Change sail_databse.project_metadata.max_scores column from varchar(255) to TEXT
 ALTER TABLE `sail_database`.`project_metadata` CHANGE COLUMN `max_scores` `max_scores` TEXT NULL DEFAULT NULL;
 </pre>
 
-2. Update portal.properties with new settings (look at portal_sample.properties)
+3. Update portal.properties with new settings (look at portal_sample.properties)
 <pre>
 ######### db properties #########
 db.username=wise4user
