@@ -11,7 +11,8 @@ If you'd like to contribute to the open source effort or ask questions to develo
 * '''curriculum''' is the authored content, also referred to as "projects"
 
 = What you will need =
-* java and tomcat.  Download Tomcat 7.0.x (requires java 1.6+) or 6.0.x (requires java 1.5+) from here: http://tomcat.apache.org/.  You can get the Binary, Core distribution as a zip or tar.gz
+* At least 21 minutes, at most 2 weeks.
+* java and tomcat.  Download Tomcat 7.0.x (requires java 1.6+) from here: http://tomcat.apache.org/.  You can get the Binary, Core distribution as a zip or tar.gz
 * set JAVA_HOME environment variable to the base path of the JDK. 
 * set CATALINA_HOME environment variable to the Tomcat install directory.
 * mysql 5.0+
@@ -118,13 +119,13 @@ Modify $CATALINA_HOME/webapps/vlewrapper/WEB-INF/classes/vle.properties to match
 </pre>    
 
 11. Set mysql username/password for the apps to use to connect to the database. (If you are using the default values wise4user/wise4pass as username and sail_database/vle_database as schema names, you can skip this part)<br/>
-    11.1. modify $CATALINA_HOME/webapps/webapp/WEB-INF/classes/configurations/applicationContexts/pas/datasource.xml, setting these fields to match the new mysql user you created above:
+11.1. modify $CATALINA_HOME/webapps/webapp/WEB-INF/classes/configurations/applicationContexts/pas/datasource.xml, setting these fields to match the new mysql user you created above:
 <pre>
   <property name="url" value="jdbc:mysql://localhost:3306/sail_database" />
   <property name="username" value="wise4user" />
   <property name="password" value="wise4pass" />
 </pre>
-    11.2. modify $CATALINA_HOME/webapps/vlewrapper/WEB-INF/classes/hibernate.cfg.xml, setting these fields to match the new mysql user you created above:
+11.2. modify $CATALINA_HOME/webapps/vlewrapper/WEB-INF/classes/hibernate.cfg.xml, setting these fields to match the new mysql user you created above:
 <pre>
   <property name="connection.url">jdbc:mysql://localhost:3306/vle_database</property>
   <property name="connection.username">wise4user</property>
