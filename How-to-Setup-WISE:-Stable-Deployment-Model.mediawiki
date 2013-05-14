@@ -102,7 +102,7 @@ Modify $CATALINA_HOME/webapps/webapp/WEB-INF/classes/portal.properties to match 
 </pre>
 Modify $CATALINA_HOME/webapps/vlewrapper/WEB-INF/classes/vle.properties to match your settings. See comments within file for details.<br/> *Note 1: Be sure to change vlewrapperBaseDir to point to the absolute path to your $CATALINA_HOME/webapps/vlewrapper directory.
 
-10. Create new user and databases in MySQL. For this example, we'll create a new mysql user username/password=wise4user/wise4pass.  databases are "vle_database" (for vlewrapper) and "sail_database" (for webapp). You can name them whatever you want, but remember to replace them accordingly in settings files (see below).
+10. Create new user and databases in MySQL. For this example, we'll create a new mysql user username/password=wise4user/wise4pass.  databases are "vle_database" (for vlewrapper) and "sail_database" (for webapp). You can name them whatever you want, but remember to replace them accordingly in settings files in later step (see below).
 <pre>
    # log in as root
    $ mysql -u root -p     
@@ -119,13 +119,7 @@ Modify $CATALINA_HOME/webapps/vlewrapper/WEB-INF/classes/vle.properties to match
 </pre>    
 
 11. Set mysql username/password for the apps to use to connect to the database. (If you are using the default values wise4user/wise4pass as username and sail_database/vle_database as schema names, you can skip this part)<br/>
-11.1. modify $CATALINA_HOME/webapps/webapp/WEB-INF/classes/configurations/applicationContexts/pas/datasource.xml, setting these fields to match the new mysql user you created above:
-<pre>
-  <property name="url" value="jdbc:mysql://localhost:3306/sail_database" />
-  <property name="username" value="wise4user" />
-  <property name="password" value="wise4pass" />
-</pre>
-11.2. modify $CATALINA_HOME/webapps/vlewrapper/WEB-INF/classes/hibernate.cfg.xml, setting these fields to match the new mysql user you created above:
+11.1. modify $CATALINA_HOME/webapps/vlewrapper/WEB-INF/classes/hibernate.cfg.xml, setting these fields to match the new mysql user you created above:
 <pre>
   <property name="connection.url">jdbc:mysql://localhost:3306/vle_database</property>
   <property name="connection.username">wise4user</property>
@@ -171,7 +165,6 @@ Modify $CATALINA_HOME/webapps/vlewrapper/WEB-INF/classes/vle.properties to match
   $ mysqldump --databases sail_database vle_database -u wise4user -p > ~/backup/wise4_db_backup_2010_09_05.sql
   $ cd $CATALINA_HOME/webapps
   $ cp webapp/WEB-INF/classes/portal.properties ~/backup/
-  $ cp webapp/WEB-INF/classes/configurations/applicationContexts/pas/datasource.xml ~/backup/
   $ cp vlewrapper/WEB-INF/classes/hibernate.cfg.xml ~/backup/
   $ cp vlewrapper/WEB-INF/classes/vle.properties ~/backup/
 </pre>
@@ -193,7 +186,6 @@ Modify $CATALINA_HOME/webapps/vlewrapper/WEB-INF/classes/vle.properties to match
 ### example of re-inserting files from backup folder
   $ cd $CATALINA_HOME/webapps
   $ cp ~/backup/portal.properties webapp/WEB-INF/classes/portal.properties 
-  $ cp ~/backup/datasource.xml webapp/WEB-INF/classes/configurations/applicationContexts/pas/datasource.xml 
   $ cp ~/backup/hibernate.cfg.xml vlewrapper/WEB-INF/classes/hibernate.cfg.xml 
   $ cp ~/backup/vle.properties vlewrapper/WEB-INF/classes/vle.properties 
 </pre>
