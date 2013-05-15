@@ -54,9 +54,9 @@ ALTER TABLE `sail_database`.`project_metadata` CHANGE COLUMN `max_scores` `max_s
 3. Update portal.properties with new settings (look at portal_sample.properties). The Portal's database connection username/password/name settings are now specified in portal.properties. You will no longer need to make backups of datasource.xml. See new upgrade instructions here: https://github.com/WISE-Community/WISE/wiki/How-to-Setup-WISE-v4.7-and-newer:-Stable-Deployment-Model
 <pre>
 ######### db properties #########
-db.username=wise4user
-db.password=wise4pass
-db.url=jdbc:mysql://localhost:3306/sail_database?autoReconnect=true&amp;useUnicode=true&amp;characterEncoding=UTF-8
+hibernate.connection.username=wise4user
+hibernate.connection.password=wise4pass
+hibernate.connection.url=jdbc:mysql://localhost:3306/sail_database?autoReconnect=true&amp;useUnicode=true&amp;characterEncoding=UTF-8
 </pre>
 
 4. Update vle.properties with new settings (look at vle_sample.properties). The VLE's database connection username/password/name settings are now specified in vle.properties. You will no longer need to make backups of hibernate.cfg.xml. See new upgrade instructions here: https://github.com/WISE-Community/WISE/wiki/How-to-Setup-WISE-v4.7-and-newer:-Stable-Deployment-Model
