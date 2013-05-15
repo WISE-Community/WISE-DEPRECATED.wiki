@@ -1,3 +1,5 @@
+<b>NOTE: 4.7 is not released yet, and it is still being worked on, but you can still get it from the nightly release page: http://wise4.org/downloads/software/nightly. The following instructions assume that, where it says "stable release", it means "nightly release".</b>
+
 = Introduction =
 
 This document will guide you through the process of setting up a server with your own WISE4 instance and update it when a stable release becomes available.  This model suits most people.  If you want the latest and greatest WISE4 and/or would like to build WISE4 from source on the server, please see this page: [[How-to-Setup-WISE:-Latest-Deployment-Model|WISE Latest Deployment Model]]
