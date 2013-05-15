@@ -88,21 +88,7 @@ If you'd like to contribute to the open source effort or ask questions to develo
   $ chmod u+x $CATALINA_HOME/bin/shutdown.sh
 </pre>
 
-8. Copy $CATALINA_HOME/webapps/webapp/WEB-INF/classes/portal_sample.properties to portal.properties.
-<pre>
-  $ cd $CATALINA_HOME/webapps/webapp/WEB-INF/classes/
-  $ cp portal_sample.properties portal.properties
-</pre>
-Modify $CATALINA_HOME/webapps/webapp/WEB-INF/classes/portal.properties to match your settings. See comments within file for details.<br/> *Note 1: Be sure to change curriculum_base_dir to point to the absolute path to your $CATALINA_HOME/webapps/curriculum directory.<br/> *Note 2: If you're running on a public server and want the public to be able to see your instance of WISE, be sure to change "localhost:8080" with your appropriate hostname, like "wise4.xyz.edu:8080"
-
-9. Copy $CATALINA_HOME/webapps/vlewrapper/WEB-INF/classes/vle_sample.properties to vle.properties.
-<pre>
-  $ cd $CATALINA_HOME/webapps/vlewrapper/WEB-INF/classes/
-  $ cp vle_sample.properties vle.properties
-</pre>
-Modify $CATALINA_HOME/webapps/vlewrapper/WEB-INF/classes/vle.properties to match your settings. See comments within file for details.<br/> *Note 1: Be sure to change vlewrapperBaseDir to point to the absolute path to your $CATALINA_HOME/webapps/vlewrapper directory.
-
-10. Create new user and databases in MySQL. For this example, we'll create a new mysql user username/password=wise4user/wise4pass.  databases are "vle_database" (for vlewrapper) and "sail_database" (for webapp). You can name them whatever you want, but remember to replace them accordingly in settings files in later step (see below).
+8. Create new user and databases in MySQL. For this example, we'll create a new mysql user username/password=wise4user/wise4pass.  Databases are "vle_database" (for vlewrapper) and "sail_database" (for webapp). You can name them whatever you want, but remember to replace them accordingly in settings files in later steps (see below).
 <pre>
    # log in as root
    $ mysql -u root -p     
@@ -118,37 +104,43 @@ Modify $CATALINA_HOME/webapps/vlewrapper/WEB-INF/classes/vle.properties to match
    mysql> exit;
 </pre>    
 
-11. Set mysql username/password for the apps to use to connect to the database. (If you are using the default values wise4user/wise4pass as username and sail_database/vle_database as schema names, you can skip this part)<br/>
-11.1. modify $CATALINA_HOME/webapps/vlewrapper/WEB-INF/classes/hibernate.cfg.xml, setting these fields to match the new mysql user you created above:
+9. Copy $CATALINA_HOME/webapps/webapp/WEB-INF/classes/portal_sample.properties to portal.properties. Then edit portal.properties as needed.
 <pre>
-  <property name="connection.url">jdbc:mysql://localhost:3306/vle_database</property>
-  <property name="connection.username">wise4user</property>
-  <property name="connection.password">wise4pass</property>
+  $ cd $CATALINA_HOME/webapps/webapp/WEB-INF/classes/
+  $ cp portal_sample.properties portal.properties
 </pre>
+Modify $CATALINA_HOME/webapps/webapp/WEB-INF/classes/portal.properties to match your settings. See comments within file for details.<br/> *Note 1: Be sure to change curriculum_base_dir to point to the absolute path to your $CATALINA_HOME/webapps/curriculum directory.<br/> *Note 2: If you're running on a public server and want the public to be able to see your instance of WISE, be sure to change "localhost:8080" with your appropriate hostname, like "wise4.xyz.edu:8080"
 
-12. Create sail_database schemas by reading in the $CATALINA_HOME/webapps/webapp/WEB-INF/classes/tels/wise4-createtables.sql database schema file
+10. Copy $CATALINA_HOME/webapps/vlewrapper/WEB-INF/classes/vle_sample.properties to vle.properties. Then edit vle.properties as needed.
+<pre>
+  $ cd $CATALINA_HOME/webapps/vlewrapper/WEB-INF/classes/
+  $ cp vle_sample.properties vle.properties
+</pre>
+Modify $CATALINA_HOME/webapps/vlewrapper/WEB-INF/classes/vle.properties to match your settings. See comments within file for details.<br/> *Note 1: Be sure to change vlewrapperBaseDir to point to the absolute path to your $CATALINA_HOME/webapps/vlewrapper directory.
+
+11. Create sail_database schemas by reading in the $CATALINA_HOME/webapps/webapp/WEB-INF/classes/tels/wise4-createtables.sql database schema file
 <pre>
   $ cd $CATALINA_HOME/webapps/webapp/WEB-INF/classes/tels/
 # replace db name and db_username as needed below
   $ mysql sail_database -u wise4user -p < wise4-createtables.sql
 </pre>
 
-13. Insert default values into sail_database by reading in the $CATALINA_HOME/webapps/webapp/WEB-INF/classes/tels/wise4-initial-data.sql file
+12. Insert default values into sail_database by reading in the $CATALINA_HOME/webapps/webapp/WEB-INF/classes/tels/wise4-initial-data.sql file
 <pre>
   $ cd $CATALINA_HOME/webapps/webapp/WEB-INF/classes/tels/
 # replace db name and db_username as needed below
   $ mysql sail_database -u wise4user -p < wise4-initial-data.sql
 </pre>
 
-14. Start tomcat, by running $CATALINA_HOME/bin/startup.sh.  This will read in the new settings and connect to mysql
+13. Start tomcat, by running $CATALINA_HOME/bin/startup.sh.  This will read in the new settings and connect to mysql
 
-15. WISE4 can now be accessed via the browser. Go to http://your_ip_address_here:8080/webapp/index.html
+14. WISE4 can now be accessed via the browser. Go to http://your_ip_address_here:8080/webapp/index.html
 
-16. Log in and change your admin password. Also try adding a sample project to your WISE instance. Follow "First Time Getting Started" section on this page: https://github.com/WISE-Community/WISE/wiki/WISE4-Administrator-Resources
+15. Log in and change your admin password. Also try adding a sample project to your WISE instance. Follow "First Time Getting Started" section on this page: https://github.com/WISE-Community/WISE/wiki/WISE4-Administrator-Resources
 
-17. (strongly recommended) Register your WISE4 instance with wise4.org to connect with other WISE4 instances and share projects and step types. Go to http://wise4.org/registerwise4
+16. (strongly recommended) Register your WISE4 instance with wise4.org to connect with other WISE4 instances and share projects and step types. Go to http://wise4.org/registerwise4
 
-18. (optional&experimental) If you'd also like to enable real-time tools in WISE (e.g. classroom monitor, pause-all screens), scroll down to "Installing ejabberd and XMPP tools in WISE" section below.
+17. (optional&experimental) If you'd also like to enable real-time tools in WISE (e.g. classroom monitor, pause-all screens), scroll down to "Installing ejabberd and XMPP tools in WISE" section below.
 
 = UPDATING WISE4 =
 1. Read the release notes to understand what has changed and what you will need to do specifically to upgrade to the new version: https://github.com/WISE-Community/WISE/wiki/WISE4-Release-Notes
@@ -156,17 +148,15 @@ Modify $CATALINA_HOME/webapps/vlewrapper/WEB-INF/classes/vle.properties to match
 2. Make necessary backups.  You would want to make sure to backup the following:
 * data in database
 * curriculum folder
-* portal.properties, datasource.xml, hibernate.cfg.xml that you specified in section above. 
+* portal.properties and vle.properties that you modified in section above. 
 * any changes you've made to your instance of WISE4 that you want to carry over to the new version.
 <pre>
 ### example of saving database and the files to a backup folder
 # make a backup directory on your home directory
   $ mkdir ~/backup      
   $ mysqldump --databases sail_database vle_database -u wise4user -p > ~/backup/wise4_db_backup_2010_09_05.sql
-  $ cd $CATALINA_HOME/webapps
-  $ cp webapp/WEB-INF/classes/portal.properties ~/backup/
-  $ cp vlewrapper/WEB-INF/classes/hibernate.cfg.xml ~/backup/
-  $ cp vlewrapper/WEB-INF/classes/vle.properties ~/backup/
+  $ cp $CATALINA_HOME/webapps/webapp/WEB-INF/classes/portal.properties ~/backup/
+  $ cp $CATALINA_HOME/webapps/vlewrapper/WEB-INF/classes/vle.properties ~/backup/
 </pre>
 
 3. Stop tomcat, by running $CATALINA_HOME/bin/shutdown.sh
@@ -184,10 +174,8 @@ Modify $CATALINA_HOME/webapps/vlewrapper/WEB-INF/classes/vle.properties to match
 7. Stop tomcat, re-insert the files you backed up above into the right places.
 <pre>
 ### example of re-inserting files from backup folder
-  $ cd $CATALINA_HOME/webapps
-  $ cp ~/backup/portal.properties webapp/WEB-INF/classes/portal.properties 
-  $ cp ~/backup/hibernate.cfg.xml vlewrapper/WEB-INF/classes/hibernate.cfg.xml 
-  $ cp ~/backup/vle.properties vlewrapper/WEB-INF/classes/vle.properties 
+  $ cp ~/backup/portal.properties $CATALINA_HOME/webapps/webapp/WEB-INF/classes/portal.properties 
+  $ cp ~/backup/vle.properties $CATALINA_HOME/webapps/vlewrapper/WEB-INF/classes/vle.properties 
 </pre>
 8. Start tomcat.
 
