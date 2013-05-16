@@ -19,79 +19,6 @@ Once you've installed Eclipse in the next section, add it to your "installed JRE
 -Xmx1024m
 </pre>
 
-
-== Create and edit ~/.m2/settings.xml ==
-${user.home}/.m2/settings.xml is where you specify settings specific to your local environment, like location of tomcat, username/password to connect to your db, etc.  If you don't have a ${user.home}/.m2/settings.xml, you'll need to create one.  (to learn more about settings.xml, go <a href="http://maven.apache.org/settings.html">here</a>).  Make necessary changes to the file.
-<pre>
-<settings>
-   <servers>
-       <server> 
-         <username>continuum</username> 
-         <id>telscenter-repo-external_free</id> 
-         <filePermissions>664</filePermissions> 
-         <directoryPermissions>775</directoryPermissions> 
-       </server> 
-       <server>
-           <id>myserver</id>
-           <username>user</username>
-           <password>pass</password>
-       </server>
-   </servers>
-
-   <profiles>
-       <profile>
-           <id>databaseConfig</id>
-           <activation>
-               <activeByDefault />
-           </activation>
-           <properties>
-               <jdbc.isServerMode></jdbc.isServerMode>
-               <jdbc.host>localhost</jdbc.host>
-               <jdbc.port>9001</jdbc.port>
-                <db.directory>${user.home}/tomcat/db</db.directory>
-                <db.prefix>sail_database</db.prefix>
-               <jdbc.url>
-                    jdbc:mysql://localhost:3306/sail_database
-                </jdbc.url>
-               <jdbc.driverClassName>
-                   com.mysql.jdbc.Driver
-               </jdbc.driverClassName>
-               <jdbc.username>wise4user</jdbc.username>
-               <jdbc.password>wise4pass</jdbc.password>
-               <hibernate.dialect>
-                   org.hibernate.dialect.MySQLMyISAMDialect
-               </hibernate.dialect>
-               <db.vendor>mysql</db.vendor>
-           </properties>
-       </profile>
-       <profile>
-           <id>portalConfig</id>
-           <activation>
-               <activeByDefault />
-           </activation>
-           <properties>
-
-               <context.config.class>
-org.telscenter.sail.webapp.spring.impl.SpringConfigurationImpl
-               </context.config.class>
-               <maven.war.portal.webappDirectory>
-                    /usr/local/tomcat/7.0.22/webapps/webapp
-               </maven.war.portal.webappDirectory>
-               <maven.war.vlewrapper.webappDirectory>
-                    /usr/local/tomcat/7.0.22/webapps/vlewrapper
-               </maven.war.vlewrapper.webappDirectory>
-            </properties>
-       </profile>
-   </profiles>
-
-   <activeProfiles>
-       <activeProfile>databaseConfig</activeProfile>
-       <activeProfile>portalConfig</activeProfile>
-   </activeProfiles>
-
-</settings>
-</pre>
-
 == Install M2E-WTP plugin for Eclipse ==
     # Add m2eclipse repository.  In eclipse: Help->Install New Software.
     # In "Work with:" textbox, type  http://download.eclipse.org/m2e-wtp/releases/juno/  and hit "add..."
@@ -137,7 +64,6 @@ Add the line near the beginning of the file, make sure that it is placed before 
 # add crossContext="true"
 <Context crossContext="true">   
 </pre>
-
 
 
 == Checkout source files ==
