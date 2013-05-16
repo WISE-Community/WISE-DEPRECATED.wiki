@@ -92,12 +92,13 @@ org.telscenter.sail.webapp.spring.impl.SpringConfigurationImpl
 </settings>
 </pre>
 
-== Install M2Eclipse plugin for Eclipse ==
+== Install M2E-WTP plugin for Eclipse ==
     # Add m2eclipse repository.  In eclipse: Help->Install New Software.
-    # In "Work with:" textbox, type  http://m2eclipse.sonatype.org/sites/m2e  and hit "add..."
-    # In the popup, type "M2Eclipse", keep the location as  http://m2eclipse.sonatype.org/sites/m2e, hit OK
-    # Wait for the "Maven Integration for Eclipse" option to display. Then select it and hit Next, next, finish.  You'll need to accept the license.
+    # In "Work with:" textbox, type  http://download.eclipse.org/m2e-wtp/releases/juno/  and hit "add..."
+    # In the popup, type "m2e-wtp", keep the location as http://download.eclipse.org/m2e-wtp/releases/juno/, hit OK
+    # Select "m2e Connector for mavenarchiver pom properties", "m2e - Maven integration for eclipse" and "m2e-wtp Maven integration for wtp (incubation)" and hit Next, next, finish.  You'll need to accept the license.
     # Restart Eclipse when prompted.
+    # NOTE: if you already have m2e plugin installed, you will get a conflict. Uninstall m2e plugin first, then proceed with the m2e-wtp plugin installation as described above.
 
 (if you have problems installing M2Eclipse, see this page: http://m2eclipse.sonatype.org/installing-m2eclipse.html and http://judygichoya.posterous.com/maven-installation-into-eclipse-1)
 
