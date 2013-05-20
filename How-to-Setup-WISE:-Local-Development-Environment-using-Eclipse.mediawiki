@@ -10,8 +10,8 @@ Once you've installed Eclipse in the next section, add it to your "installed JRE
 
 
 == Get Eclipse ==
-# Get Eclipse 3.7, "Eclipse IDE for Java EE Developers, 210 MB" here: http://www.eclipse.org/downloads/. (NOTE: If you are using eclipse 3.6 or earlier, you may need to run "mvn eclipse:eclipse" AFTER checking out the sourcecode below. The easiest thing to do is to download the latest Eclipse)
-# You might want to increase max heap size available to Eclipse: http://wiki.eclipse.org/FAQ_How_do_I_increase_the_heap_size_available_to_Eclipse%3F.  Recommended minimum settings in eclipse.ini:
+# Get "Eclipse IDE for Java EE Developers" here: http://www.eclipse.org/downloads/. (NOTE: At the time of this writing, Eclipse was at version 4.2, 'Juno'. If you are using eclipse 3.6 or earlier, you may need to run "mvn eclipse:eclipse" AFTER checking out the sourcecode below. The easiest thing to do is to download the latest Eclipse)
+# You might want to increase max heap size available to Eclipse by editing the eclipse.ini file: http://wiki.eclipse.org/FAQ_How_do_I_increase_the_heap_size_available_to_Eclipse%3F.  Here are some recommended minimum settings:
 <pre>
 ...
 -XX:MaxPermSize=512m
