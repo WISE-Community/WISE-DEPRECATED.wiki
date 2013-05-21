@@ -22,12 +22,10 @@ Once you've installed Eclipse in the next section, add it to your "installed JRE
 == Install M2E-WTP plugin for Eclipse ==
     # Add m2eclipse repository.  In eclipse: Help->Install New Software.
     # In "Work with:" textbox, type  http://download.eclipse.org/m2e-wtp/releases/juno/  and hit "add..."
-    # In the popup, type "m2e-wtp", keep the location as http://download.eclipse.org/m2e-wtp/releases/juno/, hit OK
+    # In the popup, type "m2e-wtp" for the "Name" field, keep the location as http://download.eclipse.org/m2e-wtp/releases/juno/, hit OK
     # Select "m2e Connector for mavenarchiver pom properties", "m2e - Maven integration for eclipse" and "m2e-wtp Maven integration for wtp (incubation)" and hit Next, next, finish.  You'll need to accept the license.
     # Restart Eclipse when prompted.
     # NOTE: if you already have m2e plugin installed, you will get a conflict. Uninstall m2e plugin first, then proceed with the m2e-wtp plugin installation as described above.
-
-(if you have problems installing M2Eclipse, see this page: http://m2eclipse.sonatype.org/installing-m2eclipse.html and http://judygichoya.posterous.com/maven-installation-into-eclipse-1)
 
 == Install EGit plugin for Eclipse ==
     # Add m2eclipse repository.  In eclipse: Help->Install New Software.
