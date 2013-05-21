@@ -36,8 +36,8 @@ NOTE: if you already have m2e plugin installed, you will get a conflict. Uninsta
 
 == Get Tomcat 7 ==
 # Download Core (.zip or .tar.gz) from here: http://tomcat.apache.org/download-70.cgi
-# Unzip/Untar it
-# Allocate appropriate memory for Tomcat to use. Add the line below in /path_to_downloaded_tomcat_directory/bin/catalina.sh (or catalina.bat if you're on Windows) and edit as appropriate:
+# Unzip/Untar it. From here onward, we will refer to the unzipped/untarred directory as $CATALINA_HOME.
+# Allocate appropriate memory for Tomcat to use. Add the line below in $CATALINA_HOME/bin/catalina.sh (or catalina.bat if you're on Windows) and edit as appropriate:
 <pre>
   # *unix:
   JAVA_OPTS="$JAVA_OPTS -Xms128m -Xmx256m -XX:PermSize=128m -XX:MaxPermSize=256m"
@@ -47,6 +47,12 @@ NOTE: if you already have m2e plugin installed, you will get a conflict. Uninsta
 
 Add the line near the beginning of the file. Make sure that it is placed before <pre>"exec $_RUNJDB ... $JAVA_OPTS ..."</pre>  is called in the file.
 
+== Create Folders for Curriculum and Student Uploads ==
+Create a curriculum and studentuploads directory in $CATALINA_HOME/webapps. This is where the curriculum (ie authored content) and files uploaded by students will go.
+<pre>
+  $ cd $CATALINA_HOME/webapps 
+  $ mkdir curriculum studentuploads
+</pre>
 
 == Add Tomcat 7 Server to Eclipse ==
 # In Eclipse, open the "Servers" tab (should be near the bottom). (If you don't see it, you can open it by going to "Window"->"Show View"->"Other..." then click the down arrow next to the "Server" folder and then select "Servers" and click "OK")
@@ -72,25 +78,27 @@ Add the line near the beginning of the file. Make sure that it is placed before 
 # Right click on WISE-VLE, and click on "Import Projects"...Click on "Import Existing Projects", and Click Finish.  This will import the project to your Eclipse workspace and start the build of the project.
 # Repeat the steps above for the WISE-Portal project.  The url to use is https://YOUR_GITHUB_ACCOUNT@github.com/WISE-Community/WISE-Portal.git
 
-NOTE: during the build process, Eclipse will download maven dependencies and might hang with the message "Refreshing Maven Model" because of the large amount of dependencies that the WISE-Portal project has. If it does, do the following: close Eclipse, right click on the WISE-Portal project->Maven->Update Maven Dependencies
+NOTE: during the build process, Eclipse will download maven dependencies and might hang with the message "Refreshing Maven Model" because of the large amount of dependencies that the WISE-Portal project has. If it does, do the following: close Eclipse, right click on the WISE-Portal project->Maven->Update Maven Dependencies.
 
 == Create and edit portal.properties ==
 In the Portal project, copy src/main/resources/portal_sample.properties to src/main/resources/portal.properties and edit portal.properties to match your settings. See comments within file for details. 
 
-*Note: Be sure to change curriculum_base_dir to point to the absolute path to your $CATALINA_HOME/webapps/curriculum directory.
+Note 1: Be sure to change curriculum_base_dir to point to the absolute path to your $CATALINA_HOME/webapps/curriculum directory.
+Note 2: If you want to specify your own database username/password/schema name, be sure to specify them in this file and note them for later step.
 
 == Create and edit vle.properties ==
 In the VLE project, copy src/main/resources/vle_sample.properties to src/main/resources/vle.properties and edit vle.properties to match your settings. See comments within file for details. 
 
-*Note: Be sure to change vlewrapperBaseDir to point to the absolute path to your $CATALINA_HOME/webapps/vlewrapper directory.
+Note 1: Be sure to change vlewrapperBaseDir to point to the absolute path to your $CATALINA_HOME/webapps/vlewrapper directory.
+Note 2: If you want to specify your own database username/password/schema name, be sure to specify them in this file and note them for later step.
 
 == Add projects to server ==
-# In eclipse's Server tab, right click on the "Tomcat 7.0" and click on "Add and Remove...".  Add the projects.  Click Finish.
+In eclipse's Server tab, right click on the "Tomcat 7.0" and click on "Add and Remove...".  Add the projects.  Click Finish.
 
-== Install MySQL ==
+== Install MySQL and create users and schema ==
 1. Download and install MySQL Community Server from here http://www.mysql.com/downloads/mysql/
 2. For Mac, make sure to install the MySQLStartupItem so that MySQL starts up automatically when your computer starts
-3. Create new user and databases in MySQL. For this example, we'll create a new mysql user username/password=wise4user/wise4pass.  databases are "vle_database" (for vlewrapper) and "sail_database" (for webapp). You can name them whatever you want, but remember to replace them accordingly in settings files (see below).
+3. Create new user and databases in MySQL. For this example, we'll create a new mysql user username/password=wise4user/wise4pass.  databases are "vle_database" (for vlewrapper) and "sail_database" (for webapp). Be sure to use the same username/password/database names as the ones that you specified in the steps above.
 <pre>
    # log in as root
    $ mysql -u root -p     
@@ -105,38 +113,22 @@ In the VLE project, copy src/main/resources/vle_sample.properties to src/main/re
    mysql> flush privileges;  
    mysql> exit;
 </pre>    
-4. Set mysql username/password for the apps to use to connect to the database. (If you are using the default values wise4user/wise4pass as username and sail_database/vle_database as schema names, you can skip this part)<br/>
-4.1. modify webapp/src/main/resources/configurations/applicationContexts/pas/datasource.xml, setting these fields to match the new mysql user you created above:
-<pre>
-  <property name="url" value="jdbc:mysql://localhost:3306/sail_database" />
-  <property name="username" value="wise4user" />
-  <property name="password" value="wise4pass" />
-</pre>
-4.2. modify vlewrapper/src/main/resources/hibernate.cfg.xml, setting these fields to match the new mysql user you created above:
-<pre>
-  <property name="connection.url">jdbc:mysql://localhost:3306/vle_database</property>
-  <property name="connection.username">wise4user</property>
-  <property name="connection.password">wise4pass</property>
-</pre>
-5. Create sail_database schemas by reading in the webapp/src/main/resources/tels/wise4-createtables.sql database schema file
+
+== Create tables and insert initial data ==
+Create sail_database schemas by reading in the webapp/src/main/resources/tels/wise4-createtables.sql database schema file. Insert default values into sail_database by reading in the webapp/src/main/resources/tels/wise4-initial-data.sql file
 <pre>
   $ cd webapp/src/main/resources/tels/
   # replace db name and db_username as needed below
   $ mysql sail_database -u wise4user -p < wise4-createtables.sql
-</pre>
-6. Insert default values into sail_database by reading in the webapp/src/main/resources/tels/wise4-initial-data.sql file
-<pre>
-  $ cd webapp/src/main/resources/tels/
-  # replace db name and db_username as needed below
   $ mysql sail_database -u wise4user -p < wise4-initial-data.sql
 </pre>
 
 == Start the server ==
-# In Eclipse's Server tab, click on the Green "Play" icon, or right click on the "Tomcat 7.0" and click Start.
+In Eclipse's Server tab, click on the Green "Play" icon, or right click on the "Tomcat 7.0" and click Start.
 
 
 == Check that it works ==
-# Open your browser and go to http://localhost:8080/vlewrapper/view.html
+Open your browser and go to http://localhost:8080/webapp/index.html
 
 == Pulling updates from remote repository ==
 To pull in changes from the remote repository into your checkout, follow these steps:
