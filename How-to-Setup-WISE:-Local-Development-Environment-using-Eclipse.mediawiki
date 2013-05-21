@@ -20,32 +20,32 @@ Once you've installed Eclipse in the next section, add it to your "installed JRE
 </pre>
 
 == Install M2E-WTP plugin for Eclipse ==
-    # Add m2eclipse repository.  In eclipse: Help->Install New Software.
-    # In "Work with:" textbox, type  http://download.eclipse.org/m2e-wtp/releases/juno/  and hit "add..."
-    # In the popup, type "m2e-wtp" for the "Name" field, keep the location as http://download.eclipse.org/m2e-wtp/releases/juno/, hit OK
-    # Select "m2e Connector for mavenarchiver pom properties", "m2e - Maven integration for eclipse" and "m2e-wtp Maven integration for wtp (incubation)" and hit Next, next, finish.  You'll need to accept the license.
-    # Restart Eclipse when prompted.
-    # NOTE: if you already have m2e plugin installed, you will get a conflict. Uninstall m2e plugin first, then proceed with the m2e-wtp plugin installation as described above.
+# Add m2eclipse repository.  In eclipse: Help->Install New Software.
+# In "Work with:" textbox, type  http://download.eclipse.org/m2e-wtp/releases/juno/  and hit "add..."
+# In the popup, type "m2e-wtp" for the "Name" field, keep the location as http://download.eclipse.org/m2e-wtp/releases/juno/, hit OK
+# Select "m2e Connector for mavenarchiver pom properties", "m2e - Maven integration for eclipse" and "m2e-wtp Maven integration for wtp (incubation)" and hit Next, next, finish.  You'll need to accept the license.
+# Restart Eclipse when prompted.
+NOTE: if you already have m2e plugin installed, you will get a conflict. Uninstall m2e plugin first, then proceed with the m2e-wtp plugin installation as described above.
 
 == Install EGit plugin for Eclipse ==
-    # Add m2eclipse repository.  In eclipse: Help->Install New Software.
-    # In "Work with:" textbox, type http://download.eclipse.org/egit/updates  and hit "add..."
-## This might produce "Duplicate Location" errors.  In that case, use this link: http://download.eclipse.org/releases/indigo  
- (First verify that Indigo is your version of Eclipse.)  Expand the 'Collaboration' tab, click check box next to 'Eclipse Egit'.  Skip the following step.
-    # In the popup, type "EGit", keep the location as http://download.eclipse.org/egit/updates, hit OK
-    # Wait for the "EGit" option to display. Then select it and hit Next, next, finish.  You'll need to accept the license.
-    # Restart Eclipse when prompted.
-
+# Add EGit repository to Eclipse.  In Eclipse: Help->Install New Software.
+# In "Work with:" textbox, type http://download.eclipse.org/egit/updates  and hit "add...". NOTE: If you are using Eclipse Indigo, this might produce "Duplicate Location" errors.  In that case, use this link: http://download.eclipse.org/releases/indigo. First verify that Indigo is your version of Eclipse. Expand the 'Collaboration' tab, click check box next to 'Eclipse Egit'.  Skip the following step.
+# In the popup, type "EGit", keep the location as http://download.eclipse.org/egit/updates, hit OK
+# Wait for the "EGit" option to display. Then select it and hit Next, next, finish.  You'll need to accept the license.
+# Restart Eclipse when prompted.
 
 == Get Tomcat 7 ==
 # Download Core (.zip or .tar.gz) from here: http://tomcat.apache.org/download-70.cgi
 # Unzip/Untar it
-# Allocate appropriate memory for Tomcat to use. Add the line below in /path_to_downloaded_tomcat_directory/bin/catalina.sh and edit as appropriate:
+# Allocate appropriate memory for Tomcat to use. Add the line below in /path_to_downloaded_tomcat_directory/bin/catalina.sh (or catalina.bat if you're on Windows) and edit as appropriate:
 <pre>
+  # *unix:
   JAVA_OPTS="$JAVA_OPTS -Xms128m -Xmx256m -XX:PermSize=128m -XX:MaxPermSize=256m"
+  # windows:
+  set JAVA_OPTS=%JAVA_OPTS% -Xms128m -Xmx256m -XX:PermSize=128m -XX:MaxPermSize=256m
 </pre>
 
-Add the line near the beginning of the file, make sure that it is placed before <pre>"exec $_RUNJDB ... $JAVA_OPTS ..."</pre>  is called in the file.
+Add the line near the beginning of the file. Make sure that it is placed before <pre>"exec $_RUNJDB ... $JAVA_OPTS ..."</pre>  is called in the file.
 
 
 == Add Tomcat 7 Server to Eclipse ==
