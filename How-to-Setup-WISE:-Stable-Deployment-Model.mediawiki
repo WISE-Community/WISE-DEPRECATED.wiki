@@ -131,29 +131,23 @@ Modify $CATALINA_HOME/webapps/vlewrapper/WEB-INF/classes/vle.properties to match
   <property name="connection.password">wise4pass</property>
 </pre>
 
-12. Create sail_database schemas by reading in the $CATALINA_HOME/webapps/webapp/WEB-INF/classes/tels/wise4-createtables.sql database schema file
+12. Create sail_database schemas by reading in the $CATALINA_HOME/webapps/webapp/WEB-INF/classes/tels/wise4-createtables.sql database schema file. Then insert default values into sail_database by reading in the $CATALINA_HOME/webapps/webapp/WEB-INF/classes/tels/wise4-initial-data.sql file
 <pre>
   $ cd $CATALINA_HOME/webapps/webapp/WEB-INF/classes/tels/
 # replace db name and db_username as needed below
   $ mysql sail_database -u wise4user -p < wise4-createtables.sql
-</pre>
-
-13. Insert default values into sail_database by reading in the $CATALINA_HOME/webapps/webapp/WEB-INF/classes/tels/wise4-initial-data.sql file
-<pre>
-  $ cd $CATALINA_HOME/webapps/webapp/WEB-INF/classes/tels/
-# replace db name and db_username as needed below
   $ mysql sail_database -u wise4user -p < wise4-initial-data.sql
 </pre>
 
-14. Start tomcat, by running $CATALINA_HOME/bin/startup.sh.  This will read in the new settings and connect to mysql
+13. Start tomcat, by running $CATALINA_HOME/bin/startup.sh.  This will read in the new settings and connect to mysql
 
-15. WISE4 can now be accessed via the browser. Go to http://your_ip_address_here:8080/webapp/index.html
+14. WISE4 can now be accessed via the browser. Go to http://your_ip_address_here:8080/webapp/index.html
 
-16. Log in and change your admin password. Also try adding a sample project to your WISE instance. Follow "First Time Getting Started" section on this page: https://github.com/WISE-Community/WISE/wiki/WISE4-Administrator-Resources
+15. Log in and change your admin password. Also try adding a sample project to your WISE instance. Follow "First Time Getting Started" section on this page: https://github.com/WISE-Community/WISE/wiki/WISE4-Administrator-Resources
 
-17. (strongly recommended) Register your WISE4 instance with wise4.org to connect with other WISE4 instances and share projects and step types. Go to http://wise4.org/registerwise4
+16. (strongly recommended) Register your WISE4 instance with wise4.org to connect with other WISE4 instances and share projects and step types. Go to http://wise4.org/registerwise4
 
-18. (optional&experimental) If you'd also like to enable real-time tools in WISE (e.g. classroom monitor, pause-all screens), scroll down to "Installing ejabberd and XMPP tools in WISE" section below.
+17. (optional&experimental) If you'd also like to enable real-time tools in WISE (e.g. classroom monitor, pause-all screens), scroll down to "Installing ejabberd and XMPP tools in WISE" section below.
 
 = UPDATING WISE4 =
 1. Read the release notes to understand what has changed and what you will need to do specifically to upgrade to the new version: https://github.com/WISE-Community/WISE/wiki/WISE4-Release-Notes
