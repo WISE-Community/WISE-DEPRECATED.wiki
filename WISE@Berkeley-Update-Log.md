@@ -1,6 +1,7 @@
 To contact us, please send an email to the [wise-berkeley@googlegroups.com](wise-berkeley@googlegroups.com) mailing list.
 
 # Stuff We're Working On
+* Upgrading Draw step to svg-edit v2.6, fixing various errors (lost data, drawing offset from mouse, etc.) -- **Update: May 26, 2013: Merged these changes to master branch, will be live on QA server May 27.  Please test!**
 * VLE starmap navigation
 * Activity Icons
 
