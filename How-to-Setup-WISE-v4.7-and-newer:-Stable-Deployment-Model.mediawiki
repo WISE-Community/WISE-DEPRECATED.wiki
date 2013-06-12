@@ -123,12 +123,16 @@ Modify $CATALINA_HOME/webapps/vlewrapper/WEB-INF/classes/vle.properties to match
    mysql> exit;
 </pre>    
 
-11. Create sail_database schemas by reading in the $CATALINA_HOME/webapps/webapp/WEB-INF/classes/tels/wise4-createtables.sql database schema file. Then read in default values into sail_database by reading in the $CATALINA_HOME/webapps/webapp/WEB-INF/classes/tels/wise4-initial-data.sql file
+11. Create tables for sail_database and vle_database schemas by reading in the $CATALINA_HOME/webapps/webapp/WEB-INF/classes/tels/wise4-createtables.sql database schema file. Then read in default values into sail_database by reading in the $CATALINA_HOME/webapps/webapp/WEB-INF/classes/tels/wise4-initial-data.sql file. Finally read in $CATALINA_HOME/webapps/vlewrapper/WEB-INF/classes/vle-createtables-mysql.sql file.
 <pre>
   $ cd $CATALINA_HOME/webapps/webapp/WEB-INF/classes/tels/
-  # replace db name and db_username as needed below
+  # replace db name and db_username as needed below to create tables for sail_database
+  # and load it with initial values.
   $ mysql sail_database -u wise4user -p < wise4-createtables.sql
   $ mysql sail_database -u wise4user -p < wise4-initial-data.sql
+  $ cd $CATALINA_HOME/webapps/vlewrapper/WEB-INF/classes/
+  # replace db name and db_username as needed below to create tables for vle_database.
+  $ mysql vle_database -u wise4user -p < vle-createtables-mysql.sql
 </pre>
 
 12. Start Tomcat. This time, WISE will read in the new settings and connect to mysql.
