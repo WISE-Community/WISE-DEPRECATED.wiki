@@ -116,12 +116,16 @@ In eclipse's Server tab, right click on the "Tomcat 7.0" and click on "Add and R
 </pre>    
 
 == Create tables and insert initial data ==
-Create sail_database schemas by reading in the webapp/src/main/resources/tels/wise4-createtables.sql database schema file. Insert default values into sail_database by reading in the webapp/src/main/resources/tels/wise4-initial-data.sql file
+Create tables for sail_database and vle_database schemas by reading in the webapp/src/main/resources/tels/wise4-createtables.sql database schema file. Insert default values into sail_database by reading in the webapp/src/main/resources/tels/wise4-initial-data.sql file. Finally read in vlewrapper/src/main/resources/vle-createtables-mysql.sql file.
 <pre>
   $ cd webapp/src/main/resources/tels/
-  # replace db name and db_username as needed below
+  # replace db name and db_username as needed below to create tables for sail_database
+  # and load it with initial values.
   $ mysql sail_database -u wise4user -p < wise4-createtables.sql
   $ mysql sail_database -u wise4user -p < wise4-initial-data.sql
+  $ cd vlewrapper/src/main/resources/
+  # replace db name and db_username as needed below to create tables for vle_database.
+  $ mysql vle_database -u wise4user -p < vle-createtables-mysql.sql
 </pre>
 
 == Start the server ==
