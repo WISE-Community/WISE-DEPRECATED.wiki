@@ -94,7 +94,7 @@ Note 1: Be sure to change vlewrapperBaseDir to point to the absolute path to you
 Note 2: If you want to specify your own database username/password/schema name, be sure to specify them in this file and note them for later step.
 
 == Add projects to server ==
-In eclipse's Server tab, right click on the "Tomcat 7.0" and click on "Add and Remove...".  Add the projects.  Click Finish.
+In eclipse's Server tab, right click on the "Tomcat 7.0" and click on "Add and Remove...".  Add the "webapp" and "vlewrapper" projects.  Click Finish.
 
 == Install MySQL and create users and schema ==
 1. Download and install MySQL Community Server from here http://www.mysql.com/downloads/mysql/
@@ -118,12 +118,12 @@ In eclipse's Server tab, right click on the "Tomcat 7.0" and click on "Add and R
 == Create tables and insert initial data ==
 Create tables for sail_database and vle_database schemas by reading in the webapp/src/main/resources/tels/wise4-createtables.sql database schema file. Insert default values into sail_database by reading in the webapp/src/main/resources/tels/wise4-initial-data.sql file. Finally read in vlewrapper/src/main/resources/vle-createtables-mysql.sql file.
 <pre>
-  $ cd webapp/src/main/resources/tels/
+  $ cd path_to_webapp_checkout_dir/src/main/resources/tels/
   # replace db name and db_username as needed below to create tables for sail_database
   # and load it with initial values.
   $ mysql sail_database -u wise4user -p < wise4-createtables.sql
   $ mysql sail_database -u wise4user -p < wise4-initial-data.sql
-  $ cd vlewrapper/src/main/resources/
+  $ cd path_to_vlewrapper_checkout_dir/src/main/resources/
   # replace db name and db_username as needed below to create tables for vle_database.
   $ mysql vle_database -u wise4user -p < vle-createtables-mysql.sql
 </pre>
