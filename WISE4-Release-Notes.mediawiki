@@ -59,12 +59,35 @@ ALTER TABLE `vle_database`.`annotation` CHANGE COLUMN `data` `data` VARCHAR(5120
 
 </pre>
 
-3. Update portal.properties with new settings (look at portal_sample.properties). The Portal's database connection username/password/name settings are now specified in portal.properties. You will no longer need to make backups of datasource.xml. See new upgrade instructions here: https://github.com/WISE-Community/WISE/wiki/How-to-Setup-WISE-v4.7-and-newer:-Stable-Deployment-Model
+3. Update portal.properties with new settings. You should look at portal_sample.properties and compare with your portal.properties to make sure that you have all the new settings. 
+
+The Portal's database connection username/password/name settings are now specified in portal.properties. You will no longer need to make backups of datasource.xml. See new upgrade instructions here: https://github.com/WISE-Community/WISE/wiki/How-to-Setup-WISE-v4.7-and-newer:-Stable-Deployment-Model
 <pre>
 ######### db properties #########
 hibernate.connection.username=wise4user
 hibernate.connection.password=wise4pass
 hibernate.connection.url=jdbc:mysql://localhost:3306/sail_database?autoReconnect=true&amp;useUnicode=true&amp;characterEncoding=UTF-8
+</pre>
+
+Emaillisteners have been consolidated. You only need to specify these now:
+<pre>
+########## email listeners ##########
+
+# This section defines who will receive various types of emails.
+# If you do not configure sendmail.properties above, these emails
+# will not be sent.
+#
+# portalemailaddress=this will be used as the sender (the "from") of all emails from this WISE instance.
+# uber_admin=gets daily usage summary emails and is cc'd on every email sent from portal. To specify multiple, separate with commas.
+# contact_email=all trouble ticket requests will be sent to this address
+# project_setup=all new project run setup notifications, will be sent to this address
+# handle_exception=all errors that occur in WISE will be sent to this address
+
+portalemailaddress=
+uber_admin=
+contact_email=
+project_setup=
+handle_exception=
 </pre>
 
 4. Update vle.properties with new settings (look at vle_sample.properties). The VLE's database connection username/password/name settings are now specified in vle.properties. You will no longer need to make backups of hibernate.cfg.xml. See new upgrade instructions here: https://github.com/WISE-Community/WISE/wiki/How-to-Setup-WISE-v4.7-and-newer:-Stable-Deployment-Model
