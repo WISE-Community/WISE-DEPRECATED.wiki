@@ -98,6 +98,26 @@ hibernate.connection.password=wise4pass
 hibernate.connection.url=jdbc:mysql://localhost:3306/sail_database?autoReconnect=true&amp;useUnicode=true&amp;characterEncoding=UTF-8
 </pre>
 
+5. Create the studentStatus and runStatus database tables for the new websocket classroom monitor.
+
+<pre>
+CREATE  TABLE `vle_database`.`studentStatus` (
+  `id` INT NOT NULL AUTO_INCREMENT ,
+  `runId` INT NULL ,
+  `periodId` INT NULL ,
+  `workgroupId` INT NULL ,
+  `timestamp` DATETIME NULL ,
+  `status` MEDIUMTEXT NULL ,
+  PRIMARY KEY (`id`) );
+
+CREATE  TABLE `vle_database`.`runStatus` (
+  `id` INT NOT NULL AUTO_INCREMENT ,
+  `runId` INT NULL ,
+  `timestamp` DATETIME NULL ,
+  `status` MEDIUMTEXT NULL ,
+  PRIMARY KEY (`id`) );
+</pre>
+
 == Version 4.6 "Gigantosaurus" ==
 Release dates:<br/>
 Stable: Jan. 28, 2013 (Announcement: https://groups.google.com/d/topic/wise4-dev/HZ_WfYIAZbo/discussion)<br/>
