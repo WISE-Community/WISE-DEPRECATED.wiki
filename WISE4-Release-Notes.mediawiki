@@ -7,6 +7,25 @@ If you have questions about this page, email us here: http://groups.google.com/g
 Release dates:<br/>
 RC1: not yet released.
 
+==== Major additions/changes ====
+# New implementation of Classroom Monitor using WebSockets
+# Implemented the star map theme/navigation
+# Added node statuses so that all nodes keep track of their status in the student vle in regards to being visitable, visited, completed, etc.
+# Added translations for step types and global tools in the vle
+# Excel export can now export student work into multiple columns for a single step using the new export columns functionality that is authorable in the step.
+# We can now branch based on Match Sequence student answers
+# Implemented branch hinging
+# Added tag map constraints to more easily manage constraints
+# Added HSQL database support
+# Updated Spring Framework from 3.0 to 3.2.3
+
+==== Minor additions/changes ====
+# Excel export now places run and student meta data in the student work rows
+# Excel export now splits up node states into different rows
+# Removed student names from the grading tool for shared teachers
+# CRater/Henry can now be authored to specify whether the student needs to rewrite or revise their response
+
+
 ====Unfinished Tentative Goals for this release:====
 
 AssessmentList add new checkbox item.
