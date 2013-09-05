@@ -20,11 +20,17 @@ RC1: not yet released.
 # Updated Spring Framework from 3.0 to 3.2.3
 
 ==== Minor additions/changes ====
+# Improved the draw step so it does not lose student work
+# Implemented step icon changing based on node status
+# Implemented option of exporting to CSV instead of XLS
+# Implemented the aggregate view for multiple choice and table steps
 # Excel export now places run and student meta data in the student work rows
 # Excel export now splits up node states into different rows
-# Removed student names from the grading tool for shared teachers
+# Added default export columns for auto graded draw steps
+# Added default export columns for auto graded open response steps
+# We can now branch based on CRater/Henry steps
 # CRater/Henry can now be authored to specify whether the student needs to rewrite or revise their response
-
+# Removed student names from the grading tool for shared teachers
 
 ====Unfinished Tentative Goals for this release:====
 
