@@ -27,6 +27,7 @@ RC1: September 16, 2013
 # Implemented the aggregate view for multiple choice and table steps
 # Excel export now places run and student meta data in the student work rows
 # Excel export now splits up node states into different rows
+# Questionnaire step excel export now displays the prompt for each Questionnaire part as a comment to the cell
 # Added default export columns for auto graded draw steps
 # Added default export columns for auto graded open response steps
 # We can now branch based on CRater/Henry steps
