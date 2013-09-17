@@ -1,4 +1,4 @@
-<b>NOTE: 4.7 is not released yet, and it is still being worked on, but you can still get it from the nightly release page: http://wise4.org/downloads/software/nightly. The following instructions assume that, where it says "stable release", it means "nightly release".</b>
+<b>NOTE: 4.7 is not yet released, it is in its release candidate stage, which you can get from here http://wise4.org. The following instructions assume that, where it says "stable release", it means "release candidate".</b>
 
 = Introduction =
 
@@ -147,8 +147,6 @@ Modify $CATALINA_HOME/webapps/vlewrapper/WEB-INF/classes/vle.properties to match
 
 15. Join the WISE4 Developer Mailing List at [[http://groups.google.com/group/wise4-dev|http://groups.google.com/group/wise4-dev]]. If you are hosting your WISE4 instance on a public server, create a new post on the mailing list with a link to it so that we can register it to connect with other WISE4 instances and share projects and step types.
 
-16. (optional&experimental) If you'd also like to enable real-time tools in WISE (e.g. classroom monitor, pause-all screens), scroll down to "Installing ejabberd and XMPP tools in WISE" section below.
-
 = UPDATING WISE4 =
 1. Read the release notes to understand what has changed and what you will need to do specifically to upgrade to the new version: https://github.com/WISE-Community/WISE/wiki/WISE4-Release-Notes
 
@@ -188,99 +186,6 @@ Modify $CATALINA_HOME/webapps/vlewrapper/WEB-INF/classes/vle.properties to match
 
 9. Updated WISE4 can now be accessed via the browser. Go to http://your_ip_address_here:8080/webapp/index.html
 
-= Installing ejabberd and XMPP tools in WISE (Need WISE4.4 or later) =
-WISE has support for real-time communication between teachers and students using ejabberd, an instant messaging server built on top of the eXtensible Messaging and Presence Protocol (XMPP).  Tools like classroom monitor and pause-all-screens utilize this feature and provide a more rich experience for all WISE users.  You can read more about the tools here: https://groups.google.com/forum/#!topic/educoder/caQOPCPetQA
-
-Follow these steps to install ejabberd and enable XMPP in WISE:
-
-1. Download ejabberd: http://www.ejabberd.im/.  Run the installer to install ejabberd on your system. (We received the error "Error executing post installation script" when we first tried installing ejabberd. We ended up using an older version of ejabberd (2.1.7) and using the 64 bit version instead of the 32 bit version. This allowed us to successfully install ejabberd)
-
-2. Download the mod_rest.beam file from here https://github.com/downloads/WISE-Community/WISE/mod_rest.beam. Put the mod_rest.beam file into the ejabberd ebin folder which is located here "ejabberd-2.x.x/lib/ejabberd-2.x.x/ebin"
-
-3. Edit ejabberd.cfg file.
-<pre>
-...
-# make sure that you have the correct host(s) in the "hosts" clause. For example, if working locally, add "localhost". If ejabberdy is setup on a server, add the server name or IP address
-{hosts, ["localhost","wise.xyz.com","macbook-pro.local"]}.
-...
-# add mod_rest and make it listen to port 5285.  You can add this below the 5280 clause
-  {5285, ejabberd_http, [                                                                                                                                                                                                                                                                                                                                                 
-                         {request_handlers, [ {["rest"], mod_rest} ]}                                                                                                                                                                                                                                                                                                     
-                                                         ]},   
-...
-# change {access, local, [{allow, local}]}. to {access, local, [{allow, all}]}.
-{access, local, [{allow, all}]}.
-...
-# make sure access register is allowed all in your file (some OS's, like Debian, defaults to {access, register, [{deny, all}]}.):
-{access, register, [{allow, all}]}.
-...
-# change {access, pubsub_createnode, [{allow, local}]}. to {access, pubsub_createnode, [{allow, all}]}.
-{access, pubsub_createnode, [{allow, all}]}.
-... 
-
-# add mod_rest in {modules section
-{modules,
-[
-  {mod_adhoc, ...
-...
-{mod_http_bind, []},
-# in the line below you need to replace the x,x,x,x with the ip of your server
-{mod_rest, [ {allowed_ips, [ {127,0,0,1},{x,x,x,x} ]} ]},
-...
-</pre>
-
-4. If you have a firewall (e.g. using iptables) or proxy (apache mod_proxy), make sure to allow port 5280 and 5285
-
-5. Add Apache ProxyPass and ProxyPassReverse rules to forward requests to http://server_host/http-bind to http://server_host:5280/http-bind.  For example, if you're using a mac, make a file called /private/etc/apache2/other/wise4.conf and add the following:
-<pre>
-ProxyRequests Off
-ProxyPass /http-bind http://localhost:5280/http-bind retry=0
-ProxyPassReverse /http-bind http://localhost:5280/http-bind retry=0
-
-ProxyPass /xmpp-httpbind http://localhost:5280/http-bind retry=0
-ProxyPassReverse /xmpp-httpbind http://localhost:5280/http-bind retry=0
-</pre>
-
-Replace "localhost" above with the appropriate hostname or ip address.
-
-Then (re)start Apache to read in those settings.  If using mac, go to System Preferences->Sharing, and turn on "Web Sharing".
-
-6. Start ejabberd server (run "ejabberd-2.x.x/bin/ejabberdctl start")
-
-7. Edit portal.properties (the portal.properties file should be located here "catalina_base/webapps/webapp/WEB-INF/classes/portal.properties")
-<pre>
-...
-# set isXMPPEnabled to true
-isXMPPEnabled=true
-
-# set xmppServerBaseUrl to your_ipaddress:5285. your_ipaddress should be same as portal_baseurl and vlewrapper_baseurl
-xmppServerBaseUrl=http://localhost:5285
-...
-</pre>
-
-8. Restart tomcat
-
-9. At the moment, you must enable XMPP for each run.  For runs that you want to enable real-time tools, edit its row in the database. Look in sail_database.runs table, find the run by id, and edit the "info" column by adding
-<pre>
-"isXMPPEnabled":true
-</pre> 
-  in the JSON. So the complete JSON in one sail_database.run row might look like this:
-<pre>
-  {"isIdeaManagerEnabled":true,"isXMPPEnabled":true}
-</pre>
-
-The mysql commands to achieve the above might look like the following.  First, 
-<pre>
-mysql sail_database -u wise4user -p     
-</pre>
-to log in; then...
-<pre>
-update runs set info='{"isIdeaManagerEnabled":true,"isXMPPEnabled":true}' where id=N;  
-</pre>
-to change the row (in this command, replacing N with the run ID you want to change.
-
-
-10. Log in as a teacher of the run that you edited above. You should now see a "Classroom monitor" link in the run tools column. Clicking on this will start up the classroom monitor tool and connect to your students.
 
 = Useful Resources =
 * Tomcat deployment guide http://tomcat.apache.org/tomcat-6.0-doc/deployer-howto.html
