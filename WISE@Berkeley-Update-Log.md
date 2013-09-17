@@ -1,11 +1,30 @@
 To contact us, please send an email to the [wise-berkeley@googlegroups.com](wise-berkeley@googlegroups.com) mailing list.
 
 # Stuff We're Working On
-* Upgrading Draw step to svg-edit v2.6, fixing various errors (lost data, drawing offset from mouse, etc.) -- **Update: May 26, 2013: Merged these changes to master branch, will be live on QA server May 27.  Please test!**
-* VLE starmap navigation
-* Activity Icons
+* real-time classroom monitor tools
+* authoring Doug Clark's starmap project
+* new authoring tool
+* branching and hinging authoring
+* improving excel export
+* improving grading tool loading
 
 # Server Update History
+### Monday September 16, 2013 5:00PM
+* New implementation of Classroom Monitor using WebSockets
+* New VLE theme and project navigation mode: Starmap
+* Implemented step and activity icon customization based on step status
+* Added internationalization for step types and global tools in the VLE
+** Step types can now be translated on the web via the WISE translation tool: http://wise4.org/translate English and Spanish translations now available, Dutch translations in progress
+* Excel export can now export student work into multiple columns for a single step using the new export columns functionality that is authorable in the step
+* Added new branch mode: Hinging
+** Project authors can specify the number of branches students must complete from a set of branch paths before moving on in the project
+**Authors can also specify the order and number of choices to present students with when choosing which branch path to visit
+** Documentation and branch creation via the authoring tool forthcoming
+* Added branching based on student answers to Match Sequence steps
+* Added WISE-Local mode: Allows people to quickly install and initialize a local instance of WISE on their computers without much knowledge about server setup.
+
+Full list: https://groups.google.com/d/msg/wise-berkeley/0EJNdUnNpgw/LDAhhT1jXL8J
+
 ### Friday April 19, 2013 4:00PM
 * Integration with HENRY ETS auto-grading
 * Added Comma-Separated Values (CSV) export option for researchers
