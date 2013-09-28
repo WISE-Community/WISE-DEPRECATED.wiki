@@ -9,6 +9,14 @@ To contact us, please send an email to the [wise-berkeley@googlegroups.com](wise
 * improving grading tool loading
 
 # Server Update History
+
+### Friday September 27, 2013 4:00PM
+* Fixed a bug in the excel export where it would display wrong values for the step visit count and step revision count
+* Implemented the option for CRater/HENRY steps to require the student to submit and revise before they can exit the step
+* Updated flot from 0.6 to 0.8.1
+* Implemented aggregate all periods graph for the Multiple Choice step
+* Made the Table step special exportable
+
 ### Monday September 16, 2013 5:00PM
 * New implementation of Classroom Monitor using WebSockets
 * New VLE theme and project navigation mode: Starmap
