@@ -16,6 +16,21 @@ To contact us, please send an email to the [wise-berkeley@googlegroups.com](wise
 * Updated flot from 0.6 to 0.8.1
 * Implemented aggregate all periods graph for the Multiple Choice step
 * Made the Table step special exportable
+* New Spanish and Dutch translations for VLE and Portal
+* Added more translatable items, updated translation text for clarity
+* OpenResponse step now submits work to CRater to grade step right away even if students don't see score or feedback
+* Fixed a bug where CSS from other steps were affecting CSS on html step in WebKit browsers
+* Fixed logout path when admin disables logins.
+* Modified insertion of top menu links to be more flexible in how they are displayed by VLE themes
+* Set VLE to replace default jQuery UI styles with custom styles defined by a theme on project load
+* Modified tag map constraint messages to use custom terms for 'step' and 'activity' (as specified by project)
+* Starmap Theme improvements
+  * Created new top menu bar
+  * Added loading graphic
+  * Added lock icon for unvisitable steps
+  * Disabled draggable nodes on starmap when viewing project in context of a run
+  * Fixed node settings (position) import from project metadata
+
 
 ### Monday September 16, 2013 5:00PM
 * New implementation of Classroom Monitor using WebSockets
