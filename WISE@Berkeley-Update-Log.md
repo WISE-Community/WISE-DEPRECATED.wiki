@@ -25,9 +25,9 @@ To contact us, please send an email to the [wise-berkeley@googlegroups.com](wise
 ** Step types can now be translated on the web via the WISE translation tool: http://wise4.org/translate English and Spanish translations now available, Dutch translations in progress
 * Excel export can now export student work into multiple columns for a single step using the new export columns functionality that is authorable in the step
 * Added new branch mode: Hinging
-** Project authors can specify the number of branches students must complete from a set of branch paths before moving on in the project
-**Authors can also specify the order and number of choices to present students with when choosing which branch path to visit
-** Documentation and branch creation via the authoring tool forthcoming
+  * Project authors can specify the number of branches students must complete from a set of branch paths before moving on in the project
+  * Authors can also specify the order and number of choices to present students with when choosing which branch path to visit
+  * Documentation and branch creation via the authoring tool forthcoming
 * Added branching based on student answers to Match Sequence steps
 * Added WISE-Local mode: Allows people to quickly install and initialize a local instance of WISE on their computers without much knowledge about server setup.
 
