@@ -22,7 +22,7 @@ To contact us, please send an email to the [wise-berkeley@googlegroups.com](wise
 * New VLE theme and project navigation mode: Starmap
 * Implemented step and activity icon customization based on step status
 * Added internationalization for step types and global tools in the VLE
-** Step types can now be translated on the web via the WISE translation tool: http://wise4.org/translate English and Spanish translations now available, Dutch translations in progress
+  * Step types can now be translated on the web via the WISE translation tool: http://wise4.org/translate English and Spanish translations now available, Dutch translations in progress
 * Excel export can now export student work into multiple columns for a single step using the new export columns functionality that is authorable in the step
 * Added new branch mode: Hinging
   * Project authors can specify the number of branches students must complete from a set of branch paths before moving on in the project
