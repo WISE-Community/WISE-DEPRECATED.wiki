@@ -5,9 +5,12 @@ If you have questions about this page, email us here: http://groups.google.com/g
 
 == Version 4.7 (in Development) ==
 Release dates: <br/>
-RC1: September 16, 2013 (Announcement: https://groups.google.com/d/msg/wise4-dev/R41y8QzB7Ms/BvOcm0-s9xUJ)
+Stable: October 4, 2013 (Announcement: https://groups.google.com/d/msg/wise4-dev/xJ0Fg2sTc8w/w_N01gg_i1UJ)
+<br/>
 RC2: September 27, 2013 (Announcement: https://groups.google.com/d/msg/wise4-dev/rCaCb4j_VPo/Wg5mHIevtlcJ)
-
+<br/>
+RC1: September 16, 2013 (Announcement: https://groups.google.com/d/msg/wise4-dev/R41y8QzB7Ms/BvOcm0-s9xUJ)
+<br/>
 ==== Major additions/changes ====
 # New implementation of Classroom Monitor using WebSockets
 # New VLE theme and project navigation mode: Starmap
@@ -30,6 +33,7 @@ RC2: September 27, 2013 (Announcement: https://groups.google.com/d/msg/wise4-dev
 ## Allows people to quickly install and initialize a local instance of WISE on their computers without much knowledge about server setup.
 # Added HSQL database support
 # Updated Spring Framework from 3.0 to 3.2.3
+# Security and stability improvements
 
 ==== Minor additions/changes ====
 # Improved the draw step to eliminate (hopefully) loss of student work; updated visuals
@@ -43,8 +47,6 @@ RC2: September 27, 2013 (Announcement: https://groups.google.com/d/msg/wise4-dev
 # We can now branch based on CRater/Henry steps
 # CRater/Henry can now be authored to specify whether the student needs to rewrite or revise their response
 # Removed student names from the grading tool for shared teachers
-
-====Unfinished Tentative Goals for this release:====
 
 ====Updating instructions (for people upgrading from v4.6)====
 
