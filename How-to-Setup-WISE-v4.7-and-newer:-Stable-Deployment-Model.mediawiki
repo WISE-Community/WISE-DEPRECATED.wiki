@@ -1,5 +1,3 @@
-<b>NOTE: 4.7 is not yet released, it is in its release candidate stage, which you can get from here http://wise4.org. The following instructions assume that, where it says "stable release", it means "release candidate".</b>
-
 = Introduction =
 
 This document will guide you through the process of setting up a server with your own WISE4 instance and update it when a stable release becomes available.  This model suits most people.  If you want the latest and greatest WISE4 and/or would like to build WISE4 from source on the server, please see this page: [[How-to-Setup-WISE:-Latest-Deployment-Model|WISE Latest Deployment Model]]
@@ -13,8 +11,7 @@ If you'd like to contribute to the open source effort or ask questions to develo
 * '''curriculum''' is the authored content, also referred to as "projects"
 
 = What you will need =
-* At least 21 minutes, at most 2 weeks.
-* java and tomcat.  Download Tomcat 7.0.x (requires java 1.6+) from here: http://tomcat.apache.org/.  You can get the Binary, Core distribution as a zip or tar.gz
+* Java 1.6+ and Apache Tomcat 7.0.x.  Download Tomcat 7.0.x from here: http://tomcat.apache.org/.  You can get the Binary, Core distribution as a zip or tar.gz
 * set JAVA_HOME environment variable to the base path of the JDK. 
 * set CATALINA_HOME environment variable to the Tomcat install directory.
 * mysql 5.0+
