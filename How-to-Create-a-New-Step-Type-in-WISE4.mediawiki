@@ -63,17 +63,18 @@ Now you have a brand new step that is fully functional and can be used right awa
 4.2. You will need a project to try adding your step to. You have 3 options
 <pre>
 1. Create a new project
-Click (Projects>Launch Authoring Tool)
+Click (Management>Launch Authoring Tool)
 When the authoring tool loads, click "Create Project"
 
 2. Edit an existing project (not associated with a run)
-Click (Projects>View My Projects)
+Click (Management>Browse WISE Projects)
 Find your project you want to author.
-Click "Edit/Author"
+Click "Edit"
 
 3. Edit an existing project (already associated with a run)
-In your "My Current Project Runs" tab, find your run.
-Under the "Tools" column, click "Edit"
+Click (Management>Grade & Manage Classroom Runs)
+Find your run.
+Under the "Grading & Tools" column, click "Edit Content"
 </pre>
 4.3. Once you have your project open, make sure you have an activity in your project so you can add steps to it.
 <pre>
@@ -103,7 +104,7 @@ If your project is not associated with a run, you will need to set up a run with
 To set up a run:
 1. Click (Management>Browse WISE Projects)
 2. Find the project you just authored
-3. Click "Set up Classroom Run"
+3. Click "Start New Run"
 4. Navigate through the steps in the wizard. On the "Project Run Created" confirmation page you will be given 
 an "Access Code"
 5. Copy the Access Code
@@ -125,8 +126,8 @@ use the Access Code from your run.
 ===6. Test your new step in the grading tool===
 
 6.1. Log in as the teacher you used to set up your run.<br/>
-6.2. In your "My Current Project Runs" tab, find your run.<br/>
-6.3. Under the "Tools" column, find "Grade By Step" and click "Only Latest". This will load the grading tool.<br/>
+6.2. In your "Management>Grade & Manage Classroom Runs" tab, find your run.<br/>
+6.3. Under the "Grading & Tools" column, find "Grade By Step" and click "Latest Work". This will load the grading tool.<br/>
 6.4. Once the grading tool loads, click on your new step. This will load the grading view for your step.<br/>
 6.5. Find the row that corresponds to the student you used to perform work.<br/>
 6.6. If the work that you performed as the student shows up, it means your step works properly in the grading tool.<br/>
