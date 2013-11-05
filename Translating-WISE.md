@@ -8,6 +8,9 @@ The following components are translatable:
 * WISE themes: Includes WISE main theme and WISE star map theme.
 * Projects (authored content): Using the Authoring Tool (which is part of the VLE), curriculum authors can create projects in their own language.
 
+Completed Translations: Spanish, and Dutch.<br/>
+Ongoing Translations:  Simplified/Traditional Chinese, Turkish
+
 # Translate Portal, VLE, Themes, Steps
 
 The WISE Translation Form is a simple web form that you can use to translate the Portal, VLE, themes, and steps.
