@@ -51,6 +51,7 @@ RC1: September 16, 2013 (Announcement: https://groups.google.com/d/msg/wise4-dev
 # Removed student names from the grading tool for shared teachers
 
 ====Updating instructions (for people upgrading from v4.6)====
+0. Increase Memory allocation to Tomcat to 2GB. v4.7 uses more memory (See https://github.com/WISE-Community/WISE/wiki/How-to-Setup-WISE-v4.7-and-newer:-Stable-Deployment-Model#deploying-wise-first-time)
 
 1. We've changed the way some of the events get fired and handled.
 Change
