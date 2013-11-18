@@ -1,3 +1,5 @@
+(This page is for setting up WISE v4.6 and older, e.g. 4.5, 4.4,...For setting up v4.7, see this page: https://github.com/WISE-Community/WISE/wiki/How-to-Setup-WISE-v4.7-and-newer:-Stable-Deployment-Model)
+
 = Introduction =
 
 This document shows how to set up a server with your own WISE4 instance and update it when a stable release becomes available.  This model suits most people.  If you want the latest and greatest WISE4 and/or would like to build WISE4 from source on the server, please see this page: [[How-to-Setup-WISE:-Latest-Deployment-Model|WISE Latest Deployment Model]]
