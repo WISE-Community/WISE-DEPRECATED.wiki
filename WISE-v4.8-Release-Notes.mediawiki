@@ -1,0 +1,27 @@
+== Release Schedule ==
+Release dates: <br/>
+Stable: early 2014<br/>
+RC1: early 2014
+
+== Goals ==
+# Merge "VLE" and "PORTAL" projects into one "WISE" project: https://github.com/WISE-Community/WISE
+## Reduce memory footprint by merging the two projects
+## All configuration will be in one file, wise.properties
+# Developer will be able to start developing quickly: work with hsqldb, simpler git workflow, etc
+# Create a Generic JS/HTML5 step type https://groups.google.com/d/msg/wise4-dev/WXKRETtmj8I/YeHyduXMR2wJ
+
+== Unresolved Issues ==
+# Use one import.sql file for HSQLDB and Mysql
+
+== Major additions/changes ==
+# Major additions go here
+
+== Minor additions/changes ==
+# Minor additions go here
+
+==Updating instructions (for people upgrading from v4.7)==
+
+Run these queries in your database:
+<pre>
+INSERT INTO portal (id,settings,sendmail_on_exception,OPTLOCK) VALUES (1,'{isLoginAllowed:true}',1,0);
+</pre>
