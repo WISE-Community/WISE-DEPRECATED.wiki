@@ -11,6 +11,7 @@ RC1: early 2014
 ## Require less setup (use HSQLDB, one config file)
 ## Write up git workflow to check out project, make changes, and commit
 # Create a Generic JS/HTML5 step type https://groups.google.com/d/msg/wise4-dev/WXKRETtmj8I/YeHyduXMR2wJ
+# New Authoring Tool
 
 == Unresolved Issues ==
 # Use one import.sql file for HSQLDB and Mysql
