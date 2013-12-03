@@ -6,15 +6,17 @@ RC1: early 2014
 == Goals ==
 # Merge "VLE" and "PORTAL" projects into one "WISE" project: https://github.com/WISE-Community/WISE
 ## Reduce memory footprint by merging the two projects
-## All configuration will be in one file, wise.properties
-# Developer will be able to start developing quickly: work with hsqldb, simpler git workflow, etc
+## All configurations will be done in one "wise.properties" file
+# Create simpler workflow for developers who want to contribute
+## Require less setup (use HSQLDB, one config file)
+## Write up git workflow to check out project, make changes, and commit
 # Create a Generic JS/HTML5 step type https://groups.google.com/d/msg/wise4-dev/WXKRETtmj8I/YeHyduXMR2wJ
 
 == Unresolved Issues ==
 # Use one import.sql file for HSQLDB and Mysql
 
 == Major additions/changes ==
-# Major additions go here
+# Merged "VLE" and "Portal" into "WISE": https://github.com/WISE-Community/WISE
 
 == Minor additions/changes ==
 # Minor additions go here
