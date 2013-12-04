@@ -1,0 +1,36 @@
+== Web-based Inquiry for Science Education (WISE), 4th generation ==
+
+WISE is a research-focused open-source inquiry-based learning management system that includes:<br/>
+* student learning environment<br/>
+* grading tool<br/>
+* authoring tool<br/>
+* user management<br/>
+* content management<br/>
+* course management<br/>
+
+=== To develop WISE on your local computer ===
+
+The quickest way to get started developing WISE is to not use any IDE's.
+* WISELocal
+
+Documentation for setting up the development environment for different IDE's can be found here:<br/>
+* [[Eclipse (supports up to v4.7, doc for 4.8+ forthcoming)|https://github.com/WISE-Community/WISE/wiki/How-to-Setup-WISE:-Local-Development-Environment-using-Eclipse]]<br/>
+* [[IntelliJ (supports up to v4.7)|https://github.com/WISE-Community/WISE/wiki/How-to-Setup-WISE:-Local-Development-Environment-using-IntelliJ-IDEA]]
+
+=== To deploy WISE4 on your server === 
+* [[Stable Deployment Model|https://github.com/WISE-Community/WISE/wiki/How-to-Setup-WISE-v4.7-and-newer:-Stable-Deployment-Model]]<br/>
+* [[Latest Deployment Model|https://github.com/WISE-Community/WISE/wiki/How-to-Setup-WISE:-Latest-Deployment-Model]]
+
+=== To help us translate WISE in another language ===
+
+Help us globalize WISE! https://github.com/WISE-Community/WISE/wiki/Translating-WISE
+
+=== To contribute to ask questions to WISE developers ===
+
+Come join the dev group! http://groups.google.com/group/wise4-dev
+
+=== For more information plus nightly and stable release builds ===
+
+Visit http://wise4.org. You can read the release notes here: https://github.com/WISE-Community/WISE/wiki/WISE4-Release-Notes <br/>
+
+To see WISE4 in action and for inquiry science curricula developed by the WISE research and teaching team, visit http://wise4.berkeley.edu.
