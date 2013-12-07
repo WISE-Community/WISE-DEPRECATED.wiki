@@ -1,0 +1,181 @@
+= Introduction =
+
+This document will guide you through the process of setting up a server with your own WISE instance and update it when a stable release becomes available.  This model suits most people.  If you want the latest and greatest WISE and/or would like to build WISE from source on the server, please see this page: [[How-to-Setup-WISE:-Latest-Deployment-Model|WISE Latest Deployment Model]]
+
+If you'd like to contribute to the open source effort or ask questions to developers about programming or about this page, email us here: [[http://groups.google.com/group/wise4-dev|http://groups.google.com/group/wise4-dev]]
+
+
+= Terminology =
+* '''WISE''' consists of 
+** "Portal": the user/course management system and
+** "Virtual Learning Environment (VLE)": the student view, teacher grading view, authoring view.
+* '''curriculum''' is the authored content, also referred to as "projects"
+
+= What you will need =
+* Java 1.6+. Use 1.7+ if you want to enable real-time tools using WebSockets.
+* Apache Tomcat 7.0.x.  Download Tomcat 7.0.x from here: http://tomcat.apache.org/.  You can get the Binary, Core distribution as a zip or tar.gz
+* Set JAVA_HOME environment variable to the base path of the JDK. 
+* Set CATALINA_HOME environment variable to the Tomcat install directory.
+* Mysql 5.0+
+* Server. You can also follow this page to install WISE locally (we've had success with CentOS 5.2+ and Ubuntu).
+* RAM: 
+** if running locally, for personal use: at least 1GB.
+** if running on server with 1-30 concurrent users: at least 1 GB.
+** if running on server with 30-250 concurrent users: at least 2GB.
+** if running on server with 250+ concurrent users: at least 4GB.
+* Disk space: 
+** if running locally, for personal use: at least 2GB.
+** if running on server with 1-1000 total users: at least 10 GB.
+** if running on server with 1000-10,000 total users: at least 25GB.
+** if running on server with 10,000+ total users: at least 50GB.
+
+= Server layout =
+<table>
+<tr><th>Path on server</th><th>description</th></tr>
+<tr><td>$CATALINA_HOME</td><td>where you installed tomcat</td></tr>
+<tr><td>$CATALINA_HOME/webapps</td><td>tomcat's webapps directory, where wise.war and jnlp.war will go</td></tr>
+<tr><td>$CATALINA_HOME/webapps/wise.war</td><td>you will be downloading wise.war here</td></tr>
+<tr><td>$CATALINA_HOME/webapps/jnlp.war</td><td>you will be downloading jnlp.war here</td></tr>
+<tr><td>$CATALINA_HOME/webapps/wise</td><td>tomcat will put the exploded wise project here</td></tr>
+<tr><td>$CATALINA_HOME/webapps/jnlp</td><td>tomcat will put the exploded jnlp project here</td></tr>
+<tr><td>$CATALINA_HOME/webapps/curriculum</td><td>hosted directory for curriculum (authored-content) files</td></tr>
+<tr><td>$CATALINA_HOME/webapps/studentuploads</td><td>hosted directory for files uploaded by students</td></tr>
+<tr><td>$CATALINA_HOME/logs/catalina.out</td><td>tomcat log file</td></tr>
+</table>
+
+= Deploying WISE (first time) =
+1. Check that you have installed the items on "What you will need" section above.
+
+2. Set Tomcat memory size. Add the line below at the bottom of $CATALINA_HOME/bin/setclasspath.sh file. Edit values as needed.
+<pre>
+  JAVA_OPTS="$JAVA_OPTS -Xms1024m -Xmx2048m -XX:PermSize=1024m -XX:MaxPermSize=2048m"
+</pre>
+
+3. Create a studentuploads directory in $CATALINA_HOME/webapps. This is where files uploaded by students will go.
+<pre>
+  $ cd $CATALINA_HOME/webapps 
+  $ mkdir studentuploads
+</pre>
+
+4. Download curriculum.zip from "Initial WISE Curriculum" section of http://wise4.org and unzip its contents in $CATALINA_HOME/webapps/curriculum. This zip file contains initial curriculum ("WISE projects"), and any new projects created by your users will go in the curriculum directory. When you are done, you should end up with:<br/>
+* $CATALINA_HOME/webapps/curriculum
+* $CATALINA_HOME/webapps/curriculum/1
+* $CATALINA_HOME/webapps/curriculum/2
+* ...
+
+5. Download wise-X.war jnlp-Y.war from this page: http://wise4.org and put them inside $CATALINA_HOME/webapps (X and Y represent versions). Make sure that the names are wise.war and jnlp.war once they're downloaded. You should now have<br/>
+* $CATALINA_HOME/webapps/wise.war
+* $CATALINA_HOME/webapps/jnlp.war 
+* $CATALINA_HOME/webapps/studentuploads/ folder
+* $CATALINA_HOME/webapps/curriculum/ folder with initial projects
+
+6. Set appropriate permissions and then start Tomcat. 
+<pre>
+  $ cd $CATALINA_HOME/bin
+  $ chmod u+x startup.sh
+  $ chmod u+x setclasspath.sh
+  $ chmod u+x catalina.sh
+  $ ./startup.sh
+</pre> 
+
+Wait for tomcat to complete startup. This will explode the wise.war and jnlp.war files from above and make these directories: 
+* $CATALINA_HOME/webapps/wise/ and
+* $CATALINA_HOME/webapps/jnlp/
+
+Note: Here's a useful command to let you see the log output in real-time:
+<pre>
+  $ tail -f $CATALINA_HOME/logs/catalina.out
+</pre>
+
+7. Set appropriate permissions and then stop Tomcat.  
+<pre>
+  $ cd $CATALINA_HOME/bin
+  $ chmod u+x shutdown.sh
+  $ ./shutdown.sh
+</pre>
+
+8. Copy $CATALINA_HOME/webapps/wise/WEB-INF/classes/wise_sample.properties to wise.properties. Then edit wise.properties as needed.
+<pre>
+  $ cd $CATALINA_HOME/webapps/wise/WEB-INF/classes/
+  $ cp wise_sample.properties wise.properties
+</pre>
+Modify $CATALINA_HOME/webapps/wise/WEB-INF/classes/wise.properties to match your settings. See comments within file for details.<br/>
+Note 1: Be sure to change curriculum_base_dir to point to the absolute path to your $CATALINA_HOME/webapps/curriculum directory.<br/>
+Note 2: If you're running on a public server and want the public to be able to see your instance of WISE, be sure to change "localhost:8080" with your appropriate hostname, like "wise4.xyz.edu:8080".<br/>Note 3: If you want to specify your own database username/password/schema name, be sure to specify them in this file and note them for later step.<br/>
+Note 3: Be sure to change vlewrapperBaseDir to point to the absolute path to your $CATALINA_HOME/webapps/wise directory.<br/>
+
+9. Create new user and databases in MySQL. For this example, we'll create a new mysql user username/password=wise4user/wise4pass.  The database will be called "wise_database". If you specified your own database username/password/schema name in the wise.properties file in the above step, remember to replace them accordingly.
+<pre>
+   # log in as root
+   $ mysql -u root -p     
+   # create new user wise4user, password wise4pass
+   mysql> create user 'wise4user'@'localhost' identified by 'wise4pass';
+   # create wise_database
+   mysql> create database wise_database default character set=utf8;
+   # give wise4user access to the new database
+   mysql> grant all privileges on wise_database.* to 'wise4user'@'localhost' identified by 'wise4pass';
+   mysql> flush privileges;  
+   mysql> exit;
+</pre>    
+
+10. Create tables for wise_database by reading in the $CATALINA_HOME/webapps/wise/WEB-INF/classes/wise_db_init.sql file. 
+<pre>
+  $ cd $CATALINA_HOME/webapps/wise/WEB-INF/classes/
+  # replace db name and db_username as needed below to create tables for wise_database
+  # and load it with initial values.
+  $ mysql wise_database -u wise4user -p < wise_db_init.sql
+</pre>
+
+11. Start Tomcat. This time, WISE will read in the new settings and connect to mysql.
+<pre>
+  $ cd $CATALINA_HOME/bin
+  $ ./startup.sh
+</pre> 
+
+12. WISE can now be accessed via the browser. Go to http://your_ip_address_here:8080/wise/index.html
+
+13. Log in and change your admin password. Also try adding a sample project to your WISE instance. Follow "First Time Getting Started" section on this page: https://github.com/WISE-Community/WISE/wiki/WISE4-Administrator-Resources
+
+14. Join the WISE4 Developer Mailing List at [[http://groups.google.com/group/wise4-dev|http://groups.google.com/group/wise4-dev]]. If you are hosting your WISE4 instance on a public server, create a new post on the mailing list with a link to it so that we can register it to connect with other WISE4 instances and share projects and step types.
+
+= UPDATING WISE4 =
+1. Read the release notes to understand what has changed and what you will need to do specifically to upgrade to the new version: https://github.com/WISE-Community/WISE/wiki/WISE4-Release-Notes
+
+2. Make necessary backups.  You would want to make sure to backup the following:
+* data in database
+* curriculum folder
+* wise.properties file that you modified in section above. 
+* any changes you've made to your instance of WISE4 that you want to carry over to the new version.
+<pre>
+### example of saving database and the files to a backup folder
+# make a backup directory on your home directory
+  $ mkdir ~/backup      
+  $ mysqldump --databases wise_database -u wise4user -p > ~/backup/wise_db_backup_2010_09_05.sql
+  $ cp $CATALINA_HOME/webapps/wise/WEB-INF/classes/wise.properties ~/backup/
+</pre>
+
+3. Stop tomcat, by running $CATALINA_HOME/bin/shutdown.sh
+
+4. Remove wise.war, and wise directory
+<pre>
+  $ cd $CATALINA_HOME/webapps
+  $ rm -rf wise.war wise
+</pre>
+
+5. Download the war file that you want to update: wise.war or jnlp.war from this page: http://wise4.org and put it inside $CATALINA_HOME/webapps. Make sure that their names are wise.war and jnlp.war (no version number).
+
+6. Start tomcat, by running $CATALINA_HOME/bin/startup.sh. This will explode the war files and make the right directories.
+
+7. Stop tomcat, re-insert the files you backed up above into the right places.
+<pre>
+### example of re-inserting files from backup folder
+  $ cp ~/backup/wise.properties $CATALINA_HOME/webapps/wise/WEB-INF/classes/wise.properties 
+</pre>
+8. Start tomcat.
+
+9. Updated WISE4 can now be accessed via the browser. Go to http://your_ip_address_here:8080/wise/index.html
+
+
+= Useful Resources =
+* Tomcat deployment guide http://tomcat.apache.org/tomcat-6.0-doc/deployer-howto.html
+* Mysqldump reference http://dev.mysql.com/doc/refman/5.1/en/mysqldump.html
