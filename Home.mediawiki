@@ -18,7 +18,8 @@ Documentation for setting up the development environment for different IDE's can
 * [[IntelliJ (supports up to v4.7)|https://github.com/WISE-Community/WISE/wiki/How-to-Setup-WISE:-Local-Development-Environment-using-IntelliJ-IDEA]]
 
 === To deploy WISE4 on your server === 
-* [[Stable Deployment Model|https://github.com/WISE-Community/WISE/wiki/How-to-Setup-WISE-v4.7-and-newer:-Stable-Deployment-Model]]<br/>
+* [[v4.7|https://github.com/WISE-Community/WISE/wiki/How-to-Setup-WISE-v4.7-on-a-Server]]<br/>
+* [[v4.8 (not released yet)|https://github.com/WISE-Community/WISE/wiki/How-to-Setup-WISE-v4.8-on-a-Server]]<br/>
 * [[Latest Deployment Model|https://github.com/WISE-Community/WISE/wiki/How-to-Setup-WISE:-Latest-Deployment-Model]]
 
 === To help us translate WISE in another language ===
