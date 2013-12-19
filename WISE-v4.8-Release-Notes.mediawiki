@@ -31,7 +31,7 @@ RC1: early 2014
 # Copy the wise_sample.properties file and name the new copy wise.properties. Keep the wise.properties file in the same directory as the wise_sample.properties file.
 # Change the property values in the wise.properties file appropriately.
 <pre>
-For example you will most likely need to change these two lines to point to the paths used on your computer
+For example you will most likely need to change these three lines to point to the paths used on your computer
 
 wiseBaseDir=/Users/wise/tomcat/webapps/wise
 curriculum_base_dir=/Users/wise/tomcat/webapps/curriculum
