@@ -26,7 +26,19 @@ RC1: early 2014
 
 ==Updating instructions (for people upgrading from v4.7)==
 
-===1. Queries to merge sail_database and vle_database into wise_database===
+===1. Create the wise.properties file===
+# Find the wise_sample.properties file located here /wise/src/main/resources/wise.properties
+# Copy the wise_sample.properties file and name the new copy wise.properties. Keep the wise.properties file in the same directory as the wise_sample.properties file.
+# Change the property values in the wise.properties file appropriately. For example you will most likely need to change these two lines to point to the paths used on your computer
+
+wiseBaseDir=/Users/wise/tomcat/webapps/wise
+curriculum_base_dir=/Users/telsbot/dev/apache-tomcat-7.0.32/webapps/curriculum
+studentuploads_base_dir=/Users/telsbot/dev/apache-tomcat-7.0.32/webapps/studentuploads
+
+You may or may not to change certain property values. A lot of them do not need to be changed.
+
+
+===2. Queries to merge sail_database and vle_database into wise_database===
 In v4.8, all of WISE's database is stored in "wise_database". In v4.7 and older, VLE data was stored in "vle_database", and PORTAL data was stored in "sail_database". We'll need to merge the two into "wise_database".
 
 First, we'll need to create a new 'wise_database' and give appropriate privileges to the wise4user like so:
@@ -60,7 +72,7 @@ $ mysql wise_database --user=wise4user --password=wise4pass < vle_database_dump.
 $ mysql wise_database --user=wise4user --password=wise4pass < sail_database_dump.sql 
 </pre>
 
-===2. Other queries===
+===3. Other queries===
 Run these queries in your database:<br/>
 <pre>
 # update portal settings
