@@ -54,7 +54,7 @@ $ mysqldump vle_database --user=wise4user --password=wise4pass > vle_database_du
 $ mysqldump sail_database --user=wise4user --password=wise4pass > sail_database_dump.sql
 
 # import vle_database.sql into wise_database
-$ mysql wise_database --user=root --password=wise4pass < vle_database_dump.sql 
+$ mysql wise_database --user=wise4user --password=wise4pass < vle_database_dump.sql 
 
 # import sail_databse.sql into wise_database
 $ mysql wise_database --user=wise4user --password=wise4pass < sail_database_dump.sql 
