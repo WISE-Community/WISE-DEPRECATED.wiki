@@ -9,7 +9,8 @@ The following components are translatable:
 * Projects (authored content): Using the Authoring Tool (which is part of the VLE), curriculum authors can create projects in their own language.
 
 Completed Translations: Spanish, and Dutch.<br/>
-Ongoing Translations:  Simplified/Traditional Chinese, Turkish
+Need help translating:  Simplified/Traditional Chinese, Japanese, German, Thai, Turkish. New language translations are also welcome.<br/>
+Please join the WISE Translation group here: http://discuss.wise4.org/t/wise-in-other-languages/ to help us translate!
 
 # Translate Portal, VLE, Themes, Steps
 
