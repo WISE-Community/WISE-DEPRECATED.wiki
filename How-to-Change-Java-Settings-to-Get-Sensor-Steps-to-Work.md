@@ -1,0 +1,1 @@
+[[images/apple_menu_system_preferences_highlighted.png]]
