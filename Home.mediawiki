@@ -1,6 +1,6 @@
 == Web-based Inquiry for Science Education (WISE), 4th generation ==
 
-WISE is a research-focused open-source inquiry-based learning management system that includes:<br/>
+This page is mainly for developers and server administrators. WISE is a research-focused, open-source inquiry-based learning management system that includes:<br/>
 * student learning environment<br/>
 * grading tool<br/>
 * authoring tool<br/>
@@ -8,14 +8,13 @@ WISE is a research-focused open-source inquiry-based learning management system 
 * content management<br/>
 * course management<br/>
 
-=== To develop WISE on your local computer ===
+== Developing WISE locally ==
 
-The quickest way to get started developing WISE is to not use any IDE's.
-* WISELocal
+[[Develop WISE (quickest way to get started)|https://github.com/WISE-Community/WISE/wiki/How-to-Develop-WISE]]
 
-Documentation for setting up the development environment for different IDE's can be found here:<br/>
-* [[Eclipse (supports up to v4.7, doc for 4.8+ forthcoming)|https://github.com/WISE-Community/WISE/wiki/How-to-Setup-WISE:-Local-Development-Environment-using-Eclipse]]<br/>
-* [[IntelliJ (supports up to v4.7)|https://github.com/WISE-Community/WISE/wiki/How-to-Setup-WISE:-Local-Development-Environment-using-IntelliJ-IDEA]]
+[[Develop WISE with Eclipse (supports up to v4.7, doc for 4.8+ forthcoming)|https://github.com/WISE-Community/WISE/wiki/How-to-Setup-WISE:-Local-Development-Environment-using-Eclipse]]<br/>
+
+[[Develop WISE with IntelliJ (supports up to v4.7)|https://github.com/WISE-Community/WISE/wiki/How-to-Setup-WISE:-Local-Development-Environment-using-IntelliJ-IDEA]]
 
 === To deploy WISE4 on your server === 
 * [[v4.7|https://github.com/WISE-Community/WISE/wiki/How-to-Setup-WISE-v4.7-on-a-Server]]<br/>
