@@ -1,0 +1,47 @@
+== What you need ==
+* [[JDK 7+|http://www.oracle.com/technetwork/java/javaee/downloads/java-ee-sdk-6u3-jdk-7u1-downloads-523391.html]]
+* [[Maven 3+|http://maven.apache.org/download.cgi]]
+* [[Git 1.7+|http://git-scm.com/downloads]]
+
+== Set up ==
+1. Download and install jdk, maven, and git
+
+2. Check out WISE project from https://github.com/WISE-Community/WISE.git (in this example, we will checkout WISE into /Users/h/dev directory)
+
+ dev $ pwd
+ /Users/h/dev
+ dev $ git clone https://github.com/WISE-Community/WISE.git
+ Cloning into 'WISE'...
+ remote: Reusing existing pack: 12456, done.
+ remote: Counting objects: 165, done.
+ remote: Compressing objects: 100% (112/112), done.
+ remote: Total 12621 (delta 64), reused 151 (delta 50)
+ Receiving objects: 100% (12621/12621), 158.19 MiB | 2.56 MiB/s, done.
+ Resolving deltas: 100% (4890/4890), done.
+ Checking connectivity... done
+
+3. Copy WISE/src/main/resources/wise_development.properties to WISE/src/main/resources/wise.properties, and edit wise.properties to match your computer settings.</br>
+
+ dev $ cd WISE
+ WISE $ cp src/main/resources/wise_development.properties src/main/resources/wise.properties
+ WISE $ emacs src/main/resources/wise.properties
+
+Specifically, you want to change these lines in wise.properties to match where you installed WISE:
+ curriculum_base_dir=/Users/h/dev/WISE/src/main/webapp/curriculum
+ studentuploads_base_dir=/Users/h/dev/WISE/src/main/webapp/studentuploads
+
+Save the file.
+
+4. Start WISE.
+
+ WISE $ mvn tomcat7:run 
+
+ ...
+ [INFO,CustomDispatcherServlet,localhost-startStop-1] FrameworkServlet 'dispatcher': initialization started
+ [INFO,CustomDispatcherServlet,localhost-startStop-1] FrameworkServlet 'dispatcher': initialization completed in 1219 ms
+ Jan 18, 2014 1:34:20 PM org.apache.coyote.AbstractProtocol start
+ INFO: Starting ProtocolHandler ["http-bio-8080"]
+
+When you see these lines at the end, WISE is running on localhost:8080.
+
+5. View WISE on your browser. Go to http://localhost:8080/wise/index.html
