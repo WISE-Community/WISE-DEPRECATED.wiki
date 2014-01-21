@@ -23,6 +23,8 @@
 3. Copy WISE/src/main/resources/wise_development.properties to WISE/src/main/resources/wise.properties, and edit wise.properties to match your computer settings.</br>
 
  dev $ cd WISE
+ # checkout the NoEclipse branch for now. Eventually this will be in the master branch.
+ WISE $ git checkout NoEclipse  
  WISE $ cp src/main/resources/wise_development.properties src/main/resources/wise.properties
  WISE $ emacs src/main/resources/wise.properties
 
