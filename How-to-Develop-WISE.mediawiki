@@ -1,9 +1,12 @@
+== Introduction ==
+This is a quick and easy way to start developing WISE using java, maven, and git.
+
 == What you need ==
 * [[JDK 7+|http://www.oracle.com/technetwork/java/javaee/downloads/java-ee-sdk-6u3-jdk-7u1-downloads-523391.html]]
 * [[Maven 3+|http://maven.apache.org/download.cgi]]
 * [[Git 1.7+|http://git-scm.com/downloads]]
 
-== Set up ==
+== Initial set up ==
 1. Download and install jdk, maven, and git
 
 2. Check out WISE project from https://github.com/WISE-Community/WISE.git (in this example, we will checkout WISE into /Users/h/dev directory)
@@ -32,9 +35,9 @@ Specifically, you want to change these lines in wise.properties to match where y
  curriculum_base_dir=/Users/h/dev/WISE/src/main/webapp/curriculum
  studentuploads_base_dir=/Users/h/dev/WISE/src/main/webapp/studentuploads
 
-Save the file.
+Save the file. 
 
-4. Start WISE.
+4. Start WISE. The command below deploys WISE in an embedded tomcat server
 
  WISE $ mvn tomcat7:run 
 
@@ -46,4 +49,26 @@ Save the file.
 
 When you see these lines at the end, WISE is running on localhost:8080.
 
-5. View WISE on your browser. Go to http://localhost:8080/wise/index.html
+5. View WISE on your browser. Go to http://localhost:8080/wise/index.html.
+
+6. To stop tomcat, issue an abort command to kill the tomcat process (cmd-c on mac)
+
+== Persisting User Data Across Tomcat Restarts == 
+By default, WISE will wipe-out any previously-saved data and start with a fresh sample user data (sample teachers, students, projects, runs, etc) each time you start tomcat.
+
+To persist user data across multiple tomcat restarts, do the following after you stop tomcat in step 6 above:
+
+1. edit src/main/resources/wise.properties
+
+Find this line:
+  hibernate.hbm2ddl.auto=create
+
+and change it to this:
+  hibernate.hbm2ddl.auto=update
+
+2. save the file
+
+3. start tomcat
+  mvn tomcat7:run
+
+You just need to do this once. Any subsequent restarts will use the saved user data.
