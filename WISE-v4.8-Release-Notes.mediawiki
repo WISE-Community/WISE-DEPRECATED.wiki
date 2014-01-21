@@ -1,7 +1,7 @@
 == Release Schedule ==
 Release dates: <br/>
-Stable: early 2014<br/>
-RC1: early 2014
+Stable: late Feb 2014<br/>
+RC1: early/mid Feb 2014
 
 == Goals ==
 # Merge "VLE" and "PORTAL" projects into one "WISE" project: https://github.com/WISE-Community/WISE
@@ -10,9 +10,7 @@ RC1: early 2014
 # Create simpler workflow for developers who want to contribute
 ## Require less setup (use HSQLDB, one config file)
 ## Write up git workflow to check out project, make changes, and commit
-# Create a Generic JS/HTML5 step type https://groups.google.com/d/msg/wise4-dev/WXKRETtmj8I/YeHyduXMR2wJ
-# New Authoring Tool
-# IE11 Compatibility
+# Generic JS/HTML5 step type https://groups.google.com/d/msg/wise4-dev/WXKRETtmj8I/YeHyduXMR2wJ
 
 == Unresolved Issues ==
 # Use one import.sql file for HSQLDB and Mysql
