@@ -93,12 +93,10 @@ NOTE: If you try to run the mysql command and receive this message "-bash: mysql
    $ mysql -u root -p     
    # create new user wise4user, password wise4pass
    mysql> create user 'wise4user'@'localhost' identified by 'wise4pass';
-   # create new databases
-   mysql> create database sail_database default character set=utf8;
-   mysql> create database vle_database default character set=utf8;
-   # give wise4user access to the new databases
-   mysql> grant all privileges on sail_database.* to 'wise4user'@'localhost' identified by 'wise4pass';
-   mysql> grant all privileges on vle_database.* to 'wise4user'@'localhost' identified by 'wise4pass'; 
+   # create new database
+   mysql> create database wise_database default character set=utf8;
+   # give wise4user access to the new database
+   mysql> grant all privileges on wise_database.* to 'wise4user'@'localhost' identified by 'wise4pass'; 
    mysql> flush privileges;  
    mysql> exit;
 </pre>    
