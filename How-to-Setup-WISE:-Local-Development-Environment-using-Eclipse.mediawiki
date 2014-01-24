@@ -80,8 +80,8 @@ In the WISE project, copy src/main/resources/wise_sample.properties to src/main/
 
 Note 1: Be sure to change curriculum_base_dir to point to the absolute path to your $CATALINA_HOME/webapps/curriculum directory.<br>Note 2: If you want to specify your own database username/password/schema name, be sure to specify them in this file and note them for later step.
 
-== Add projects to server ==
-In eclipse's Server tab, right click on the "Tomcat 7.0" and click on "Add and Remove...".  Add the "webapp" and "vlewrapper" projects.  Click Finish.
+== Add project to server ==
+In eclipse's Server tab, right click on the "Tomcat 7.0" and click on "Add and Remove...".  Add the "wise" project.  Click Finish.
 
 == Install MySQL and create users and schema ==
 1. Download and install MySQL Community Server from here http://www.mysql.com/downloads/mysql/
