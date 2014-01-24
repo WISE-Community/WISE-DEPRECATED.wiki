@@ -64,11 +64,6 @@ Create a curriculum and studentuploads directory in $CATALINA_HOME/webapps. This
 # For "Server Locations", select "Use Tomcat installation (takes control of Tomcat installation).
 # For "Deploy path:", you should see "wtpwebapps".  Change this to "webapps".
 # Save the file.
-# Now edit the context.xml file to allow vlewrapper-to-webapp-to-curriculum cross-context communication. In the Project Explorer tab, you should see a folder called "Servers".  Expand it, expand "Tomcat v7.0 Server at localhost-config" folder, and edit the context.xml file inside it.  (You might want to understand the advantages/disadvantages of using your Tomcat installation on Eclipse: http://wiki.eclipse.org/WTP_Tomcat_FAQ#What_are_the_advantages_and_disadvantages_of_using_the_server_instance_from_my_Tomcat_installation.3F)
-<pre>
-# add crossContext="true"
-<Context crossContext="true">   
-</pre>
 
 
 == Checkout source files ==
