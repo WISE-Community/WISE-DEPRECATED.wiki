@@ -102,16 +102,12 @@ NOTE: If you try to run the mysql command and receive this message "-bash: mysql
 </pre>    
 
 == Create tables and insert initial data ==
-Create tables for sail_database and vle_database schemas by reading in the webapp/src/main/resources/tels/wise4-createtables.sql database schema file. Insert default values into sail_database by reading in the webapp/src/main/resources/tels/wise4-initial-data.sql file. Finally read in vlewrapper/src/main/resources/vle-createtables-mysql.sql file.
+Initialize the database by reading in the src/main/resources/wise_db_init.sql file
 <pre>
-  $ cd path_to_webapp_checkout_dir/src/main/resources/tels/
-  # replace db name and db_username as needed below to create tables for sail_database
+  $ cd path_to_wise_checkout_dir/src/main/resources/
+  # replace db name and db_username as needed below to create tables for the wise_database
   # and load it with initial values.
-  $ mysql sail_database -u wise4user -p < wise4-createtables.sql
-  $ mysql sail_database -u wise4user -p < wise4-initial-data.sql
-  $ cd path_to_vlewrapper_checkout_dir/src/main/resources/
-  # replace db name and db_username as needed below to create tables for vle_database.
-  $ mysql vle_database -u wise4user -p < vle-createtables-mysql.sql
+  $ mysql wise_database -u wise4user -p < wise_db_init.sql
 </pre>
 
 == Start the server ==
