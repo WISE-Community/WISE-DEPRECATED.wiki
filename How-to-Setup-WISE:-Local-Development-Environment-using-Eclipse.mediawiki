@@ -115,7 +115,7 @@ In Eclipse's Server tab, click on the Green "Play" icon, or right click on the "
 
 
 == Check that it works ==
-Open your browser and go to http://localhost:8080/webapp/index.html
+Open your browser and go to http://localhost:8080/wise/index.html
 
 == Pulling updates from remote repository ==
 To pull in changes from the remote repository into your checkout, follow these steps:
