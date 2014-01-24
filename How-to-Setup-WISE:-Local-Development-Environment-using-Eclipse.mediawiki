@@ -84,9 +84,9 @@ Note 1: Be sure to change curriculum_base_dir to point to the absolute path to y
 In eclipse's Server tab, right click on the "Tomcat 7.0" and click on "Add and Remove...".  Add the "wise" project.  Click Finish.
 
 == Install MySQL and create users and schema ==
-1. Download and install MySQL Community Server from here http://www.mysql.com/downloads/mysql/
-2. For Mac, make sure to install the MySQLStartupItem so that MySQL starts up automatically when your computer starts
-3. Create new user and databases in MySQL. For this example, we'll create a new mysql user username/password=wise4user/wise4pass.  databases are "vle_database" (for vlewrapper) and "sail_database" (for webapp). Be sure to use the same username/password/database names as the ones that you specified in the steps above.
+1. Download and install MySQL Community Server from here http://www.mysql.com/downloads/mysql/<br>
+2. For Mac, make sure to install the MySQLStartupItem so that MySQL starts up automatically when your computer starts<br>
+3. Create new user and databases in MySQL. For this example, we'll create a new mysql user username/password=wise4user/wise4pass.  The database will be named "wise_database". Be sure to use the same username/password/database names as the ones that you specified in your wise.properties file.<br>
 <pre>
    # log in as root
    $ mysql -u root -p     
