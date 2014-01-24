@@ -84,7 +84,7 @@ $ mysql wise_database --user=wise4user --password=wise4pass < sail_database_dump
 Run these queries in your database:<br/>
 <pre>
 # update portal settings
-mysql> INSERT INTO wise_database.portal (id,settings,sendmail_on_exception,OPTLOCK) VALUES (1,'{isLoginAllowed:true}',1,0);
+mysql> INSERT INTO wise_database.portal (id,settings,sendmail_on_exception,OPTLOCK) VALUES (1,'{isLoginAllowed:true}',1,0) ON DUPLICATE KEY UPDATE settings='{isLoginAllowed:true}';
 
 # update class paths in acl_class table to match new code layout
 mysql> update wise_database.acl_class set class="org.wise.portal.domain.project.impl.ProjectImpl" where class="org.telscenter.sail.webapp.domain.project.impl.ProjectImpl";
