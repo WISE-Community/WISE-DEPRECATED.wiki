@@ -87,6 +87,7 @@ In eclipse's Server tab, right click on the "Tomcat 7.0" and click on "Add and R
 1. Download and install MySQL Community Server from here http://www.mysql.com/downloads/mysql/<br>
 2. For Mac, make sure to install the MySQLStartupItem so that MySQL starts up automatically when your computer starts<br>
 3. Create new user and database in MySQL. For this example, we'll create a new mysql user username/password=wise4user/wise4pass.  The database will be named "wise_database". Be sure to use the same username/password/database name as the ones that you specified in your wise.properties file.<br>
+NOTE: If you try to run the mysql command and receive this message "-bash: mysql: command not found", you must add the mysql bin folder to your PATH variable. Instructions on how to do so can be found here http://dev.mysql.com/doc/refman/5.0/en/setting-environment-variables.html
 <pre>
    # log in as root
    $ mysql -u root -p     
