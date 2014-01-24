@@ -13,7 +13,7 @@ RC1: early/mid Feb 2014
 # Generic JS/HTML5 step type https://groups.google.com/d/msg/wise4-dev/WXKRETtmj8I/YeHyduXMR2wJ
 
 == Unresolved Issues ==
-# Use one import.sql file for HSQLDB and Mysql
+# See here: https://github.com/WISE-Community/WISE/issues?milestone=1&page=1&state=open
 
 == Major additions/changes ==
 # Merged "VLE" and "Portal" codebase into "WISE": https://github.com/WISE-Community/WISE
@@ -24,19 +24,27 @@ RC1: early/mid Feb 2014
 
 ==Updating instructions (for people upgrading from v4.7)==
 
-===1. Create the wise.properties file===
-# Find the wise_sample.properties file located here /wise/src/main/resources/wise.properties
-# Copy the wise_sample.properties file and name the new copy wise.properties. Keep the wise.properties file in the same directory as the wise_sample.properties file.
-# Change the property values in the wise.properties file appropriately.
-<pre>
-For example you will most likely need to change these three lines to point to the paths used on your computer
+There is no more vlewrapper.war and webapp.war. They have been combined to wise.war.
 
+===1. Download wise.war===
+# Backup $CATALINA_HOME/webapps/vlewrapper and $CATALINA_HOME/webapps/webapp folders. Move them somewhere out of $CATALINA_HOME/webapps.
+# Download wise.war from wise4.org and save it in $CATALINA_HOME/webapps/
+# Start tomcat. This will explode $CATALINA_HOME/webapps/wise.war and create $CATALINA_HOME/webapps/wise folder.
+
+===1. Create wise.properties file===
+# Find and copy $CATALINA_HOME/webapps/wise/WEB-INF/classes/wise_production.properties to $CATALINA_HOME/webapps/wise/WEB-INF/classes/wise.properties
+# Change the property values in the wise.properties file appropriately. Read the comments in the file for more details, and if you need help, ask the developer mailinglist.
+
+For example you will most likely need to change these lines to reflect your WISE instance and point to the paths used on your computer:
+
+<pre>
+wise.name=WISE at XYZ
+wiseBaseURL=http://hostname:8080/wise
 wiseBaseDir=/Users/wise/tomcat/webapps/wise
 curriculum_base_dir=/Users/wise/tomcat/webapps/curriculum
 studentuploads_base_dir=/Users/wise/tomcat/webapps/studentuploads
-
-You may or may not need to change certain property values. A lot of them do not need to be changed.
 </pre>
+You may or may not need to change certain property values. A lot of them do not need to be changed.
 
 ===2. Queries to merge sail_database and vle_database into wise_database===
 In v4.8, all of WISE's database is stored in "wise_database". In v4.7 and older, VLE data was stored in "vle_database", and PORTAL data was stored in "sail_database". We'll need to merge the two into "wise_database".
