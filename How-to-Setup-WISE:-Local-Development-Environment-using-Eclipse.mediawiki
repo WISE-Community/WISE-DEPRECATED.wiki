@@ -145,13 +145,10 @@ Sometimes the maven dependencies do not get picked up by eclipse, for various re
 
 Run these commands:
 <pre>
-cd git_checkout_of_vlewrapper;
-mvn clean compile -Dwtpversion=2.0 eclipse:clean eclipse:eclipse
-
-cd git_checkout_of_webapp;
+cd git_checkout_of_wise;
 mvn clean compile -Dwtpversion=2.0 eclipse:clean eclipse:eclipse
 </pre>
-then refresh both webapp and vlewrapper, clean published files on tomcat (Servers tab->right click on tomcat->Clean...), and try again.
+then refresh the wise project in Eclipse, clean published files on tomcat (Servers tab->right click on tomcat->Clean...), and try again.
 
 
 == Troubleshooting: java.lang.ClassNotFoundException: net.sf.sail.webapp.spring.impl.CustomContextLoaderListener  ==
@@ -194,19 +191,19 @@ SEVERE: Skipped installing application listeners due to previous error(s)
 Nov 9, 2011 6:23:11 PM org.apache.catalina.core.StandardContext startInternal
 SEVERE: Error listenerStart
 Nov 9, 2011 6:23:11 PM org.apache.catalina.core.StandardContext startInternal
-SEVERE: Context [/webapp] startup failed due to previous errors
+SEVERE: Context [/wise] startup failed due to previous errors
 </pre>
 
-This is a problem in the webapp project (WISE-Portal). Resources (such as .class files and jar files) are not being published correctly to Tomcat. Follow these steps:
+This is a problem in the wise project. Resources (such as .class files and jar files) are not being published correctly to Tomcat. Follow these steps:
 
 1. Stop tomcat.
 
-2. Open your terminal, and in your WISE-Portal project checkout directory, run this series of commands:
+2. Open your terminal, and in your WISE project checkout directory, run this series of commands:
 <pre>mvn clean; mvn compile; mvn resources:resources</pre>
 
-3. Go back to Eclipse and refresh the webapp project.
+3. Go back to Eclipse and refresh the wise project.
 
-4. Republish webapp and restart tomcat.
+4. Republish wise and restart tomcat.
 
 
 == Troubleshooting: portal.properties ==
@@ -239,7 +236,7 @@ org.springframework.beans.factory.BeanCreationException: Error creating bean wit
 							 at java.util.concurrent.ThreadPoolExecutor$Worker.runTask(ThreadPoolExecutor.java:886)
 							 at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:908)
 							 at java.lang.Thread.run(Thread.java:680)
-Caused by: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'authenticationProcessingFilter' defined in class path resource [configurations/applicationContexts/tels/overrides.xml]: Cannot resolve reference to bean 'portalproperties' while setting bean property 'portalProperties'; nested exception is org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'portalproperties': Invocation of init method failed; nested exception is java.io.FileNotFoundException: class path resource [portal.properties] cannot be opened because it does not exist
+Caused by: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'authenticationProcessingFilter' defined in class path resource [configurations/applicationContexts/tels/overrides.xml]: Cannot resolve reference to bean 'wiseproperties' while setting bean property 'wiseProperties'; nested exception is org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'wiseproperties': Invocation of init method failed; nested exception is java.io.FileNotFoundException: class path resource [wise.properties] cannot be opened because it does not exist
        at org.springframework.beans.factory.support.BeanDefinitionValueResolver.resolveReference(BeanDefinitionValueResolver.java:275)
        at org.springframework.beans.factory.support.BeanDefinitionValueResolver.resolveValueIfNecessary(BeanDefinitionValueResolver.java:104)
        at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.applyPropertyValues(AbstractAutowireCapableBeanFactory.java:1245)
@@ -259,7 +256,7 @@ Caused by: org.springframework.beans.factory.BeanCreationException: Error creati
        at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.invokeInitMethods(AbstractAutowireCapableBeanFactory.java:1369)
        at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1335)
        ... 23 more
-Caused by: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'portalproperties': Invocation of init method failed; nested exception is java.io.FileNotFoundException: class path resource [portal.properties] cannot be opened because it does not exist
+Caused by: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'wiseproperties': Invocation of init method failed; nested exception is java.io.FileNotFoundException: class path resource [wise.properties] cannot be opened because it does not exist
        at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1338)
        at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:473)
        at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory$1.run(AbstractAutowireCapableBeanFactory.java:409)
@@ -284,18 +281,18 @@ Caused by: java.io.FileNotFoundException: class path resource [portal.properties
 Nov 9, 2011 6:26:14 PM org.apache.catalina.core.StandardContext startInternal
 SEVERE: Error listenerStart
 Nov 9, 2011 6:26:14 PM org.apache.catalina.core.StandardContext startInternal
-SEVERE: Context [/webapp] startup failed due to previous errors
+SEVERE: Context [/wise] startup failed due to previous errors
 Nov 9, 2011 6:26:14 PM org.apache.catalina.core.ApplicationContext log
 INFO: Closing Spring root WebApplicationContext
 Nov 9, 2011 6:26:14 PM org.apache.catalina.core.ApplicationContext log
 INFO: Shutting down log4j
 Nov 9, 2011 6:26:14 PM org.apache.catalina.loader.WebappClassLoader clearReferencesJdbc
-SEVERE: The web application [/webapp] registered the JDBC driver [com.mysql.jdbc.Driver] but failed to unregister it when the web application was stopped. To prevent a memory leak, the JDBC Driver has been forcibly unregistered.
+SEVERE: The web application [/wise] registered the JDBC driver [com.mysql.jdbc.Driver] but failed to unregister it when the web application was stopped. To prevent a memory leak, the JDBC Driver has been forcibly unregistered.
 Nov 9, 2011 6:26:14 PM org.apache.catalina.loader.WebappClassLoader clearReferencesThreads
-SEVERE: The web application [/webapp] appears to have started a thread named [MySQL Statement Cancellation Timer] but has failed to stop it. This is very likely to create a memory leak.
+SEVERE: The web application [/wise] appears to have started a thread named [MySQL Statement Cancellation Timer] but has failed to stop it. This is very likely to create a memory leak.
 Nov 9, 2011 6:26:14 PM org.apache.coyote.AbstractProtocol start
 </pre>
-This means that you do not have portal.properties in WISE-Portal project. Go create one and edit it.
+This means that you do not have the wise.properties file in the WISE project. Go create one and edit it.
 
 == Increase heap size for Tomcat == 
 # In Eclipse's Run Configurations Window (Run->Run Configurations...), specify a larger heap size limit for Tomcat in the VM arguments section, for example, by adding 
