@@ -148,7 +148,7 @@ Run these commands:
 cd git_checkout_of_wise;
 mvn clean compile -Dwtpversion=2.0 eclipse:clean eclipse:eclipse
 </pre>
-then refresh the wise project in Eclipse, clean published files on tomcat (Servers tab->right click on tomcat->Clean...), and try again.
+then refresh the WISE project in Eclipse, clean published files on tomcat (Servers tab->right click on tomcat->Clean...), and try again.
 
 
 == Troubleshooting: java.lang.ClassNotFoundException: net.sf.sail.webapp.spring.impl.CustomContextLoaderListener  ==
@@ -203,7 +203,7 @@ This is a problem in the WISE project. Resources (such as .class files and jar f
 
 3. Go back to Eclipse and refresh the wise project.
 
-4. Republish wise and restart tomcat.
+4. Republish WISE and restart tomcat.
 
 
 == Troubleshooting: wise.properties ==
