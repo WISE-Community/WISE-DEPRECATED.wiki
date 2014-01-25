@@ -120,7 +120,7 @@ Open your browser and go to http://localhost:8080/wise/index.html
 == Pulling updates from remote repository ==
 To pull in changes from the remote repository into your checkout, follow these steps:
 
-# In Eclipse, right click on the project (e.g. vlewrapper, webapp) 
+# In Eclipse, right click on the project (e.g. WISE) 
 # Select "Team..."->"Pull" 
 
 == Extra Resources ==
@@ -194,7 +194,7 @@ Nov 9, 2011 6:23:11 PM org.apache.catalina.core.StandardContext startInternal
 SEVERE: Context [/wise] startup failed due to previous errors
 </pre>
 
-This is a problem in the wise project. Resources (such as .class files and jar files) are not being published correctly to Tomcat. Follow these steps:
+This is a problem in the WISE project. Resources (such as .class files and jar files) are not being published correctly to Tomcat. Follow these steps:
 
 1. Stop tomcat.
 
