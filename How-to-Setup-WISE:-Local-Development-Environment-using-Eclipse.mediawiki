@@ -206,12 +206,12 @@ This is a problem in the wise project. Resources (such as .class files and jar f
 4. Republish wise and restart tomcat.
 
 
-== Troubleshooting: portal.properties ==
+== Troubleshooting: wise.properties ==
 If you see an error like this in your log:
 <pre>
 Nov 9, 2011 6:26:14 PM org.apache.catalina.core.StandardContext listenerStart
 SEVERE: Exception sending context initialized event to listener instance of class net.sf.sail.webapp.spring.impl.CustomContextLoaderListener
-org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'filterChainProxy' defined in class path resource [configurations/applicationContexts/pas/acegiSecurity.xml]: Invocation of init method failed; nested exception is org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'authenticationProcessingFilter' defined in class path resource [configurations/applicationContexts/tels/overrides.xml]: Cannot resolve reference to bean 'portalproperties' while setting bean property 'portalProperties'; nested exception is org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'portalproperties': Invocation of init method failed; nested exception is java.io.FileNotFoundException: class path resource [portal.properties] cannot be opened because it does not exist
+org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'filterChainProxy' defined in class path resource [configurations/applicationContexts/pas/acegiSecurity.xml]: Invocation of init method failed; nested exception is org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'authenticationProcessingFilter' defined in class path resource [configurations/applicationContexts/tels/overrides.xml]: Cannot resolve reference to bean 'wiseproperties' while setting bean property 'wiseProperties'; nested exception is org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'wiseproperties': Invocation of init method failed; nested exception is java.io.FileNotFoundException: class path resource [wise.properties] cannot be opened because it does not exist
 							 at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1338)
 							 at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:473)
 							 at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory$1.run(AbstractAutowireCapableBeanFactory.java:409)
@@ -269,7 +269,7 @@ Caused by: org.springframework.beans.factory.BeanCreationException: Error creati
        at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:164)
        at org.springframework.beans.factory.support.BeanDefinitionValueResolver.resolveReference(BeanDefinitionValueResolver.java:269)
        ... 40 more
-Caused by: java.io.FileNotFoundException: class path resource [portal.properties] cannot be opened because it does not exist
+Caused by: java.io.FileNotFoundException: class path resource [wise.properties] cannot be opened because it does not exist
        at org.springframework.core.io.ClassPathResource.getInputStream(ClassPathResource.java:143)
        at org.springframework.core.io.support.PropertiesLoaderSupport.loadProperties(PropertiesLoaderSupport.java:182)
        at org.springframework.core.io.support.PropertiesLoaderSupport.mergeProperties(PropertiesLoaderSupport.java:161)
