@@ -23,7 +23,7 @@ This is a quick and easy way to start developing WISE using java, maven, and git
  Resolving deltas: 100% (4890/4890), done.
  Checking connectivity... done
 
-3. Copy WISE/src/main/resources/wise_development.properties to WISE/src/main/resources/wise.properties, and edit wise.properties to match your computer settings.</br>
+3. Copy WISE/src/main/resources/wise_no_ide_sample.properties to WISE/src/main/resources/wise.properties, and edit wise.properties to match your computer settings.</br>
 
  dev $ cd WISE
  WISE $ cp src/main/resources/wise_no_ide_sample.properties src/main/resources/wise.properties
