@@ -26,10 +26,11 @@ This is a quick and easy way to start developing WISE using java, maven, and git
 3. Copy WISE/src/main/resources/wise_development.properties to WISE/src/main/resources/wise.properties, and edit wise.properties to match your computer settings.</br>
 
  dev $ cd WISE
- WISE $ cp src/main/resources/wise_development.properties src/main/resources/wise.properties
+ WISE $ cp src/main/resources/wise_no_ide_sample.properties src/main/resources/wise.properties
  WISE $ emacs src/main/resources/wise.properties
 
 Specifically, you want to change these lines in wise.properties to match where you installed WISE:
+ wiseBaseDir=/Users/h/dev/WISE/src/main/webapp/
  curriculum_base_dir=/Users/h/dev/WISE/src/main/webapp/curriculum
  studentuploads_base_dir=/Users/h/dev/WISE/src/main/webapp/studentuploads
 
