@@ -48,7 +48,7 @@ Save the file.
 
 When you see these lines at the end, WISE is running on localhost:8080.
 
-5. View WISE on your browser. Go to http://localhost:8080/wise/index.html.
+5. View WISE on your browser. Go to http://localhost:8080/wise/index.html
 
 6. To stop tomcat, issue an abort command to kill the tomcat process (cmd-c on mac)
 
