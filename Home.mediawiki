@@ -10,7 +10,7 @@ This page is mainly for developers and server administrators. WISE is a research
 
 == Developing WISE locally ==
 
-[[Develop WISE (quickest way to get started)|https://github.com/WISE-Community/WISE/wiki/How-to-Develop-WISE]]
+[[Develop WISE without IDE|https://github.com/WISE-Community/WISE/wiki/How-to-Setup-WISE:-Local-Development-Environment-without-using-IDE]]
 
 [[Develop WISE with Eclipse (supports up to v4.7, doc for 4.8+ forthcoming)|https://github.com/WISE-Community/WISE/wiki/How-to-Setup-WISE:-Local-Development-Environment-using-Eclipse]]<br/>
 
