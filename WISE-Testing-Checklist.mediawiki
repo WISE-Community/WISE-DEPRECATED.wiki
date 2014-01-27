@@ -1,6 +1,6 @@
 <pre>
 Testing Checklist
-Portal: Not logged in as a user 
+Not logged in as a user 
 __ Home page: make sure it loads
 __ Home page: make sure the “Browse WISE Curricula” link works
 __ Home page: make sure the “Create WISE Account” link works
@@ -21,7 +21,7 @@ __ Lost Username or Password (aka Forgot Username or Password?) page: make sure 
 __ WISE4 System Check (aka Check Compatibility) page: make sure the system checker works properly
 
 
-Portal: Logged in as a teacher
+Logged in as a teacher
 __ Teacher Home page: make sure “Browse WISE Projects” link works
 __ Teacher Home page: make sure “Grade & Manage Classroom Runs” link works
 __ Teacher Home page: make sure “Launch Authoring Tool” link works
@@ -88,7 +88,7 @@ __ Premade Comments page: make sure you can use a comment by clicking the “Sel
 
 
 
-Portal: Logged in as a student
+Logged in as a student
 __ Student Home page: make sure the runs you have registered for are displayed in your “Current Project Runs”
 __ Student Home page: make sure you can add a project by clicking “Add a Project” and then entering an “Access Code” for a run, choosing a period, and then clicking “Add Project”
 __ Student Home page: make sure you can run a project by clicking on the “Run Project” button for a run
