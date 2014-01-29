@@ -92,4 +92,18 @@ mysql> update wise_database.acl_class set class="org.wise.portal.domain.project.
 mysql> update wise_database.acl_class set class="org.wise.portal.domain.run.impl.RunImpl" where class="org.telscenter.sail.webapp.domain.impl.RunImpl";
 
 mysql> update wise_database.acl_class set class="org.wise.portal.domain.workgroup.impl.WISEWorkgroupImpl" where class="org.telscenter.sail.webapp.domain.workgroup.impl.WISEWorkgroupImpl";
+
+ALTER TABLE `wise_database`.`chatlog` CHANGE COLUMN `chatRoomId` `chatRoomId` VARCHAR(255) NULL DEFAULT NULL  ;
+
+ALTER TABLE `wise_database`.`journal` CHANGE COLUMN `data` `data` TEXT NULL DEFAULT NULL  ;
+
+ALTER TABLE `wise_database`.`portal_statistics` CHANGE COLUMN `id` `id` BIGINT NOT NULL AUTO_INCREMENT  ;
+
+ALTER TABLE `wise_database`.`portal_statistics` CHANGE COLUMN `totalNumberStudents` `totalNumberStudents` BIGINT NULL DEFAULT NULL  , CHANGE COLUMN `totalNumberStudentLogins` `totalNumberStudentLogins` BIGINT NULL DEFAULT NULL  , CHANGE COLUMN `totalNumberTeachers` `totalNumberTeachers` BIGINT NULL DEFAULT NULL  , CHANGE COLUMN `totalNumberTeacherLogins` `totalNumberTeacherLogins` BIGINT NULL DEFAULT NULL  , CHANGE COLUMN `totalNumberProjects` `totalNumberProjects` BIGINT NULL DEFAULT NULL  , CHANGE COLUMN `totalNumberRuns` `totalNumberRuns` BIGINT NULL DEFAULT NULL  , CHANGE COLUMN `totalNumberProjectsRun` `totalNumberProjectsRun` BIGINT NULL DEFAULT NULL  ;
+
+ALTER TABLE `wise_database`.`premadecomments` CHANGE COLUMN `listposition` `listposition` BIGINT NULL DEFAULT NULL  ;
+
+ALTER TABLE `wise_database`.`runstatus` CHANGE COLUMN `id` `id` BIGINT NOT NULL AUTO_INCREMENT  , CHANGE COLUMN `runId` `runId` BIGINT NULL DEFAULT NULL  ;
+
+ALTER TABLE `wise_database`.`studentstatus` CHANGE COLUMN `id` `id` BIGINT NOT NULL AUTO_INCREMENT  , CHANGE COLUMN `runId` `runId` BIGINT NULL DEFAULT NULL  , CHANGE COLUMN `periodId` `periodId` BIGINT NULL DEFAULT NULL  , CHANGE COLUMN `workgroupId` `workgroupId` BIGINT NULL DEFAULT NULL  ;
 </pre>
