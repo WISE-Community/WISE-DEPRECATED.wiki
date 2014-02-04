@@ -106,4 +106,6 @@ ALTER TABLE `wise_database`.`premadecomments` CHANGE COLUMN `listposition` `list
 ALTER TABLE `wise_database`.`runstatus` CHANGE COLUMN `id` `id` BIGINT NOT NULL AUTO_INCREMENT  , CHANGE COLUMN `runId` `runId` BIGINT NULL DEFAULT NULL  ;
 
 ALTER TABLE `wise_database`.`studentstatus` CHANGE COLUMN `id` `id` BIGINT NOT NULL AUTO_INCREMENT  , CHANGE COLUMN `runId` `runId` BIGINT NULL DEFAULT NULL  , CHANGE COLUMN `periodId` `periodId` BIGINT NULL DEFAULT NULL  , CHANGE COLUMN `workgroupId` `workgroupId` BIGINT NULL DEFAULT NULL  ;
+
+ALTER TABLE `wise_database`.`announcements` CHANGE COLUMN `announcement` `announcement` MEDIUMTEXT NULL DEFAULT NULL  ;
 </pre>
