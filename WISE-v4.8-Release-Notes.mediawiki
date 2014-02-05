@@ -10,7 +10,7 @@ RC1: early/mid Feb 2014
 # Create simpler workflow for developers who want to contribute
 ## Require less setup (use HSQLDB, one config file)
 ## Write up git workflow to check out project, make changes, and commit
-# Generic JS/HTML5 step type https://groups.google.com/d/msg/wise4-dev/WXKRETtmj8I/YeHyduXMR2wJ
+# Start development of generic JS/HTML5 step type https://groups.google.com/d/msg/wise4-dev/WXKRETtmj8I/YeHyduXMR2wJ
 
 == Unresolved Issues ==
 # See here: https://github.com/WISE-Community/WISE/issues?milestone=1&page=1&state=open
@@ -18,12 +18,21 @@ RC1: early/mid Feb 2014
 == Major additions/changes ==
 # Merged "VLE" and "Portal" codebase into "WISE": https://github.com/WISE-Community/WISE
 ## Merged "vle_database" and "sail_database" into "wise_database"
+## Merged config files and simplified configuration process
 ## Removed files that we no longer use
 ## Refactored files to take advantage of the single context we now have
 # Made the grading tool load quicker by only loading the minimum of what is necessary and only requesting student data as it is needed
+# [[You can now develop WISE without IDE|https://github.com/WISE-Community/WISE/wiki/How-to-Setup-WISE:-Local-Development-Environment-without-using-IDE]]
+## choose between mysql and hsqldb
+## terminal setup process to initialize/reset WISE data
+
 
 == Minor additions/changes ==
-# Signed all of our applet jars
+# [[Signed all of our applet jars to comply with java7 update 51|https://groups.google.com/d/msg/wise4-dev/SMsrbu0hlTs/XYunCvdmZd4J]]
+# More internationalization
+# More translations
+# Improved translation tool
+# Updated dependencies: hibernate, c3p0
 
 ==Updating instructions (for people upgrading from v4.7)==
 
@@ -34,7 +43,7 @@ There is no more vlewrapper.war and webapp.war. They have been combined to wise.
 # Download wise.war from wise4.org and save it in $CATALINA_HOME/webapps/
 # Start tomcat. This will explode $CATALINA_HOME/webapps/wise.war and create $CATALINA_HOME/webapps/wise folder.
 
-===1. Create wise.properties file===
+===2. Create wise.properties file===
 # Find and copy $CATALINA_HOME/webapps/wise/WEB-INF/classes/wise_production.properties to $CATALINA_HOME/webapps/wise/WEB-INF/classes/wise.properties
 # Change the property values in the wise.properties file appropriately. Read the comments in the file for more details, and if you need help, ask the developer mailinglist.
 
@@ -49,7 +58,7 @@ studentuploads_base_dir=/Users/wise/tomcat/webapps/studentuploads
 </pre>
 You may or may not need to change certain property values. A lot of them do not need to be changed.
 
-===2. Queries to merge sail_database and vle_database into wise_database===
+===3. Queries to merge sail_database and vle_database into wise_database===
 In v4.8, all of WISE's database is stored in "wise_database". In v4.7 and older, VLE data was stored in "vle_database", and PORTAL data was stored in "sail_database". We'll need to merge the two into "wise_database".
 
 First, we'll need to create a new 'wise_database' and give appropriate privileges to the wise4user like so:
@@ -83,7 +92,7 @@ $ mysql wise_database --user=wise4user --password=wise4pass < vle_database_dump.
 $ mysql wise_database --user=wise4user --password=wise4pass < sail_database_dump.sql 
 </pre>
 
-===3. Other queries===
+===4. Other queries===
 Run these queries in your database:<br/>
 <pre>
 # update portal settings
