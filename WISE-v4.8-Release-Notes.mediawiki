@@ -18,9 +18,12 @@ RC1: early/mid Feb 2014
 == Major additions/changes ==
 # Merged "VLE" and "Portal" codebase into "WISE": https://github.com/WISE-Community/WISE
 ## Merged "vle_database" and "sail_database" into "wise_database"
+## Removed files that we no longer use
+## Refactored files to take advantage of the single context we now have
+# Made the grading tool load quicker by only loading the minimum of what is necessary and only requesting student data as it is needed
 
 == Minor additions/changes ==
-# Minor additions go here
+# Signed all of our applet jars
 
 ==Updating instructions (for people upgrading from v4.7)==
 
