@@ -122,4 +122,20 @@ ALTER TABLE `wise_database`.`studentstatus` CHANGE COLUMN `id` `id` BIGINT NOT N
 ALTER TABLE `wise_database`.`announcements` CHANGE COLUMN `announcement` `announcement` MEDIUMTEXT NULL DEFAULT NULL  ;
 
 ALTER TABLE `wise_database`.`newsitem` CHANGE COLUMN `news` `news` TEXT NULL DEFAULT NULL  ;
+
+ALTER TABLE `wise_database`.`ideabasket` 
+ADD INDEX `runIdAndWorkgroupIdIndex` (`runId` ASC, `workgroupId` ASC);
+
+ALTER TABLE `wise_database`.`userinfo` 
+ADD INDEX `workgroupIdIndex` (`workgroupId` ASC);
+
+ALTER TABLE `wise_database`.`studentstatus` 
+ADD INDEX `workgroupIdIndex` (`workgroupId` ASC),
+ADD INDEX `runIdIndex` (`runId` ASC);
+
+ALTER TABLE `wise_database`.`node` 
+ADD INDEX `runIdIndex` (`runId` ASC);
+
+ALTER TABLE `wise_database`.`runstatus` 
+ADD INDEX `runIdIndex` (`runId` ASC);
 </pre>
