@@ -26,6 +26,7 @@ RC1: early/mid Feb 2014
 ## choose between mysql and hsqldb
 ## terminal setup process to initialize/reset WISE data
 # Branching based on MultipleChoice item in Questionnaire step
+# Database query optimizations
 
 == Minor additions/changes ==
 # [[Signed all of our applet jars to comply with java7 update 51|https://groups.google.com/d/msg/wise4-dev/SMsrbu0hlTs/XYunCvdmZd4J]]
