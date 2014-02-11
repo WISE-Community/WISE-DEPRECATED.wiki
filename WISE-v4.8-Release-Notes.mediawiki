@@ -35,6 +35,7 @@ RC1: Feb. 5, 2014. https://groups.google.com/forum/#!topic/wise4-dev/z2GGY8hCZ7Y
 # More translations
 # Improved translation tool
 # Updated dependencies: hibernate, c3p0
+# [[Show installed WISE version and latest WISE version info in admin page|https://github.com/WISE-Community/WISE/issues/329]]
 
 ==Updating instructions (for people upgrading from v4.7)==
 
