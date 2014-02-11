@@ -23,30 +23,28 @@ Once you've installed Eclipse in the next section, add it to your "installed JRE
 NOTE: if you already have m2e plugin installed, you will get a conflict. Uninstall m2e plugin first, then proceed with the m2e-wtp plugin installation as described below.
 
 # Add m2eclipse repository.  In eclipse: Help->Install New Software.
-# In "Work with:" textbox, type  http://download.eclipse.org/m2e-wtp/releases/juno/  and hit "add..."
-# In the popup, type "m2e-wtp" for the "Name" field, keep the location as http://download.eclipse.org/m2e-wtp/releases/juno/, hit OK
+# In the "Install" popup, hit "add..."
+# In the popup, type "m2e-wtp" for the "Name" field, type the location as http://download.eclipse.org/m2e-wtp/releases/kepler/, hit OK
 # Select "m2e Connector for mavenarchiver pom properties", "m2e - Maven integration for eclipse" and "m2e-wtp Maven integration for wtp (incubation)" and hit Next, next, finish.  You'll need to accept the license.
 # Restart Eclipse when prompted.
 
 == Install EGit plugin for Eclipse ==
 # Add EGit repository to Eclipse.  In Eclipse: Help->Install New Software.
-# In "Work with:" textbox, type http://download.eclipse.org/egit/updates  and hit "add...". NOTE: If you are using Eclipse Indigo, this might produce "Duplicate Location" errors.  In that case, use this link: http://download.eclipse.org/releases/indigo. First verify that Indigo is your version of Eclipse. Expand the 'Collaboration' tab, click check box next to 'Eclipse Egit'.  Skip the following step.
-# In the popup, type "EGit", keep the location as http://download.eclipse.org/egit/updates, hit OK
-# Wait for the "EGit" option to display. Then select it and hit Next, next, finish.  You'll need to accept the license.
+# In the "Install" popup, hit "add...". 
+# In the popup, type "EGit", type the location as http://download.eclipse.org/egit/updates, hit OK
+# Wait for the "Eclipse Git Team Provider" option to display. Then select it and hit Next, next, finish.  You'll need to accept the license.
 # Restart Eclipse when prompted.
 
 == Get Tomcat 7 ==
 # Download Core (.zip or .tar.gz) from here: http://tomcat.apache.org/download-70.cgi
 # Unzip/Untar it. From here onward, we will refer to the unzipped/untarred directory as $CATALINA_HOME.
-# Allocate appropriate memory for Tomcat to use. Add the line below in $CATALINA_HOME/bin/catalina.sh (or catalina.bat if you're on Windows) and edit as appropriate:
+# Allocate appropriate memory for Tomcat to use. At the bottom of $CATALINA_HOME/bin/setclasspath.sh (or setclasspath.bat if you're on Windows), add the line below:
 <pre>
   # *unix:
-  JAVA_OPTS="$JAVA_OPTS -Xms128m -Xmx256m -XX:PermSize=128m -XX:MaxPermSize=256m"
+  JAVA_OPTS="$JAVA_OPTS -Xms512m -Xmx1024m -XX:PermSize=512m -XX:MaxPermSize=1024m"
   # windows:
-  set JAVA_OPTS=%JAVA_OPTS% -Xms128m -Xmx256m -XX:PermSize=128m -XX:MaxPermSize=256m
+  set JAVA_OPTS=%JAVA_OPTS% -Xms512m -Xmx1024m -XX:PermSize=512m -XX:MaxPermSize=1024m
 </pre>
-
-Add the line near the beginning of the file. Make sure that it is placed before <pre>"exec $_RUNJDB ... $JAVA_OPTS ..."</pre>  is called in the file.
 
 == Create Folders for Curriculum and Student Uploads ==
 Create a curriculum and studentuploads directory in $CATALINA_HOME/webapps. This is where the curriculum (ie authored content) and files uploaded by students will go.
