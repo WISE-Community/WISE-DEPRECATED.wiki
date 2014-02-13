@@ -2,7 +2,7 @@
 This is a quick and easy way to start developing WISE using java, maven, and git.
 
 == What you need ==
-* [[JDK 7+|http://www.oracle.com/technetwork/java/javaee/downloads/java-ee-sdk-6u3-jdk-7u1-downloads-523391.html]]
+* [[JDK 7+|http://www.oracle.com/technetwork/java/javase/downloads/jdk7-downloads-1880260.html]]
 * [[Maven 3+|http://maven.apache.org/download.cgi]]
 * [[Git 1.7+|http://git-scm.com/downloads]]
 
