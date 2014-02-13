@@ -10,7 +10,8 @@ Once you've installed Eclipse in the next section, add it to your "installed JRE
 
 
 == Get Eclipse ==
-# Get "Eclipse IDE for Java EE Developers" here: http://www.eclipse.org/downloads/. (NOTE: At the time of this writing, Eclipse was at version 4.2, 'Juno'. If you are using eclipse 3.6 or earlier, you may need to run "mvn eclipse:eclipse" AFTER checking out the sourcecode below. The easiest thing to do is to download the latest Eclipse)
+# Get "Eclipse IDE for Java EE Developers" here: http://www.eclipse.org/downloads/. (NOTE: At the time of this writing, Eclipse was at version 4.3, 'Kepler'. 
+
 # You might want to increase max heap size available to Eclipse by editing the eclipse.ini file: http://wiki.eclipse.org/FAQ_How_do_I_increase_the_heap_size_available_to_Eclipse%3F<br>Here are some recommended minimum settings:
 <pre>
 ...
@@ -25,7 +26,7 @@ NOTE: if you already have m2e plugin installed, you will get a conflict. Uninsta
 # Add m2eclipse repository.  In eclipse: Help->Install New Software.
 # In the "Install" popup, hit "add..."
 # In the popup, type "m2e-wtp" for the "Name" field, type the location as http://download.eclipse.org/m2e-wtp/releases/kepler/, hit OK
-# Select "m2e Connector for mavenarchiver pom properties", "m2e - Maven integration for eclipse" and "m2e-wtp Maven integration for wtp (incubation)" and hit Next, next, finish.  You'll need to accept the license.
+# Select "m2e Connector for mavenarchiver pom properties", "m2e - Maven integration for eclipse" and "m2e-wtp Maven integration for wtp" and hit Next, next, finish.  You'll need to accept the license.
 # Restart Eclipse when prompted.
 
 == Install EGit plugin for Eclipse ==
@@ -46,12 +47,20 @@ NOTE: if you already have m2e plugin installed, you will get a conflict. Uninsta
   set JAVA_OPTS=%JAVA_OPTS% -Xms512m -Xmx1024m -XX:PermSize=512m -XX:MaxPermSize=1024m
 </pre>
 
-== Create Folders for Curriculum and Student Uploads ==
-Create a curriculum and studentuploads directory in $CATALINA_HOME/webapps. This is where the curriculum (ie authored content) and files uploaded by students will go.
+== Create folders for Curriculum and Student Uploads ==
+Download curriculum.zip from "Initial WISE Curriculum" section of http://wise4.org and unzip its contents in $CATALINA_HOME/webapps/curriculum. This zip file contains initial curriculum ("WISE projects"), and any new projects created by your users will go in the curriculum directory. When you are done, you should end up with:<br/>
+* $CATALINA_HOME/webapps/curriculum
+* $CATALINA_HOME/webapps/curriculum/1
+* $CATALINA_HOME/webapps/curriculum/2
+* ...
+
+Create studentuploads directory in $CATALINA_HOME/webapps. This is where files uploaded by students will go.
 <pre>
   $ cd $CATALINA_HOME/webapps 
-  $ mkdir curriculum studentuploads
+  $ mkdir studentuploads
 </pre>
+
+
 
 == Add Tomcat 7 Server to Eclipse ==
 # In Eclipse, open the "Servers" tab (should be near the bottom). (If you don't see it, you can open it by going to "Window"->"Show View"->"Other..." then click the down arrow next to the "Server" folder and then select "Servers" and click "OK")
@@ -71,14 +80,14 @@ Create a curriculum and studentuploads directory in $CATALINA_HOME/webapps. This
 # Click Next until the end, and click Finish.  You can enable Gerrit Code Review if prompted in any of the pages.  When this is done, you should see WISE repository in the Git Repositories tab.
 # Right click on WISE, and click on "Import Projects"...Click on "Import Existing Projects", and Click Finish.  This will import the project to your Eclipse workspace and start the build of the project.
 
-NOTE: during the build process, Eclipse will download maven dependencies and might hang with the message "Refreshing Maven Model" because of the large amount of dependencies that the WISE project has. If it does, do the following: close Eclipse, right click on the WISE project->Maven->Update Maven Dependencies.
+NOTE: during the build process, Eclipse will download maven dependencies and might hang with the message "Refreshing Maven Model" because of the large amount of dependencies that the WISE project has. If it does, right click on the WISE project and click on "Maven->Update Maven Dependencies".
 
 == Create and edit wise.properties ==
 In the WISE project, copy src/main/resources/wise_sample.properties to src/main/resources/wise.properties and edit wise.properties to match your settings. See comments within file for details. 
 
 Note 1: Be sure to change curriculum_base_dir to point to the absolute path to your $CATALINA_HOME/webapps/curriculum directory.<br>Note 2: If you want to specify your own database username/password/schema name, be sure to specify them in this file and note them for later step.
 
-== Add project to server ==
+== Add WISE project to server ==
 In eclipse's Server tab, right click on the "Tomcat 7.0" and click on "Add and Remove...".  Add the "wise" project.  Click Finish.
 
 == Install MySQL and create users and schema ==
