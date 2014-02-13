@@ -16,20 +16,20 @@ This page is mainly for developers and server administrators. WISE is a research
 
 [[Develop WISE with IntelliJ (supports up to v4.7)|https://github.com/WISE-Community/WISE/wiki/How-to-Setup-WISE:-Local-Development-Environment-using-IntelliJ-IDEA]]
 
-=== To deploy WISE4 on your server === 
+== Deploy WISE4 on your server == 
 * [[v4.7|https://github.com/WISE-Community/WISE/wiki/How-to-Setup-WISE-v4.7-on-a-Server]]<br/>
 * [[v4.8 (not released yet)|https://github.com/WISE-Community/WISE/wiki/How-to-Setup-WISE-v4.8-on-a-Server]]<br/>
 * [[Latest Deployment Model|https://github.com/WISE-Community/WISE/wiki/How-to-Setup-WISE:-Latest-Deployment-Model]]
 
-=== To help us translate WISE in another language ===
+== Help us translate WISE in another language ==
 
 Help us globalize WISE! https://github.com/WISE-Community/WISE/wiki/Translating-WISE
 
-=== To contribute to ask questions to WISE developers ===
+== Contribute/ask questions to WISE developers ==
 
 Come join the dev group! http://groups.google.com/group/wise4-dev
 
-=== For more information plus nightly and stable release builds ===
+== More information plus nightly and stable release builds ==
 
 Visit http://wise4.org. You can read the release notes here: https://github.com/WISE-Community/WISE/wiki/WISE4-Release-Notes <br/>
 
