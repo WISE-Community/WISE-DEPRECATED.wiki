@@ -38,7 +38,7 @@ Save the file.
 
 4. Initialize WISE data by going through WISE Setup
   
-  WISE $ mvn exec:java
+  WISE $ mvn clean compile exec:java
   ...
   *** WISE Setup ***
   Available actions:
@@ -53,7 +53,7 @@ Save the file.
 
 5. Start WISE. The command below deploys WISE in an embedded tomcat server
 
- WISE $ mvn tomcat7:run 
+ WISE $ mvn clean compile tomcat7:run 
 
  ...
  [INFO,CustomDispatcherServlet,localhost-startStop-1] FrameworkServlet 'dispatcher': initialization started
@@ -73,5 +73,5 @@ By default, WISE will persist data across tomcat restarts. To wipe-out any previ
 1. Run WISE Setup. Follow Step 4, "Initialize WISE data by going through WISE Setup" above.
 
 2. Start tomcat
-  mvn tomcat7:run
+  mvn clean compile tomcat7:run
 
