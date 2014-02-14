@@ -8,7 +8,7 @@ This page is mainly for developers and server administrators. WISE is a research
 * content management<br/>
 * course management<br/>
 
-== Developing WISE locally ==
+== Develop WISE locally ==
 
 [[Develop WISE without IDE|https://github.com/WISE-Community/WISE/wiki/How-to-Setup-WISE:-Local-Development-Environment-without-using-IDE]]
 
@@ -21,9 +21,9 @@ This page is mainly for developers and server administrators. WISE is a research
 * [[v4.7|https://github.com/WISE-Community/WISE/wiki/How-to-Setup-WISE-v4.7-on-a-Server]]<br/>
 * [[Latest Deployment Model|https://github.com/WISE-Community/WISE/wiki/How-to-Setup-WISE:-Latest-Deployment-Model]]
 
-== Help us translate WISE in another language ==
+== Help translate WISE in another language ==
 
-Help us globalize WISE! https://github.com/WISE-Community/WISE/wiki/Translating-WISE
+Help us make WISE accessible for more people! https://github.com/WISE-Community/WISE/wiki/Translating-WISE
 
 == Contribute/ask questions to WISE developers ==
 
