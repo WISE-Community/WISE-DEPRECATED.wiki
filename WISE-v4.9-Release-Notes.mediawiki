@@ -1,0 +1,25 @@
+== Release Schedule ==
+Release dates: <br/>
+Stable: ETA: Early June 2014<br/>
+RC1: ETA: May 2014
+
+== Goals ==
+# Annotator Tool
+# Generic HTML WebApp step type
+# More tools that use real-time technology
+## authoring tool co-authoring notification
+## brainstorm new responses
+## new teacher feedback
+## collaborative annotator
+# Public "teacher-created" project library
+# IE 11 support
+# Authoring Tool v2
+
+== Unresolved Issues ==
+# See here: https://github.com/WISE-Community/WISE/issues?milestone=2&page=1&state=open
+
+== Major additions/changes ==
+
+== Minor additions/changes ==
+
+==Updating instructions (for people upgrading from v4.8)==
