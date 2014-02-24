@@ -1,7 +1,7 @@
 == Release Schedule ==
 Release dates: <br/>
 Stable: late Feb 2014<br/>
-RC2: mid Feb 2014<br/>
+RC2: Feb. 14, 2014. https://groups.google.com/d/msg/wise4-dev/Xar63ryhHPQ/L5GkxxnNBokJ<br/>
 RC1: Feb. 5, 2014. https://groups.google.com/forum/#!topic/wise4-dev/z2GGY8hCZ7Y
 
 == Goals ==
