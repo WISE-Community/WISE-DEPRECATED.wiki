@@ -23,3 +23,6 @@ RC1: ETA: May 2014
 == Minor additions/changes ==
 
 ==Updating instructions (for people upgrading from v4.8)==
+<pre>
+ALTER TABLE `wise_database`.`user_details` ADD COLUMN `language` VARCHAR(255) NULL DEFAULT NULL;
+</pre>
