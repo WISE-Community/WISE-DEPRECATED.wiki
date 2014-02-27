@@ -19,7 +19,7 @@ RC1: ETA: May 2014
 # See here: https://github.com/WISE-Community/WISE/issues?milestone=2&page=1&state=open
 
 == Major additions/changes ==
-
+# Teacher and Student can override language (by default, WISE looks at system language) via "Update My Account" page or by adding ?lang=XX to end of URL. [[#320|https://github.com/WISE-Community/WISE/issues/320]] 
 == Minor additions/changes ==
 
 ==Updating instructions (for people upgrading from v4.8)==
