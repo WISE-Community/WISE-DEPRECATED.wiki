@@ -75,3 +75,7 @@ By default, WISE will persist data across tomcat restarts. To wipe-out any previ
 2. Start tomcat
   mvn clean compile tomcat7:run
 
+== Troubleshooting ==
+
+1. [[Cannot edit project on Windows 7 LocalDevelopment NoIDE|https://github.com/WISE-Community/WISE/issues/343]]
+
