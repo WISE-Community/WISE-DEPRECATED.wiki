@@ -63,9 +63,23 @@ Save the file.
 
 When you see these lines at the end, WISE is running on localhost:8080.
 
-6. View WISE on your browser. Go to http://localhost:8080/wise/index.html
+6. View WISE on your browser. Go to [[http://localhost:8080/wise/index.html]].<br/><br/>
+To get you started quickly, WISE comes with...<br/>
+- sample students: student0101/wise, student0102/wise, student0103/wise <br/>
+- sample teachers: preview/wise<br/>
+- sample admin: admin/pass<br/>
+- sample projects and runs<br/>
+<br/>
+You can also create your own.
 
 7. To stop tomcat, issue an abort command to kill the tomcat process (cmd-c on mac)
+
+== When you need to restart tomcat ==
+
+As you are developing, if you are only making changes in javascript (src/main/webapps/**/*.js), you don't need to restart tomcat. Your changes will be reflected in your browser immediately when you refresh it.<br/>
+<br/>
+When you make changes to other files (*.java, *.properties), you will need to stop tomcat by killing the tomcat process and restart it by running "mvn clean compile tomcat7:run".
+
 
 == Reset data to initial state == 
 By default, WISE will persist data across tomcat restarts. To wipe-out any previously-saved data and start with a fresh sample user data (sample teachers, students, projects, runs, etc), run WISE Setup.
