@@ -25,4 +25,6 @@ RC1: ETA: May 2014
 ==Updating instructions (for people upgrading from v4.8)==
 <pre>
 ALTER TABLE `wise_database`.`user_details` ADD COLUMN `language` VARCHAR(255) NULL DEFAULT NULL;
+
+INSERT INTO `wise_database`.`granted_authorities` (id, authority, OPTLOCK) VALUES (7, "ROLE_TRUSTED_AUTHOR", 0);
 </pre>
