@@ -21,7 +21,10 @@ RC1: ETA: May 2014
 
 == Major additions/changes ==
 # Teacher and Student can override language (by default, WISE looks at system language) via "Update My Account" page or by adding ?lang=XX to end of URL. [[#320|https://github.com/WISE-Community/WISE/issues/320]] 
+
 == Minor additions/changes ==
+# Updated Spring Security 3.1.1 => 3.2.1
+# Updated Spring Framework 3.2.3 => 3.2.6
 
 ==Updating instructions (for people upgrading from v4.8)==
 1. Add new fields to wise.properties (see wise_sample.properties for example):
