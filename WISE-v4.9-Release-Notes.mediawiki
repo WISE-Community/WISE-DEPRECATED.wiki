@@ -6,6 +6,7 @@ RC1: ETA: May 2014
 == Goals ==
 # Annotator Tool
 # Generic HTML WebApp step type
+# Premade Comments v2
 # More tools that use real-time technology
 ## authoring tool co-authoring notification
 ## brainstorm new responses
@@ -23,6 +24,13 @@ RC1: ETA: May 2014
 == Minor additions/changes ==
 
 ==Updating instructions (for people upgrading from v4.8)==
+1. Add new fields to wise.properties (see wise_sample.properties for example):
+<pre>
+normalAuthorAllowedProjectAssetContentTypes=text/plain,text/csv,text/xml,image/gif,image/jpeg,image/png,image/svg+xml,video/mpeg,video/mp4,video/ogg,video/quicktime,video/x-flv,video/avi,application/json
+trustedAuthorAllowedProjectAssetContentTypes=application/javascript,application/x-javascript,text/javascript,text/css,application/zip,application/gzip
+</pre>
+
+2. Update db schema
 <pre>
 ALTER TABLE `wise_database`.`user_details` ADD COLUMN `language` VARCHAR(255) NULL DEFAULT NULL;
 
