@@ -16,7 +16,7 @@ RC1: ETA: May 2014
 # IE 11 support
 # Authoring Tool v2
 
-== Unresolved Issues ==
+== Issues ==
 # See here: https://github.com/WISE-Community/WISE/issues?milestone=2&page=1&state=open
 
 == Major additions/changes ==
@@ -39,4 +39,8 @@ trustedAuthorAllowedProjectAssetContentTypes=application/javascript,application/
 ALTER TABLE `wise_database`.`user_details` ADD COLUMN `language` VARCHAR(255) NULL DEFAULT NULL;
 
 INSERT INTO `wise_database`.`granted_authorities` (id, authority, OPTLOCK) VALUES (7, "ROLE_TRUSTED_AUTHOR", 0);
+
+ALTER TABLE `wise_database`.`runs` ADD COLUMN `private_notes` text NULL DEFAULT NULL;
+
+ALTER TABLE `wise_database`.`runs` ADD COLUMN `public_notes` text NULL DEFAULT NULL;
 </pre>
