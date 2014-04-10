@@ -173,3 +173,17 @@ PUBLIC_NOTES      VARCHAR      32768                32768
 sql> ^C
 $
 </pre>
+
+3. Replace all instances of isXMPPEnabled with isRealTimeEnabled in the wise.properties file
+<pre>
+Before:
+isXMPPEnabled=true
+
+After
+isRealTimeEnabled=true
+</pre>
+
+4. Run this query on your database to replace all instances of isXMPPEnabled with isRealTimeEnabled in the info column in the runs table
+<pre>
+update wise_database.runs set info = replace(info, "isXMPPEnabled", "isRealTimeEnabled");
+</pre>
