@@ -6,8 +6,9 @@ RC1: ETA: May 2014
 == Goals ==
 # Annotator Tool
 # Generic HTML WebApp step type
-# Premade Comments v2
+# Grading+Classroom Monitor+Premade Comments v2
 # More tools that use real-time technology
+## grading tool real-time notification of new work
 ## authoring tool co-authoring notification
 ## brainstorm new responses
 ## new teacher feedback
