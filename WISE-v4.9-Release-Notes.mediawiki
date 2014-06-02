@@ -48,8 +48,8 @@ RC1: ETA: May 2014
 ==Updating instructions (for people upgrading from v4.8)==
 1. Add new fields to wise.properties (see wise_sample.properties for example):
 <pre>
-normalAuthorAllowedProjectAssetContentTypes=text/plain,text/csv,text/xml,image/gif,image/jpeg,image/png,image/svg+xml,image/gif,audio/mp4,audio/mpeg,audio/vnd.wave,audio/ogg,audio/webm,audio/x-aac,video/mpeg,video/mp4,video/ogg,video/quicktime,video/x-flv,video/avi,video/webm,application/vnd.oasis.opendocument.text,application/vnd.oasis.opendocument.spreadhseet,application/vnd.oasis.opendocument.presentation,application/vnd.oasis.opendocument.graphics,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/java-archive,application/octet-stream,application/json
-trustedAuthorAllowedProjectAssetContentTypes=text/html,application/javascript,application/x-javascript,text/javascript,text/css,application/zip,application/gzip
+normalAuthorAllowedProjectAssetContentTypes=text/plain,text/csv,text/xml,image/gif,image/jpeg,image/png,image/svg+xml,image/gif,audio/mp4,audio/mpeg,audio/vnd.wave,audio/ogg,audio/webm,audio/x-aac,video/mpeg,video/mp4,video/ogg,video/quicktime,video/x-flv,video/avi,video/webm,application/vnd.oasis.opendocument.text,application/vnd.oasis.opendocument.spreadhseet,application/vnd.oasis.opendocument.presentation,application/vnd.oasis.opendocument.graphics,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/java-archive,application/octet-stream,application/x-shockwave-flash,application/json
+trustedAuthorAllowedProjectAssetContentTypes=text/html,application/javascript,application/x-javascript,text/javascript,text/css,application/zip,application/x-zip,application/x-zip-compressed,application/gzip
 </pre>
 
 2. Update db schema 
@@ -62,125 +62,6 @@ INSERT INTO `wise_database`.`granted_authorities` (id, authority, OPTLOCK) VALUE
 ALTER TABLE `wise_database`.`runs` ADD COLUMN `private_notes` text NULL DEFAULT NULL;
 
 ALTER TABLE `wise_database`.`runs` ADD COLUMN `public_notes` text NULL DEFAULT NULL;
-</pre>
-
-Update db schema (for people using hsqldb)
-If you haven't already, download hsqldb from here: http://hsqldb.org and use the sqltool.jar to run hsqldb on command line, like this:
-<pre>
-~ $ java -jar Applications/hsqldb/lib/sqltool.jar
-SqlTool v. 5337.
-SqlFile processor v. 5339.
-Distribution is permitted under the terms of the HSQLDB license.
-(c) 2004-2011 Blaine Simpson and the HSQL Development Group.
-
-    \q    to Quit.
-    \?    lists Special Commands.
-    :?    lists Edit-Buffer/History commands.
-    *?    lists PL commands.
-    /?    displays help on how to set and use macros (incl. functions).
-
-SPECIAL Commands begin with '\' and execute when you hit ENTER.
-EDIT-BUFFER / HISTORY Commands begin with ':' and execute when you hit ENTER.
-PROCEDURAL LANGUAGE commands begin with '*' and end when you hit ENTER.
-MACRO executions and definitions begin with '/' and end when you hit ENTER.
-All other lines comprise SQL Statements (or comments).
-  SQL Statements are terminated by either unquoted ';' (which executes the
-  statement), or a blank line (which moves the statement into the edit buffer
-  without executing).
-After turning on variable expansion with command "*" (or any other PL
-command), PL variables may be used in most commands like so:  *{PLVARNAME}.
-Be aware when using regular expressions on commands, that the regex.s
-operate only on the command text after the * or \ prefix, if any.
-
-To connect to a data source, use '\j urlid' or '\j account password jdbc:url...'
-sql> \j sa jdbc:hsqldb:file:${user.home}/hsqldb/wise_database;shutdown=true
-JDBC Connection established to a HSQL Database Engine v. 2.3.2 database
-as "SA" with R/W TRANSACTION_READ_COMMITTED Isolation.
-
-sql> INSERT INTO GRANTED_AUTHORITIES VALUES(7,'ROLE_TRUSTED_AUTHOR',0);
-
-sql> \d user_details
-NAME                                    DATATYPE   WIDTH  NO-NULLS  PRECISION  SCALE
---------------------------------------  ---------  -----  --------  ---------  -----
-ID                                      BIGINT        20  *                64       
-ACCOUNT_NOT_EXPIRED                     BIT            1  *                 1       
-ACCOUNT_NOT_LOCKED                      BIT            1  *                 1       
-CREDENTIALS_NOT_EXPIRED                 BIT            1  *                 1       
-EMAIL_ADDRESS                           VARCHAR      255                  255       
-ENABLED                                 BIT            1  *                 1       
-RECENT_NUMBER_OF_FAILED_LOGIN_ATTEMPTS  INTEGER       11                   32       
-PASSWORD                                VARCHAR      255  *               255       
-RECENT_FAILED_LOGIN_TIME                TIMESTAMP     26                   26      6
-RESET_PASSWORD_KEY                      VARCHAR      255                  255       
-RESET_PASSWORD_REQUEST_TIME             TIMESTAMP     26                   26      6
-USERNAME                                VARCHAR      255  *               255       
-OPTLOCK                                 INTEGER       11                   32       
-
-sql> ALTER TABLE PUBLIC.USER_DETAILS ADD COLUMN LANGUAGE VARCHAR(255);
-
-sql> \d user_details
-NAME                                    DATATYPE   WIDTH  NO-NULLS  PRECISION  SCALE
---------------------------------------  ---------  -----  --------  ---------  -----
-ID                                      BIGINT        20  *                64       
-ACCOUNT_NOT_EXPIRED                     BIT            1  *                 1       
-ACCOUNT_NOT_LOCKED                      BIT            1  *                 1       
-CREDENTIALS_NOT_EXPIRED                 BIT            1  *                 1       
-EMAIL_ADDRESS                           VARCHAR      255                  255       
-ENABLED                                 BIT            1  *                 1       
-RECENT_NUMBER_OF_FAILED_LOGIN_ATTEMPTS  INTEGER       11                   32       
-PASSWORD                                VARCHAR      255  *               255       
-RECENT_FAILED_LOGIN_TIME                TIMESTAMP     26                   26      6
-RESET_PASSWORD_KEY                      VARCHAR      255                  255       
-RESET_PASSWORD_REQUEST_TIME             TIMESTAMP     26                   26      6
-USERNAME                                VARCHAR      255  *               255       
-OPTLOCK                                 INTEGER       11                   32
-LANGUAGE                                VARCHAR      255                  255       
-
-sql> \d runs 
-NAME              DATATYPE     WIDTH  NO-NULLS  PRECISION  SCALE
-----------------  ---------  -------  --------  ---------  -----
-ARCHIVE_REMINDER  TIMESTAMP       26  *                26      6
-END_TIME          TIMESTAMP       26                   26      6
-EXTRAS            VARCHAR    5120000              5120000       
-INFO              VARCHAR        255                  255       
-LASTRUN           TIMESTAMP       26                   26      6
-LOGGINGLEVEL      INTEGER         11                   32       
-MAXWORKGROUPSIZE  INTEGER         11                   32       
-NAME              VARCHAR        255                  255       
-POSTLEVEL         INTEGER         11                   32       
-RUN_CODE          VARCHAR        255  *               255       
-START_TIME        TIMESTAMP       26  *                26      6
-TIMESRUN          INTEGER         11                   32       
-VERSIONID         VARCHAR        255                  255       
-ID                BIGINT          20  *                64       
-PROJECT_FK        BIGINT          20  *                64
-
-sql> ALTER TABLE PUBLIC.RUNS ADD COLUMN PRIVATE_NOTES VARCHAR(32768);
-sql> ALTER TABLE PUBLIC.RUNS ADD COLUMN PUBLIC_NOTES VARCHAR(32768);
-sql> \d runs
-NAME              DATATYPE     WIDTH  NO-NULLS  PRECISION  SCALE
-----------------  ---------  -------  --------  ---------  -----
-ARCHIVE_REMINDER  TIMESTAMP       26  *                26      6
-END_TIME          TIMESTAMP       26                   26      6
-EXTRAS            VARCHAR    5120000              5120000       
-INFO              VARCHAR        255                  255       
-LASTRUN           TIMESTAMP       26                   26      6
-LOGGINGLEVEL      INTEGER         11                   32       
-MAXWORKGROUPSIZE  INTEGER         11                   32       
-NAME              VARCHAR        255                  255       
-POSTLEVEL         INTEGER         11                   32       
-RUN_CODE          VARCHAR        255  *               255       
-START_TIME        TIMESTAMP       26  *                26      6
-TIMESRUN          INTEGER         11                   32       
-VERSIONID         VARCHAR        255                  255       
-ID                BIGINT          20  *                64       
-PROJECT_FK        BIGINT          20  *                64       
-PRIVATE_NOTES     VARCHAR      32768                32768       
-PUBLIC_NOTES      VARCHAR      32768                32768    
-
-
-sql> ^C
-$
 </pre>
 
 3. Replace all instances of isXMPPEnabled with isRealTimeEnabled in the wise.properties file
