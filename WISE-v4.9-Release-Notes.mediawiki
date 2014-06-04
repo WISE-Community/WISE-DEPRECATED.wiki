@@ -48,8 +48,25 @@ RC1: ETA: July 2014
 ==Updating instructions (for people upgrading from v4.8)==
 1. Add new fields to wise.properties (see wise_sample.properties for example):
 <pre>
+
+# c3p0 database connection pooling settings
+# you can use these default values, or modify them to match your server environment as needed.
+# see here for detailed explanation of each setting: http://www.mchange.com/projects/c3p0/#configuration
+c3p0.minPoolSize=10
+c3p0.maxPoolSize=100
+c3p0.acquireIncrement=5
+c3p0.maxStatements=0
+c3p0.maxStatementsPerConnection=0
+c3p0.maxIdleTime=300
+c3p0.idleConnectionTestPeriod=100
+
+
 normalAuthorAllowedProjectAssetContentTypes=text/plain,text/csv,text/xml,image/gif,image/jpeg,image/png,image/svg+xml,image/gif,audio/mp4,audio/mpeg,audio/vnd.wave,audio/ogg,audio/webm,audio/x-aac,video/mpeg,video/mp4,video/ogg,video/quicktime,video/x-flv,video/avi,video/webm,application/vnd.oasis.opendocument.text,application/vnd.oasis.opendocument.spreadhseet,application/vnd.oasis.opendocument.presentation,application/vnd.oasis.opendocument.graphics,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/java-archive,application/octet-stream,application/x-shockwave-flash,application/json
 trustedAuthorAllowedProjectAssetContentTypes=text/html,application/javascript,application/x-javascript,text/javascript,text/css,application/zip,application/x-zip,application/x-zip-compressed,application/gzip
+
+
+
+
 </pre>
 
 2. Update db schema 
