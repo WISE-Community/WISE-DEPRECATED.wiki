@@ -102,7 +102,7 @@ Note: Here's a useful command to let you see the log output in real-time:
 Modify $CATALINA_HOME/webapps/wise/WEB-INF/classes/wise.properties to match your settings. See comments within file for details.<br/>
 Note 1: Be sure to change curriculum_base_dir to point to the absolute path to your $CATALINA_HOME/webapps/curriculum directory.<br/>
 Note 2: If you're running on a public server and want the public to be able to see your instance of WISE, be sure to change "localhost:8080" with your appropriate hostname, like "wise4.xyz.edu:8080".<br/>Note 3: If you want to specify your own database username/password/schema name, be sure to specify them in this file and note them for later step.<br/>
-Note 3: Be sure to change vlewrapperBaseDir to point to the absolute path to your $CATALINA_HOME/webapps/wise directory.<br/>
+Note 3: Be sure to change wiseBaseDir to point to the absolute path to your $CATALINA_HOME/webapps/wise directory.<br/>
 
 9. Create new user and databases in MySQL. For this example, we'll create a new mysql user username/password=wise4user/wise4pass.  The database will be called "wise_database". If you specified your own database username/password/schema name in the wise.properties file in the above step, remember to replace them accordingly.
 <pre>
