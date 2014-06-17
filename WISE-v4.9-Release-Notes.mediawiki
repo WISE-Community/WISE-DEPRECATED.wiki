@@ -65,8 +65,12 @@ normalAuthorAllowedProjectAssetContentTypes=text/plain,text/csv,text/xml,image/g
 trustedAuthorAllowedProjectAssetContentTypes=text/html,application/javascript,application/x-javascript,text/javascript,text/css,application/zip,application/x-zip,application/x-zip-compressed,application/gzip
 
 
+########## nightly cronjobs ###########
 
-
+# When the daily job should execute.
+# pattern is a list of six single space-separated fields: representing second, minute, hour, day, month, weekday
+# default is to run every night at midnight
+cronJobExpression=0 0 0 * * ?
 </pre>
 
 2. Update db schema 
