@@ -175,6 +175,13 @@ Note 3: Be sure to change wiseBaseDir to point to the absolute path to your $CAT
 
 9. Updated WISE4 can now be accessed via the browser. Go to http://your_ip_address_here:8080/wise/index.html
 
+= Troubleshooting =
+1. Problem importing a project
+Problem: when I log in as admin and try to import a new project, I get a error message page "We're sorry, but the server has encountered an error. The staff has been informed about this problem."
+
+Solution:
+This is likely a permission problem- WISE does not have permissions to access curriculum_base_dir that you specified in wise.properties file.   Change the permission of curriculum_base_dir and student_uploads_dir appropriately.  For example, you can change the permission to 755 (chmod 755 /path/to/curriculum_base_dir) and set the owner to tomcat7 (chown tomcat7 /path/to/curriculum_base_dir)
+
 
 = Useful Resources =
 * Tomcat deployment guide http://tomcat.apache.org/tomcat-6.0-doc/deployer-howto.html
