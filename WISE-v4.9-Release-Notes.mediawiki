@@ -58,8 +58,8 @@ This release requires Tomcat 7.0.54 or newer to work with WebSockets
 
 1. Add new fields to wise.properties (see wise_sample.properties for example):
 <pre>
-# maxFileUploadSize - max size of each file that can be uploaded, in bytes. Default: 15000000 (~15MB)
-maxFileUploadSize=15000000
+# maxFileUploadSize - max size of each file that can be uploaded, in bytes. Default: 15728640 (15MB)
+maxFileUploadSize=15728640
 
 # c3p0 database connection pooling settings
 # you can use these default values, or modify them to match your server environment as needed.
