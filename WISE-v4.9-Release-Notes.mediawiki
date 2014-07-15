@@ -45,6 +45,7 @@ This release requires Tomcat 7.0.54 or newer to work with WebSockets
 # Fixed problem where old projects can't be exported
 # DB query optimizations
 # Drawing tool loading optimizations
+# You can now specify max file upload size in wise.properties
 # More translations to Simplified Chinese, Spanish, and Dutch
 # Localization Support for Systems running with default locale that is not English
 # Refactoring - merged functions, removed old and unused resources
@@ -57,6 +58,8 @@ This release requires Tomcat 7.0.54 or newer to work with WebSockets
 
 1. Add new fields to wise.properties (see wise_sample.properties for example):
 <pre>
+# maxFileUploadSize - max size of each file that can be uploaded, in bytes. Default: 15000000 (~15MB)
+maxFileUploadSize=15000000
 
 # c3p0 database connection pooling settings
 # you can use these default values, or modify them to match your server environment as needed.
