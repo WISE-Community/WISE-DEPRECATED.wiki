@@ -10,7 +10,7 @@ Once you've installed Eclipse in the next section, add it to your "installed JRE
 
 
 == Get Eclipse ==
-# Get "Eclipse IDE for Java EE Developers" here: http://www.eclipse.org/downloads/. (NOTE: At the time of this writing, Eclipse was at version 4.3, 'Kepler'. 
+# Get "Eclipse IDE for Java EE Developers" here: http://www.eclipse.org/downloads/. (NOTE: At the time of this writing, Eclipse was at version 4.4, 'Luna'. 
 
 # You might want to increase max heap size available to Eclipse by editing the eclipse.ini file: http://wiki.eclipse.org/FAQ_How_do_I_increase_the_heap_size_available_to_Eclipse%3F<br>Here are some recommended minimum settings:
 <pre>
@@ -20,24 +20,8 @@ Once you've installed Eclipse in the next section, add it to your "installed JRE
 -Xmx1024m
 </pre>
 
-== Install M2E-WTP plugin for Eclipse ==
-NOTE: if you already have m2e plugin installed, you will get a conflict. Uninstall m2e plugin first, then proceed with the m2e-wtp plugin installation as described below.
-
-# Add m2eclipse repository.  In eclipse: Help->Install New Software.
-# In the "Install" popup, hit "add..."
-# In the popup, type "m2e-wtp" for the "Name" field, type the location as http://download.eclipse.org/m2e-wtp/releases/kepler/, hit OK
-# Select "m2e Connector for mavenarchiver pom properties", "m2e - Maven integration for eclipse" and "m2e-wtp Maven integration for wtp" and hit Next, next, finish.  You'll need to accept the license.
-# Restart Eclipse when prompted.
-
-== Install EGit plugin for Eclipse ==
-# Add EGit repository to Eclipse.  In Eclipse: Help->Install New Software.
-# In the "Install" popup, hit "add...". 
-# In the popup, type "EGit", type the location as http://download.eclipse.org/egit/updates, hit OK
-# Wait for the "Eclipse Git Team Provider" option to display. Then select it and hit Next, next, finish.  You'll need to accept the license.
-# Restart Eclipse when prompted.
-
-== Get Tomcat 7 ==
-# Download Core (.zip or .tar.gz) from here: http://tomcat.apache.org/download-70.cgi
+== Get Tomcat 8 ==
+# Download Core (.zip or .tar.gz) from here: http://tomcat.apache.org/download-80.cgi
 # Unzip/Untar it. From here onward, we will refer to the unzipped/untarred directory as $CATALINA_HOME.
 # Allocate appropriate memory for Tomcat to use. At the bottom of $CATALINA_HOME/bin/setclasspath.sh (or setclasspath.bat if you're on Windows), add the line below:
 <pre>
@@ -61,34 +45,36 @@ Create studentuploads directory in $CATALINA_HOME/webapps. This is where files u
 </pre>
 
 
-
-== Add Tomcat 7 Server to Eclipse ==
+== Add Tomcat 8 Server to Eclipse ==
 # In Eclipse, open the "Servers" tab (should be near the bottom). (If you don't see it, you can open it by going to "Window"->"Show View"->"Other..." then click the down arrow next to the "Server" folder and then select "Servers" and click "OK")
 # Right click in the blank space within the tab pane and click on "New"->"Server..."
-# Open the "Apache" folder, and select "Tomcat v7.0 Server".  Click Next.
-# Specify the Tomcat installation directory.  This is the root folder of the unzipped/untar'ed tomcat folder from above. Click Finish.  Now the Tomcat server should show up in the Servers tab in Eclipse.
+# Open the "Apache" folder, and select "Tomcat v8.0 Server".  Click Next.
+# Specify the Tomcat installation directory.  This is the root folder of the unzipped/untar'ed tomcat folder from above. 
+# For JRE version, choose Java 8 (or 1.8.x)
+# Click Finish.  Now the Tomcat server should show up in the Servers tab in Eclipse.
 # Double click on the Tomcat server in the Servers tab. This will bring up the server settings.
 # For "Server Locations", select "Use Tomcat installation (takes control of Tomcat installation).
 # For "Deploy path:", you should see "wtpwebapps".  Change this to "webapps".
 # Save the file.
 
-
 == Checkout source files ==
-# In Eclipse, go to Window->Open Perspective->Other..., and select "Git Repository Exploring".
-# In the "Git Repositories" tab, click on the icon to "Clone a Git Repository and add a clone to this view".  This will popup a window titled "Clone Git Repository".
+# In Eclipse, go to Window->Open Perspective->Other..., and select "Git".
+# In the "Git Repositories" tab, click on the icon to "Clone a Git Repository".  This will popup a window titled "Clone Git Repository".
 # In the popup, fill in https://YOUR_GITHUB_ACCOUNT@github.com/WISE-Community/WISE.git for URI.  The rest of the form should be filled out automatically.  You may want to save the password also.
-# Click Next until the end, and click Finish.  You can enable Gerrit Code Review if prompted in any of the pages.  When this is done, you should see WISE repository in the Git Repositories tab.
+# Click Next until the end, and click Finish.  When this is done, you should see WISE repository in the Git Repositories tab.
 # Right click on WISE, and click on "Import Projects"...Click on "Import Existing Projects", and Click Finish.  This will import the project to your Eclipse workspace and start the build of the project.
 
 NOTE: during the build process, Eclipse will download maven dependencies and might hang with the message "Refreshing Maven Model" because of the large amount of dependencies that the WISE project has. If it does, right click on the WISE project and click on "Maven->Update Maven Dependencies".
 
 == Create and edit wise.properties ==
+Go to the Java EE perspective by clicking on the "Java EE" button at the top right corner of the window. You should see the WISE project there now.
+
 In the WISE project, copy src/main/resources/wise_sample.properties to src/main/resources/wise.properties and edit wise.properties to match your settings. See comments within file for details. 
 
 Note 1: Be sure to change curriculum_base_dir to point to the absolute path to your $CATALINA_HOME/webapps/curriculum directory.<br>Note 2: If you want to specify your own database username/password/schema name, be sure to specify them in this file and note them for later step.
 
 == Add WISE project to server ==
-In eclipse's Server tab, right click on the "Tomcat 7.0" and click on "Add and Remove...".  Add the "wise" project.  Click Finish.
+In eclipse's Server tab, right click on the "Tomcat 8.0" and click on "Add and Remove...".  Add the "wise" project.  Click Finish.
 
 == Install MySQL and create users and schema ==
 1. Download and install MySQL Community Server from here http://www.mysql.com/downloads/mysql/<br>
@@ -118,7 +104,7 @@ Initialize the database by reading in the src/main/resources/wise_db_init.sql fi
 </pre>
 
 == Start the server ==
-In Eclipse's Server tab, click on the Green "Play" icon, or right click on the "Tomcat 7.0" and click Start.
+In Eclipse's Server tab, click on the Green "Play" icon, or right click on the "Tomcat 8.0" and click Start.
 
 
 == Check that it works ==
@@ -139,10 +125,10 @@ To pull in changes from the remote repository into your checkout, follow these s
 # Click the checkbox next to “Show heap space”
 
 === Changing Logging output Levels in Tomcat ===
-For Tomcat v7.0, change conf/logging.properties.
+For Tomcat v8.0, change conf/logging.properties.
 For individual webapp, change its WEB-INF/classes/logging.properties.
 
-see: http://tomcat.apache.org/tomcat-7.0-doc/logging.html
+see: http://tomcat.apache.org/tomcat-8.0-doc/logging.html
 
 === Useful Videos ===
 Become a Javascript Console Power-User http://www.youtube.com/watch?v=4mf_yNLlgic
