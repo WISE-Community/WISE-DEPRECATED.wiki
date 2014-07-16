@@ -49,7 +49,7 @@ Create studentuploads directory in $CATALINA_HOME/webapps. This is where files u
 # Right click in the blank space within the tab pane and click on "New"->"Server..."
 # Open the "Apache" folder, and select "Tomcat v8.0 Server".  Click Next.
 # Specify the Tomcat installation directory.  This is the root folder of the unzipped/untar'ed tomcat folder from above. 
-# For JRE version, choose Java 8 (or 1.8.x)
+# For JRE version, choose Java 7+
 # Click Finish.  Now the Tomcat server should show up in the Servers tab in Eclipse.
 # Double click on the Tomcat server in the Servers tab. This will bring up the server settings.
 # For "Server Locations", select "Use Tomcat installation (takes control of Tomcat installation).
