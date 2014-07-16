@@ -3,8 +3,8 @@ It is strongly recommended that you've stepped through the "Stable Deployment Mo
 
 If you'd like to contribute to the open source effort or ask questions to developers about programming or about this page, email us here: http://groups.google.com/group/wise4-dev
 
-== JDK8 ==
-You'll need JDK8.  If you don't have it already, go download it here: http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html <br/>
+== Get JDK7+ ==
+You'll need JDK7 or later.  If you don't have it already, go download it.<br/>
 For Windows users, you'll need to add C:\the path to JDK\bin\javaws to your System PATH.
 Once you've installed Eclipse in the next section, add it to your "installed JRE's" (in Windows->Preferences->Java->Installed JRE).
 
