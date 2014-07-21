@@ -110,3 +110,8 @@ isRealTimeEnabled=true
 <pre>
 update wise_database.runs set info = replace(info, "isXMPPEnabled", "isRealTimeEnabled");
 </pre>
+
+5. Make project.name field not nullable
+<pre>
+ALTER TABLE `wise_database`.`projects`  CHANGE COLUMN `name` `name` VARCHAR(255) NOT NULL;
+</pre>
