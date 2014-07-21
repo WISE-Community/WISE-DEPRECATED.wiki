@@ -63,6 +63,10 @@ If you'd like to contribute to the open source effort or ask questions to develo
 * $CATALINA_HOME/webapps/curriculum/2
 * ...
 
+<br/>
+<b>Note:</b> make sure to set appropriate ownership/permissions on 'studentuploads' and 'curriculum' directories so that your tomcat process can read/write. Most-likely you won't have to do anything unless you're running the above commands as the 'root' user, but if you have trouble in later steps, check the permissions/ownership of these folders!
+<br/>
+
 5. Download wise-X.war jnlp-Y.war from this page: http://wise4.org and put them inside $CATALINA_HOME/webapps (X and Y represent versions). Make sure that the names are wise.war and jnlp.war once they're downloaded. You should now have<br/>
 * $CATALINA_HOME/webapps/wise.war
 * $CATALINA_HOME/webapps/jnlp.war 
