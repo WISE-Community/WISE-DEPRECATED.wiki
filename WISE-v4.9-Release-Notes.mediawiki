@@ -4,7 +4,7 @@ Stable: ETA: September 2014<br/>
 RC1: ETA: August 2014
 
 == Notes ==
-This release requires Tomcat 7.0.54 or newer to work with WebSockets
+This release requires Tomcat 8.0.x and and java 7+ to work with WebSockets. WISE@Berkeley is using Tomcat 8.0.9 with java 1.7.0_65 (as of Aug. 2014)
 
 == Goals ==
 # Annotator Tool
@@ -55,7 +55,7 @@ This release requires Tomcat 7.0.54 or newer to work with WebSockets
 # Java unit tests for code related to portal are now compiling again
 
 ==Updating instructions (for people upgrading from v4.8)==
-0. Make sure you are using Tomcat 7.0.54 or newer.
+0. Make sure you are using Tomcat 8.0.x and java 7+
 
 1. Add new fields to wise.properties (see wise_sample.properties for example):
 <pre>
