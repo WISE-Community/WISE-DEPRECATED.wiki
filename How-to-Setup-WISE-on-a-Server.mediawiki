@@ -12,8 +12,8 @@ If you'd like to contribute to the open source effort or ask questions to develo
 * '''curriculum''' is the authored content, also referred to as "projects"
 
 = What you will need =
-* Java 1.6+. Use 1.7+ if you want to enable real-time tools using WebSockets.
-* Apache Tomcat 7.0.x.  Download Tomcat 7.0.x from here: http://tomcat.apache.org/.  You can get the Binary, Core distribution as a zip or tar.gz
+* Java 1.7+.
+* Apache Tomcat 8.0.x.  Download Tomcat 8.0.x from here: http://tomcat.apache.org/.  You can get the Binary, Core distribution as a zip or tar.gz
 * Set JAVA_HOME environment variable to the base path of the JDK. 
 * Set CATALINA_HOME environment variable to the Tomcat install directory.
 * Mysql 5.0+
