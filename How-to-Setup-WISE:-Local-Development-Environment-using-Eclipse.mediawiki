@@ -31,16 +31,11 @@ Once you've installed Eclipse in the next section, add it to your "installed JRE
 </pre>
 
 == Create folders for Curriculum and Student Uploads ==
-Download curriculum.zip from "Initial WISE Curriculum" section of http://wise4.org and unzip its contents in $CATALINA_HOME/webapps/curriculum. This zip file contains initial curriculum ("WISE projects"), and any new projects created by your users will go in the curriculum directory. When you are done, you should end up with:<br/>
-* $CATALINA_HOME/webapps/curriculum
-* $CATALINA_HOME/webapps/curriculum/1
-* $CATALINA_HOME/webapps/curriculum/2
-* ...
 
-Create studentuploads directory in $CATALINA_HOME/webapps. This is where files uploaded by students will go.
+Create curriculum and studentuploads directory in $CATALINA_HOME/webapps. This is where curriculum files and files uploaded by students will go.
 <pre>
   $ cd $CATALINA_HOME/webapps 
-  $ mkdir studentuploads
+  $ mkdir studentuploads curriculum
 </pre>
 
 
