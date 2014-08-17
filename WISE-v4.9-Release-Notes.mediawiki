@@ -96,6 +96,18 @@ INSERT INTO `wise_database`.`granted_authorities` (id, authority, OPTLOCK) VALUE
 ALTER TABLE `wise_database`.`runs` ADD COLUMN `private_notes` text NULL DEFAULT NULL;
 
 ALTER TABLE `wise_database`.`runs` ADD COLUMN `public_notes` text NULL DEFAULT NULL;
+
+CREATE TABLE `wise_database_prod`.`portfolio` (
+  `id` BIGINT(20) NOT NULL AUTO_INCREMENT,
+  `workgroupId` BIGINT(20) NULL,
+  `runId` BIGINT(20) NULL,
+  `metadata` TEXT NULL,
+  `items` MEDIUMTEXT NULL,
+  `isPublic` BIT(1) NULL,
+  `isSubmitted` BIT(1) NULL,
+  `tags` VARCHAR(255) NULL,
+  `postTime` datetime NULL,
+  PRIMARY KEY (`id`));
 </pre>
 
 3. Replace all instances of isXMPPEnabled with isRealTimeEnabled in the wise.properties file
