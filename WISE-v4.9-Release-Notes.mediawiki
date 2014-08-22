@@ -97,6 +97,8 @@ ALTER TABLE `wise_database`.`runs` ADD COLUMN `private_notes` text NULL DEFAULT 
 
 ALTER TABLE `wise_database`.`runs` ADD COLUMN `public_notes` text NULL DEFAULT NULL;
 
+ALTER TABLE `wise_database_prod`.`newsitem` ADD COLUMN `type` VARCHAR(255) NULL;
+
 CREATE TABLE `portfolio` (
   `id` bigint(20) NOT NULL AUTO_INCREMENT,
   `workgroupId` bigint(20) DEFAULT NULL,
