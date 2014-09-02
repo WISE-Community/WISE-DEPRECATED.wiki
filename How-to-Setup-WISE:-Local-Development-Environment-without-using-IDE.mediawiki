@@ -1,3 +1,7 @@
+= NOTE =
+This page has not been kept up-to-date and may contain problems. We recommend that you set up your local development environment using Eclipse for the time-being instead:
+https://github.com/WISE-Community/WISE/wiki/How-to-Setup-WISE:-Local-Development-Environment-using-Eclipse
+
 == Introduction ==
 This is a quick and easy way to start developing WISE using java, maven, and git.
 
