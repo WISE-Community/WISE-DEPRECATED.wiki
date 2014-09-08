@@ -14,11 +14,16 @@ This release requires Tomcat 8.0.x and and java 7+ to work with WebSockets. WISE
 # graphing step v2 (combines graphing+table), also work in global context
 # Classroom Monitor v1.0 "name_goes_here"
 ## remove old grading tool
-## workgroup management and run setting into classroom monitor tool
+## move workgroup management and run setting into classroom monitor tool
 # remove need to clear cache when there's change in code
 # IE 11 support
 # Authoring Tool v2
-
+## Versioning projects
+# Community: teacher profiles, discourse integration, public notes, run surveys
+# Portal redesign: homepage, teacher pages, library page, etc
+# Ambient displays in the student view?
+# Switch to MVC framework for client-side views: student, author, teacher?
+# Reorganize VLE file structures
 
 == Issues ==
 # See here: https://github.com/WISE-Community/WISE/issues?milestone=3&page=1&state=open
