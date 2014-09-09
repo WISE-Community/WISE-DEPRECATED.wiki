@@ -6,24 +6,24 @@ ETA: first half of 2015<br/>
 This release requires Tomcat 8.0.x and and java 7+ to work with WebSockets. WISE@Berkeley is using Tomcat 8.0.9 with java 1.7.0_65 (as of Aug. 2014)
 
 == Goals ==
+# Adopt MVC framework for client-side views: student, author, teacher?
+# Browser support: IE 11+, Safari
+# Reorganize VLE file structures
+# graphing step v2 (combines graphing+table), also work in global context
 # document API for WebApp step
-# Premade Comments v2 in classroom monitor
 # More tools that use real-time technology
 ## new teacher feedback
 ## collaborative annotator
-# graphing step v2 (combines graphing+table), also work in global context
 # Classroom Monitor v1.0 "name_goes_here"
+## premade comments v2
 ## remove old grading tool
 ## move workgroup management and run setting into classroom monitor tool
 # remove need to clear cache when there's change in code
-# IE 11 support
 # Authoring Tool v2
 ## Versioning projects
 # Community: teacher profiles, discourse integration, public notes, run surveys
 # Portal redesign: homepage, teacher pages, library page, etc
 # Ambient displays in the student view?
-# Switch to MVC framework for client-side views: student, author, teacher?
-# Reorganize VLE file structures
 
 == Issues ==
 # See here: https://github.com/WISE-Community/WISE/issues?milestone=3&page=1&state=open
