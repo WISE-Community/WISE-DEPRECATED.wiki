@@ -4,19 +4,19 @@ Stable: ETA: September 2014<br/>
 RC1: September 5, 2014 (Announcement: https://groups.google.com/d/msg/wise4-dev/5EYAu4unRKM/IXsNJfTqiWQJ)
 
 == Notes ==
-This release requires Tomcat 8.0.x and and java 7+ to work with WebSockets. WISE@Berkeley is using Tomcat 8.0.9 with java 1.7.0_65 (as of Aug. 2014)
+This release requires Tomcat 8.0.x and and java 7+ to work with WebSockets. WISE@Berkeley is using Tomcat 8.0.9 with java 1.7.0_65 (as of Sept. 2014)
 
 == Goals ==
 # Annotator Tool
 # Generic HTML WebApp step type
 # Grading+Classroom Monitor
 # More tools that use real-time technology
-## grading tool real-time notification of new work
-## authoring tool co-authoring notification
-## brainstorm new responses
+## grading tool display real-time notification of new work
+## brainstorm display new responses
 # Public "teacher-created" project library
 # "No Cache" Mode for Authoring
-# Upgrade Springframework v3.2.x to 4.0.x
+# Upgrade Springframework 3.2.x => 4.0.x
+# Upgrade Hibernate 3.6.10 => 4.3.5
 # Support for Tomcat 8
 # Support for Java 8
 
