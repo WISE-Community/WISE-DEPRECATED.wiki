@@ -12,6 +12,7 @@ This release requires Tomcat 8.0.x and and java 7+ to work with WebSockets. WISE
 # graphing step v2 (combines graphing+table), also work in global context
 # document API for WebApp step
 # More tools that use real-time technology
+## authoring tool co-authoring notification
 ## new teacher feedback
 ## collaborative annotator
 # Classroom Monitor v1.0 "name_goes_here"
