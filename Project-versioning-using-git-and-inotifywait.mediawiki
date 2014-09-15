@@ -1,0 +1,45 @@
+<h2>Idea</h2>
+<p>
+A WISE Project is stored in a folder on a filesystem and thus can be versioned using versioning systems like git. Whenever a change is made to a project, such as a new step is added or an existing step content has been modified, the change is stored on the filesystem. We can use a linux tool "inotifywait" to listen for these filesystem changes and commit the changes to git.
+</p>
+<p>
+This will allow authors to revert to a previous snapshot of a project. It will also allow researchers to see how the project changed over time.
+</p>
+
+<h2>Setup</h2>
+
+1. First get inotifywatch, which is included in inotify-tools package
+<pre>
+home $] sudo yum install inotify-tools
+</pre>
+
+2. Download gitwatch (https://github.com/nevik/gitwatch), an open-source tool for detecting changes using inotifywatch and commit to git repository
+<pre>
+home $] git clone https://github.com/nevik/gitwatch.git
+</pre>
+
+3. Go to project directory and initialize git repository
+<pre>
+$] cd project_dir
+project_dir $] git init
+</pre>
+
+4. Add gitignore file to ignore temp files
+<pre>
+project_dir $] emacs gitignore
+</pre>
+Add these lines:
+<pre>
+*~
+.#~
+</pre>
+
+5. Start the gitwatch script and have it watch the project_dir
+<pre>
+home $] nohup ./gitwatch/gitwatch.sh absolute_path_to_project_dir
+</pre>
+
+using "nohup" will allow gitwatch script to continue running even after logging off from server
+
+<h2>Resources</h2>
+https://github.com/rvoicilas/inotify-tools/wiki
