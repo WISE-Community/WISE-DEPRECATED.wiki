@@ -1,6 +1,6 @@
 <h2>Idea</h2>
 <p>
-A WISE Project is stored in a folder on a filesystem and thus can be versioned using versioning systems like git. Whenever a change is made to a project, such as a new step is added or an existing step content has been modified, the change is stored on the filesystem. We can use a linux tool "inotifywait" to listen for these filesystem changes and commit the changes to git.
+A WISE Project is stored in a folder on a filesystem so we can keep their revision history using versioning systems like git. Whenever a change is made to a project, such as a new step is added or an existing step content has been modified, the change is stored on the filesystem. We can use a linux tool "inotifywait" to listen for these filesystem changes and then commit the changes to the git repository. Each project will have their own git repository.
 </p>
 <p>
 This will allow authors to revert to a previous snapshot of a project. It will also allow researchers to see how the project changed over time.
