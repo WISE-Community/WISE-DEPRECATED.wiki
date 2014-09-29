@@ -1,6 +1,6 @@
 == Release Schedule ==
 Release dates: <br/>
-Stable: ETA: September 2014<br/>
+Stable: September 27, 2014 (Announcement: https://groups.google.com/d/msg/wise4-dev/3gWjY8lpRug/KI4P13KvFzIJ)<br/>
 RC1: September 5, 2014 (Announcement: https://groups.google.com/d/msg/wise4-dev/5EYAu4unRKM/IXsNJfTqiWQJ)
 
 == Notes ==
@@ -98,18 +98,6 @@ ALTER TABLE `wise_database`.`runs` ADD COLUMN `public_notes` text NULL DEFAULT N
 ALTER TABLE `wise_database`.`newsitem` ADD COLUMN `type` VARCHAR(255) NOT NULL;
 
 UPDATE `wise_database`.`newsitem` SET type="public" WHERE type = "";
-
-CREATE TABLE `portfolio` (
-  `id` bigint(20) NOT NULL AUTO_INCREMENT,
-  `workgroupId` bigint(20) DEFAULT NULL,
-  `runId` bigint(20) DEFAULT NULL,
-  `data` mediumtext,
-  `isPublic` bit(1) DEFAULT NULL,
-  `isSubmitted` bit(1) DEFAULT NULL,
-  `tags` varchar(255) DEFAULT NULL,
-  `postTime` datetime DEFAULT NULL,
-  PRIMARY KEY (`id`)
-);
 </pre>
 
 3. Replace all instances of isXMPPEnabled with isRealTimeEnabled in the wise.properties file
