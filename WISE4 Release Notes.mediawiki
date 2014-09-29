@@ -3,15 +3,15 @@ This document shows WISE4 release notes and tasks that the server admins must do
 
 If you have questions about this page, email us here: http://groups.google.com/group/wise4-dev
 
-== Version 4.10 (future) ==
+== Version 4.10 (In Development) ==
 
 Go here: [https://github.com/WISE-Community/WISE/wiki/WISE-v4.10-Release-Notes]
 
-== Version 4.9 (In Development) ==
+== Version 4.9 "Jay" (Released Sept. 26, 2014) ==
 
 Go here: [https://github.com/WISE-Community/WISE/wiki/WISE-v4.9-Release-Notes]
 
-== Version 4.8 "Inari" ==
+== Version 4.8 "Inari" (Released Feb. 28, 2014) ==
 
 Go here: [https://github.com/WISE-Community/WISE/wiki/WISE-v4.8-Release-Notes]
 
