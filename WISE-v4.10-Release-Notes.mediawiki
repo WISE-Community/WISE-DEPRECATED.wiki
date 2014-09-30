@@ -6,6 +6,7 @@ ETA: first half of 2015<br/>
 This release requires Tomcat 8.0.x and and java 7+ to work with WebSockets. WISE@Berkeley is using Tomcat 8.0.9 with java 1.7.0_65 (as of Aug. 2014)
 
 == Goals ==
+# New Portfolio tool
 # Adopt MVC framework for client-side views: student, author, teacher?
 # Browser support: IE 11+, Safari
 # Reorganize VLE file structures
@@ -36,3 +37,19 @@ This release requires Tomcat 8.0.x and and java 7+ to work with WebSockets. WISE
 
 
 ==Updating instructions (for people upgrading from v4.9)==
+1. Update db schema (for people using mysql)
+<pre>
+CREATE TABLE `portfolio` (
+  `id` bigint(20) NOT NULL AUTO_INCREMENT,
+  `workgroupId` bigint(20) DEFAULT NULL,
+  `runId` bigint(20) DEFAULT NULL,
+  `metadata` mediumtext,
+  `items` mediumtext,
+  `deletedItems` mediumtext,
+  `isPublic` bit(1) DEFAULT NULL,
+  `isSubmitted` bit(1) DEFAULT NULL,
+  `tags` varchar(255) DEFAULT NULL,
+  `postTime` datetime DEFAULT NULL,
+  PRIMARY KEY (`id`)
+);
+</pre>
