@@ -16,7 +16,7 @@ This release requires Tomcat 8.0.x and and java 7+ to work with WebSockets. WISE
 ## authoring tool co-authoring notification
 ## new teacher feedback
 ## collaborative annotator
-# Classroom Monitor v1.0 "name_goes_here"
+# Classroom Monitor v1.0 "name_goes_here" replaces Grading Tool
 ## premade comments v2
 ## remove old grading tool
 ## move workgroup management and run setting into classroom monitor tool
