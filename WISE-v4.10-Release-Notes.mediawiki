@@ -9,7 +9,6 @@ This release requires Tomcat 8.0.x and and java 7+ to work with WebSockets. WISE
 # New Portfolio tool
 # Adopt MVC framework for client-side views: student, author, teacher?
 # Browser support: IE 11+, Safari
-# Reorganize VLE file structures
 # graphing step v2 (combines graphing+table), also work in global context
 # document API for WebApp step
 # More tools that use real-time technology
@@ -23,9 +22,10 @@ This release requires Tomcat 8.0.x and and java 7+ to work with WebSockets. WISE
 # remove need to clear cache when there's change in code
 # Authoring Tool v2
 ## Versioning projects
-# Community: teacher profiles, discourse integration, public notes, run surveys
 # Portal redesign: homepage, teacher pages, library page, etc
+# Community: teacher profiles, discourse integration, public notes, run surveys
 # Ambient displays in the student view?
+# Reorganize VLE file structures
 
 == Issues ==
 # See here: https://github.com/WISE-Community/WISE/issues?milestone=3&page=1&state=open
@@ -41,7 +41,9 @@ This release requires Tomcat 8.0.x and and java 7+ to work with WebSockets. WISE
 # Newly created projects start with a default activity
 # Grapher step now saves intermediary states so we can see a history of student work
 # WebappNode: added the ability for webapps to specify when a student has completed the step
+# Admin Tool: improved search functionality for projects
 # Refactoring and code cleanup
+
 ==Updating instructions (for people upgrading from v4.9)==
 1. Update db schema (for people using mysql)
 <pre>
