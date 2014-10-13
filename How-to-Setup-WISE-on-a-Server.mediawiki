@@ -1,15 +1,15 @@
 = Introduction =
 
-This document will guide you through the process of setting up a server with your own WISE instance and update it when a stable release becomes available.  This model suits most people.  If you want the latest and greatest WISE and/or would like to build WISE from source on the server, please see this page: [[How-to-Setup-WISE:-Latest-Deployment-Model|WISE Latest Deployment Model]]
+This document will guide you through the process of setting up a server with your own WISE instance and updating it when a stable release becomes available.  This model suits most people.  If you want the latest and greatest WISE and/or would like to build WISE from source on the server, see this page: [[How-to-Setup-WISE:-Latest-Deployment-Model|WISE Latest Deployment Model]]
 
-If you'd like to contribute to the open source effort or ask questions to developers about programming or about this page, email us here: [[http://groups.google.com/group/wise4-dev|http://groups.google.com/group/wise4-dev]]
+If you encounter problems while setting up WISE, or would like to contribute to the open source effort, please email the WISE developer mailing list: [[http://groups.google.com/group/wise4-dev|http://groups.google.com/group/wise4-dev]]
 
 
 = Terminology =
 * '''WISE''' consists of 
 ** "Portal": the user/course management system and
 ** "Virtual Learning Environment (VLE)": the student view, teacher grading view, authoring view.
-* '''curriculum''' is the authored content, also referred to as "projects"
+* '''curriculum''' is the authored content, sometimes also referred to as "projects"
 
 = What you will need =
 * Java 1.7+.
@@ -17,7 +17,7 @@ If you'd like to contribute to the open source effort or ask questions to develo
 * Set JAVA_HOME environment variable to the base path of the JDK. 
 * Set CATALINA_HOME environment variable to the Tomcat install directory.
 * Mysql 5.0+
-* Server. You can also follow this page to install WISE locally (we've had success with CentOS 5.2+,6.0+, and Ubuntu).
+* Server. We've had success with CentOS 5.2+,6.0+, and Ubuntu. You can also follow this page to install WISE locally.
 * RAM: 
 ** running locally, for personal use: at least 1GB.
 ** running on server with 1-30 concurrent users: at least 1 GB.
@@ -43,10 +43,10 @@ If you'd like to contribute to the open source effort or ask questions to develo
 <tr><td>$CATALINA_HOME/logs/catalina.out</td><td>tomcat log file</td></tr>
 </table>
 
-= Deploying WISE (first time) =
+= Installing WISE =
 1. Check that you have installed the items on "What you will need" section above.
 
-2. Set Tomcat memory size. Add the line below at the bottom of $CATALINA_HOME/bin/setclasspath.sh file. Edit values as needed.
+2. Allocate more memory to Tomcat. Add the line below at the bottom of $CATALINA_HOME/bin/setclasspath.sh file. Edit values as needed.
 <pre>
   JAVA_OPTS="$JAVA_OPTS -Xms1024m -Xmx2048m -XX:PermSize=1024m -XX:MaxPermSize=2048m"
 </pre>
@@ -97,10 +97,12 @@ Note: Here's a useful command to let you see the log output in real-time:
   $ cd $CATALINA_HOME/webapps/wise/WEB-INF/classes/
   $ cp wise_sample.properties wise.properties
 </pre>
-Modify $CATALINA_HOME/webapps/wise/WEB-INF/classes/wise.properties to match your settings. See comments within file for details.<br/>
-Note 1: Be sure to change curriculum_base_dir to point to the absolute path to your $CATALINA_HOME/webapps/curriculum directory.<br/>
-Note 2: If you're running on a public server and want the public to be able to see your instance of WISE, be sure to change "localhost:8080" with your appropriate hostname, like "wise4.xyz.edu:8080".<br/>Note 3: If you want to specify your own database username/password/schema name, be sure to specify them in this file and note them for later step.<br/>
-Note 3: Be sure to change wiseBaseDir to point to the absolute path to your $CATALINA_HOME/webapps/wise directory.<br/>
+Modify $CATALINA_HOME/webapps/wise/WEB-INF/classes/wise.properties to match your settings. See comments within file for details.<br/><br/>
+<b>Notes</b>
+* Be sure to change curriculum_base_dir to point to the absolute path to your $CATALINA_HOME/webapps/curriculum directory.<br/>
+* If you're running on a public server and want the public to be able to see your instance of WISE, be sure to change "localhost:8080" with your appropriate hostname, like "wise4.xyz.edu:8080".<br/>
+* If you want to specify your own database username/password/schema name, be sure to specify them in this file and note them for later step.<br/>
+* Be sure to change wiseBaseDir to point to the absolute path to your $CATALINA_HOME/webapps/wise directory.<br/><br/>
 
 8. Create new user and databases in MySQL. For this example, we'll create a new mysql user username/password=wise4user/wise4pass.  The database will be called "wise_database". If you specified your own database username/password/schema name in the wise.properties file in the above step, remember to replace them accordingly.
 <pre>
@@ -134,16 +136,16 @@ Note 3: Be sure to change wiseBaseDir to point to the absolute path to your $CAT
 
 12. Log in and change your admin password. Also try adding a sample project to your WISE instance. Follow "First Time Getting Started" section on this page: https://github.com/WISE-Community/WISE/wiki/WISE4-Administrator-Resources
 
-13. Join the WISE4 Developer Mailing List at [[http://groups.google.com/group/wise4-dev|http://groups.google.com/group/wise4-dev]]. If you are hosting your WISE4 instance on a public server, create a new post on the mailing list with a link to it so that we can register it to connect with other WISE4 instances and share projects and step types.
+13. Join the WISE Developer Mailing List at [[http://groups.google.com/group/wise4-dev|http://groups.google.com/group/wise4-dev]]. If you are hosting your WISE instance on a public server, create a new post on the mailing list with a link to it so that we can register it to connect with other WISE instances and share projects and step types.
 
-= UPDATING WISE4 =
+= Updating WISE =
 1. Read the release notes to understand what has changed and what you will need to do specifically to upgrade to the new version: https://github.com/WISE-Community/WISE/wiki/WISE4-Release-Notes
 
-2. Make necessary backups.  You would want to make sure to backup the following:
+2. Make necessary backups.  You want to make sure to backup the following:
 * data in database
 * curriculum folder
 * wise.properties file that you modified in section above. 
-* any changes you've made to your instance of WISE4 that you want to carry over to the new version.
+* any changes you've made to your instance of WISE that you want to carry over to the new version.
 <pre>
 ### example of saving database and the files to a backup folder
 # make a backup directory on your home directory
@@ -171,7 +173,7 @@ Note 3: Be sure to change wiseBaseDir to point to the absolute path to your $CAT
 </pre>
 8. Start tomcat.
 
-9. Updated WISE4 can now be accessed via the browser. Go to http://your_ip_address_here:8080/wise/index.html
+9. Updated WISE can now be accessed via the browser. Go to http://your_ip_address_here:8080/wise/index.html
 
 = Troubleshooting =
 <b>1. Problem importing a project</b><br/>
