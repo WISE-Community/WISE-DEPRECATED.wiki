@@ -61,3 +61,9 @@ CREATE TABLE `portfolio` (
   PRIMARY KEY (`id`)
 );
 </pre>
+
+2. Add new key/value pairs to wise.properties (see wise_sample.properties for example)
+<pre>
+# set this to true iff you want privileged users (admins,researchers) to batch create user accounts
+isBatchCreateUserAccountsEnabled=true
+</pre>
