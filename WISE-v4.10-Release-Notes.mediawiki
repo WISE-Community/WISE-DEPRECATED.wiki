@@ -34,6 +34,7 @@ This release requires Tomcat 8.0.x and and java 7+ to work with WebSockets. WISE
 # New Portfolio Tool for collection of student-selected work from the "My Work", which students can organize, annotate, and share with class
 # Standardized how we store autograded annotations using the "autograded" type
 # CRater: implemented multiple-score sequence feedback. Students get different feedback based on how they did in the current round and in the previous round.
+# Admin user and researchers can batch create user accounts for existing runs
 
 == Minor additions/changes ==
 # Auto-graded scores are automatically populated in teacher grading tool
@@ -41,6 +42,7 @@ This release requires Tomcat 8.0.x and and java 7+ to work with WebSockets. WISE
 # Newly created projects start with a default activity
 # Grapher step now saves intermediary states so we can see a history of student work
 # WebappNode: added the ability for webapps to specify when a student has completed the step
+# Archive project/run when associated run/project is archived, un-archive project/run when associated run/project is un-archived 
 # Admin Tool: improved search functionality for projects
 # Refactoring and code cleanup
 
