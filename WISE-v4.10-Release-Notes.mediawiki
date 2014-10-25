@@ -38,7 +38,8 @@ This release requires Tomcat 8.0.x and and java 7+ to work with WebSockets. WISE
 
 == Minor additions/changes ==
 # Auto-graded scores are automatically populated in teacher grading tool
-# CRater feedback items can greet users with {{studentFirstNames}}
+# CRater feedback items can greet users with new syntax, <code>{{studentFirstNames}}</code>
+# Authors can create links to other steps with new syntax, <code>{{link|step_number|text_to_display_on_the_link}}</code>. For example, <code>Good job! Now {{link|1.2|go see the finger bowl activity}} next!</code>
 # Newly created projects start with a default activity
 # Grapher step now saves intermediary states so we can see a history of student work
 # WebappNode: added the ability for webapps to specify when a student has completed the step
