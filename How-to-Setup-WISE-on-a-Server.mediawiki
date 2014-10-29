@@ -11,7 +11,7 @@ If you encounter problems while setting up WISE, or would like to contribute to 
 ** "Virtual Learning Environment (VLE)": the student view, teacher grading view, authoring view.
 * '''curriculum''' is the authored content, sometimes also referred to as "projects"
 
-= What you will need =
+= What you'll need =
 * Java 1.7+.
 * Apache Tomcat 8.0.x.  Download Tomcat 8.0.x from here: http://tomcat.apache.org/.  You can get the Binary, Core distribution as a zip or tar.gz
 * Set JAVA_HOME environment variable to the base path of the JDK. 
@@ -182,7 +182,7 @@ Problem:
 When I log in as admin and try to import a new project, I get a error message page "We're sorry, but the server has encountered an error. The staff has been informed about this problem."
 
 Solution:
-This is likely a permission problem- WISE does not have permissions to access curriculum_base_dir that you specified in wise.properties file.   Change the permission of curriculum_base_dir and student_uploads_dir appropriately.  For example, you can change the permission to 755 (chmod 755 /path/to/curriculum_base_dir) and set the owner to tomcat7 (chown tomcat7 /path/to/curriculum_base_dir)
+This is likely a permission problem- WISE does not have permissions to access curriculum_base_dir that you specified in wise.properties file.   Change the permission of curriculum_base_dir and student_uploads_dir appropriately.  For example, you can change the permission to 755 (chmod 755 /path/to/curriculum_base_dir) and set the owner to tomcat8 (chown tomcat8 /path/to/curriculum_base_dir)
 
 
 = Useful Resources =
