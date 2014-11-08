@@ -35,6 +35,7 @@ This release requires Tomcat 8.0.x and and java 7+ to work with WebSockets. WISE
 # CRater: implemented multiple-score sequence feedback. Students get different feedback based on how they did in the current round and in the previous round
 # Run Survey: teachers can give feedback when they archive a run
 # Standardized how we store autograded annotations using the "autograded" type
+# Auto scores and auto feedback are now automatically populated into the grading tool
 # Admin user and researchers can batch create user accounts for existing runs
 
 
@@ -48,6 +49,7 @@ This release requires Tomcat 8.0.x and and java 7+ to work with WebSockets. WISE
 # Archive project/run when associated run/project is archived, un-archive project/run when associated run/project is un-archived 
 # Admin Tool: improved search functionality for projects
 # Refactoring and code cleanup
+# CRater steps can now be authored to check work when the student exits the step
 
 ==Updating instructions (for people upgrading from v4.9)==
 1. Update db schema (for people using mysql)
