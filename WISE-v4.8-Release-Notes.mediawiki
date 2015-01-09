@@ -1,8 +1,8 @@
 == Release Schedule ==
 Release dates: <br/>
-Stable: Feb. 28, 2014. https://groups.google.com/d/msg/wise4-dev/3KZxaGnADxs/bGWem8b0ABgJ<br/>
-RC2: Feb. 14, 2014. https://groups.google.com/d/msg/wise4-dev/Xar63ryhHPQ/L5GkxxnNBokJ<br/>
-RC1: Feb. 5, 2014. https://groups.google.com/forum/#!topic/wise4-dev/z2GGY8hCZ7Y
+Stable: Feb. 28, 2014. https://groups.google.com/d/msg/wise-dev/3KZxaGnADxs/bGWem8b0ABgJ<br/>
+RC2: Feb. 14, 2014. https://groups.google.com/d/msg/wise-dev/Xar63ryhHPQ/L5GkxxnNBokJ<br/>
+RC1: Feb. 5, 2014. https://groups.google.com/forum/#!topic/wise-dev/z2GGY8hCZ7Y
 
 == Goals ==
 # Merge "VLE" and "PORTAL" projects into one "WISE" project: https://github.com/WISE-Community/WISE
@@ -11,7 +11,7 @@ RC1: Feb. 5, 2014. https://groups.google.com/forum/#!topic/wise4-dev/z2GGY8hCZ7Y
 # Create simpler workflow for developers who want to contribute
 ## Require less setup (use HSQLDB, one config file)
 ## Write up git workflow to check out project, make changes, and commit
-# Start development of generic JS/HTML5 step type https://groups.google.com/d/msg/wise4-dev/WXKRETtmj8I/YeHyduXMR2wJ
+# Start development of generic JS/HTML5 step type https://groups.google.com/d/msg/wise-dev/WXKRETtmj8I/YeHyduXMR2wJ
 
 == Unresolved Issues ==
 # See here: https://github.com/WISE-Community/WISE/issues?milestone=1&page=1&state=open
@@ -30,7 +30,7 @@ RC1: Feb. 5, 2014. https://groups.google.com/forum/#!topic/wise4-dev/z2GGY8hCZ7Y
 # Added database column indexes to reduce slow queries
 
 == Minor additions/changes ==
-# [[Signed all of our applet jars to comply with java7 update 51|https://groups.google.com/d/msg/wise4-dev/SMsrbu0hlTs/XYunCvdmZd4J]]
+# [[Signed all of our applet jars to comply with java7 update 51|https://groups.google.com/d/msg/wise-dev/SMsrbu0hlTs/XYunCvdmZd4J]]
 # More internationalization
 # More translations
 # Improved translation tool
