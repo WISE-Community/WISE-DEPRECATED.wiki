@@ -2,7 +2,7 @@
 
 This document will guide you through the process of setting up a server with your own WISE4 instance and update it when a stable release becomes available.  This model suits most people.  If you want the latest and greatest WISE4 and/or would like to build WISE4 from source on the server, please see this page: [[How-to-Setup-WISE:-Latest-Deployment-Model|WISE Latest Deployment Model]]
 
-If you'd like to contribute to the open source effort or ask questions to developers about programming or about this page, email us here: [[http://groups.google.com/group/wise4-dev|http://groups.google.com/group/wise4-dev]]
+If you'd like to contribute to the open source effort or ask questions to developers about programming or about this page, email us here: [[http://groups.google.com/group/wise-dev|http://groups.google.com/group/wise-dev]]
 
 
 = Terminology =
@@ -147,7 +147,7 @@ Modify $CATALINA_HOME/webapps/vlewrapper/WEB-INF/classes/vle.properties to match
 
 14. Log in and change your admin password. Also try adding a sample project to your WISE instance. Follow "First Time Getting Started" section on this page: https://github.com/WISE-Community/WISE/wiki/WISE4-Administrator-Resources
 
-15. Join the WISE4 Developer Mailing List at [[http://groups.google.com/group/wise4-dev|http://groups.google.com/group/wise4-dev]]. If you are hosting your WISE4 instance on a public server, create a new post on the mailing list with a link to it so that we can register it to connect with other WISE4 instances and share projects and step types.
+15. Join the WISE4 Developer Mailing List at [[http://groups.google.com/group/wise-dev|http://groups.google.com/group/wise-dev]]. If you are hosting your WISE4 instance on a public server, create a new post on the mailing list with a link to it so that we can register it to connect with other WISE4 instances and share projects and step types.
 
 = UPDATING WISE4 =
 1. Read the release notes to understand what has changed and what you will need to do specifically to upgrade to the new version: https://github.com/WISE-Community/WISE/wiki/WISE4-Release-Notes
