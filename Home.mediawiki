@@ -24,7 +24,7 @@ Help us make WISE accessible for more people! https://github.com/WISE-Community/
 
 == Contribute/ask questions to WISE developers ==
 
-Come join the dev group! http://groups.google.com/group/wise4-dev
+Come join the dev group! http://groups.google.com/group/wise-dev
 
 == More information plus nightly and stable release builds ==
 
