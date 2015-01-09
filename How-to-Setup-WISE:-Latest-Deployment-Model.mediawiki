@@ -2,7 +2,7 @@
 
 The method for deploying the latest version of WISE is mostly the same as [[How-to-Setup-WISE:-Stable-Deployment-Model|WISE Stable Deployment Model]], but instead of downloading the war files in step 5, you will be checking out the latest codebase and building them yourself.  You can also choose to have maven deploy the webapps directly onto your tomcat by configuring your maven's .settings.xml file (see section called "Deploy Directly to Tomcat").
 
-If you'd like to contribute to the open source effort or ask questions to developers about programming or about this page, email us here: http://groups.google.com/group/wise4-dev
+If you'd like to contribute to the open source effort or ask questions to developers about programming or about this page, email us here: http://groups.google.com/group/wise-dev
 
 == You will need: ==
 # Git. http://git-scm.com/download.
