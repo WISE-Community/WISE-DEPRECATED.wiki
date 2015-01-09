@@ -1,7 +1,7 @@
 == Release Schedule ==
 Release dates: <br/>
-Stable: September 27, 2014 (Announcement: https://groups.google.com/d/msg/wise4-dev/3gWjY8lpRug/KI4P13KvFzIJ)<br/>
-RC1: September 5, 2014 (Announcement: https://groups.google.com/d/msg/wise4-dev/5EYAu4unRKM/IXsNJfTqiWQJ)
+Stable: September 27, 2014 (Announcement: https://groups.google.com/d/msg/wise-dev/3gWjY8lpRug/KI4P13KvFzIJ)<br/>
+RC1: September 5, 2014 (Announcement: https://groups.google.com/d/msg/wise-dev/5EYAu4unRKM/IXsNJfTqiWQJ)
 
 == Notes ==
 This release requires Tomcat 8.0.x and and java 7+ to work with WebSockets. WISE@Berkeley is using Tomcat 8.0.9 with java 1.7.0_65 (as of Sept. 2014)
@@ -26,7 +26,7 @@ This release requires Tomcat 8.0.x and and java 7+ to work with WebSockets. WISE
 == Major additions/changes ==
 # New Annotator Step type (Students can add text labels to background images and add annotate their work)
 # Teacher and Student can override language (by default, WISE looks at system language) via "Update My Account" page or by adding ?lang=XX to end of URL. [[#320|https://github.com/WISE-Community/WISE/issues/320]] 
-# [[AssessmentListNode (Questionnaire): new choose multiple item type|https://groups.google.com/d/msg/wise4-dev/e9zjg10upHk/3cRmPIc9WqsJ]]
+# [[AssessmentListNode (Questionnaire): new choose multiple item type|https://groups.google.com/d/msg/wise-dev/e9zjg10upHk/3cRmPIc9WqsJ]]
 # Explanation Builder step: added filtering of ideas; can now filter ideas to show up on Explanation Builder and Idea Basket steps based on one or more steps that the ideas were created on
 # "TrustedAuthors" can now upload more file types than normal authors, like zip files
 # Classroom Monitor improvements: Can now grade work from within the classroom monitor tool
