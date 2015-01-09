@@ -20,7 +20,7 @@ To get started, follow these steps:
 
 1. Go to  http://wise4.org/translate
 
-2. Type in your name and email address. Use your real name&email address, and choose the language. If you do not see the language that you want to translate, write to the developer list (http://groups.google.com/group/wise4-dev) or email us at telsportal at gmail dot com.
+2. Type in your name and email address. Use your real name&email address, and choose the language. If you do not see the language that you want to translate, write to the developer list (http://groups.google.com/group/wise-dev) or email us at telsportal at gmail dot com.
 
 3. Once you enter the site, you will see links to the various parts of WISE that you can translate. We recommend that you translate in this order: VLE->Themes->Steps->Portal.
 
