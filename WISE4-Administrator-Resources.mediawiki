@@ -2,7 +2,7 @@ Resources for WISE4 administrators such as first time getting started, user mana
 
 = Mailinglist =
 
-If you'd like to contribute to the open source effort or ask questions to developers about programming or about this page, email us here: http://groups.google.com/group/wise4-dev
+If you'd like to contribute to the open source effort or ask questions to developers about programming or about this page, email us here: http://groups.google.com/group/wise-dev
 
 = First time getting started =
 
@@ -30,8 +30,8 @@ If you'd like to contribute to the open source effort or ask questions to develo
 # Enable "Is Login Allowed" to allow students and teachers to log in to your WISE instance.
 # Enable "Send WISE statistics to WISE4.org" to help WISE researchers gather statistical data of your WISE instance usage.
 
-== Adding a new step type to your instance of WISE4 ==
-WISE4 comes with many step types created by developers around the world, all of which are open source and can be installed and used on your instance of WISE4. This section will show you how to add a CarGraph step to WISE4.
+== Adding a new step type to your instance of WISE ==
+WISE comes with many step types created by developers around the world, all of which are open source and can be installed and used on your instance of WISE. This section will show you how to add a CarGraph step to WISE.
 
 1) download the cargraph sourcecode from here http://code.google.com/p/wise4/source/browse/#svn%2Ftrunk%2Fnode
 
@@ -68,7 +68,7 @@ etc.
 
 
 == Teacher Information Sheet ==
-Go to http://your_ip_address_here:8080/webapp/pages/gettingstarted.html.  This page is also linked from the new teacher account confirmation page, the main homepage, and the WISE4 footer. This page helps teachers get started using WISE and will introduce how to create teacher/student accounts and set up runs.
+Go to http://your_ip_address_here:8080/webapp/pages/gettingstarted.html.  This page is also linked from the new teacher account confirmation page, the main homepage, and the WISE footer. This page helps teachers get started using WISE and will introduce how to create teacher/student accounts and set up runs.
 
 == Adding/Modifying Runcode Prefixes ==
 Runcodes are created when a new classroom run is set up and is used to add students to the run. Runcode follows the format [runcodePrefix][threeDigitNumber]. For example, Lion354, Mouse917, etc. Default runcode prefixes are specified for each locale in portal.properties with they key runcode_prefixes_en. You can define your runcodes here for each locale.
