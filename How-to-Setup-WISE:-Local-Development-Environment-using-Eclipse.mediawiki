@@ -3,12 +3,17 @@ It is strongly recommended that you've stepped through the "Stable Deployment Mo
 
 If you'd like to contribute to the open source effort or ask questions to developers about programming or about this page, email us here: http://groups.google.com/group/wise-dev
 
-== Get JDK7+ ==
+== What You'll Need ==
+=== JDK 7+ ===
 You'll need JDK7 or later.  If you don't have it already, go download it.<br/>
 For Windows users, you'll need to add C:\the path to JDK\bin\javaws to your System PATH.
 Once you've installed Eclipse in the next section, add it to your "installed JRE's" (in Windows->Preferences->Java->Installed JRE).
 
-== Get Eclipse ==
+=== MySQL 5.5+ ===
+1. Download and install MySQL Community Server from here http://www.mysql.com/downloads/mysql/<br>
+2. For Mac, make sure to install the MySQLStartupItem so that MySQL starts up automatically when your computer starts<br>
+
+=== Eclipse ===
 # Get "Eclipse IDE for Java EE Developers" here: http://www.eclipse.org/downloads/. (NOTE: At the time of this writing, Eclipse was at version 4.4, 'Luna'. 
 
 # You might want to increase max heap size available to Eclipse by editing the eclipse.ini file: http://wiki.eclipse.org/FAQ_How_do_I_increase_the_heap_size_available_to_Eclipse%3F<br>Here are some recommended minimum settings:
@@ -19,7 +24,7 @@ Once you've installed Eclipse in the next section, add it to your "installed JRE
 -Xmx1024m
 </pre>
 
-== Get Tomcat 8 ==
+=== Tomcat 8 ===
 # Download Core (.zip or .tar.gz) from here: http://tomcat.apache.org/download-80.cgi
 # Unzip/Untar it. From here onward, we will refer to the unzipped/untarred directory as $CATALINA_HOME.
 # Allocate appropriate memory for Tomcat to use. At the bottom of $CATALINA_HOME/bin/setclasspath.sh (or setclasspath.bat if you're on Windows), add the line below:
@@ -30,16 +35,9 @@ Once you've installed Eclipse in the next section, add it to your "installed JRE
   set JAVA_OPTS=%JAVA_OPTS% -Xms512m -Xmx1024m -XX:PermSize=512m -XX:MaxPermSize=1024m
 </pre>
 
-== Create folders for Curriculum and Student Uploads ==
 
-Create curriculum and studentuploads directory in $CATALINA_HOME/webapps. This is where curriculum files and files uploaded by students will go.
-<pre>
-  $ cd $CATALINA_HOME/webapps 
-  $ mkdir studentuploads curriculum
-</pre>
-
-
-== Add Tomcat 8 Server to Eclipse ==
+== Set Up WISE Development Environment == 
+=== Add Tomcat 8 Server to Eclipse ===
 # In Eclipse, open the "Servers" tab (should be near the bottom). (If you don't see it, you can open it by going to "Window"->"Show View"->"Other..." then click the down arrow next to the "Server" folder and then select "Servers" and click "OK")
 # Right click in the blank space within the tab pane and click on "New"->"Server..."
 # Open the "Apache" folder, and select "Tomcat v8.0 Server".  Click Next.
@@ -51,7 +49,14 @@ Create curriculum and studentuploads directory in $CATALINA_HOME/webapps. This i
 # For "Deploy path:", you should see "wtpwebapps".  Change this to "webapps".
 # Save the file.
 
-== Checkout source files ==
+=== Create folders for Curriculum and Student Uploads in Tomcat/webapps ===
+Create curriculum and studentuploads directory in $CATALINA_HOME/webapps. This is where curriculum files and files uploaded by students will go.
+<pre>
+  $ cd $CATALINA_HOME/webapps 
+  $ mkdir studentuploads curriculum
+</pre>
+
+=== Checkout source files ===
 # In Eclipse, go to Window->Open Perspective->Other..., and select "Git".
 # In the "Git Repositories" tab, click on the icon to "Clone a Git Repository".  This will popup a window titled "Clone Git Repository".
 # In the popup, fill in https://YOUR_GITHUB_ACCOUNT@github.com/WISE-Community/WISE.git for URI.  The rest of the form should be filled out automatically.  You may want to save the password also.
@@ -60,20 +65,18 @@ Create curriculum and studentuploads directory in $CATALINA_HOME/webapps. This i
 
 NOTE: during the build process, Eclipse will download maven dependencies and might hang with the message "Refreshing Maven Model" because of the large amount of dependencies that the WISE project has. If it does, right click on the WISE project and click on "Maven->Update Maven Dependencies".
 
-== Create and edit wise.properties ==
+=== Create and edit wise.properties ===
 Go to the Java EE perspective by clicking on the "Java EE" button at the top right corner of the window. You should see the WISE project there now.
 
 In the WISE project, copy src/main/resources/wise_sample.properties to src/main/resources/wise.properties and edit wise.properties to match your settings. See comments within file for details. 
 
 Note 1: Be sure to change curriculum_base_dir to point to the absolute path to your $CATALINA_HOME/webapps/curriculum directory.<br>Note 2: If you want to specify your own database username/password/schema name, be sure to specify them in this file and note them for later step.
 
-== Add WISE project to server ==
+=== Add WISE project to server ===
 In eclipse's Server tab, right click on the "Tomcat 8.0" and click on "Add and Remove...".  Add the "wise" project.  Click Finish.
 
-== Install MySQL and create users and schema ==
-1. Download and install MySQL Community Server from here http://www.mysql.com/downloads/mysql/<br>
-2. For Mac, make sure to install the MySQLStartupItem so that MySQL starts up automatically when your computer starts<br>
-3. Create new user and database in MySQL. For this example, we'll create a new mysql user username/password=wise4user/wise4pass.  The database will be named "wise_database". Be sure to use the same username/password/database name as the ones that you specified in your wise.properties file.<br>
+=== Create schema and add default users to MySQL ===
+1. Create new user and database in MySQL. For this example, we'll create a new mysql user username/password=wise4user/wise4pass.  The database will be named "wise_database". Be sure to use the same username/password/database name as the ones that you specified in your wise.properties file.<br>
 NOTE: If you try to run the mysql command and receive this message "-bash: mysql: command not found", you must add the mysql bin folder to your PATH variable. Instructions on how to do so can be found here http://dev.mysql.com/doc/refman/5.0/en/setting-environment-variables.html
 <pre>
    # log in as root
@@ -88,7 +91,6 @@ NOTE: If you try to run the mysql command and receive this message "-bash: mysql
    mysql> exit;
 </pre>    
 
-== Create tables and insert initial data ==
 Initialize the database by reading in the src/main/resources/wise_db_init.sql file
 <pre>
   $ cd path_to_wise_checkout_dir/src/main/resources/
@@ -97,14 +99,20 @@ Initialize the database by reading in the src/main/resources/wise_db_init.sql fi
   $ mysql wise_database -u wise4user -p < wise_db_init.sql
 </pre>
 
-== Start the server ==
+=== Start the server ===
 In Eclipse's Server tab, click on the Green "Play" icon, or right click on the "Tomcat 8.0" and click Start.
 
-
-== Check that it works ==
+=== Check that it works ===
 Open your browser and go to http://localhost:8080/wise/index.html
 
-== Pulling updates from remote repository ==
+=== Increase heap size for Tomcat === 
+# In Eclipse's Run Configurations Window (Run->Run Configurations...), specify a larger heap size limit for Tomcat in the VM arguments section, for example, by adding 
+<pre>
+-Xms256m -Xmx512m -XX:PermSize=256m -XX:MaxPermSize=512m
+</pre>
+
+
+=== Pulling updates from remote repository ===
 To pull in changes from the remote repository into your checkout, follow these steps:
 
 # In Eclipse, right click on the project (e.g. WISE) 
@@ -127,7 +135,8 @@ see: http://tomcat.apache.org/tomcat-8.0-doc/logging.html
 === Useful Videos ===
 Become a Javascript Console Power-User http://www.youtube.com/watch?v=4mf_yNLlgic
 
-== Troubleshooting: General Solution (try this first) ==
+== Troubleshooting: == 
+===General Solution (try this first) ===
 Sometimes the maven dependencies do not get picked up by eclipse, for various reasons. 
 
 Run these commands:
@@ -138,7 +147,7 @@ mvn clean compile -Dwtpversion=2.0 eclipse:clean eclipse:eclipse
 then refresh the WISE project in Eclipse, clean published files on tomcat (Servers tab->right click on tomcat->Clean...), and try again.
 
 
-== Troubleshooting: java.lang.ClassNotFoundException: net.sf.sail.webapp.spring.impl.CustomContextLoaderListener  ==
+=== Troubleshooting: java.lang.ClassNotFoundException: net.sf.sail.webapp.spring.impl.CustomContextLoaderListener  ===
 
 When you see an error in the log like this:
 <pre>
@@ -193,7 +202,7 @@ This is a problem in the WISE project. Resources (such as .class files and jar f
 4. Republish WISE and restart tomcat.
 
 
-== Troubleshooting: wise.properties ==
+=== Troubleshooting: wise.properties ===
 If you see an error like this in your log:
 <pre>
 Nov 9, 2011 6:26:14 PM org.apache.catalina.core.StandardContext listenerStart
@@ -281,8 +290,3 @@ Nov 9, 2011 6:26:14 PM org.apache.coyote.AbstractProtocol start
 </pre>
 This means that you do not have the wise.properties file in the WISE project. Go create one and edit it.
 
-== Increase heap size for Tomcat == 
-# In Eclipse's Run Configurations Window (Run->Run Configurations...), specify a larger heap size limit for Tomcat in the VM arguments section, for example, by adding 
-<pre>
--Xms256m -Xmx512m -XX:PermSize=256m -XX:MaxPermSize=512m
-</pre>
