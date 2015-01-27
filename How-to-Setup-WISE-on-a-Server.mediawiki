@@ -12,6 +12,7 @@ If you encounter problems while setting up WISE, or would like to contribute to 
 * '''curriculum''' is the authored content, sometimes also referred to as "projects"
 
 = What you'll need =
+* roughly 20-60 minutes
 * Java 1.7+.
 * Apache Tomcat 8.0.x.  Download Tomcat 8.0.x from here: http://tomcat.apache.org/.  You can get the Binary, Core distribution as a zip or tar.gz
 * Set JAVA_HOME environment variable to the base path of the JDK. 
