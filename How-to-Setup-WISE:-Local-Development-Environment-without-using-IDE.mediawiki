@@ -1,9 +1,5 @@
-= NOTE =
-This page has not been kept up-to-date and may contain problems. We recommend that you set up your local development environment using Eclipse for the time-being instead:
-https://github.com/WISE-Community/WISE/wiki/How-to-Setup-WISE:-Local-Development-Environment-using-Eclipse
-
 == Introduction ==
-This is a quick and easy way to start developing WISE using java, maven, and git.
+This is a quick and easy way to start developing WISE using java, maven, and git. It uses maven's embedded-tomcat server and hsqldb and configures WISE to default settings. This only works on Macs at this point.
 
 == What you need ==
 * [[JDK 7+|http://www.oracle.com/technetwork/java/javase/downloads/jdk7-downloads-1880260.html]]
@@ -11,13 +7,14 @@ This is a quick and easy way to start developing WISE using java, maven, and git
 * [[Git 1.7+|http://git-scm.com/downloads]]
 
 == Initial set up ==
-1. Download and install jdk, maven, and git
+1. Download and install jdk, maven, and git. Add maven to your PATH, and set JAVA_HOME variable to point to your jdk, like so:
+  (in ~/.bash_profile)
+  export JAVA_HOME=`/usr/libexec/java_home -v 1.8`
+  export PATH="/usr/local/maven-3.1.1/bin":$PATH
 
-2. Check out WISE project from https://github.com/WISE-Community/WISE.git (in this example, we will checkout WISE into /Users/h/dev directory)
+2. Clone WISE project
 
- dev $ pwd
- /Users/h/dev
- dev $ git clone https://github.com/WISE-Community/WISE.git
+ $ git clone https://github.com/WISE-Community/WISE.git
  Cloning into 'WISE'...
  remote: Reusing existing pack: 12456, done.
  remote: Counting objects: 165, done.
@@ -27,37 +24,14 @@ This is a quick and easy way to start developing WISE using java, maven, and git
  Resolving deltas: 100% (4890/4890), done.
  Checking connectivity... done
 
-3. Copy WISE/src/main/resources/wise_no_ide_sample.properties to WISE/src/main/resources/wise.properties, and edit wise.properties to match your computer settings.</br>
+3. Make wise.sh script file executable
 
- dev $ cd WISE
- WISE $ cp src/main/resources/wise_no_ide_sample.properties src/main/resources/wise.properties
- WISE $ emacs src/main/resources/wise.properties
+ $ cd WISE
+ WISE $ chmod u+x wise.sh
 
-Specifically, you want to change these lines in wise.properties to match where you installed WISE:
- wiseBaseDir=/Users/h/dev/WISE/src/main/webapp/
- curriculum_base_dir=/Users/h/dev/WISE/src/main/webapp/curriculum
- studentuploads_base_dir=/Users/h/dev/WISE/src/main/webapp/studentuploads
+4. Run wise.sh with "setup" param. This will configure WISE to use default settings, create database tables and populates them with initial values, and start WISE using maven's embedded tomcat server
 
-Save the file. 
-
-4. Initialize WISE data by going through WISE Setup
-  
-  WISE $ mvn clean compile exec:java
-  ...
-  *** WISE Setup ***
-  Available actions:
-  [0] Reset WISE (database & curriculum) to initial state
-  [1] Exit
-  Enter number:
-  0
-  
-  This will wipe out all WISE data and reset to initial state. Continue? [y/n]:
-  y
-  ...
-
-5. Start WISE. The command below deploys WISE in an embedded tomcat server
-
- WISE $ mvn clean compile tomcat7:run 
+ WISE $ ./wise.sh setup
 
  ...
  [INFO,CustomDispatcherServlet,localhost-startStop-1] FrameworkServlet 'dispatcher': initialization started
@@ -67,33 +41,34 @@ Save the file.
 
 When you see these lines at the end, WISE is running on localhost:8080.
 
-6. View WISE on your browser. Go to [[http://localhost:8080/wise/index.html]].<br/><br/>
+5. View WISE on your browser. Go to [[http://localhost:8080/wise/index.html]].<br/><br/>
 To get you started quickly, WISE comes with...<br/>
-- sample students: student0101/wise, student0102/wise, student0103/wise <br/>
-- sample teachers: preview/wise<br/>
 - sample admin: admin/pass<br/>
-- sample projects and runs<br/>
+- sample teachers: preview/wise<br/>
 <br/>
 You can also create your own.
 
-7. To stop tomcat, issue an abort command to kill the tomcat process (cmd-c on mac)
+6. That's it. You can go off on your own, or follow steps in "First time getting started" page if you want to learn how to add projects to your WISE instance: https://github.com/WISE-Community/WISE/wiki/WISE4-Administrator-Resources#First_time_getting_started
+
+6. To stop WISE, issue an abort command to kill the tomcat process (cmd-c on mac)
 
 == When you need to restart tomcat ==
 
 As you are developing, if you are only making changes in javascript (src/main/webapps/**/*.js), you don't need to restart tomcat. Your changes will be reflected in your browser immediately when you refresh it.<br/>
 <br/>
-When you make changes to other files (*.java, *.properties), you will need to stop tomcat by killing the tomcat process and restart it by running "mvn clean compile tomcat7:run".
+When you make changes to other files (*.java, *.properties), you will need to stop tomcat by killing the tomcat process and restart it by running "./wise.sh run".
 
+== Persist data across WISE restarts ==
+Next time you want to run WISE and use the same data (accounts, student logs, etc), run wise.sh with "run" command
+
+ WISE $ ./wise.sh run
 
 == Reset data to initial state == 
-By default, WISE will persist data across tomcat restarts. To wipe-out any previously-saved data and start with a fresh sample user data (sample teachers, students, projects, runs, etc), run WISE Setup.
+To wipe-out any previously-saved data and start with a fresh sample user data (sample teachers, students, projects, runs, etc), run wise.sh with the "setup" command again.
 
-1. Run WISE Setup. Follow Step 4, "Initialize WISE data by going through WISE Setup" above.
-
-2. Start tomcat
-  mvn clean compile tomcat7:run
+ WISE $ ./wise.sh setup
 
 == Troubleshooting ==
+Feel free to write to the developer mailing list if you get stuck! https://groups.google.com/forum/#!forum/wise-dev
 
 1. [[Cannot edit project on Windows 7 LocalDevelopment NoIDE|https://github.com/WISE-Community/WISE/issues/343]]
-
