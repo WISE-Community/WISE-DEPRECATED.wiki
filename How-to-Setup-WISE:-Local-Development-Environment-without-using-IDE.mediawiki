@@ -48,7 +48,7 @@ To get you started quickly, WISE comes with...<br/>
 <br/>
 You can also create your own.
 
-6. That's it. You can go off on your own, or follow steps in "First time getting started" page if you want to learn how to add projects to your WISE instance: https://github.com/WISE-Community/WISE/wiki/WISE4-Administrator-Resources#First_time_getting_started
+6. That's it. You can go off on your own, or follow steps in "First time getting started" page if you want to learn how to add projects to your WISE instance: https://github.com/WISE-Community/WISE/wiki/WISE-Administrator-Resources#First_time_getting_started
 
 6. To stop WISE, issue an abort command to kill the tomcat process (cmd-c on mac)
 
