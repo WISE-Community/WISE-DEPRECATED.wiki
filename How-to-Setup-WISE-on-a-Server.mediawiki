@@ -135,12 +135,12 @@ Modify $CATALINA_HOME/webapps/wise/WEB-INF/classes/wise.properties to match your
 
 11. WISE can now be accessed via the browser. Go to http://your_ip_address_here:8080/wise/index.html
 
-12. Log in and change your admin password. Also try adding a sample project to your WISE instance. Follow "First Time Getting Started" section on this page: https://github.com/WISE-Community/WISE/wiki/WISE4-Administrator-Resources
+12. Log in and change your admin password. Also try adding a sample project to your WISE instance. Follow "First Time Getting Started" section on this page: https://github.com/WISE-Community/WISE/wiki/WISE-Administrator-Resources
 
 13. Join the WISE Developer Mailing List at [[http://groups.google.com/group/wise-dev|http://groups.google.com/group/wise-dev]]. If you are hosting your WISE instance on a public server, create a new post on the mailing list with a link to it so that we can register it to connect with other WISE instances and share projects and step types.
 
 = Updating WISE =
-1. Read the release notes to understand what has changed and what you will need to do specifically to upgrade to the new version: https://github.com/WISE-Community/WISE/wiki/WISE4-Release-Notes
+1. Read the release notes to understand what has changed and what you will need to do specifically to upgrade to the new version: https://github.com/WISE-Community/WISE/wiki/WISE-Release-Notes
 
 2. Make necessary backups.  You want to make sure to backup the following:
 * data in database
