@@ -1,4 +1,4 @@
-Resources for WISE4 administrators such as first time getting started, user management, etc.
+Resources for WISE administrators such as first time getting started, user management, etc.
 
 = Mailinglist =
 
