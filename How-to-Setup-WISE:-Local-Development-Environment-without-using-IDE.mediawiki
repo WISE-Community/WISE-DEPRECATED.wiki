@@ -2,6 +2,7 @@
 This is a quick and easy way to start developing WISE using java, maven, and git. It uses maven's embedded-tomcat server and hsqldb and configures WISE to default settings. This only works on Macs at this point. 
 
 == What you need ==
+* a Mac, with root permission
 * [[JDK 7+|http://www.oracle.com/technetwork/java/javase/downloads/jdk7-downloads-1880260.html]]
 * [[Maven 3.1.1|http://maven.apache.org/download.cgi]] (we've had some issues with Maven v3.2.5, so use v3.1.1 for now)
 * [[Git 1.7+|http://git-scm.com/downloads]]
