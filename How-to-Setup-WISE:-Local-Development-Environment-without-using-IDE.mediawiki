@@ -95,3 +95,12 @@ You can manually change the port that will be used to run WISE. Let's say you wa
 
 == Troubleshooting ==
 Feel free to write to the developer mailing list if you get stuck! https://groups.google.com/forum/#!forum/wise-dev
+
+=== Trouble logging in as admin ===
+
+If you see "no output folder" exception in the console when you log in as admin, you will need to run the script as root. 
+
+ WISE $ sudo ./wise.sh run
+
+See here for details: http://stackoverflow.com/questions/18348741/message-java-lang-illegalstateexception-no-output-folder
+
