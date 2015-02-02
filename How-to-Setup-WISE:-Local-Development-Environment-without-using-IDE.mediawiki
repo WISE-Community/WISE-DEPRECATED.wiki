@@ -50,13 +50,7 @@ You can also create your own.
 
 6. That's it. You can go off on your own, or follow steps in "First time getting started" page if you want to learn how to add projects to your WISE instance: https://github.com/WISE-Community/WISE/wiki/WISE-Administrator-Resources#First_time_getting_started
 
-6. To stop WISE, issue an abort command to kill the tomcat process (cmd-c on mac)
-
-== When you need to restart tomcat ==
-
-As you are developing, if you are only making changes in javascript (src/main/webapps/**/*.js), you don't need to restart tomcat. Your changes will be reflected in your browser immediately when you refresh it.<br/>
-<br/>
-When you make changes to other files (*.java, *.properties), you will need to stop tomcat by killing the tomcat process and restart it by running "./wise.sh run".
+7. To stop WISE, issue an abort command to kill the tomcat process (ctrl-c on mac).
 
 == Persist data across WISE restarts ==
 Next time you want to run WISE and use the same data (accounts, student logs, etc), run wise.sh with "run" command
@@ -68,7 +62,35 @@ To wipe-out any previously-saved data and start with a fresh sample user data (s
 
  WISE $ ./wise.sh setup
 
+== Making and testing changes to code ==
+
+As you are developing, if you are only making changes in javascript/html/css files (src/main/webapps/**/[*.js/*.html/*.css]), you don't need to restart tomcat. Your changes will be reflected in your browser immediately when you refresh it.<br/>
+<br/>
+When you make changes to other files (*.java, *.properties), you will need to stop tomcat by killing the tomcat process with "ctrl-c" and restart it by running "./wise.sh run".
+
+== Changing port from 8080 to something else ==
+
+You can manually change the port that will be used to run WISE. Let's say you want to run WISE on port 9000 instead.
+
+1. Stop WISE (ctrl-c)
+
+2. In WISE/pom.xml, change the "port" element in "org.apache.tomcat.maven" plugin section:
+ ...
+ <plugin>
+  <groupId>org.apache.tomcat.maven</groupId>
+  ...
+  <configuration>
+  <port>9000</port>
+ ...
+ </plugin>
+
+3. In WISE/src/main/resources/wise.properties, change "wiseBaseURL", "curriculum_base_www", and "studentuploads_base_www": 
+ wiseBaseURL=http://localhost:9000/wise
+ curriculum_base_www=http://localhost:9000/wise/curriculum
+ studentuploads_base_www=http://localhost:9000/wise/studentuploads
+
+4. Start WISE
+ WISE $ ./wise.sh run
+
 == Troubleshooting ==
 Feel free to write to the developer mailing list if you get stuck! https://groups.google.com/forum/#!forum/wise-dev
-
-1. [[Cannot edit project on Windows 7 LocalDevelopment NoIDE|https://github.com/WISE-Community/WISE/issues/343]]
