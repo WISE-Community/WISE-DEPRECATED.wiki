@@ -84,6 +84,10 @@ UPDATE `runs` set survey='{\"save_time\":null,\"items\":[{\"id\":\"recommendProj
 
 2. Add new key/value pairs to wise.properties (see wise_sample.properties for example)
 <pre>
+# don't auto-create database tables
+hibernate.hbm2ddl.auto=none
+
 # set this to true iff you want privileged users (admins,researchers) to batch create user accounts
 isBatchCreateUserAccountsEnabled=true
+
 </pre>
