@@ -8,10 +8,13 @@ This is a quick and easy way to start developing WISE using java, maven, and git
 * [[Git 1.7+|http://git-scm.com/downloads]]
 
 == Initial set up ==
-1. Download and install jdk, maven, and git. Add maven to your PATH, and set JAVA_HOME variable to point to your jdk, like so:
-  (in ~/.bash_profile)
+1. Download and install jdk, maven, and git. Set JAVA_HOME variable to point to your jdk, and add maven to your PATH, like so:
+  (change below as needed and add in ~/.bash_profile)
   export JAVA_HOME=`/usr/libexec/java_home -v 1.8`
   export PATH="/usr/local/maven-3.1.1/bin":$PATH
+
+  (read the new settings)
+  $ source ~/.bash_profile
 
 2. Clone WISE project
 
