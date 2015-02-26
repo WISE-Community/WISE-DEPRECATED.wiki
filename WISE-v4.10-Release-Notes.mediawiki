@@ -9,7 +9,7 @@ This release requires Tomcat 8.0.x and and java 7+ to work with WebSockets. WISE
 # See here: https://github.com/WISE-Community/WISE/issues?q=milestone%3A%22v4.10+Major+Release%22
 
 == Major additions/changes ==
-# New Portfolio Tool for collection of student-selected work from the "My Work", which students can organize, annotate, and share with class
+# New Portfolio Tool for collection of student-selected items from "My Work" (and uploaded images), which students can organize and annotate
 # MatchSequence step redesign
 # Global CSS: Project style override. Authors can add CSS for all elements of WISE VLE via Authoring Tool->Advanced->Edit Look and Feel
 # CRater: implemented multiple-score sequence feedback. Students get different feedback based on how they did in the current round and in the previous round
