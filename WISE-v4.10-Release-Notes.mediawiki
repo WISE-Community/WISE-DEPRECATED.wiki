@@ -15,14 +15,13 @@ This release requires Tomcat 8.0.x and and java 7+ to work with WebSockets. WISE
 # CRater: implemented multiple-score sequence feedback. Students get different feedback based on how they did in the current round and in the previous round
 # Run Survey: teachers can give feedback when they archive a run
 # Standardized how we store autograded annotations using the "autograded" type
-# Auto scores and auto feedback are now automatically populated into the grading tool
+# Auto scores and auto feedback are now automatically populated into the grading tools
 # Admin user and researchers can batch create user accounts for existing runs
 # Upgraded SpringFramework dependency 4.0.5 => 4.1.4
 # Upgraded Spring Security dependency3.1.1 => 3.2.4
 # Upgraded Hibernate dependency 4.3.5 => 4.3.7
 
 == Minor additions/changes ==
-# Auto-graded scores are automatically populated in teacher grading tool
 # WebappNode: added the ability for webapps to specify when a student has completed the step
 # CRater feedback items can greet users with new syntax, <code>{{studentFirstNames}}</code>
 # CRater steps can now be authored to check work when the student exits the step
