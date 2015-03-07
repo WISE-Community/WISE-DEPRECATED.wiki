@@ -1,6 +1,8 @@
 == Release Schedule ==
-Release dates: <br/>
-ETA: first half of 2015<br/>
+Release date: March 6, 2015
+
+== Download ==
+You can download WISE 4.10 here: http://wise4.org
 
 == Notes ==
 This release requires Tomcat 8.0.x and and java 7+ to work with WebSockets. WISE@Berkeley is using Tomcat 8.0.9 with java 1.7.0_65 (as of Aug. 2014)
