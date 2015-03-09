@@ -3,7 +3,11 @@ This document shows WISE release notes and tasks that the server admins must do 
 
 If you have questions about this page, email us here: https://groups.google.com/forum/#!forum/wise-dev
 
-== Version 4.10 (In Development) ==
+== Version 5.0 (In development) ==
+
+Go here: [https://github.com/WISE-Community/WISE/wiki/WISE-v5.0-Release-Notes]
+
+== Version 4.10 (Release Mar. 6, 2015) ==
 
 Go here: [https://github.com/WISE-Community/WISE/wiki/WISE-v4.10-Release-Notes]
 
@@ -18,11 +22,11 @@ Go here: [https://github.com/WISE-Community/WISE/wiki/WISE-v4.8-Release-Notes]
 
 == Version 4.7 "Honey Butter" ==
 Release dates: <br/>
-Stable: October 4, 2013 (Announcement: https://groups.google.com/d/msg/wise4-dev/xJ0Fg2sTc8w/w_N01gg_i1UJ)
+Stable: October 4, 2013 (Announcement: https://groups.google.com/d/msg/wise-dev/xJ0Fg2sTc8w/w_N01gg_i1UJ)
 <br/>
-RC2: September 27, 2013 (Announcement: https://groups.google.com/d/msg/wise4-dev/rCaCb4j_VPo/Wg5mHIevtlcJ)
+RC2: September 27, 2013 (Announcement: https://groups.google.com/d/msg/wise-dev/rCaCb4j_VPo/Wg5mHIevtlcJ)
 <br/>
-RC1: September 16, 2013 (Announcement: https://groups.google.com/d/msg/wise4-dev/R41y8QzB7Ms/BvOcm0-s9xUJ)
+RC1: September 16, 2013 (Announcement: https://groups.google.com/d/msg/wise-dev/R41y8QzB7Ms/BvOcm0-s9xUJ)
 <br/>
 ==== Major additions/changes ====
 # New implementation of Classroom Monitor using WebSockets
@@ -149,8 +153,8 @@ CREATE  TABLE `vle_database`.`runStatus` (
 
 == Version 4.6 "Gigantosaurus" ==
 Release dates:<br/>
-Stable: Jan. 28, 2013 (Announcement: https://groups.google.com/d/topic/wise4-dev/HZ_WfYIAZbo/discussion)<br/>
-RC1: Jan. 11, 2013 (Announcement: https://groups.google.com/d/topic/wise4-dev/YGoCRxXtAzk/discussion)
+Stable: Jan. 28, 2013 (Announcement: https://groups.google.com/d/topic/wise-dev/HZ_WfYIAZbo/discussion)<br/>
+RC1: Jan. 11, 2013 (Announcement: https://groups.google.com/d/topic/wise-dev/YGoCRxXtAzk/discussion)
 
 ==== Major additions/changes ====
 # Upgrade Springframework from 2.5 to 3.0. http://static.springsource.org/spring/docs/3.0.5.RELEASE/reference/new-in-3.html
@@ -251,7 +255,7 @@ Stable: Apr. 20, 2012<br/>
 # Removed child Annotation tables
 # Removed child StepWork tables
 # New step type: Flash (with ability to save student data - documentation forthcoming)
-# Step tagging feature (https://groups.google.com/d/topic/wise4-dev/Zwyqmni-f2k/discussion)
+# Step tagging feature (https://groups.google.com/d/topic/wise-dev/Zwyqmni-f2k/discussion)
 # Navigation menu status icons that change depending on student work
 # VLE added check to see POSTs in progress
 # New VLE project and navigation theming architecture and default WISE theme and navigation modes
@@ -451,14 +455,14 @@ ALTER TABLE sail_database.runs CONVERT TO CHARACTER SET utf8;
 </pre>
 == Version 4.4 ==
 Release dates:<br/>
-Stable: Nov. 30, 2011 (announcement: https://groups.google.com/d/topic/wise4-dev/Bhf2AbT9aZU/discussion) <br/>
-RC1: Sep. 30, 2011 (announcement: https://groups.google.com/d/topic/wise4-dev/2hOIXS0ejaI/discussion)
+Stable: Nov. 30, 2011 (announcement: https://groups.google.com/d/topic/wise-dev/Bhf2AbT9aZU/discussion) <br/>
+RC1: Sep. 30, 2011 (announcement: https://groups.google.com/d/topic/wise-dev/2hOIXS0ejaI/discussion)
 
 ==== Major additions/changes ====
-# XMPP Support https://groups.google.com/d/topic/wise4-dev/-raTdIrVtFM/discussion
+# XMPP Support https://groups.google.com/d/topic/wise-dev/-raTdIrVtFM/discussion
 # Teacher Classroom monitor: pause-all-screens, show student progress https://groups.google.com/d/topic/educoder/caQOPCPetQA/discussion
 # Minify scripts using closure and Makefiles
-# Better support for IE 6,7,8,9 using Chrome Frame Plugin https://groups.google.com/d/topic/wise4-dev/B2qBVhSxj1w/discussion
+# Better support for IE 6,7,8,9 using Chrome Frame Plugin https://groups.google.com/d/topic/wise-dev/B2qBVhSxj1w/discussion
 # Created Researcher Tools section for Excel Exports
 # Implemented Custom Excel Export
 # Implemented VLE statistics logging
@@ -482,7 +486,7 @@ RC1: Sep. 30, 2011 (announcement: https://groups.google.com/d/topic/wise4-dev/2h
 
 
 ==== Minor additions/changes ====
-# Update jQuery from 1.4.4 to 1.6.1 https://groups.google.com/d/topic/wise4-dev/b7C9R264uNA/discussion
+# Update jQuery from 1.4.4 to 1.6.1 https://groups.google.com/d/topic/wise-dev/b7C9R264uNA/discussion
 # vle/grading tool startup improvement: look at which nodes are referenced in the sequence before adding to setup component dependency
 # Open response autograde&sort using gradingrubrics in gradingtool
 # Added Challenge Question functionality to Match & Sequence step
@@ -576,7 +580,7 @@ xmppServerBaseUrl=http://localhost:5285
 </pre>
 
 ==Version 4.3==
-Release date: May 18, 2011. Announcement: https://groups.google.com/d/topic/wise4-dev/ifqLPyZnKP0
+Release date: May 18, 2011. Announcement: https://groups.google.com/d/topic/wise-dev/ifqLPyZnKP0
 
 
 ====Major additions/changes====
@@ -650,7 +654,7 @@ recaptcha_private_key=
 
 
 ==Version 4.2==
-Release date: March 24, 2011. Announcement: https://groups.google.com/forum/#!topic/wise4-dev/6XbtAasPXRY
+Release date: March 24, 2011. Announcement: https://groups.google.com/forum/#!topic/wise-dev/6XbtAasPXRY
 
 ====Major additions/changes====
 
@@ -699,7 +703,7 @@ ALTER TABLE `sail_database`.`project_metadata` ADD COLUMN `standards` text AFTER
 
 
 ==Version 4.1==
-Release date: February 11, 2011. Announcement: https://groups.google.com/forum/#!topic/wise4-dev/ENNeXon_TBw
+Release date: February 11, 2011. Announcement: https://groups.google.com/forum/#!topic/wise-dev/ENNeXon_TBw
 
 ====Major additions/changes====
 
@@ -731,7 +735,7 @@ This will add the new table for the IdeaManager tool.
 
 
 ==Version 4.0==
-Release date: January 6, 2011. Announcement: https://groups.google.com/forum/#!topic/wise4-dev/X8_-mASAH6Y
+Release date: January 6, 2011. Announcement: https://groups.google.com/forum/#!topic/wise-dev/X8_-mASAH6Y
 
 ====Major addition/changes====
 
