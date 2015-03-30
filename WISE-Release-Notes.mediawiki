@@ -7,7 +7,7 @@ If you have questions about this page, email us here: https://groups.google.com/
 
 Go here: [https://github.com/WISE-Community/WISE/wiki/WISE-v5.0-Release-Notes]
 
-== Version 4.10 (Release Mar. 6, 2015) ==
+== Version 4.10 "Kale" (Released Mar. 6, 2015) ==
 
 Go here: [https://github.com/WISE-Community/WISE/wiki/WISE-v4.10-Release-Notes]
 
