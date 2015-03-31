@@ -23,6 +23,6 @@ Come join the dev group! http://groups.google.com/group/wise-dev
 
 == More information plus nightly and stable release builds ==
 
-Visit http://wise4.org to download stable/nightly builds and sample curriculum. You can read the release notes here: https://github.com/WISE-Community/WISE/wiki/WISE4-Release-Notes <br/>
+Visit http://wise4.org to download stable/nightly builds and sample curriculum. You can read the release notes here: https://github.com/WISE-Community/WISE/wiki/WISE-Release-Notes <br/>
 
 To see WISE in action and for inquiry science curricula developed by the WISE research and teaching team at UC Berkeley, visit https://wise.berkeley.edu.
