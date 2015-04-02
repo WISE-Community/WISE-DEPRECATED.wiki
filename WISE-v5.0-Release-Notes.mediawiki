@@ -15,6 +15,7 @@ This release requires Tomcat 8.0.x and and java 7+ to work with WebSockets. WISE
 
 == Minor additions/changes ==
 # Merge student data size limitation levels into one
+# PreviewProject now uses the lang=XX option in the URL param
 # More translations into Hebrew, and Traditional Chinese
 # Refactoring and code cleanup
 # bug fixes
