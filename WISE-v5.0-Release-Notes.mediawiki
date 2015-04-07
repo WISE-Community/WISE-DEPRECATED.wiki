@@ -27,3 +27,8 @@ This release requires Tomcat 8.0.x and and java 7+ to work with WebSockets. WISE
 student_max_work_size=512000
 </pre>
 You can then remove "student_max_work_size_default", "student_max_work_size_large", and "nodes_with_large_student_work" keys.
+
+2. Update database schema
+<pre>
+ALTER TABLE `wise_database`.`projects` ADD COLUMN `wiseVersion` INT(2) NULL DEFAULT NULL AFTER `run_fk`;
+</pre>
