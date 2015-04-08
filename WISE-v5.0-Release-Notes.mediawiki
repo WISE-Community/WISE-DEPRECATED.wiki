@@ -2,6 +2,7 @@
 Release date: March 6, 2015
 
 == Download ==
+WISE 5.0 is not available for download yet.
 You can download WISE 4.10 here: http://wise4.org
 
 == Notes ==
