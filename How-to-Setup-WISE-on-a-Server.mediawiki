@@ -13,22 +13,24 @@ If you encounter problems while setting up WISE, or would like to contribute to 
 
 = What you'll need =
 * roughly 20-60 minutes
-* Java 1.7+.
+* Java 1.7+ or 1.8+
 * Apache Tomcat 8.0.x.  Download Tomcat 8.0.x from here: http://tomcat.apache.org/.  You can get the Binary, Core distribution as a zip or tar.gz
 * Set JAVA_HOME environment variable to the base path of the JDK. 
 * Set CATALINA_HOME environment variable to the Tomcat install directory.
 * Mysql 5.0+
-* Server. We've had success with CentOS 5.2+,6.0+, and Ubuntu. You can also follow this page to install WISE locally.
+* Server. We've had success with CentOS 5.2+,6.0+,7.0+, and Ubuntu. You can also follow this page to install WISE locally.
 * RAM: 
 ** running locally, for personal use: at least 1GB.
 ** running on server with 1-30 concurrent users: at least 1 GB.
 ** running on server with 30-250 concurrent users: at least 2GB.
 ** running on server with 250+ concurrent users: at least 4GB.
+** running on server with 500+ concurrent users: at least 8GB.
 * Disk space: 
 ** running locally, for personal use: at least 2GB.
 ** running on server with 1-1000 total users: at least 10 GB.
 ** running on server with 1000-10,000 total users: at least 25GB.
 ** running on server with 10,000+ total users: at least 50GB.
+** running on server with 100,000+ total users: at least 200GB.
 
 = Server layout =
 <table>
