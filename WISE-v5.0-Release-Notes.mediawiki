@@ -33,3 +33,6 @@ You can then remove "student_max_work_size_default", "student_max_work_size_larg
 <pre>
 ALTER TABLE `wise_database`.`projects` ADD COLUMN `wiseVersion` INT(2) NULL DEFAULT NULL AFTER `run_fk`;
 </pre>
+<pre>
+ALTER TABLE `wise_database`.`annotation` ADD COLUMN `nodeId` VARCHAR(45) NULL DEFAULT NULL AFTER `toUser_id`;
+</pre>
