@@ -33,12 +33,13 @@ You can then remove "student_max_work_size_default", "student_max_work_size_larg
 
 2. Run queries to update database
 <pre>
+DROP TABLE `wise_database`.`stepwork_cache`;
+
 ALTER TABLE `wise_database`.`projects` ADD COLUMN `wiseVersion` INT(2) NULL DEFAULT NULL AFTER `run_fk`;
-</pre>
-<pre>
+
 ALTER TABLE `wise_database`.`annotation` ADD COLUMN `nodeId` VARCHAR(45) NULL DEFAULT NULL AFTER `toUser_id`;
-</pre>
-<pre>
+
 # drop duplicateId column from stepwork table. https://github.com/WISE-Community/WISE/issues/528
 ALTER TABLE `wise_database`.`stepwork` DROP column duplicateId;
+
 </pre>
