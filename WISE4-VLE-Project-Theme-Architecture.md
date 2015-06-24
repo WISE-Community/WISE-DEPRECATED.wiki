@@ -1,3 +1,5 @@
+****NOTE: These instructions are for WISE4 installations only.  For WISE5 styling and theming, see [WISE5 Styling and Themes](https://github.com/WISE-Community/WISE/wiki/WISE5-Styling-and-Themes)****
+
 The WISE VLE project theme architecture allows designers to create customized visual styles for WISE projects. Project authors can select from the installed themes in a WISE instance to use with their projects.
 
 ## How to use:
