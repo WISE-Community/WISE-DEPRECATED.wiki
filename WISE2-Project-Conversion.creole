@@ -51,7 +51,7 @@ This page contains the list of projects that need to be converted or have been c
 
 If there is a project you would like to have converted from WISE2 to WISE4, please create a WISE4 teacher account at
 
-http://wise4.berkeley.edu
+https://wise.berkeley.edu
 
 and then contact Doug Kirkpatrick by sending him an email at
 
