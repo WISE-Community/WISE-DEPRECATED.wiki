@@ -42,6 +42,8 @@ ALTER TABLE `wise_database`.`annotation` ADD COLUMN `nodeId` VARCHAR(45) NULL DE
 # drop duplicateId column from stepwork table. https://github.com/WISE-Community/WISE/issues/528
 ALTER TABLE `wise_database`.`stepwork` DROP column duplicateId;
 
+# change postLevel to non-null column and any existing null fields to 5 (max postlevel)
+UPDATE `wise_database`.`runs` set  `postLevel` = 5 where  `postLevel` is null;
 ALTER TABLE `wise_database`.`runs` CHANGE COLUMN `postLevel` `postLevel` INT(11) NOT NULL ;
 
 </pre>
