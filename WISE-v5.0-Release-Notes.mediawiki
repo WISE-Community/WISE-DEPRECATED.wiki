@@ -46,4 +46,32 @@ ALTER TABLE `wise_database`.`stepwork` DROP column duplicateId;
 UPDATE `wise_database`.`runs` set  `postLevel` = 5 where  `postLevel` is null;
 ALTER TABLE `wise_database`.`runs` CHANGE COLUMN `postLevel` `postLevel` INT(11) NOT NULL ;
 
+# add ComponentState table and set indices
+    create table componentState (
+        id integer not null auto_increment,
+        componentId varchar(255),
+        componentType varchar(255),
+        nodeId varchar(255),
+        postTime datetime,
+        studentData mediumtext,
+        periodId bigint,
+        runId bigint,
+        workgroupId bigint,
+        primary key (id)
+    ) ENGINE=MyISAM DEFAULT CHARSET=utf8;
+
+    alter table componentState 
+        add constraint FK_e33hlmfvdbycehx6kosedo0gs 
+        foreign key (periodId) 
+        references groups (id);
+
+    alter table componentState 
+        add constraint FK_qhe19ei4dyjpfnux2eujb575w 
+        foreign key (runId) 
+        references runs (id);
+
+    alter table componentState 
+        add constraint FK_j2bpj63byky1tlkx346b6osq4 
+        foreign key (workgroupId) 
+        references wiseworkgroups (id);
 </pre>
