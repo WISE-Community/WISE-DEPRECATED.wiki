@@ -49,14 +49,14 @@ ALTER TABLE `wise_database`.`runs` CHANGE COLUMN `postLevel` `postLevel` INT(11)
 # add ComponentState table and set indices
     create table componentState (
         id integer not null auto_increment,
-        componentId varchar(255),
-        componentType varchar(255),
-        nodeId varchar(255),
-        postTime datetime,
-        studentData mediumtext,
-        periodId bigint,
-        runId bigint,
-        workgroupId bigint,
+        componentId varchar(255) not null,
+        componentType varchar(255) not null,
+        nodeId varchar(255) not null,
+        postTime datetime not null,
+        studentData mediumtext not null,
+        periodId bigint not null,
+        runId bigint not null,
+        workgroupId bigint not null,
         primary key (id)
     ) ENGINE=MyISAM DEFAULT CHARSET=utf8;
 
