@@ -43,7 +43,7 @@ ALTER TABLE `wise_database`.`annotation` ADD COLUMN `nodeId` VARCHAR(45) NULL DE
 ALTER TABLE `wise_database`.`stepwork` DROP column duplicateId;
 
 # make stepwork table's postTime, node_id, userInfo_id, and data fields not nullable.
-ALTER TABLE `wise_database_prod`.`stepwork` 
+ALTER TABLE `wise_database`.`stepwork` 
 CHANGE COLUMN `userInfo_id` `userInfo_id` BIGINT(20) NOT NULL ,
 CHANGE COLUMN `node_id` `node_id` BIGINT(20) NOT NULL ,
 CHANGE COLUMN `postTime` `postTime` DATETIME NOT NULL ,
