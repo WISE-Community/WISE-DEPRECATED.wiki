@@ -42,6 +42,14 @@ ALTER TABLE `wise_database`.`annotation` ADD COLUMN `nodeId` VARCHAR(45) NULL DE
 # drop duplicateId column from stepwork table. https://github.com/WISE-Community/WISE/issues/528
 ALTER TABLE `wise_database`.`stepwork` DROP column duplicateId;
 
+# make stepwork table's postTime, node_id, userInfo_id, and data fields not nullable.
+ALTER TABLE `wise_database_prod`.`stepwork` 
+CHANGE COLUMN `userInfo_id` `userInfo_id` BIGINT(20) NOT NULL ,
+CHANGE COLUMN `node_id` `node_id` BIGINT(20) NOT NULL ,
+CHANGE COLUMN `postTime` `postTime` DATETIME NOT NULL ,
+CHANGE COLUMN `data` `data` MEDIUMTEXT NOT NULL ;
+
+
 # change postLevel to non-null column and any existing null fields to 5 (max postlevel)
 UPDATE `wise_database`.`runs` set  `postLevel` = 5 where  `postLevel` is null;
 ALTER TABLE `wise_database`.`runs` CHANGE COLUMN `postLevel` `postLevel` INT(11) NOT NULL ;
