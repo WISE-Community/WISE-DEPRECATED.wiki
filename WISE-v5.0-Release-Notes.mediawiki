@@ -81,4 +81,22 @@ ALTER TABLE `wise_database`.`runs` CHANGE COLUMN `postLevel` `postLevel` INT(11)
         add constraint FK_j2bpj63byky1tlkx346b6osq4 
         foreign key (workgroupId) 
         references wiseworkgroups (id);
+
+# change Run.owners => Run.owner
+alter table `wise_database`.`runs` add column `owner_fk` bigint(20) not null;
+
+# add foreign key to run.owner_fk
+    alter table runs 
+        add constraint FK_rtby4u6ckas8uabbsphui5c3g 
+        foreign key (owner_fk) 
+        references users (id);
+
+# copy run owner data from runs_related_to_owners.owner_fk to run.owner_fk column
+UPDATE runs
+       JOIN runs_related_to_owners
+       ON runs.id = runs_related_to_owners.runs_fk
+SET    runs.owner_fk = runs_related_to_owners.owners_fk;
+
+# delete runs_related_to_owners table
+drop table runs_related_to_owners;
 </pre>
