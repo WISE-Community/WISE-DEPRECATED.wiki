@@ -128,4 +128,7 @@ UPDATE projects
 # delete projects_related_to_owners table
 drop table projects_related_to_owners;
 
+
+# Drop modules_related_to_owners table
+drop table modules_related_to_owners;
 </pre>
