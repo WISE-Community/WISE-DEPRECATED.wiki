@@ -43,15 +43,15 @@ ALTER TABLE `wise_database`.`annotation` ADD COLUMN `nodeId` VARCHAR(45) NULL DE
 ALTER TABLE `wise_database`.`stepwork` DROP column duplicateId;
 
 # make stepwork table's postTime, node_id, userInfo_id, and data fields not nullable. separated into multiple queries since each query takes a long time to run
-ALTER TABLE `wise_database`.`stepwork` CHANGE COLUMN `userInfo_id` `userInfo_id` BIGINT(20) NOT NULL;
-ALTER TABLE `wise_database`.`stepwork` CHANGE COLUMN `node_id` `node_id` BIGINT(20) NOT NULL;
-ALTER TABLE `wise_database`.`stepwork` CHANGE COLUMN `postTime` `postTime` DATETIME NOT NULL;
-ALTER TABLE `wise_database`.`stepwork` CHANGE COLUMN `data` `data` MEDIUMTEXT NOT NULL;
+ALTER TABLE `stepwork` CHANGE COLUMN `userInfo_id` `userInfo_id` BIGINT(20) NOT NULL;
+ALTER TABLE `stepwork` CHANGE COLUMN `node_id` `node_id` BIGINT(20) NOT NULL;
+ALTER TABLE `stepwork` CHANGE COLUMN `postTime` `postTime` DATETIME NOT NULL;
+ALTER TABLE `stepwork` CHANGE COLUMN `data` `data` MEDIUMTEXT NOT NULL;
 
 
 # change postLevel to non-null column and any existing null fields to 5 (max postlevel)
-UPDATE `wise_database`.`runs` set  `postLevel` = 5 where  `postLevel` is null;
-ALTER TABLE `wise_database`.`runs` CHANGE COLUMN `postLevel` `postLevel` INT(11) NOT NULL ;
+UPDATE `runs` set  `postLevel` = 5 where  `postLevel` is null;
+ALTER TABLE `runs` CHANGE COLUMN `postLevel` `postLevel` INT(11) NOT NULL ;
 
 # add ComponentState table and set indices
     create table componentState (
@@ -82,21 +82,50 @@ ALTER TABLE `wise_database`.`runs` CHANGE COLUMN `postLevel` `postLevel` INT(11)
         foreign key (workgroupId) 
         references wiseworkgroups (id);
 
-# change Run.owners => Run.owner
-alter table `wise_database`.`runs` add column `owner_fk` bigint(20) not null;
 
+# change Run.owners => Run.owner PART 1/4
+# add runs.owner_fk column
+alter table `runs` add column `owner_fk` bigint(20) not null;
+
+# change Run.owners => Run.owner PART 2/4
 # add foreign key to run.owner_fk
-    alter table runs 
-        add constraint FK_rtby4u6ckas8uabbsphui5c3g 
-        foreign key (owner_fk) 
-        references users (id);
+alter table runs 
+    add constraint FK_rtby4u6ckas8uabbsphui5c3g 
+    foreign key (owner_fk) 
+    references users (id);
 
+# change Run.owners => Run.owner PART 3/4
 # copy run owner data from runs_related_to_owners.owner_fk to run.owner_fk column
 UPDATE runs
-       JOIN runs_related_to_owners
-       ON runs.id = runs_related_to_owners.runs_fk
-SET    runs.owner_fk = runs_related_to_owners.owners_fk;
+   JOIN runs_related_to_owners
+   ON runs.id = runs_related_to_owners.runs_fk
+   SET runs.owner_fk = runs_related_to_owners.owners_fk;
 
+# change Run.owners => Run.owner PART 4/4
 # delete runs_related_to_owners table
 drop table runs_related_to_owners;
+
+
+# change Project.owners => Project.owner PART 1/4
+# add projects.owner_fk column
+alter table projects add column `owner_fk` bigint(20) not null;
+
+# change Project.owners => Project.owner PART 2/4 
+# add foreign key to project.owner_fk
+alter table projects 
+    add constraint FK_lglinci94nt1chg4acxpds1nh 
+    foreign key (owner_fk) 
+    references users (id);
+
+# change Project.owners => Project.owner PART 3/4
+# copy project owner data from projects_related_to_owners.owner_fk to project.owner_fk column
+UPDATE projects
+       JOIN projects_related_to_owners
+       ON projects.id = projects_related_to_owners.projects_fk
+       SET projects.owner_fk = projects_related_to_owners.owners_fk;
+
+# change Project.owners => Project.owner PART 4/4
+# delete projects_related_to_owners table
+drop table projects_related_to_owners;
+
 </pre>
