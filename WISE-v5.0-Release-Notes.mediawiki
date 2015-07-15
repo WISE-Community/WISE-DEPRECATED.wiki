@@ -88,18 +88,18 @@ ALTER TABLE `runs` CHANGE COLUMN `postLevel` `postLevel` INT(11) NOT NULL ;
 alter table `runs` add column `owner_fk` bigint(20) not null;
 
 # change Run.owners => Run.owner PART 2/4
-# add foreign key to run.owner_fk
-alter table runs 
-    add constraint FK_rtby4u6ckas8uabbsphui5c3g 
-    foreign key (owner_fk) 
-    references users (id);
-
-# change Run.owners => Run.owner PART 3/4
 # copy run owner data from runs_related_to_owners.owner_fk to run.owner_fk column
 UPDATE runs
    JOIN runs_related_to_owners
    ON runs.id = runs_related_to_owners.runs_fk
    SET runs.owner_fk = runs_related_to_owners.owners_fk;
+
+# change Run.owners => Run.owner PART 3/4
+# add foreign key to run.owner_fk
+alter table runs 
+    add constraint FK_rtby4u6ckas8uabbsphui5c3g 
+    foreign key (owner_fk) 
+    references users (id);
 
 # change Run.owners => Run.owner PART 4/4
 # delete runs_related_to_owners table
@@ -110,19 +110,19 @@ drop table runs_related_to_owners;
 # add projects.owner_fk column
 alter table projects add column `owner_fk` bigint(20) not null;
 
-# change Project.owners => Project.owner PART 2/4 
-# add foreign key to project.owner_fk
-alter table projects 
-    add constraint FK_lglinci94nt1chg4acxpds1nh 
-    foreign key (owner_fk) 
-    references users (id);
-
-# change Project.owners => Project.owner PART 3/4
+# change Project.owners => Project.owner PART 2/4
 # copy project owner data from projects_related_to_owners.owner_fk to project.owner_fk column
 UPDATE projects
        JOIN projects_related_to_owners
        ON projects.id = projects_related_to_owners.projects_fk
        SET projects.owner_fk = projects_related_to_owners.owners_fk;
+
+# change Project.owners => Project.owner PART 3/4 
+# add foreign key to project.owner_fk
+alter table projects 
+    add constraint FK_lglinci94nt1chg4acxpds1nh 
+    foreign key (owner_fk) 
+    references users (id);
 
 # change Project.owners => Project.owner PART 4/4
 # delete projects_related_to_owners table
