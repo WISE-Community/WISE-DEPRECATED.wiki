@@ -19,6 +19,19 @@ This release requires Tomcat 8.0.x and and java 7+ to work with WebSockets. WISE
 # PreviewProject now uses the lang=XX option in the URL param
 # More translations into Hebrew, and Traditional Chinese
 # Refactoring and code cleanup
+# Removed *.html from URL paths
+<pre>
+/teacher/index.html => /teacher
+/student/index.html => /student
+
+/signup.html => /join
+/student/registerstudent.html => /student/join
+/teacher/registerteacher.html => /teacher/join
+
+/student/startproject.html => /student/startproject
+
+/vleconfig.html => /vleconfig
+</pre>
 # bug fixes
 
 ==Updating instructions (for people upgrading from v4.10)==
