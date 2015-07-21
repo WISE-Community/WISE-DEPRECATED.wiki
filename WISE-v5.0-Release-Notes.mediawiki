@@ -67,7 +67,7 @@ UPDATE `runs` set  `postLevel` = 5 where  `postLevel` is null;
 ALTER TABLE `runs` CHANGE COLUMN `postLevel` `postLevel` INT(11) NOT NULL ;
 
 # add ComponentState table and set indices
-    create table componentState (
+    create table componentStates (
         id integer not null auto_increment,
         componentId varchar(255) not null,
         componentType varchar(255) not null,
