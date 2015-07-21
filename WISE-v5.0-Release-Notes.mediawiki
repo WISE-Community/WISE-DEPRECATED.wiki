@@ -66,36 +66,69 @@ ALTER TABLE `stepwork` CHANGE COLUMN `data` `data` MEDIUMTEXT NOT NULL;
 UPDATE `runs` set  `postLevel` = 5 where  `postLevel` is null;
 ALTER TABLE `runs` CHANGE COLUMN `postLevel` `postLevel` INT(11) NOT NULL ;
 
-# add ComponentState table and set indices
+# add ComponentStates table and set indices
     create table componentStates (
         id integer not null auto_increment,
+        clientSaveTime datetime not null,
         componentId varchar(255) not null,
         componentType varchar(255) not null,
         nodeId varchar(255) not null,
+        serverSaveTime datetime not null,
         studentData mediumtext not null,
         periodId bigint not null,
         runId bigint not null,
         workgroupId bigint not null,
-        clientSaveTime datetime not null,
-        serverSaveTime datetime not null,
         primary key (id)
     ) ENGINE=MyISAM DEFAULT CHARSET=utf8;
 
-    alter table componentState 
-        add constraint FK_e33hlmfvdbycehx6kosedo0gs 
+    alter table componentStates 
+        add constraint FK_mimnejycw7u1bgltxkf3wbxwh 
         foreign key (periodId) 
         references groups (id);
 
-    alter table componentState 
-        add constraint FK_qhe19ei4dyjpfnux2eujb575w 
+    alter table componentStates 
+        add constraint FK_1bx4p6cs0itbhbugx9a1ov8fq 
         foreign key (runId) 
         references runs (id);
 
-    alter table componentState 
-        add constraint FK_j2bpj63byky1tlkx346b6osq4 
+    alter table componentStates 
+        add constraint FK_4hqdejeubrrob2lvlgkqgw63k 
         foreign key (workgroupId) 
         references wiseworkgroups (id);
 
+# add events table and set indices
+
+    create table events (
+        id integer not null auto_increment,
+        category varchar(255) not null,
+        clientSaveTime datetime not null,
+        componentId varchar(255) not null,
+        componentType varchar(255) not null,
+        context varchar(255) not null,
+        data text not null,
+        event varchar(255) not null,
+        nodeId varchar(255) not null,
+        serverSaveTime datetime not null,
+        periodId bigint not null,
+        runId bigint not null,
+        workgroupId bigint not null,
+        primary key (id)
+    ) ENGINE=MyISAM DEFAULT CHARSET=utf8;
+
+    alter table events 
+        add constraint FK_hvs65ix9oss3abisglg7r502r 
+        foreign key (periodId) 
+        references groups (id);
+
+    alter table events 
+        add constraint FK_18ony502dcyxdrgjriir0u8bm 
+        foreign key (runId) 
+        references runs (id);
+
+    alter table events 
+        add constraint FK_jh9ptmwgfdnyq9flj9mly66qd 
+        foreign key (workgroupId) 
+        references wiseworkgroups (id);
 
 # change Run.owners => Run.owner PART 1/4
 # add runs.owner_fk column
