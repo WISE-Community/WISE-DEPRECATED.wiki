@@ -96,18 +96,22 @@ ALTER TABLE `runs` CHANGE COLUMN `postLevel` `postLevel` INT(11) NOT NULL ;
         foreign key (workgroupId) 
         references wiseworkgroups (id);
 
+    create index runIdIndex on componentStates (runId);
+
+    create index workgroupIdIndex on componentStates (workgroupId);
+
 # add events table and set indices
 
     create table events (
         id integer not null auto_increment,
         category varchar(255) not null,
         clientSaveTime datetime not null,
-        componentId varchar(255) not null,
-        componentType varchar(255) not null,
+        componentId varchar(255),
+        componentType varchar(255),
         context varchar(255) not null,
         data text not null,
         event varchar(255) not null,
-        nodeId varchar(255) not null,
+        nodeId varchar(255),
         serverSaveTime datetime not null,
         periodId bigint not null,
         runId bigint not null,
@@ -129,6 +133,11 @@ ALTER TABLE `runs` CHANGE COLUMN `postLevel` `postLevel` INT(11) NOT NULL ;
         add constraint FK_jh9ptmwgfdnyq9flj9mly66qd 
         foreign key (workgroupId) 
         references wiseworkgroups (id);
+
+    create index runIdIndex on events (runId);
+
+    create index workgroupIdIndex on events (workgroupId);
+
 
 # change Run.owners => Run.owner PART 1/4
 # add runs.owner_fk column
