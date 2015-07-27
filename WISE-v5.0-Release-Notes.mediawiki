@@ -21,6 +21,8 @@ This release requires Tomcat 8.0.x and and java 7+ to work with WebSockets. WISE
 # Refactoring and code cleanup
 # Removed *.html from URL paths
 <pre>
+/previewprojectlist.html => /projectlibrary
+
 /teacher/index.html => /teacher
 /student/index.html => /student
 
