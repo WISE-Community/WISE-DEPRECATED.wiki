@@ -197,6 +197,6 @@ show create table projects;
 alter table projects drop foreign key FOREIGN_KEY_ID;
 (replace FOREIGN_KEY_ID with id of the constraint, like FKC479187ABD6D05A5, which you can find in the output of the "show create table projects" above.)
 
-# alter table project drop column run_fk;
+# alter table projects drop column run_fk;
 
 </pre>
