@@ -206,6 +206,18 @@ alter table projects_related_to_tags change column tag_fk tag_fk integer not nul
 # change NewsItem.id type from Long to Integer
 alter table newsitem change column id id integer not null auto_increment;
 
+# change portal.id from bigint to tinyint
+alter table portal change column id id tinyint not null auto_increment;
+
+# change announcement.id from bigint to medium int. You might need to disable constraints to make this work.
+alter table runs_related_to_announcements change column announcements_fk announcements_fk mediumint not null;
+alter table announcements change column id id mediumint not null auto_increment;
+
+# change portal_statistics.id from bigint to unsigned smallint
+alter table portal_statistics change column id id smallint unsigned not null auto_increment;
+
+# change student_attendance.id from bigint to unsigned int
+alter table student_attendance change column id id int unsigned not null auto_increment;
 
 
 </pre>
