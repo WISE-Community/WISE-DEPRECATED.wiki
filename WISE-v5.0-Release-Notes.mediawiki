@@ -199,4 +199,8 @@ alter table projects drop foreign key FOREIGN_KEY_ID;
 
 # alter table projects drop column run_fk;
 
+# change Tag.id type from Long to Integer
+alter table tags change column id id integer not null;
+alter table projects_related_to_tags change column tag_fk tag_fk integer not null;
+
 </pre>
