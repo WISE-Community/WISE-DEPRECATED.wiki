@@ -12,12 +12,13 @@ This release requires Tomcat 8.0.x and and java 7+ to work with WebSockets. WISE
 # See here: https://github.com/WISE-Community/WISE/issues?q=milestone%3A%22v5.0+Major+Release%22
 
 == Major additions/changes ==
-# Upgraded SpringFramework dependency 4.1.4 => 4.1.6
 
 == Minor additions/changes ==
 # Merge student data size limitation levels into one
 # PreviewProject now uses the lang=XX option in the URL param
 # More translations into Hebrew, and Traditional Chinese
+# Upgraded SpringFramework dependency 4.1.4 => 4.2.0
+# Upgraded SpringSecurity dependency 4.0.1 => 4.0.2
 # Refactoring and code cleanup
 # Removed *.html from URL paths
 <pre>
