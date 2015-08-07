@@ -189,6 +189,18 @@ ALTER TABLE `runs` CHANGE COLUMN `postLevel` `postLevel` INT(11) NOT NULL ;
         references wiseworkgroups (id);
 
 
+# Merge urlmodules table into modules table PART 1/3
+# commit: https://github.com/WISE-Community/WISE/commit/2b8c6d0548476093c940eb23d806031ad7a3ca64
+alter table modules add column moduleUrl varchar(255) not null;
+
+# Merge urlmodules table into modules table PART 2/3
+UPDATE modules
+   JOIN urlmodules
+   ON modules.id = urlmodules.id
+   SET modules.moduleUrl = urlmodules.module_url;
+
+# Merge urlmodules table into modules table PART 3/3
+drop table urlmodules;
 
 
 # change Run.owners => Run.owner PART 1/4
