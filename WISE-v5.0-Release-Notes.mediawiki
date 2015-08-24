@@ -49,14 +49,14 @@ You can then remove "student_max_work_size_default", "student_max_work_size_larg
 
 2. Run queries to update database
 <pre>
-DROP TABLE `wise_database`.`stepwork_cache`;
+DROP TABLE `stepwork_cache`;
 
-ALTER TABLE `wise_database`.`projects` ADD COLUMN `wiseVersion` INT(2) NULL DEFAULT NULL AFTER `run_fk`;
+ALTER TABLE  `projects` ADD COLUMN `wiseVersion` INT(2) NULL DEFAULT NULL AFTER `run_fk`;
 
-ALTER TABLE `wise_database`.`annotation` ADD COLUMN `nodeId` VARCHAR(45) NULL DEFAULT NULL AFTER `toUser_id`;
+ALTER TABLE  `annotation` ADD COLUMN `nodeId` VARCHAR(45) NULL DEFAULT NULL AFTER `toUser_id`;
 
 # drop duplicateId column from stepwork table. https://github.com/WISE-Community/WISE/issues/528
-ALTER TABLE `wise_database`.`stepwork` DROP column duplicateId;
+ALTER TABLE  `stepwork` DROP column duplicateId;
 
 # make stepwork table's postTime, node_id, userInfo_id, and data fields not nullable. separated into multiple queries since each query takes a long time to run
 ALTER TABLE `stepwork` CHANGE COLUMN `userInfo_id` `userInfo_id` BIGINT(20) NOT NULL;
