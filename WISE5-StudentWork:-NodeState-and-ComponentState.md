@@ -1,12 +1,12 @@
 # Summary
-ComponentState is a Workgroup's work for a specific Component. A Workgroup can save multiple ComponentStates for the same Component, which are called revisions.
+StudentWork represents a work done by a Workgroup in WISE5. There are two types of StudentWork: a  NodeState and a ComponentState. NodeState is a Workgroup's work for a specific Node. ComponentState is a Workgroup's work for a specific Component. A Workgroup can save multiple NodeStates for the same Node and can save multiple ComponentStates for the same Component.
 
 # Schema Definition
-    create table componentStates (
+    create table StudentWork (
         id integer not null auto_increment,
         clientSaveTime datetime not null,
-        componentId varchar(30) not null,
-        componentType varchar(30) not null,
+        componentId varchar(30),
+        componentType varchar(30),
         isAutoSave bit not null,
         nodeId varchar(30) not null,
         serverSaveTime datetime not null,
@@ -28,3 +28,5 @@ ComponentState is a Workgroup's work for a specific Component. A Workgroup can s
 * periodId: id of the period that this ComponentState was created for (id of period of workgroup who created this ComponentState)
 * runId: id of the run that this ComponentState was created for (id of run of workgroup who created this ComponentState)
 * workgroupId: id of the workgroup that created this ComponentState
+
+The only difference between a NodeState and ComponentState in how they're stored in the the database is that a NodeState's componentId and componentType are null.
