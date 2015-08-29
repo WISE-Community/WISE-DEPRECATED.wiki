@@ -188,6 +188,47 @@ ALTER TABLE `runs` CHANGE COLUMN `postLevel` `postLevel` INT(11) NOT NULL ;
         foreign key (toWorkgroupId) 
         references wiseworkgroups (id);
 
+# add studentAssets table and set indices
+
+    create table studentAssets (
+        id integer not null auto_increment,
+        clientDeleteTime datetime,
+        clientSaveTime datetime not null,
+        componentId varchar(30),
+        componentType varchar(30),
+        filePath varchar(255) not null,
+        fileSize bigint not null,
+        fileName varchar(255) not null,
+        isReferenced bit not null,
+        nodeId varchar(30),
+        serverDeleteTime datetime,
+        serverSaveTime datetime not null,
+        periodId bigint not null,
+        runId bigint not null,
+        workgroupId bigint not null,
+        primary key (id)
+    ) ENGINE=MyISAM DEFAULT CHARSET=utf8;
+
+    create index runIdIndex on studentAssets (runId);
+
+    create index workgroupIdIndex on studentAssets (workgroupId);
+
+    alter table studentAssets 
+        add constraint FK_i27j9qbi42yndvm9u2fqu7x9o 
+        foreign key (periodId) 
+        references groups (id);
+
+    alter table studentAssets 
+        add constraint FK_g3yxcw4g5gt6t2febfuoeyu6q 
+        foreign key (runId) 
+        references runs (id);
+
+    alter table studentAssets 
+        add constraint FK_1op2r8en8svkyyh8k0o00sb9n 
+        foreign key (workgroupId) 
+        references wiseworkgroups (id);
+
+
 
 # Merge urlmodules table into modules table PART 1/3
 # commit: https://github.com/WISE-Community/WISE/commit/2b8c6d0548476093c940eb23d806031ad7a3ca64
