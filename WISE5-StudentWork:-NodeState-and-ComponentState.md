@@ -17,16 +17,16 @@ StudentWork represents a work done by a Workgroup in WISE5. There are two types 
         primary key (id)
     ) ENGINE=MyISAM DEFAULT CHARSET=utf8;
 
-* id: unique id for this ComponentState
-* clientSaveTime: client timestamp when this ComponentState was saved
-* componentId: id of the component this ComponentState is for
-* componentType: type of the component this ComponentState is for. e.g. "OpenResponse", "Draw"
+* id: unique id for this StudentWork
+* clientSaveTime: client timestamp when this StudentWork was saved
+* componentId: id of the component this StudentWork is for
+* componentType: type of the component this StudentWork is for. e.g. "OpenResponse", "Draw"
 * isAutoSave: true iff save was not specifically requested by client (e.g. interval save)
-* nodeId: id of the node this ComponentState is for
-* serverSaveTime: server timestamp when this ComponentState was saved in db
-* studentData: string representation of work for this ComponentState
-* periodId: id of the period that this ComponentState was created for (id of period of workgroup who created this ComponentState)
-* runId: id of the run that this ComponentState was created for (id of run of workgroup who created this ComponentState)
-* workgroupId: id of the workgroup that created this ComponentState
+* nodeId: id of the node this StudentWork is for
+* serverSaveTime: server timestamp when this StudentWork was saved in db
+* studentData: string representation of work for this StudentWork
+* periodId: id of the period that this StudentWork was created for (id of period of workgroup who created this StudentWork)
+* runId: id of the run that this StudentWork was created for (id of run of workgroup who created this StudentWork)
+* workgroupId: id of the workgroup that created this StudentWork
 
-The only difference between a NodeState and ComponentState in how they're stored in the the database is that a NodeState's componentId and componentType are null.
+The only difference between a NodeState and ComponentState in the database is that a NodeState's componentId and componentType are null.
