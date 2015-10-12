@@ -18,7 +18,7 @@ If you encounter problems while setting up WISE, or would like to contribute to 
 * Set JAVA_HOME environment variable to the base path of the JDK. 
 * Set CATALINA_HOME environment variable to the Tomcat install directory.
 * Mysql 5.0+
-* Server. We've had success with CentOS 5.2+,6.0+,7.0+, and Ubuntu. You can also follow this page to install WISE locally.
+* Server. We've had success with CentOS 5.2+,6.0+,7.0+, and Ubuntu. You can also follow this page to install WISE on your local machine.
 * RAM: 
 ** running locally, for personal use: at least 1GB.
 ** running on server with 1-30 concurrent users: at least 1 GB.
