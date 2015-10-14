@@ -8,6 +8,7 @@ StudentWork represents a work done by a Workgroup in WISE5. There are two types 
         componentId varchar(30),
         componentType varchar(30),
         isAutoSave bit not null,
+        isSubmit bit not null,
         nodeId varchar(30) not null,
         serverSaveTime datetime not null,
         studentData mediumtext not null,
@@ -22,6 +23,7 @@ StudentWork represents a work done by a Workgroup in WISE5. There are two types 
 * componentId: id of the component this StudentWork is for
 * componentType: type of the component this StudentWork is for. e.g. "OpenResponse", "Draw"
 * isAutoSave: true iff save was not specifically requested by client (e.g. interval save)
+* isSubmit: true iff client submitted the work.
 * nodeId: id of the node this StudentWork is for
 * serverSaveTime: server timestamp when this StudentWork was saved in db
 * studentData: string representation of work for this StudentWork
