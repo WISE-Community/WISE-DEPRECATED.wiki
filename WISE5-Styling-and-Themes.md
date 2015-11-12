@@ -5,10 +5,10 @@ CSS styles are written using SASS (http://sass-lang.com/). CSS files are compile
 
 gulp requires Node.js (NodeJS.org) and its package manager npm to be installed.  There are various ways to install Node.js, including using the downloadable installer on the website or via Homebrew (http://brew.sh/) on a Mac, for example (http://blog.teamtreehouse.com/install-node-js-npm-mac).
 
-To install Gulp globally, run `npm install -g gulp --save-dev` from the command line in your WISE installation directory.
+To install Gulp globally, run `npm install -g gulp` from the command line in your WISE installation directory.
 
-See `Gulpfile.js` (in the 'wise5' directory) for dependencies. To install dependencies for your WISE installation, run the following for each:
-`npm install [library-name] --save-dev`
+See `Gulpfile.js` (in the 'wise5' directory) for dependencies. To install dependencies for your WISE installation, run:
+`npm install`
 
 You can use Browsersync (http://www.browsersync.io/) to see changes in your browser without reloading the page.
 
