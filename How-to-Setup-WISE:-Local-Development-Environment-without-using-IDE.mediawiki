@@ -1,17 +1,17 @@
 == Introduction ==
-This is a quick and easy way to start developing WISE using java, maven, and git. It uses maven's embedded-tomcat server and hsqldb and configures WISE to default settings. This only works on Macs at this point. 
+This is a quick and easy way to start developing WISE using java, maven, and git on OSX. It uses maven's embedded-tomcat server and hsqldb and configures WISE to default settings.
 
 == What you need ==
 * a Mac, with root permission
 * [[JDK 8|http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html]]
-* [[Maven 3.1.1|http://maven.apache.org/download.cgi]] (we've had some issues with Maven v3.2.5, so use v3.1.1 for now)
+* [[Maven 3.3+|http://maven.apache.org/download.cgi]]
 * [[Git 1.7+|http://git-scm.com/downloads]]
 
 == Initial set up ==
 1. Download and install jdk, maven, and git. Set JAVA_HOME variable to point to your jdk, and add maven to your PATH, like so:
   (change below as needed and add in ~/.bash_profile)
   export JAVA_HOME=`/usr/libexec/java_home -v 1.8`
-  export PATH="/usr/local/maven-3.1.1/bin":$PATH
+  export PATH="/usr/local/maven-3.3.9/bin":$PATH
 
   (read the new settings)
   $ source ~/.bash_profile
@@ -68,9 +68,9 @@ To wipe-out any previously-saved data and start with a fresh sample user data (s
 
 == Making and testing changes to code ==
 
-As you are developing, if you are only making changes in javascript/html/css files (src/main/webapps/**/[*.js/*.html/*.css]), you don't need to restart tomcat. Your changes will be reflected in your browser immediately when you refresh it.<br/>
+As you are developing, if you are only making changes in jsp, javascript, html, or css files (src/main/webapps/**/[*.jsp,*.js,*.html,*.css]), you don't need to restart. Your changes will be reflected in your browser immediately when you save the file and refresh the browser.<br/>
 <br/>
-When you make changes to other files (*.java, *.properties), you will need to stop tomcat by killing the tomcat process with "ctrl-c" and restarting it by running "./wise.sh run".
+When you make changes to other files (*.java, *.properties), you will need to stop WISE by killing the tomcat process with "ctrl-c" and restarting it by running "./wise.sh run".
 
 == Changing port from 8080 to something else ==
 
