@@ -55,6 +55,11 @@ To get you started quickly, WISE comes with sample users:<br/>
 <br/>
 You can also create your own accounts via WISE create account page.
 
+5 (optional). If you are planning to make changes to javascript files in the src/main/webapp/wise5 directory, open up another terminal and type
+  npm run transpile
+
+(This will run the babel transpiler that watches for changes and transpiles your changes from ES6->ES5)
+
 6. That's it. You can go off on your own, or follow steps in "First time getting started" page if you want to learn how to add projects to your WISE instance: https://github.com/WISE-Community/WISE/wiki/WISE-Administrator-Resources#First_time_getting_started
 
 7. To stop WISE, issue an abort command to kill the tomcat process (ctrl-c on Mac).
