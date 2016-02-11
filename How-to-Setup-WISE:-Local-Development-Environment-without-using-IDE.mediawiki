@@ -36,7 +36,7 @@ This is a quick and easy way to start developing WISE using java, maven, and git
  $ cd WISE
  WISE $ chmod u+x wise.sh
 
-4. Run wise.sh with "setup" param. This will configure WISE to use default settings, create database tables and populates them with initial values, and start WISE using maven's embedded tomcat server
+4. Run wise.sh with "setup" param. This will configure WISE to use default settings, create database tables and populates them with initial values, and start WISE using maven's embedded tomcat server. The first time will take a while, so go get some coffee while it runs.
 
  WISE $ ./wise.sh setup
 
@@ -53,16 +53,16 @@ To get you started quickly, WISE comes with sample users:<br/>
 - sample admin user: admin/pass<br/>
 - sample teachers: preview/wise<br/>
 <br/>
-You can also create your own accounts via WISE create account page.
+You can also create your own accounts via the WISE create account page.
 
-5 (optional). If you are planning to make changes to javascript files in the src/main/webapp/wise5 directory, open up another terminal and type
-  npm run transpile
+5 (optional). If you are planning to make changes to javascript files in the src/main/webapp/wise5 directory, open up another terminal and run this command:
+  WISE $ npm run transpile
 
-(This will run the babel transpiler that watches for changes and transpiles your changes from ES6->ES5)
+(This will run the babel transpiler that watches for files changes and transpiles them from ES6->ES5)
 
 6. That's it. You can go off on your own, or follow steps in "First time getting started" page if you want to learn how to add projects to your WISE instance: https://github.com/WISE-Community/WISE/wiki/WISE-Administrator-Resources#First_time_getting_started
 
-7. To stop WISE, issue an abort command to kill the tomcat process (ctrl-c on Mac).
+7. To stop WISE, issue an abort command to kill the tomcat process (ctrl-c).
 
 == Persist data across WISE restarts ==
 Next time you want to run WISE and use the same data (accounts, student logs, etc), run wise.sh with the "run" command
@@ -105,7 +105,7 @@ You can manually change the port that will be used to run WISE. Let's say you wa
  WISE $ ./wise.sh run
 
 == Troubleshooting ==
-Feel free to write to the developer mailing list if you get stuck! https://groups.google.com/forum/#!forum/wise-dev
+Please write to the developer mailing list if you get stuck! https://groups.google.com/forum/#!forum/wise-dev
 
 === Trouble logging in as admin ===
 
