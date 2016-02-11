@@ -1,18 +1,25 @@
 == Release Schedule ==
-Release date: FALL 2015
+RC1: Feb 11, 2016
 
 == Download ==
-WISE 5.0 is not available for download yet.
-You can download WISE 4.10 here: http://wise4.org
+You can download WISE 5.0 RC1 here: http://wise4.org
 
 == Notes ==
-This release requires Tomcat 8.0.x and and java 7+ to work with WebSockets. WISE@Berkeley is using Tomcat 8.0.9 with java 1.7.0_65 (as of Aug. 2014)
+This release requires Tomcat 8.0.x and and java 7+ to work with WebSockets. WISE@Berkeley is using Tomcat 8.0.28 with java 1.7.0_95 (as of Feb. 2016)
 
 == Issues ==
-# See here: https://github.com/WISE-Community/WISE/issues?q=milestone%3A%22v5.0+Major+Release%22
+[[List of Issues for v5.0|https://github.com/WISE-Community/WISE/issues?q=milestone%3A%22v5.0+Major+Release%22]]
 
 == Major additions/changes ==
-Client-side VLE re-written using AngularJS.
+# Client-side VLE re-written using AngularJS and ES6.
+# A New Project Structure to support adaptive navigation like branching, hinging, constraints.
+# New "Component" project data type. WISE4 "Step" => WISE5 "Component". WISE5 "Step" is a collection of one or more "Components". You can read more on components [[WISE5 Components|here]].
+# Event Logging support.
+# Auto-save for all components.
+# Responsive Design to work on different screen sizes.
+# Simpler development process using npm.
+# Performance improvements in client and server-side codebases.
+# Unit Tests and End-to-End tests.
 
 == Minor additions/changes ==
 # Merge student data size limitation levels into one
@@ -22,21 +29,8 @@ Client-side VLE re-written using AngularJS.
 # Upgraded SpringSecurity dependency 4.0.1 => 4.0.2
 # Refactoring and code cleanup
 # Removed *.html from URL paths
-<pre>
-/previewprojectlist.html => /projectlibrary
-
-/teacher/index.html => /teacher
-/student/index.html => /student
-
-/signup.html => /join
-/student/registerstudent.html => /student/join
-/teacher/registerteacher.html => /teacher/join
-
-/student/startproject.html => /student/startproject
-
-/vleconfig.html => /vleconfig
-</pre>
-# bug fixes
+## /previewprojectlist.html => /projectlibrary<br/>/teacher/index.html => /teacher<br/>/student/index.html => /student<br/>/signup.html => /join<br/>/student/registerstudent.html => /student/join<br/>/teacher/registerteacher.html => /teacher/join<br/>/student/startproject.html => /student/startproject<br/>/vleconfig.html => /vleconfig<br/>etc...
+# Bug fixes
 
 ==Updating instructions (for people upgrading from v4.10)==
 
