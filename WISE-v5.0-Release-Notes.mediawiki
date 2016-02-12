@@ -12,6 +12,7 @@ This release requires Tomcat 8.0.x and and java 7+ to work with WebSockets. WISE
 
 == Major additions/changes ==
 # Client-side VLE re-written using AngularJS and ES6.
+# New visual design for the VLE
 # A New Project Structure to support adaptive navigation like branching, hinging, constraints.
 # New "Component" project data type. WISE4 "Step" => WISE5 "Component". WISE5 "Step" is a collection of one or more "Components". You can read more on components [[WISE5 Components|here]].
 # Event Logging support.
