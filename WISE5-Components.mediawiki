@@ -20,4 +20,4 @@ Here are the WISE components that are included in the default WISE release. You 
 # Table
 
 == Embedded Component ==
-If you've developed your own application and want to use it in a WISE project, you can use the "Embedded Component" which makes your application inside the WISE context and access WISE API's like saving and retrieving user data.
+If you've developed your own application and want to use it in a WISE project, you can use the "Embedded Component" which allows you to place your application inside WISE and access the WISE API to save and retrieve user data from your application.
