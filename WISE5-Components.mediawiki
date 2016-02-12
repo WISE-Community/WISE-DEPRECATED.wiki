@@ -1,0 +1,23 @@
+= WISE5 Component =
+
+== Definition == 
+Components allow students to read text, watch videos, answer multiple choice questions, fill out a table, plot a graph, and perform other activities. For people familiar with WISE4, the component is equivalent to a WISE4 step. Authors can add one or more components of different types in a WISE5 step. Each component has their own scope and can communicate with any other component within the same WISE project.
+
+== WISE Components Types ==
+
+Here are the WISE components that are included in the default WISE release. You can check out the code  [[here|https://github.com/WISE-Community/WISE/tree/master/src/main/webapp/wise5/components]].
+
+# Discussion
+# Draw
+# Embedded (details below)
+# Graph
+# HTML
+# Label
+# Match
+# Multiple Choice
+# Open Response
+# Outside URL
+# Table
+
+== Embedded Component ==
+If you've developed your own application and want to use it in a WISE project, you can use the "Embedded Component" which makes your application inside the WISE context and access WISE API's like saving and retrieving user data.
