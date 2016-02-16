@@ -51,7 +51,11 @@ If you encounter problems while setting up WISE, or would like to contribute to 
 
 2. Allocate more memory to Tomcat. Add the line below at the bottom of $CATALINA_HOME/bin/setclasspath.sh file. Edit values as needed.
 <pre>
+  # for Java 1.7+:
   JAVA_OPTS="$JAVA_OPTS -Xms1024m -Xmx2048m -XX:PermSize=1024m -XX:MaxPermSize=2048m"
+
+  # for Java 1.8+:
+  JAVA_OPTS="$JAVA_OPTS -Xms1024m -Xmx2048m"
 </pre>
 
 3. Create curriculum and studentuploads directory in $CATALINA_HOME/webapps. This is where curriculum files and files uploaded by students will go.
