@@ -1,6 +1,6 @@
 WISE5 uses [Angular Material](https://material.angularjs.org/) as the basis for its page layouts, visual styles, and most user interface components. Angular Material is an implementation of [Material Design](https://www.google.com/design/spec/material-design/) for AngularJS (the application framework that WISE5 is built upon).
 
-## CSS Framework
+== CSS Framework ==
 CSS styles are written using SASS (http://sass-lang.com/). CSS files are compiled with Gulp (http://gulpjs.com/).
 
 To install the required development dependencies on your machine, follow the WISE5 local installation instructions (https://github.com/WISE-Community/WISE/wiki/How-to-Setup-WISE:-Local-Development-Environment-without-using-IDE, for example), specifically:
@@ -21,10 +21,10 @@ NOTE: The Gulp task will not automatically compile SCSS source files that have p
 
 You can use Browsersync (http://www.browsersync.io/) or LiveReload (http://livereload.com/) to see changes in your browser without reloading the page.
 
-## WISE style and theming structure
+== WISE style and theming structure ==
 
 (More details coming soon.)
 
-### VLE Theming
+=== VLE Theming ===
 
 (More details coming soon.)
