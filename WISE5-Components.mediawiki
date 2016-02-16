@@ -12,7 +12,7 @@ Here are the WISE components that are included in the default WISE release. You 
 # Embedded (details below)
 # Graph
 # HTML
-# Label
+# Label (formerly the annotator from WISE v4)
 # Match
 # Multiple Choice
 # Open Response
