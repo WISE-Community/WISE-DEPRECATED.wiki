@@ -3,16 +3,28 @@ WISE5 uses [Angular Material](https://material.angularjs.org/) as the basis for 
 ## CSS Framework
 CSS styles are written using SASS (http://sass-lang.com/). CSS files are compiled with Gulp (http://gulpjs.com/).
 
-gulp requires Node.js (NodeJS.org) and its package manager npm to be installed.  There are various ways to install Node.js, including using the downloadable installer on the website or via Homebrew (http://brew.sh/) on a Mac, for example (http://blog.teamtreehouse.com/install-node-js-npm-mac).
+To install the required development dependencies on your machine, follow the WISE5 local installation instructions (https://github.com/WISE-Community/WISE/wiki/How-to-Setup-WISE:-Local-Development-Environment-without-using-IDE, for example), specifically:
 
-To install Gulp globally, run `npm install -g gulp` from the command line.
+  WISE $ ./wise.sh setup
 
-See `Gulpfile.js` (in the 'wise5' directory) for dependencies. To install dependencies for your WISE installation, navigate to your run: `npm install`.
+See `package.json` (in the WISE root directory) for development dependencies that will be installed with WISE. To automatically watch SCSS files in your WISE5 installation and compile them to corresponding CSS files, run the following command in your terminal:
 
-Once everything is installed, navigate to src/main/webapp/wise5 and run `gulp` from the command line. Gulp will watch the *.scss files for changes and automatically recompile the WISE5 css whenever a change is detected.
+  WISE $ npm run watch-sass
 
-You can use Browsersync (http://www.browsersync.io/) to see changes in your browser without reloading the page.
+or
+
+  WISE $ npm run watch-all
+
+(This will watch both ES6 and SCSS files and automatically transpile/compile them. `Gulpfile.js` has details about the Gulp tasks that are performed when running one of these scripts).
+
+NOTE: The Gulp task will not automatically compile SCSS source files that have partial file includes on partial file changes alone. After you change a partial file that is included in your master SCSS file, you need to make a small change to the master file (like adding/removing white space) to trigger the compiler to build the corresponding CSS.
+
+You can use Browsersync (http://www.browsersync.io/) or LiveReload (http://livereload.com/) to see changes in your browser without reloading the page.
 
 ## WISE style and theming structure
 
+(More details coming soon.)
+
 ### VLE Theming
+
+(More details coming soon.)
