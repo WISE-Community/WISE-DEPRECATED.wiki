@@ -60,6 +60,20 @@ You can also create your own accounts via the WISE create account page.
 
 (This will run the babel transpiler that watches for files changes and transpiles them from ES6->ES5)
 
+If you are planning to make changes to WISE styling (SCSS) files in the src/main/webapp/wise5 directory, you can run this command:
+
+  WISE $ npm run watch-sass
+
+(This will run the gulp default task, which will watch SCSS files in the wise5/style and wise5/themes/*/style directories and compile *.scss -> *.css)
+
+If you'd like to watch both ES6 and SCSS files and automatically compile/transpile them, you can run this command:
+
+  WISE $ npm run watch-all
+
+(This will run both the babel transpiler and the gulp SASS compiler together)
+
+To see more details about WISE5 theming and styling, visit [[https://github.com/WISE-Community/WISE/wiki/WISE5-Styling-and-Themes]].
+
 6. That's it. You can go off on your own, or follow steps in "First time getting started" page if you want to learn how to add projects to your WISE instance: https://github.com/WISE-Community/WISE/wiki/WISE-Administrator-Resources#First_time_getting_started
 
 7. To stop WISE, issue an abort command to kill the tomcat process (ctrl-c).
