@@ -1,15 +1,21 @@
 = Overview: What's new in WISE5 =
 
-== Components ==
+== Components and Multi-Part Steps ==
 
 A "Component" is a new project data type that allow students to read text, watch videos, answer multiple choice questions, fill out a table, plot a graph, and perform other activities. Multiple components (of same or different types) can be displayed in the same page. You can read more on WISE5 components [[here|https://github.com/WISE-Community/WISE/wiki/WISE5-Components]].
 
-== Auto-saving ==
+== Improved Saving ==
+
+WISE5 auto-saves students' work at set intervals to minimize lost work. WISE treats each save as a revision and allows students to revert to a previous revision and allows researchers to see how the student changed their work over time.
+
+== Real-time Communication ==
+
 More to come.
 
 == Client-Side re-write using modern language and frameworks ==
 
 === ECMAScript6 ===
+
 WISE5 client-side is written with ECMAScript6 and makes use of the new features of the modern javascript language. We use a babel transpiler which transpiles our code so that they can run on many browsers. [[Go here|https://github.com/lukehoban/es6features]] to learn more about ES6.
 
 === AngularJS ===
