@@ -20,3 +20,6 @@ WISE5 client-side is written with ECMAScript6 and makes use of the new features 
 
 === AngularJS ===
 We re-wrote the client-side application with [[AngularJS|https://angularjs.org]]. The student VLE, the teacher classroom monitor tool, and the authoring tool are all built using AngularJS and share a lot of the codebase. This allows us to re-use code and styles across the different tools and write unit tests.
+
+== Unit and Integration Tests ==
+Our goal with WISE5 is to write unit tests and integration tests that cover most of the essential parts of WISE5 and give the developers more confidence during development. We write tests using Karma, Jasmine, and AngularMock and test every commit against these tests using Travis CI. You can see our builds here: [[here|https://travis-ci.org/WISE-Community/WISE]]
