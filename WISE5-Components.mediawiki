@@ -19,5 +19,11 @@ Here are the WISE components that are included in the default WISE release. You 
 # Outside URL
 # Table
 
-== Embedded Component ==
+=== Discussion Component === 
+The Discussion component allows students to respond to a question and view and reply to their classmates' responses. Students can type text and attach images when writing their response. Discussion has the option to be "gated", where students must post their own answer before seeing other students' responses. Discussions happen in real-time.
+
+=== Draw Component ===
+Students can use the tools in the Draw Component to draw sketches and models. The Draw Component has these tools: line, rectangle, circle, stamp, undo/redo, and free-form. Students can also add images from their own computer onto the drawing canvas.
+
+=== Embedded Component ===
 If you've developed your own application and want to use it in a WISE project, you can use the "Embedded Component" which allows you to place your application inside WISE and access the WISE API to save and retrieve user data from your application.
