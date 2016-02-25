@@ -10,7 +10,7 @@ WISE5 auto-saves students' work at set intervals to minimize lost work. WISE tre
 
 == Real-time Communication ==
 
-More to come.
+WISE5 tools allow students to have discussions and teachers to monitor students' progress in real-time. These tools are built on the [[WebSocket protocol|https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API]].
 
 == Client-Side re-write using modern language and frameworks ==
 
