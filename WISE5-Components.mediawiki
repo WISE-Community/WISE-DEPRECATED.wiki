@@ -27,3 +27,9 @@ Students can use the tools in the Draw Component to draw sketches and models. Th
 
 === Embedded Component ===
 If you've developed your own application and want to use it in a WISE project, you can use the "Embedded Component" which allows you to place your application inside WISE and access the WISE API to save and retrieve user data from your application.
+
+=== Graph Component ===
+Students can create prediction graphs and compare against a graph with imported data using the Graph Component. Authors can specify the axis and labels. This component supports multiple series, markers and regression.
+
+=== HTML Component ===
+HTML page that can be authored and embedded within a WISE step. Authors can upload images and videos to the project and style the page using HTML and CSS via the Authoring Tool. HTML components are often used to present information or provide instructions for the students to read.
