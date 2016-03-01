@@ -9,7 +9,7 @@ Students can take notes, save bookmarks, and ask questions in their notebook as 
 
 == Improved Saving ==
 
-WISE5 auto-saves students' work at set intervals to minimize lost work. WISE treats each save as a revision and allows students to revert to a previous revision and allows researchers to see how the student changed their work over time.
+WISE5 auto-saves students' work at set intervals to minimize lost work. WISE treats each save as a revision, allows students to revert to a previous revision, and allows teachers and researchers to see how the students changed their work over time.
 
 == Real-time Communication ==
 
@@ -17,11 +17,16 @@ WISE5 tools allow students to have discussions and teachers to monitor students'
 
 == Client-Side re-write using modern language and frameworks ==
 
+=== Responsive UI ===
+
+WISE5 will work on tablets and desktops of different screen sizes. On smaller screens, the interface will adapt to fit and show only the important views.
+
 === ECMAScript6 ===
 
 WISE5 client-side is written with ECMAScript6 and makes use of the new features of the modern javascript language. We use a babel transpiler which transpiles our code so that they can run on many browsers. [[Go here|https://github.com/lukehoban/es6features]] to learn more about ES6.
 
 === AngularJS ===
+
 We re-wrote the client-side application with [[AngularJS|https://angularjs.org]]. The student VLE, the teacher classroom monitor tool, and the authoring tool are all built using AngularJS and share a lot of the codebase. This allows us to re-use code and styles across the different tools and write unit tests.
 
 == Unit and Integration Tests ==
