@@ -33,10 +33,10 @@ To get started, follow these steps:
 7. If you have your own instance of WISE and want to update your WISE instance with your translations immediately, click on the download button (next to the project name in the main page or in the translation page), save them in the appropriate location, then restart WISE.
 
 Where to save the translation files:
-* **VLE**: src/main/webapp/vle/view/i18n/
-* **Themes**: src/main/webapp/vle/themes/[starmap,wise]/i18n/
-* **Steps**: src/main/webapp/vle/node/[assessmentlist,brainstorm,...]/i18n/
-* **Portal**: src/main/resources/i18n/
+* **VLE**: tomcat_wise_dir/vle/view/i18n/
+* **Themes**: tomcat_wise_dir/vle/themes/[starmap,wise]/i18n/
+* **Steps**: tomcat_wise_dir/vle/node/[assessmentlist,brainstorm,...]/i18n/
+* **Portal**: tomcat_wise_dir/WISE-INF/classes/i18n/
 
 
 # Translate WISE Projects (curriculum)
