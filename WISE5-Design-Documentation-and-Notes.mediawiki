@@ -1,6 +1,6 @@
 = Overview: What's new in WISE5 =
 
-== VLE ==
+== VLE (Virtual Learning Environment) ==
 
 A brand new student virtual learning environment with a modern interface. The new interface will also be designed with tablet usage in mind.
 
