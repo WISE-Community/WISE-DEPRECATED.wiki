@@ -2,11 +2,11 @@
 WISE supports translations of the user-management system and the learning environment. Projects can also be authored and offered in different languages.
 
 The following components are translatable:
-* WISE-Portal: Includes user management, project library, classroom run management, admin tools
-* Virtual Learning Environment (WISE-VLE): Includes student project environment and the authoring tool 
-* WISE step types: Includes tools like Open Response, Multiple Choice, Drawing, etc.
-* WISE themes: Includes WISE main theme and WISE star map theme.
-* Projects (authored content): Using the Authoring Tool (which is part of the VLE), curriculum authors can create projects in their own language.
+* **WISE-Portal**: Includes user management, project library, classroom run management, admin tools
+* **Virtual Learning Environment (WISE-VLE)**: Includes student project environment and the authoring tool 
+* **WISE step types**: Includes tools like Open Response, Multiple Choice, Drawing, etc.
+* **WISE themes**: Includes WISE main theme and WISE star map theme.
+* **Projects (authored content)**: Using the Authoring Tool (which is part of the VLE), curriculum authors can create projects in their own language.
 
 Completed Translations: Spanish, and Dutch.<br/>
 Need help translating:  Simplified/Traditional Chinese, Japanese, German, Thai, Turkish. New language translations are also welcome.<br/>
@@ -29,6 +29,15 @@ To get started, follow these steps:
 5. As you translate, remember to hit the "save" button often. This will save your translations on our server, and also email them to you for backup. A dialog will also appear with the contents of the translation file. You can copy and paste this into a local file for backup!  
 
 6. When you are done, press "Save", then the "I am done" button. This will notify us, and we will review and add your translations to the future releases of WISE.
+
+7. If you have your own instance of WISE and want to update your WISE instance with your translations immediately, click on the download button (next to the project name in the main page or in the translation page), save them in the appropriate location, then restart WISE.
+
+Where to save the translation files:
+* **VLE**: src/main/webapp/vle/view/i18n/
+* **Themes**: src/main/webapp/vle/themes/[starmap,wise]/i18n/
+* **Steps**: src/main/webapp/vle/node/[assessmentlist,brainstorm,...]/i18n/
+* **Portal**: src/main/resources/i18n/
+
 
 # Translate WISE Projects (curriculum)
 
