@@ -1,8 +1,20 @@
 = Overview: What's new in WISE5 =
 
+== VLE ==
+
+A brand new student virtual learning environment with a modern interface. The new interface will also be designed with tablet usage in mind.
+
+== Authoring Tool ==
+
+A brand new authoring tool to allow authors to create WISE5 projects. WISE5 projects have a different project structure than WISE4.
+
+== Grading Tool ==
+
+A brand new grading tool to allow teachers to easily see student progress and student work.
+
 == Components and Multi-Part Steps ==
 
-A "Component" is a new project data type that allow students to read text, watch videos, answer multiple choice questions, fill out a table, plot a graph, and perform other activities. Multiple components (of same or different types) can be displayed in the same page. You can read more on WISE5 components [[here|https://github.com/WISE-Community/WISE/wiki/WISE5-Components]].
+A "Component" is a new project data type that allows students to read text, watch videos, answer multiple choice questions, fill out a table, plot a graph, and perform other activities. Multiple components (of same or different types) can be displayed in the same page. You can read more on WISE5 components [[here|https://github.com/WISE-Community/WISE/wiki/WISE5-Components]].
 
 == Notebook ==
 Students can take notes, save bookmarks, and ask questions in their notebook as they work through the project. A note can have text and image attachments and save students' thoughts and ideas. A bookmark can be used to remember markers in the project so that the students can jump to it quickly. A question can be used to remember questions that students have, or places where they need help. You can read more about the notebook [[here|https://github.com/WISE-Community/WISE/wiki/WISE5-Notebook]].
