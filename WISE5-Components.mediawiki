@@ -41,10 +41,10 @@ Students can label items on an image using the Label component. They can choose 
 Match Component allows students to match "choice items" to their target "buckets" using drag and drop. The choice items can be text and/or images. The Match Component can be authored to automatically score and give feedback when the student submits their work.
 
 === Multiple Choice ===
-Students select one or more choices. Choices can have radio buttons or check boxes and can consist of text, images, or html. A correct choice or correct choices can be specified for auto grading.
+Students select one or more choices. Choices can have radio buttons or check boxes next to them and can consist of text, images, or html. A single correct choice or multiple correct choices can be specified for auto grading.
 
 === Open Response ===
-Students read a question or prompt and type up their response in a textarea. The prompt can contain text, images, and html. The students can use a plain text editor or rich text editor when typing their response.
+Students read a question or prompt and type up their response in a textarea. The prompt can contain text, images, or html. The students can use a plain text editor or rich text editor when typing their response.
 
 === Outside URL ===
 A webpage can be displayed within a WISE component. All that is needed is the url to the outside web page.
