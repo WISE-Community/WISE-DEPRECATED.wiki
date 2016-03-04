@@ -19,6 +19,12 @@ A "Component" is a new project data type that allows students to read text, watc
 == Notebook ==
 Students can take notes, save bookmarks, and ask questions in their notebook as they work through the project. A note can have text and image attachments and save students' thoughts and ideas. A bookmark can be used to remember markers in the project so that the students can jump to it quickly. A question can be used to remember questions that students have, or places where they need help. You can read more about the notebook [[here|https://github.com/WISE-Community/WISE/wiki/WISE5-Notebook]].
 
+== Transitions ==
+WISE5 projects are no longer confined to the linear structure that WISE4 projects were restricted to. A step can now transition to any other step in the project when the next button is clicked. Logic can be specified to choose which step the student should go to next. Transition logic can be based upon many parameters such as whether they visited a certain step, whether they completed a certain step, what score they received on a certain step, whether they answered a certain step correctly, and others. This allows the project to support a choose your own adventure style of navigation.
+
+== Branching ==
+The transition functionality allows WISE5 projects to properly support branching. A branch can be created by authoring a step that has multiple next transitions. Take for example a step with a multiple choice component that has 3 choices (Choice A, Choice B, Choice C). The step has 3 next steps (Step Apple, Step Banana, Step Coconut). The step can be authored such that if the student chose Choice A and then clicked next, they would be transitioned to Step Apple. If the student chose Choice B and then clicked next, they would be transitioned to Step Banana. If the student chose Choice C and then clicked next, they would be transitioned to Step Coconut. Transitions logic can be based on all sorts of parameters as mentioned in the Transitions section above.
+
 == Improved Saving ==
 
 WISE5 auto-saves students' work at set intervals to minimize lost work. WISE treats each save as a revision, allows students to revert to a previous revision, and allows teachers and researchers to see how the students changed their work over time.
