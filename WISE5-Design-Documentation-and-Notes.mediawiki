@@ -25,6 +25,10 @@ WISE5 projects are no longer confined to the linear structure that WISE4 project
 == Branching ==
 The transition functionality allows WISE5 projects to properly support branching. A branch can be created by authoring a step that has multiple next transitions. Take for example a step with a multiple choice component that has 3 choices (Choice A, Choice B, Choice C). The step is authored so that it has 3 next steps (Step Apple, Step Banana, Step Coconut). The transition logic can be authored such that if the student chose Choice A and then clicked next, they would be transitioned to Step Apple. If the student chose Choice B and then clicked next, they would be transitioned to Step Banana. If the student chose Choice C and then clicked next, they would be transitioned to Step Coconut. Transition logic can be based on all sorts of parameters as mentioned in the [[Transitions|https://github.com/WISE-Community/WISE/wiki/WISE5-Design-Documentation-and-Notes#Transitions]] section above.
 
+== Events ==
+
+The new event-logging system in WISE5 allows collection of detailed events that happen as the students work through the project like when the student entered/exited a step and which controls the students used on a simulation. You can read more about events [[here|https://github.com/WISE-Community/WISE/wiki/WISE-Events]].
+
 == Improved Saving ==
 
 WISE5 auto-saves students' work at set intervals to minimize lost work. WISE treats each save as a revision, allows students to revert to a previous revision, and allows teachers and researchers to see how the students changed their work over time.
