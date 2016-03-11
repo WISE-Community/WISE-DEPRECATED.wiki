@@ -10,7 +10,7 @@ A brand new authoring tool to allow authors to create WISE5 projects. WISE5 proj
 
 == Grading Tool ==
 
-A brand new grading tool to allow teachers to easily see student progress and student work.
+A brand new grading tool to allow teachers to easily see student progress and student work. You can read more on the WISE5 Grading Tool [[here|https://github.com/WISE-Community/WISE/wiki/WISE5-Classroom-Monitor-Tool]]
 
 == Components and Multi-Part Steps ==
 
