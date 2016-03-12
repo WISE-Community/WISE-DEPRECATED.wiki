@@ -1,6 +1,6 @@
 == Release Schedule ==
 
-Stable: Mar 11, 2016 
+Stable: Mar 11, 2016 [[Announcement|https://groups.google.com/forum/#!topic/wise-dev/q6aBiWhBzyI]] 
 
 RC2: Feb 23, 2016 [[Announcement|https://groups.google.com/forum/#!topic/wise-dev/mVRsNivyfns]] 
 
