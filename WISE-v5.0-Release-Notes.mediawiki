@@ -48,6 +48,7 @@ This release requires Tomcat 8.0.x and and java 7+ to work with WebSockets. WISE
 student_max_work_size=512000
 defaultLocale=en
 google_analytics_id=
+userAgentParseKey=
 </pre>
 You can then remove "student_max_work_size_default", "student_max_work_size_large", and "nodes_with_large_student_work" keys.
 
