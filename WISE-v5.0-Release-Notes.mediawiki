@@ -1,18 +1,22 @@
 == Release Schedule ==
-RC1: Feb 12, 2016 [[Announcement|https://groups.google.com/d/msg/wise-dev/Z9C-7vE1S44/oklBiSA9AgAJ]]
+
+Stable: Mar 11, 2016 
+
+RC2: Feb 23, 2016 [[Announcement|https://groups.google.com/forum/#!topic/wise-dev/mVRsNivyfns]] 
+
+RC1: Feb 12, 2016 [[Announcement|https://groups.google.com/forum/#!topic/wise-dev/Z9C-7vE1S44]] 
 
 == Download ==
-You can download WISE 5.0 RC1 at http://wise5.org
+You can download WISE 5.0 at http://wise5.org
 
 == Notes ==
-[[WISE5 Goals|https://docs.google.com/document/d/1N0Yj3KJH4sKELc9ZgXv6IgFWR3d_A3o9cOEv4xFVags/edit]]
+[[WISE5 Goals|https://docs.google.com/document/d/1N0Yj3KJH4sKELc9ZgXv6IgFWR3d_A3o9cOEv4xFVags/edit]] Read WISE5's goals.
 
-[[WISE5 Design Doc and Notes|https://github.com/WISE-Community/WISE/wiki/WISE5-Design-Documentation-and-Notes]]
+[[WISE5 Design Doc and Notes|https://github.com/WISE-Community/WISE/wiki/WISE5-Design-Documentation-and-Notes]] Read this to get an overview of what's new in WISE5.
+
+[[List of Issues for v5.0|https://github.com/WISE-Community/WISE/issues?q=milestone%3A%22v5.0+Major+Release%22]] List of issues for WISE5.
 
 This release requires Tomcat 8.0.x and and java 7+ to work with WebSockets. WISE@Berkeley is using Tomcat 8.0.28 with java 1.7.0_95 (as of Feb. 2016)
-
-== Issues ==
-[[List of Issues for v5.0|https://github.com/WISE-Community/WISE/issues?q=milestone%3A%22v5.0+Major+Release%22]]
 
 == Major additions/changes ==
 # Client-side VLE re-written using AngularJS and ES6.
