@@ -94,6 +94,39 @@ As you are developing, if you are only making changes in jsp, javascript, html, 
 <br/>
 When you make changes to other files (*.java, *.properties), you will need to stop WISE by killing the tomcat process with "ctrl-c" and restarting it by running "./wise.sh run".
 
+=== Running unit tests ===
+
+WISE uses [[karma|https://karma-runner.github.io]] for the unit tests. These tests are run every time a new change is committed to the codebase. You can see the current build result [[here|https://travis-ci.org/WISE-Community/WISE]].
+
+Step 1. run the tests
+
+  npm test
+
+=== Running end-to-end (integration) tests ===
+
+WISE uses [[protractor|https://angular.github.io/protractor]] for testing the front-end code. Currently these tests are run on the developer's machines, but in the future, we would like to set it up so that they would run every time a new change is committed to the codebase.
+
+Step 1. Read the instructions on protractor site to install protractor. Try running the sample tests on the page to get familiar with how it works. 
+
+Step 2. Download the Self-Propelled Vehicles WISE5 Project from http://wise5.org  and save it in src/main/webapp/curriculum/demo project. When you are finished, your directory should look like this:
+
+  WISE $ ls -la src/main/webapp/curriculum/demo/
+  assets
+  project.json
+
+Step 3. Make sure WISE is running:
+
+  WISE $ ./wise.sh run
+
+Step 4. Open up a new terminal and start the webdriver-manager inside your WISE directory
+
+  WISE $ webdriver-manager start --standalone
+
+Step 5. Open up a new terminal and run the tests:
+
+  WISE h$ protractor src/main/webapp/wise5/test-e2e/conf.js
+
+
 == Changing port from 8080 to something else ==
 
 You can manually change the port that will be used to run WISE. Let's say you want to run WISE on port 9000 instead.
