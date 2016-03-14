@@ -124,7 +124,7 @@ Step 4. Open up a new terminal and start the webdriver-manager inside your WISE 
 
 Step 5. Open up a new terminal and run the tests:
 
-  WISE h$ protractor src/main/webapp/wise5/test-e2e/conf.js
+  WISE $ protractor src/main/webapp/wise5/test-e2e/conf.js
 
 
 == Changing port from 8080 to something else ==
