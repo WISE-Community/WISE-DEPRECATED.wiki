@@ -10,7 +10,7 @@ The following components are translatable:
 
 Completed Translations: Spanish, and Dutch.<br/>
 Need help translating:  Simplified/Traditional Chinese, Japanese, German, Thai, Turkish. New language translations are also welcome.<br/>
-Please join the WISE Translation group here: http://discuss.wise4.org/t/wise-in-other-languages/ to help us translate!
+Please join the WISE Translation group here: https://wise-discuss.berkeley.edu/t/wise-in-other-languages/18 and help us translate!
 
 # Translate Portal, VLE, Themes, Steps
 
@@ -18,7 +18,7 @@ The WISE Translation Form is a simple web form that you can use to translate the
 
 To get started, follow these steps:
 
-1. Go to  http://wise4.org/translate
+1. Go to  http://wise5.org/translate
 
 2. Type in your name and email address. Use your real name&email address, and choose the language. If you do not see the language that you want to translate, write to the developer list (http://groups.google.com/group/wise-dev) or email us at telsportal at gmail dot com.
 
