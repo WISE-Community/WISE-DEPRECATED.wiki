@@ -14,7 +14,7 @@ Please join the WISE Translation group here: https://wise-discuss.berkeley.edu/t
 
 # Translate Portal, VLE, Themes, Steps
 
-The WISE Translation Form is a simple web form that you can use to translate the Portal, VLE, themes, and steps.
+The WISE Translation Form is a simple web form that you can use to translate WISE. Thanks for your help!
 
 To get started, follow these steps:
 
