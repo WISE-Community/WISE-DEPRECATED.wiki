@@ -1,6 +1,13 @@
 == Release Schedule ==
 
+Stable release: May 26, 2016<br/>
+v5.0.3: April 29, 2016 [[Announcement|https://groups.google.com/forum/#!topic/wise-dev/mbIvwXNp2ac]]<br/>
+v5.0.2: April 11, 2016 [[Announcement|https://groups.google.com/forum/#!topic/wise-dev/e5fR6HjL9J0]]<br/>
+v5.0.1: March 28, 2016 [[Announcement|https://groups.google.com/forum/#!topic/wise-dev/SG8AT2faW4w]]<br/>
+
 == Download ==
+
+[[Downloads are available at wise5.org|http://wise5.org]]
 
 == Notes ==
 [[WISE5 Goals|https://docs.google.com/document/d/1N0Yj3KJH4sKELc9ZgXv6IgFWR3d_A3o9cOEv4xFVags/edit]] Read WISE5's goals.
@@ -9,12 +16,61 @@
 
 [[List of Issues for v5.0|https://github.com/WISE-Community/WISE/issues?q=milestone%3A%22v5.0+Major+Release%22]] List of issues for WISE5.
 
-This release requires Tomcat 8.0.x and and java 7+ to work with WebSockets. WISE@Berkeley is using Tomcat 8.0.28 with java 1.7.0_95 (as of Feb. 2016)
+This release requires Tomcat 8.0.x and and java 7+ to work with WebSockets. WISE@Berkeley is using Tomcat 8.0.28 with java 1.7.0_95 (as of May. 2016)
 
 == Major additions/changes ==
 
+# Planning Activity. Students can design their own investigations by adding and ordering steps to the project.
+# Notebook Note Item. collect work (drawing, label, table, simulations) snapshots and images as the student moves through the project. (More on this in a separate thread)
+# Notebook Report. Use notebook items to write a report as the student moves through the project. Students can use the notebook items that they collected as evidence.
+# Added WISE4 -> WISE5 project converter (access via "Advanced" section of WISE4 authoring tool). #574
+# Implemented the pause screen feature
+# Added Internationalization support for WISE5.
+# AT: Implemented editing transitions from node authoring view. Authors can now add/edit/delete transitions for the node, including criteria functions like branching based on MC item choice. #607
+# AT: Authors can now add a "wiselink" in their project that links to a step or activity. #616
+# New "Audio Oscillator" WISE5 component.
+# Added branching based on workgroup ID.
+# Added copy project and copy step functionality for WISE5 projects #580
+# Embedded components can now communicate with other components
+# Summernote Rich Text Editor integration (used for notebook reports)
+# Integration tests are now working with continuous build. #572. See https://travis-ci.org/WISE-Community/WISE.
+
 == Minor additions/changes ==
 
+# Student attachments to discussion and open response now show up immediately once uploaded.
+# Grading Tool: Add time spent and project completion percentage to the student progress page #575
+# Grading Tool: Make online workgroups show up at the top of the list of workgroups #576
+# Grading Tool: Add number of students on node, node completion percentage, and node average score #577 
+# Grading Tool: Made online workgroups show up at the top of the list of workgroups
+# Grading Tool: Added the step number to the step titles in the student progress view
+# Grading Tool: Allow teachers to comment on student work for components even if there is no max score for component
+# Account menu: Added visual indicator of total score percentage to the star icon
+# Standardized the "add to notebook" and "reset buttons" on components
+# Graph Component: Made clicking to create new points and deleting points a little more user friendly.
+# Graph Component: added “reset series” button, added more authoring options, big fixes
+# Graph Component: Fixed a problem with label axis titles. Made the width and height of the graph authorable.
+# Embedded Component: added support for automatic resizing of app iframe to match embedded application's content using iframe-resizer library
+# Draw Component: Added the ability to hide tools and show background.
+# Draw Component: Added the ability to import student draw data from another draw component in the same step.
+# Label Component: Fixed a problem where a vertical scrollbar would show up when it was unnecessary.
+# AT: Sort assets by name and file size, added button to view image assets in a simple dialog popup. #578, #601  #602
+# AT: Implemented the Inactive Steps section of the Authoring Tool.
+# AT: Transitions are now properly updated when moving steps and activities around in the authoring tool.
+# AT: Allow editing project title.
+# AT: Display the run id next to the project id if the project is used in a run.
+# Constraints: Implemented 'makeAllNodesAfterThisNotVisible' and 'makeAllNodesAfterThisNotVisitable' constraints.
+# Constraints: added the ability to require any or all criteria for a constraint to be satisfied before removing the constraint, implemented more informative constraint messages to display to the student, updates to criteria JSON object
+# UI: Unified the annotations displays for W5 component types
+# UI: Display top and bottom borders to node content container in the VLE default theme that match the node icon color.
+# UI: Fixed highlighting of the last visited step in the VLE default theme's map view
+# W4 VLE: now shows teacher comments and auto graded feedback together when the Feedback button is clicked.
+# W4 AT: delete existing unzipped folder before unzipping just-uploaded zip file. #599
+# Export work: Added the options to special export Match steps with all work, first and latest work, or latest work. (More on this in a separate thread) #598
+# Export work: Fixed a problem with draw stamps not showing up in the student data view, added the server postTime
+# Export work: Added correctness columns for the Match special export
+# New translations to Japanese, Korean, Portuguese, Simplified Chinese, and Spanish 
+# Bug fixes, UI improvements, and code optimizations
+# More E2E tests and unit tests.
 
 ==Updating instructions (for people upgrading from v5.0)==
 
