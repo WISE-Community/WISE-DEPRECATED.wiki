@@ -1,0 +1,40 @@
+This page contains the list of projects that need to be converted or have been converted from WISE4 to WISE5. It also contains instructions on how to make a request to convert a WISE4 Project into a WISE5 Project.
+
+
+==To Be Converted==
+
+|= WISE4 Project ID|= Project Name|
+|15497|Thermo: Understanding Heat and Temperature [S]|
+|?|Global Climate Change|
+|16308|Solar Radiation and Solar Ovens - Burton High|
+|17370|Photosynthesis & Cell Respiration Fall 2016|
+|?|Ocean Biodiversity|
+|16523|Who Inherits Cystic Fibrosis? (Simple Genetic Inheritance)|
+|?|Graphing Stories|
+|15889|Sink or Float? (Density and Buoyancy) Spring 2016|
+|15699|Plate Tectonics With Graphing 2015|
+
+\\
+
+==Converted==
+
+|= WISE4 Project ID|= Project Name|= WISE5 Project ID|= Project Owner|
+|17018|Chemical Reactions: What Impacts Global Climate Change?|17322|Libby Gerard|
+
+\\
+
+==How to make a request to convert a WISE4 Project into a WISE5 Project==
+
+If there is a project you would like to have converted from WISE4 to WISE5, please create a WISE teacher account at
+
+https://wise.berkeley.edu
+
+and then contact Geoffrey Kwan by sending him an email at
+
+g_kwan at berkeley dot edu
+
+In the email, please include
+ * the WISE4 Project Id you want converted
+ * your name
+ * your school name
+ * your Wise 5 user name
