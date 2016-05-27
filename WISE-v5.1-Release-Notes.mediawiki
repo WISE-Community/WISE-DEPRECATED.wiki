@@ -53,6 +53,7 @@ This release requires Tomcat 8.0.x and and java 7+ to work with WebSockets. WISE
 # Draw Component: Added the ability to hide tools and show background.
 # Draw Component: Added the ability to import student draw data from another draw component in the same step.
 # Label Component: Fixed a problem where a vertical scrollbar would show up when it was unnecessary.
+# Connected Components: Added the authorable option to update connected components on student data change, save, or submit.
 # AT: Sort assets by name and file size, added button to view image assets in a simple dialog popup. #578, #601  #602
 # AT: Implemented the Inactive Steps section of the Authoring Tool.
 # AT: Transitions are now properly updated when moving steps and activities around in the authoring tool.
