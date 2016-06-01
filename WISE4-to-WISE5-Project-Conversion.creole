@@ -5,12 +5,12 @@ This page contains the list of projects that need to be converted or have been c
 
 |= WISE4 Project ID|= Project Name|
 |15497|Thermo: Understanding Heat and Temperature [S]|
-|?|Global Climate Change|
+|17029|Global Climate Change and Ozone, 2016B|
 |16308|Solar Radiation and Solar Ovens - Burton High|
 |17370|Photosynthesis & Cell Respiration Fall 2016|
 |16853|Ocean Biodiversity - April 2016|
 |16523|Who Inherits Cystic Fibrosis? (Simple Genetic Inheritance)|
-|?|Graphing Stories|
+|15178|Graphing Stories (with Challenge)|
 |15889|Sink or Float? (Density and Buoyancy) Spring 2016|
 |15699|Plate Tectonics With Graphing 2015|
 
