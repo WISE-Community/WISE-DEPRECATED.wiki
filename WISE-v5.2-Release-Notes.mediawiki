@@ -1,0 +1,75 @@
+== Release Schedule ==
+
+v5.2 Stable Release ETA: August 2016
+
+v5.1.1 Release ETA: June 2016
+
+== Download ==
+
+[[Downloads are available at wise5.org|http://wise5.org]]
+
+== Notes ==
+[[WISE5 Goals|https://docs.google.com/document/d/1N0Yj3KJH4sKELc9ZgXv6IgFWR3d_A3o9cOEv4xFVags/edit]] Read WISE5's goals.
+
+[[WISE5 Design Doc and Notes|https://github.com/WISE-Community/WISE/wiki/WISE5-Design-Documentation-and-Notes]] Read this to get an overview of what's new in WISE5.
+
+[[List of Issues for v5.2|https://github.com/WISE-Community/WISE/issues?q=is%3Aopen+is%3Aissue+milestone%3A%22v5.2+Major+Release%22]] List of issues for WISE5.
+
+This release requires Tomcat 8.0.x and and java 7+ to work with WebSockets. WISE@Berkeley is using Tomcat 8.0.28 with java 1.7.0_95 (as of Jun. 2016)
+
+== Major additions/changes ==
+
+# Notifications
+
+== Minor additions/changes ==
+
+
+==Updating instructions (for people upgrading from v5.0)==
+
+1. Run queries to update database
+<pre>
+    create table notification (
+        id integer not null auto_increment,
+        componentId varchar(30),
+        componentType varchar(30),
+        data mediumtext,
+        message varchar(255) not null,
+        nodeId varchar(30),
+        serverSaveTime timestamp not null,
+        timeDismissed timestamp,
+        timeGenerated timestamp not null,
+        type varchar(255),
+        fromWorkgroupId bigint,
+        periodId bigint not null,
+        runId bigint not null,
+        toWorkgroupId bigint,
+        primary key (id)
+    ) ENGINE=MyISAM DEFAULT CHARSET=utf8;
+
+    create index runIdIndex on notification (runId);
+
+    create index toWorkgroupIdIndex on notification (toWorkgroupId);
+
+    create index fromWorkgroupIdIndex on notification (fromWorkgroupId);
+
+	alter table notification
+        add constraint FK_s2r02d5cb8fx4p7yeoljc4dhp
+        foreign key (fromWorkgroupId)
+        references wiseworkgroups (id);
+
+    alter table notification
+        add constraint FK_ohnbl97r0jjlh6rv4or01ngqu
+        foreign key (periodId)
+        references groups (id);
+
+    alter table notification
+        add constraint FK_7s5o7rba23e06qag9479ohq5w
+        foreign key (runId)
+        references runs (id);
+
+    alter table notification
+        add constraint FK_7opq58yb9g6d4ggs8rg45cdti
+        foreign key (toWorkgroupId)
+        references wiseworkgroups (id);
+</pre>
+
