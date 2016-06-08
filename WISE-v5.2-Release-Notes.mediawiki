@@ -24,7 +24,7 @@ This release requires Tomcat 8.0.x and and java 7+ to work with WebSockets. WISE
 == Minor additions/changes ==
 
 
-==Updating instructions (for people upgrading from v5.0)==
+==Updating instructions (for people upgrading from v5.1)==
 
 1. Run queries to update database 
 
