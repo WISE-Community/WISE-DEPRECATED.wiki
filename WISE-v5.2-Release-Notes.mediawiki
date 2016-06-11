@@ -2,7 +2,7 @@
 
 v5.2 Stable Release ETA: August 2016
 
-v5.1.1 Release ETA: June 2016
+v5.1.1 Released Jun 10, 2016 [[Announcement|https://groups.google.com/forum/#!topic/wise-dev/L1MgR1gK_G8]]
 
 == Download ==
 
