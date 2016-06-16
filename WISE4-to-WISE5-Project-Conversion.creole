@@ -20,7 +20,7 @@ This page contains the list of projects that need to be converted or have been c
 |16523|Who Inherits Cystic Fibrosis? (Simple Genetic Inheritance)|Emily Harrison|[[17455|http://wise.berkeley.edu/previewproject.html?projectId=17455]]|
 |15178|Graphing Stories (with Challenge)|Jonathan Vitale|[[17456|http://wise.berkeley.edu/previewproject.html?projectId=17456]]|
 |15889|Sink or Float? (Density and Buoyancy) Spring 2016|Jonathan Vitale|[[17457|http://wise.berkeley.edu/previewproject.html?projectId=17457]]|
-|17458|Plate Tectonics With Graphing 2015|Eliane Wiese|[[17450|http://wise.berkeley.edu/previewproject.html?projectId=17458]]|
+|15699|Plate Tectonics With Graphing 2015|Eliane Wiese|[[17458|http://wise.berkeley.edu/previewproject.html?projectId=17458]]|
 
 \\
 
