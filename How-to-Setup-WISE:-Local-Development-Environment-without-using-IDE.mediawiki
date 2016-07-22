@@ -36,9 +36,9 @@ This is a quick and easy way to start developing WISE using java, maven, and git
  $ cd WISE
  WISE $ chmod u+x wise.sh
 
-4. Run wise.sh with "setup" param. This will configure WISE to use default settings, create database tables and populates them with initial values, and start WISE using maven's embedded tomcat server. The first time will take a while, so go get some coffee while it runs.
+4. Run wise.sh with "run" param. This will configure WISE to use default settings, create database tables and populates them with initial values, and start WISE using maven's embedded tomcat server. The first time will take a while, so go get some coffee while it runs!
 
- WISE $ ./wise.sh setup
+ WISE $ ./wise.sh run
 
  ...
  [INFO,CustomDispatcherServlet,localhost-startStop-1] FrameworkServlet 'dispatcher': initialization started
@@ -84,9 +84,13 @@ Next time you want to run WISE and use the same data (accounts, student logs, et
  WISE $ ./wise.sh run
 
 == Reset data to initial state == 
-To wipe-out any previously-saved data and start with a fresh sample user data (sample teachers, students, projects, runs, etc), run wise.sh with the "setup" command again.
+To wipe-out any previously-saved data and start with a fresh sample user data (sample teachers, students, projects, runs, etc), run wise.sh with the "reset" command.
 
- WISE $ ./wise.sh setup
+ WISE $ ./wise.sh reset
+
+Then, start WISE by running wise.sh with the "run" command.
+
+ WISE $ ./wise.sh run
 
 == Making and testing changes to code ==
 
