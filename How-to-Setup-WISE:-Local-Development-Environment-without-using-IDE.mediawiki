@@ -6,7 +6,7 @@ This is a quick and easy way to start developing WISE using java, maven, and git
 * [[JDK 8|http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html]]
 * [[Maven 3.3+|http://maven.apache.org/download.cgi]]
 * [[Git 1.7+|http://git-scm.com/downloads]]
-* [[Node|https://nodejs.org]]
+* [[Node|https://nodejs.org]] & NPM
 * [[JSPM|http://jspm.io/]]. After installing node, run this command:
   npm install jspm -g
 
