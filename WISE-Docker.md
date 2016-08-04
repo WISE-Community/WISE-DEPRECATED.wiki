@@ -4,7 +4,7 @@
 
 2. Find the version of WISE that you want to use from this page: https://hub.docker.com/r/wisedocker/wise/tags. Note the tag name, and replace it in the command below. For this example, we'll be using "v5.1.2".
 
-3. Open your terminal, and run this command to download and start WISE:
+3. Open your favorite terminal, and run this command to download and start WISE:
 
     $ docker run --name wise5.1.2 -d -p 8080:8080 wisedocker/wise:v5.1.2
 
@@ -18,3 +18,5 @@
 1. Open your terminal, and run this command to start WISE:
 
     $ docker start wise5.1.2
+
+Your data from previous sessions should be persisted.
