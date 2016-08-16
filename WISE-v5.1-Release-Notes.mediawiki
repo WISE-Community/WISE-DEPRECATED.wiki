@@ -77,6 +77,6 @@ This release requires Tomcat 8.0.x and and java 7+ to work with WebSockets. WISE
 
 1. Run queries to update database
 <pre>
-ALTER TABLE notebookitems ADD COLUMN `localNotebookItemId` varchar(30) NULL DEFAULT NULL AFTER `type`;
+ALTER TABLE notebookItems ADD COLUMN `localNotebookItemId` varchar(30) NULL DEFAULT NULL AFTER `type`;
 </pre>
 
