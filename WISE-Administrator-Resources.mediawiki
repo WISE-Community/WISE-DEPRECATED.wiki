@@ -14,10 +14,10 @@ If you'd like to contribute to the open source effort or ask questions to develo
 
 == Add a project to the WISE library ==
 
-# Download a sample Plate Tectonics project from this page: http://wise5.org. Do not change the zip filename.
+# Download a WISE4 or WISE5 project from this page: http://wise5.org. Do not change the zip filename.
 # Log in as admin.  You should see the admin homepage.
-# Click on "Import A Project" link under the "Project Management" section. You will use this to add the Plate Tectonics project to your WISE instance.
-# Choose WISE4 or WISE5 based on the project.
+# Click on "Import A Project" link under the "Project Management" section. You will use this to add the project to your WISE instance.
+# Choose WISE4 or WISE5 based on the project that you downloaded.
 # For "Project Zip File", click "browse..." and select the zip file you downloaded in step 1.
 # Hit "Import", and note the success message, along with the new project id and links to preview and manage it. This confirms that the project has been added to your WISE instance and is now available for teachers to preview.  If you do not see the success message, you might have to set your file permissions. See here: https://github.com/WISE-Community/WISE/wiki/How-to-Setup-WISE-on-a-Server#Troubleshooting
 # To confirm that the project has been added to the library, go back to the admin portal. Click on "Manage All Projects" link under the "Project Management" section. The new project should be listed here.
