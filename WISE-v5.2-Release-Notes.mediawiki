@@ -1,8 +1,9 @@
 == Release Schedule ==
 
-v5.2 Stable Release ETA: August 2016
-
-v5.1.1 Released Jun 10, 2016 [[Announcement|https://groups.google.com/forum/#!topic/wise-dev/L1MgR1gK_G8]]
+v5.2 Stable Release Sep. 9 2016<br/>
+v5.1.3 Released Aug 26, 2016 [[Announcement|https://groups.google.com/forum/#!topic/wise-dev/iWBSj2IViXY]]<br/>
+v5.1.2 Released Jul 29, 2016 [[Announcement|https://groups.google.com/forum/#!topic/wise-dev/kUH2ff7f6zw]]<br/>
+v5.1.1 Released Jun 10, 2016 [[Announcement|https://groups.google.com/forum/#!topic/wise-dev/L1MgR1gK_G8]]<br/>
 
 == Download ==
 
@@ -15,14 +16,68 @@ v5.1.1 Released Jun 10, 2016 [[Announcement|https://groups.google.com/forum/#!to
 
 [[List of Issues for v5.2|https://github.com/WISE-Community/WISE/issues?q=is%3Aopen+is%3Aissue+milestone%3A%22v5.2+Major+Release%22]] List of issues for WISE5.
 
-This release requires Tomcat 8.0.x and and java 7+ to work with WebSockets. WISE@Berkeley is using Tomcat 8.0.28 with java 1.7.0_95 (as of Jun. 2016)
+This release requires Tomcat 8.0.x and and java 7+ to work with WebSockets. WISE@Berkeley is using Tomcat 8.5.3 with java 1.8 (as of Sep. 2016)
 
 == Major additions/changes ==
 
-# Notifications
+# New Concept Map component with auto-scoring
+# Added support for side-by-side component layout
+# Implemented CRater service for communicating with ETS CRater server
+# Added support for real-time notifications
+## Students will be notified when another student replies to their discussion post.
+## Students are now notified when their teacher provides score/feedback in real-time. #656.
+## Notifications can be sent to teachers based on certain criteria (e.g. CRater scores)
+## Ambient notifications can created and dismissed
+# Integration with OpenCPU
+# WISE can now be with installed with Docker
 
 == Minor additions/changes ==
 
+# Added download latest work and event logs to classroom monitor. #594, #647
+# Annotations
+## Added support to show/hide annotations
+## Updated style, differentiates between teacher and automated feedback, changes color and adds label when new
+## Added annotations display to the audio oscillator component and simplified the componentAnnotations component to take a single 'annotations' binding
+# Notebook
+## allowed students to save and create notebook items as long as their is either text or an attachment
+## made the Notebook its own ui-router state (with url /notebook)
+## Only show add to notebook buttons and allow image clipping when the notebook is enabled
+# Authoring tool
+## get notified when there are others authoring the same project. Added the ability to author show previous work components.
+## show shared projects in the project list. #641
+## fixed a bug where moving steps within a branch would not update the transitions correctly.
+# Classroom Monitor: We now display the workgroup id instead of the student name(s) if the user is a shared teacher with only view/read access to the run.
+# Branching: When a user is previewing a project, we now allow them to choose which branch path to go to when they reach a branch point.
+# Graph Component
+## Added support for trials
+## Implemented updating the graph based on student data from a connected Embedded component.
+# Explanation Builder
+## Made the student text response answer show up in the Latest Student Work Export
+## Added columns for idea width and idea height to export
+# Match Component
+## Authors can specify whether they want horizontal (side-by-side) or vertical layout of choices and buckets by setting 'horizontal' attribute to true or false in the component json; vertical layout is the default
+## Authors can also specify the flex width of the buckets when using vertical layout by setting the 'bucketWidth' attribute in the component json (100, 50, 33, for example); by default component will automatically set width to 100, 50, or 33 (1, 2, or 3 columns) depending on the number of buckets
+## Layout is responsive and will default to vertical with full-width buckets on small screens
+# UI Improvements
+## Fixed and improved the automatic navigation scrolling
+## When opening a new step in the wise5 vle, the window now scrolls to the top
+## Navigation now also scrolls to the last viewed step when closing a step and returning to the project plan
+## Added scroll while dragging support to the student planning interface
+## Added a mask to the navigation map in the wise5 default theme when a group is in planning mode (an overlay grays out all the other nodes in the project and only allows interactions with the group that is being planned until planning mode is turned off)
+## Improved Match and Discussion component styles
+## Improved Notebook menu display in the WISE5 default theme on small screens (converts to a fixed bottom bar)
+## added dom-autoscroller library to support scrolling while dragging
+# Implemented dynamic student name replacement
+# Updated wise5 components to display server save times
+# Increased default session timeout limit from 20 minutes to 30 minutes.
+# Project converter: bug fixes, added more step types that can be converted.
+# WISE4 Session Manager: Renew the session when the user moves the mouse or presses a key in the VLE, Grading Tool, or Authoring Tool.
+# Updated Angular dependency to v1.5.8
+# Merged JSPM config declarations into NPM package.json, removing need to have global JSPM installed
+# wise.sh script: Now use “wise.sh run” from beginning. Use “wise.sh reset” to reset. Maven now cleans and compiles before running embedded tomcat.
+# New French and Turkish translations by Ahmed and Beste
+# More E2E tests
+# Many bug fixes and UI improvements
 
 ==Updating instructions (for people upgrading from v5.1)==
 
