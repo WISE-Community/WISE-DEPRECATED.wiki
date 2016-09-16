@@ -29,7 +29,7 @@ This release requires Tomcat 8.0.x and and java 7+ to work with WebSockets. WISE
 ## Notifications can be sent to teachers based on certain criteria (e.g. CRater scores)
 ## Ambient notifications can created and dismissed
 # Integration with OpenCPU
-# WISE can now be with installed with Docker
+# [[WISE can now be with installed with Docker|https://groups.google.com/forum/#!topic/wise-dev/LWwYtwl5LUg]]
 
 == Minor additions/changes ==
 
@@ -39,7 +39,7 @@ This release requires Tomcat 8.0.x and and java 7+ to work with WebSockets. WISE
 ## Updated style, differentiates between teacher and automated feedback, changes color and adds label when new
 ## Added annotations display to the audio oscillator component and simplified the componentAnnotations component to take a single 'annotations' binding
 # Notebook
-## allowed students to save and create notebook items as long as their is either text or an attachment
+## allowed students to save and create notebook items as long as there is either text or an attachment
 ## made the Notebook its own ui-router state (with url /notebook)
 ## Only show add to notebook buttons and allow image clipping when the notebook is enabled
 # Authoring tool
