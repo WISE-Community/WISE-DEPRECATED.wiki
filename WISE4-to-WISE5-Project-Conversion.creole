@@ -1,4 +1,19 @@
-This page contains the list of projects that need to be converted or have been converted from WISE4 to WISE5. It also contains instructions on how to make a request to convert a WISE4 Project into a WISE5 Project.
+This page contains instructions on how to convert a WISE4 Project into a WISE5 Project. It also contains the list of projects that need to be converted or have been converted from WISE4 to WISE5.
+
+
+==How to convert a WISE4 Project into a WISE5 Project==
+
+1. Log in with a teacher account
+
+2. Open the WISE4 Authoring Tool
+
+2. In the WISE4 Authoring Tool, open the project you want to convert
+
+3. Mouse over the "Extras" button in the upper right of the screen and click "Convert to WISE5"
+
+4. When you are asked "Are you sure you want to convert this project to WISE5?", click "OK"
+
+5. It will take a couple seconds to convert the project. Once the project is converted, the WISE5 Authoring Tool will open with the newly converted project.
 
 
 ==To Be Converted==
@@ -24,19 +39,3 @@ This page contains the list of projects that need to be converted or have been c
 |[[15699|http://wise.berkeley.edu/previewproject.html?projectId=15699]]|Plate Tectonics With Graphing 2015|Eliane Wiese|[[17458|http://wise.berkeley.edu/previewproject.html?projectId=17458]]|
 
 \\
-
-==How to make a request to convert a WISE4 Project into a WISE5 Project==
-
-If there is a project you would like to have converted from WISE4 to WISE5, please create a WISE teacher account at
-
-https://wise.berkeley.edu
-
-and then contact Geoffrey Kwan by sending him an email at
-
-g_kwan at berkeley dot edu
-
-In the email, please include
- * the WISE4 Project Id you want converted
- * your name
- * your school name
- * your Wise 5 user name
