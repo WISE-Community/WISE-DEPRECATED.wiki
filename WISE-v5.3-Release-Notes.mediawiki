@@ -1,0 +1,29 @@
+== Release Schedule ==
+
+== Download ==
+
+[[Downloads are available at wise5.org|http://wise5.org]]
+
+== Notes ==
+
+[[WISE5 Goals|https://docs.google.com/document/d/1N0Yj3KJH4sKELc9ZgXv6IgFWR3d_A3o9cOEv4xFVags/edit]] Read WISE5's goals.
+
+[[WISE5 Design Doc and Notes|https://github.com/WISE-Community/WISE/wiki/WISE5-Design-Documentation-and-Notes]] Read this to get an overview of what's new in WISE5.
+
+
+This release requires Tomcat 8.0.x and and java 7+ to work with WebSockets. WISE@Berkeley is using Tomcat 8.5.3 with java 1.8 (as of Oct. 2016)
+
+== Major additions/changes ==
+
+== Minor additions/changes ==
+
+==Updating instructions (for people upgrading from v5.2)==
+
+1. Run queries to update database 
+
+MySQL:
+<pre>
+    1. change event.periodId column nullable -> not nullable
+    alter table `events` change column `periodId` `periodId` bigint(20) null;
+</pre>
+
