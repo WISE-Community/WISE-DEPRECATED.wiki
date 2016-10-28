@@ -23,7 +23,7 @@ This release requires Tomcat 8.0.x and and java 7+ to work with WebSockets. WISE
 
 MySQL:
 <pre>
-    1. change event.periodId column nullable -> not nullable
+    1. change event.periodId column from not nullable -> nullable
     alter table `events` change column `periodId` `periodId` bigint(20) null;
 </pre>
 
