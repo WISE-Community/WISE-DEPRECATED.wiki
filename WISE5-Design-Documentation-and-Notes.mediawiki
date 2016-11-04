@@ -1,6 +1,6 @@
 = Overview of New Features in WISE5 =
 
-WISE5 greatly improves on the client-side applications like the Student Virtual Learning Environment (VLE), Teacher Classroom Management Tool, and the Project Authoring Tool. Many new features have been added, including adaptive navigation, planning activities, student notebooks, and real-time collaboration and notification tools. The new projects works across devices of all types and sizes. Changes to the server-side codebase expand WISE’s capabilities to interoperate with outside systems. You can read the WISE5 goals [[here|https://github.com/WISE-Community/WISE/wiki/WISE5-Goals]].
+WISE5 is a major improvement of the Student Virtual Learning Environment (VLE), Teacher Classroom Management Tool, and the Project Authoring Tool. Many new features have been added, including adaptive navigation, planning activities, student notebooks, and real-time collaboration and notification tools. The new projects allow more customization and work across different device types and sizes. Changes to the portal expand WISE’s capabilities to interoperate with outside systems. You can read the WISE5 goals [[here|https://github.com/WISE-Community/WISE/wiki/WISE5-Goals]].
 
 == Virtual Learning Environment (VLE) ==
 
@@ -12,7 +12,7 @@ The new authoring tool allows authors to create and edit WISE5 projects. WISE5 p
 
 == Grading Tool ==
 
-The new grading tool allows teachers to easily see student progress and student work and get an overview of the class in the Dashboard view. You can read more on the WISE5 Grading Tool [[here|https://github.com/WISE-Community/WISE/wiki/WISE5-Classroom-Monitor-Tool]]
+The new grading tool allows teachers to easily see student progress and student work and get an overview of the class in the Dashboard view. You can read more on the WISE5 Grading Tool [[here|https://github.com/WISE-Community/WISE/wiki/WISE5-Classroom-Monitor-Tool]].
 
 == Notebook ==
 
@@ -24,7 +24,7 @@ Students can customize project structure and plan their activity by selecting an
 
 == Components and Multi-Part Steps ==
 
-A "Component" is a project data type that allows students to read text, watch videos, answer multiple choice questions, fill out a table, plot a graph, and perform other activities. Multiple components (of same or different types) can be displayed in the same page, and components can share data with each other (Ex: between simulation and graph). You can read more on WISE5 components [[here|https://github.com/WISE-Community/WISE/wiki/WISE5-Components]].
+A "component" (equivalent to a "step" in previous versions of WISE) is an activity in WISE5 that allows students to read text, watch videos, draw diagrams, answer multiple choice questions, fill out a table, plot a graph, and more. Multiple components of same or different types can be displayed in the same page (aka "Step" in WISE5), and components can share data with each other (ex: between simulation and graph). You can read more about WISE5 components [[here|https://github.com/WISE-Community/WISE/wiki/WISE5-Components]].
 
 == Adaptive Instruction using Transitions ==
 
@@ -36,15 +36,15 @@ The transition functionality allows WISE5 projects to properly support branching
 
 == Events ==
 
-The new event-logging system in WISE5 allows collection of detailed events that happen as the students work through the project and as the teacher uses the grading tool. Examples of events include when the student entered/exited a step, which controls the students used on a simulation, and when teachers provided feedback to students. You can read more about events [[here|https://github.com/WISE-Community/WISE/wiki/WISE-Events]].
+The new event-logging system in WISE5 allows collection of detailed events that happen as the students work through the project, as the teacher uses the grading tool, and as the author edits the project content. Examples of events include when the student entered/exited a step, which controls the students used on a simulation, and when teachers provided feedback to students. The events can then be exported and analyzed by researchers for their study. You can read more about events [[here|https://github.com/WISE-Community/WISE/wiki/WISE-Events]].
 
 == Notifications ==
 
-The new notifications system in WISE5 alerts students as they are working on the project, including new comments from their classmates on their discussion posts, new feedback from their teachers, and results of auto-scored items. It also alerts teachers about steps where many students are getting stuck or individual students' performance based on certain criteria. The real-time communication system alerts users in real-time. 
+The new notifications system in WISE5 alerts students about new events as they are working on the project. These include new comments from their classmates on their discussion posts, new feedback from their teachers, and results of auto-scored items. In the Classroom Monitor tool, it alerts teachers about steps where students are getting stuck or individual students' performance based on certain criteria. The real-time communication system (see below) sends notifications to users in real-time. 
 
 == Improved Saving ==
 
-WISE5 auto-saves students' work at set intervals to minimize lost work. WISE treats each save as a revision,  and allows students to revert to a previous revision. Teachers and researchers can see how the students changed their work over time. The authoring tool and classroom monitor also save more frequently. 
+WISE5 auto-saves students' work at set intervals to minimize lost work. WISE treats each save as a revision,  and allows students to view and revert to previous revisions. Teachers and researchers can see how the students changed their work over time. The authoring tool and classroom monitor also save more frequently. 
 
 == Real-time Communication ==
 
@@ -58,12 +58,12 @@ WISE5 works on tablets and desktops of different screen sizes. On smaller screen
 
 === AngularJS ===
 
-The student VLE, the teacher classroom monitor tool, and the authoring tool have all been re-built using [[AngularJS|https://angularjs.org]] and share a lot of the codebase. This allows us to re-use code and styles across the different tools and write unit tests.
+The student VLE, the teacher classroom monitor tool, and the authoring tool have all been re-built using [[AngularJS|https://angularjs.org]] and share a lot of the codebase. This allows re-use of code and styles across the different tools.
 
 === ECMAScript6 ===
 
-WISE5 client-side is written with ECMAScript6 and makes use of the new features of the modern javascript language. We use the Babel transpiler to support older browsers. [[Go here|https://github.com/lukehoban/es6features]] to learn more about ES6.
+WISE5 client-side applications are written with ECMAScript6 and makes use of the new features of the modern javascript language. We use the Babel transpiler to support older browsers. [[Go here|https://github.com/lukehoban/es6features]] to learn more about ES6.
 
 == Unit and Integration Tests ==
 
-WISE5 has unit tests and integration tests that cover essential code and functionality. We write tests using Karma, Jasmine, Protractor and AngularMock and test every commit using Travis CI. You can see the builds here: [[here|https://travis-ci.org/WISE-Community/WISE]]
+WISE5 has unit tests and integration tests written using Karma, Jasmine, Protractor and AngularMock. Every commit to the code repository is tested using Travis CI. You can see the builds here: [[here|https://travis-ci.org/WISE-Community/WISE]].
