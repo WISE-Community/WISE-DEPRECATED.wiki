@@ -2,15 +2,15 @@
 
 == Virtual Learning Environment (VLE) ==
 
-A brand new student virtual learning environment (VLE) with a modern interface. The VLE initializes the project, loads components (see below), and manages student data. The new responsive interface is designed to work across multiple devices and screen sizes. The VLE can run in standalone web page or be embedded in another learning management system.
+The new student virtual learning environment (VLE) initializes the project, loads components (see below), and manages student data. The new responsive interface is designed to work across multiple devices and screen sizes. The VLE can run in standalone web page or be embedded in another learning management system.
 
 == Authoring Tool ==
 
-A brand new authoring tool to allow authors to create and edit WISE5 projects. WISE5 projects have a different project structure than WISE4. Various navigation mechanisms like branches, groups, and constraints can be authored.
+The new authoring tool allows authors to create and edit WISE5 projects. WISE5 projects have a different project structure than WISE4. Various navigation mechanisms like branches, groups, and constraints can be authored.
 
 == Grading Tool ==
 
-A brand new grading tool to allow teachers to easily see student progress and student work. You can read more on the WISE5 Grading Tool [[here|https://github.com/WISE-Community/WISE/wiki/WISE5-Classroom-Monitor-Tool]]
+The new grading tool allows teachers to easily see student progress and student work and get an overview of the class in the Dashboard view. You can read more on the WISE5 Grading Tool [[here|https://github.com/WISE-Community/WISE/wiki/WISE5-Classroom-Monitor-Tool]]
 
 == Notebook ==
 
