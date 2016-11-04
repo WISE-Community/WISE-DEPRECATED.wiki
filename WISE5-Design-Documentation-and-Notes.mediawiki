@@ -1,8 +1,8 @@
 = Overview of New Features in WISE5 =
 
-== VLE (Virtual Learning Environment) ==
+== Virtual Learning Environment (VLE) ==
 
-A brand new student virtual learning environment (VLE) with a modern interface. The VLE initializes the project, loads components (see below), and manages student data. The new responsive interface is designed to work across multiple devices and screen sizes.
+A brand new student virtual learning environment (VLE) with a modern interface. The VLE initializes the project, loads components (see below), and manages student data. The new responsive interface is designed to work across multiple devices and screen sizes. The VLE can run in standalone web page or be embedded in another learning management system.
 
 == Authoring Tool ==
 
@@ -12,14 +12,19 @@ A brand new authoring tool to allow authors to create and edit WISE5 projects. W
 
 A brand new grading tool to allow teachers to easily see student progress and student work. You can read more on the WISE5 Grading Tool [[here|https://github.com/WISE-Community/WISE/wiki/WISE5-Classroom-Monitor-Tool]]
 
+== Notebook ==
+
+Students can take notes, write reports, save bookmarks, and ask questions in their notebook as they work through the project. Students save their observations and ideas using text, image attachments, or image snippets of models and graphs in the project. Students can work on a report during the course of the project using the notes. A bookmark can be used to remember markers in the project so that the students can jump to it quickly. A question can be used to remember questions that students have, or places where they need help. You can read more about the notebook [[here|https://github.com/WISE-Community/WISE/wiki/WISE5-Notebook]].
+
+== Planning Activity ==
+
+Students can customize project structure and plan their activity by selecting and ordering from a collection of pre-authored steps. Planning activities are used in design projects where students choose the process for building their model. Authors can scaffold planning by giving students choices of items to add, and the choices can be constrained. 
+
 == Components and Multi-Part Steps ==
 
-A "Component" is a project data type that allows students to read text, watch videos, answer multiple choice questions, fill out a table, plot a graph, and perform other activities. Multiple components (of same or different types) can be displayed in the same page. You can read more on WISE5 components [[here|https://github.com/WISE-Community/WISE/wiki/WISE5-Components]].
+A "Component" is a project data type that allows students to read text, watch videos, answer multiple choice questions, fill out a table, plot a graph, and perform other activities. Multiple components (of same or different types) can be displayed in the same page, and components can share data with each other (Ex: between simulation and graph). You can read more on WISE5 components [[here|https://github.com/WISE-Community/WISE/wiki/WISE5-Components]].
 
-== Notebook ==
-Students can take notes, save bookmarks, and ask questions in their notebook as they work through the project. A note can have text and image attachments and save students' thoughts and ideas. A bookmark can be used to remember markers in the project so that the students can jump to it quickly. A question can be used to remember questions that students have, or places where they need help. You can read more about the notebook [[here|https://github.com/WISE-Community/WISE/wiki/WISE5-Notebook]].
-
-== Transitions ==
+== Adaptive Instruction using Transitions ==
 
 WISE5 projects are no longer confined to the linear structure that WISE4 projects were restricted to. A step can now transition to any other step in the project when the next button is clicked. Authored "transition logic" chooses which step the student should go to next. Transition logic can be based on many parameters like whether they visited a certain step, whether they completed a certain step, what score they received on a certain step, whether they answered a certain step correctly, and others. This allows the project to support a choose your own adventure style of navigation.
 
@@ -43,7 +48,7 @@ WISE5 auto-saves students' work at set intervals to minimize lost work. WISE tre
 
 WISE5 tools allow students to have discussions and teachers to monitor students' progress in real-time. These tools are built on the [[WebSocket protocol|https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API]] and allows better collaboration between classmates.
 
-== Client-Side re-write using modern language and frameworks ==
+== Modern Language and Frameworks ==
 
 === Responsive UI ===
 
