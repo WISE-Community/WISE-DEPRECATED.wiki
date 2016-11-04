@@ -1,0 +1,30 @@
+= WISE5 Goals =
+
+WISE5 will drastically improve the client-side applications like the Student Virtual Learning Environment (VLE), Teacher Classroom Management Tool, and the Project Authoring Tool. Many new features will be added, including adaptive navigation, planning activities, student notebooks, and real-time collaboration and notification tools. The projects will work devices of all types and sizes. Changes to the server-side codebase will expand WISE’s capabilities to interoperate with outside systems.
+
+== 1. New Project Structure ==
+
+The project structure will be modified to support adaptive navigation, student-led investigations, and branching activities. Instead of having a linear step-by-step workflow, students will be transitioned between steps based on a new transition function and constraint system that takes student work and events as input. Multiple navigation interfaces like visual map and navigation lists will be supported. This gives authors more flexibility to create dynamic projects.
+
+== 2. Components and Multi-Part Steps ==
+
+A "Component" is a project data type that allows students to read text, watch videos, answer multiple choice questions, fill out a table, plot a graph, and perform other activities. This is the equivalent of steps in previous versions of WISE. Multiple components (of same or different types) can be displayed in the same page side-by-side or top-to-bottom, and components will be able to share data with each other (Ex: between simulation and graph).
+
+== 3. Real-time collaborative tools == 
+
+Real-time communication/messaging will play a major role in WISE5, and this will be integrated across different tools like the teacher Classroom Manager and student project interface.  The growing automated assessment and feedback tools in WISE will integrate with the messaging system to enable real-time alerts and adaptive navigation.
+
+== 4. Rewrite client-side (with AngularJS) ==
+
+By rewriting the client-side code (Student VLE, Authoring Tool, and Grading Tool) with the new project structure and adaptive navigation in mind, everything will work more seamlessly. By having the AngularJS framework do most of the heavy-lifting, we won’t need to write as much code and will be able to focus more on user needs. We can also improve user interface and user experience as part of this effort.
+
+== 5. Interoperability and Extendability ==
+
+WISE5 will allow outside systems like NetLogo, SURGE, graphing libraries, and analytic tools to integrate more easily with WISE components and vise-versa. Installation sequence and documentation will be more simple and clear so that open source developers can develop with WISE easily. 
+
+== 6. Additional Goals ==
+
+Redesign the WISE public site (design, aesthetics, content)
+Redesign user account pages and creating a more useful teacher home page/run manager
+Redesign the project library, improve visibility of user-generated content (public WISE library)
+Integrate social/collaboration tools more closely with teacher accounts (like the Discourse-based discussion area, custom projects, teaching tips, etc.)
