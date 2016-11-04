@@ -11,17 +11,17 @@ This page is mainly for developers and server administrators. WISE is a research
 == Develop WISE locally ==
 * [[Develop WISE without IDE (easy and quick, suitable for most)|https://github.com/WISE-Community/WISE/wiki/How-to-Setup-WISE:-Local-Development-Environment-without-using-IDE]]
 * [[Develop WISE with Eclipse (a bit long to set up but provides more debugging options)|https://github.com/WISE-Community/WISE/wiki/How-to-Setup-WISE:-Local-Development-Environment-using-Eclipse]]<br/>
+* [[Design Document and Notes|https://github.com/WISE-Community/WISE/wiki/WISE5-Design-Documentation-and-Notes]]
 
 == Install WISE on your server == 
 * [[v4.8 and newer|https://github.com/WISE-Community/WISE/wiki/How-to-Setup-WISE-on-a-Server]]
 * [[Latest Deployment Model|https://github.com/WISE-Community/WISE/wiki/How-to-Setup-WISE:-Latest-Deployment-Model]]
 
-
 == Contribute/ask questions to WISE developers ==
 
 Come join the dev group! http://groups.google.com/group/wise-dev
 
-== More information plus nightly and stable release builds ==
+== Nightly and stable release builds ==
 
 Visit http://wise5.org to download stable/nightly builds and sample curriculum. You can read the release notes here: https://github.com/WISE-Community/WISE/wiki/WISE-Release-Notes <br/>
 
