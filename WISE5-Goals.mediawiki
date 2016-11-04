@@ -24,7 +24,7 @@ WISE5 will allow outside systems like NetLogo, SURGE, graphing libraries, and an
 
 == 6. Additional Goals ==
 
-Redesign the WISE public site (design, aesthetics, content)
-Redesign user account pages and creating a more useful teacher home page/run manager
-Redesign the project library, improve visibility of user-generated content (public WISE library)
-Integrate social/collaboration tools more closely with teacher accounts (like the Discourse-based discussion area, custom projects, teaching tips, etc.)
+# Redesign the WISE public site (design, aesthetics, content)
+# Redesign user account pages and creating a more useful teacher home page/run manager
+# Redesign the project library, improve visibility of user-generated content (public WISE library)
+# Integrate social/collaboration tools more closely with teacher accounts (like the Discourse-based discussion area, custom projects, teaching tips, etc.)
