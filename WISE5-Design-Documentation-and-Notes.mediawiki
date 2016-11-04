@@ -1,8 +1,10 @@
 = Overview of New Features in WISE5 =
 
+WISE5 greatly improves on the client-side applications like the Student Virtual Learning Environment (VLE), Teacher Classroom Management Tool, and the Project Authoring Tool. Many new features have been added, including adaptive navigation, planning activities, student notebooks, and real-time collaboration and notification tools. The new projects works across devices of all types and sizes. Changes to the server-side codebase expand WISE’s capabilities to interoperate with outside systems. You can read the WISE5 goals [[here|https://github.com/WISE-Community/WISE/wiki/WISE5-Goals]].
+
 == Virtual Learning Environment (VLE) ==
 
-The new student virtual learning environment (VLE) initializes the project, loads components (see below), and manages student data. The new responsive interface is designed to work across multiple devices and screen sizes. The VLE can run in standalone web page or be embedded in another learning management system.
+The new student virtual learning environment (VLE) initializes the project, loads components (see below), and manages student data. The new responsive interface is designed to work across multiple devices and screen sizes. The VLE can also run in standalone mode inside a web page or be embedded in another learning management system.
 
 == Authoring Tool ==
 
@@ -50,9 +52,9 @@ WISE5 tools allow students to have discussions and teachers to monitor students'
 
 == Modern Language and Frameworks ==
 
-=== Responsive UI ===
+=== Modern and Responsive UI ===
 
-WISE5 works on tablets and desktops of different screen sizes. On smaller screens, the interface adapts to fit and show only the important views.
+WISE5 works on tablets and desktops of different screen sizes. On smaller screens, the interface adapts to fit and show only the important views. We use the [[Material Design|https://material.google.com]] framework to create modern, intuitive designs.
 
 === AngularJS ===
 
@@ -64,4 +66,4 @@ WISE5 client-side is written with ECMAScript6 and makes use of the new features 
 
 == Unit and Integration Tests ==
 
-WISE5 has unit tests and integration tests that cover most of the essential code and functionality. We write tests using Karma, Jasmine, and AngularMock and test every commit using Travis CI. You can see the builds here: [[here|https://travis-ci.org/WISE-Community/WISE]]
+WISE5 has unit tests and integration tests that cover essential code and functionality. We write tests using Karma, Jasmine, Protractor and AngularMock and test every commit using Travis CI. You can see the builds here: [[here|https://travis-ci.org/WISE-Community/WISE]]
