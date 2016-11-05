@@ -68,33 +68,49 @@ WISE5 client-side applications are written with ECMAScript6 and makes use of the
 
 WISE5 has unit tests and integration tests written using Karma, Jasmine, Protractor and AngularMock. Every commit to the code repository is tested using Travis CI. You can see the builds here: [[here|https://travis-ci.org/WISE-Community/WISE]].
 
-= Portal (user and classroom management) =
+= WISE Architecture =
 
-The portal manages user accounts and classroom runs and launches programs like the VLE, Authoring Tool, and Classroom Monitor Tool. It connects to the underlying database for data storage and manages real-time communication between the different tools using WebSockets.
+== Portal (user and classroom management) ==
+
+The portal manages user accounts and classroom runs and acts as a launch point for client-side applications like the VLE, Authoring Tool, and Classroom Monitor Tool. It connects to the underlying database for data storage and manages real-time communication between the different tools using WebSockets.
+
+The portal implements users, authentication, authorization, groups, projects, and runs.
 
 WISE's portal is a web application written in Java using the SpringFramework. It connects to the underlying database using Hibernate.
 
-== Authentication & Authorization (User Accounts & Permissions) ==
+=== Authentication & Authorization (User Accounts & Permissions) ===
 
 WISE supports different user types (e.g. students, teachers, researchers, admins) and permissions (e.g. who can view/edit/share projects). The portal handles user account registrations and authentication.
 
-== Projects ==
+=== Projects ===
 
 WISE Projects define the curriculum step content and how they are sequenced together. It is stored a JSON object and saved in a project.json text file along with resources like images and animations, which are stored in the "assets" folder. Since the project can be stored on a file system, it can be zipped up and shared between multiple WISE instances. Change tracking systems like Git can be used to track changes to a project. You can download sample projects from [[wise5.org|http://wise5.org]].
 
-== Runs ==
+=== Runs ===
 
-== Groups ==
+=== Groups ===
 Periods, Workgroups
 
-= VLE =
+== Student Virtual Learning Environment (VLE) ==
 
-= Authoring Tool =
+A student's typical interaction with WISE begins with a student logging into the portal using a browser, finding the run that they're working on, and clicking on the "run project" button. This launches the Student VLE application, where the student can view the project content and answer questions.
 
-= Grading Tool =
+The VLE can be implemented in many ways. WISE5's primary VLE is written as a client-side javascript application.
 
-= Researcher Tool =
+== Authoring Tool ==
 
-= Database =
+A WISE author, typically a researcher or a teacher, can launch the Authoring Tool and make changes to a project.
+
+A WISE Project is simply a collection of files, so the simplest implementation of the Authoring Tool can be any existing Text Editor on a user's system. WISE5's primary Authoring Tool is written as a client-side javascript application.
+
+== Classroom Monitor Tool ==
+
+A teacher can launch the Classroom Monitor Tool to grade student work and manage student groups.
+
+WISE5's primary Classroom Monitor Tool is written as a client-side javascript application.
+
+== Researcher Tool ==
+
+== Database ==
 
 WISE stores user information, classroom data, and event logs in the database. WISE supports MySQL and HSQLDB.
