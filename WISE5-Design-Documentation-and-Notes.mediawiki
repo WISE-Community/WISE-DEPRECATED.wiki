@@ -70,23 +70,31 @@ WISE5 has unit tests and integration tests written using Karma, Jasmine, Protrac
 
 = WISE Architecture =
 
+WISE is comprised of many components in one easy-to-install package. WISE solves common problems like user management, grouping, content delivery, student and teacher data management, and event data logging, and makes them available via applications like the Portal, Student Virtual Learning Environment, Teacher Classroom Monitor, Project Authoring Tool, and Researcher Tool. Most of the components are loosely coupled and can be extended or swapped with another similar implementation.
+
 == Portal (user and classroom management) ==
 
 The portal manages user accounts and classroom runs and acts as a launch point for client-side applications like the VLE, Authoring Tool, and Classroom Monitor Tool. It connects to the underlying database for data storage and manages real-time communication between the different tools using WebSockets.
 
-The portal implements users, authentication, authorization, groups, projects, and runs.
+The key components in the portal are users, authentication, authorization, groups, projects, and runs. Projects can be authored by users with authoring permissions and run in classrooms by groups of students.
 
-WISE's portal is a web application written in Java using the SpringFramework. It connects to the underlying database using Hibernate.
+The WISE portal is a web application written in Java using the [[Spring Framework|https://projects.spring.io/spring-framework/]]. It connects to the underlying database using Hibernate and currently supports MySQL and HSQLDB.
 
 === Authentication & Authorization (User Accounts & Permissions) ===
 
-WISE supports different user types (e.g. students, teachers, researchers, admins) and permissions (e.g. who can view/edit/share projects). The portal handles user account registrations and authentication.
+WISE supports different user types (e.g. students, teachers, researchers, admins) and permissions (e.g. who can view/edit/share projects). The WISE portal handles user account registration and authentication by using [[Spring Security|http://projects.spring.io/spring-security]].
 
 === Projects ===
 
-WISE Projects define the curriculum step content and how they are sequenced together. It is stored a JSON object and saved in a project.json text file along with resources like images and animations, which are stored in the "assets" folder. Since the project can be stored on a file system, it can be zipped up and shared between multiple WISE instances. Change tracking systems like Git can be used to track changes to a project. You can download sample projects from [[wise5.org|http://wise5.org]].
+A WISE Project contains the curriculum content and how they are sequenced together. For example, a project about Global Climate Change contains many activities in linear and non-linear order that the students must complete. The Portal keeps track of all projects in the database and displays them to the teachers so they can run them in classrooms (see "Runs" section below).
+
+The project is stored as a JSON object and saved in a project.json text file, along with resources like images and animations which are stored in the "assets" folder. Since the project can be stored on a file system, it can be compressed and shared between multiple WISE instances. Version control systems like Git can be used to track changes to a project and allow authors to revert to a previous version or allow researchers to see how the teachers changed the project over time. 
+
+You can download sample projects from [[wise5.org|http://wise5.org]].
 
 === Runs ===
+
+Once a teacher chooses a Project to use in their classroom, they can set up a Run of the Project. Their students can add themselves to this new Run and work on the Project using the Student Virtual Learning Environment (see below). Students can work alone or with their classmates. A student can be associated with multiple Runs by different teachers and carry over their account from year-to-year, which allows longitudinal studies.
 
 === Groups ===
 Periods, Workgroups
