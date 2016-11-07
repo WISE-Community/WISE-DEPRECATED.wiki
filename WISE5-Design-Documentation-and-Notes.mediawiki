@@ -109,7 +109,7 @@ The VLE can be implemented in many ways. WISE5's primary VLE is written as a cli
 
 A WISE author, typically a researcher or a teacher, can launch the Authoring Tool and make changes to a project.
 
-A WISE Project is simply a collection of files, so the simplest implementation of the Authoring Tool can be any existing Text Editor on a user's system. WISE5's primary Authoring Tool is written as a client-side javascript application.
+A WISE Project is simply a collection of files, so in theory a text editor can be used to make changes to the project. WISE5's primary Authoring Tool is written as a client-side javascript application with various useful features and shortcuts.
 
 == Classroom Monitor Tool ==
 
@@ -119,6 +119,19 @@ WISE5's primary Classroom Monitor Tool is written as a client-side javascript ap
 
 == Researcher Tool ==
 
-== Database ==
+== Data storage ==
 
 WISE stores user information, classroom data, and event logs in the database. WISE supports MySQL and HSQLDB.
+
+WISE stores curriculum and students' uploaded files (images, videos) on the filesystem.
+
+=== Student Data ===
+
+Component Work<br/>
+Events<br/>
+Uploaded files<br/>
+
+=== Teacher Data ===
+
+Annotations<br/>
+Events
