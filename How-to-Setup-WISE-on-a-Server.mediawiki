@@ -36,11 +36,9 @@ If you encounter problems while setting up WISE, or would like to contribute to 
 <table>
 <tr><th>Path on server</th><th>description</th></tr>
 <tr><td>$CATALINA_HOME</td><td>where you installed tomcat</td></tr>
-<tr><td>$CATALINA_HOME/webapps</td><td>tomcat's webapps directory, where wise.war and jnlp.war will go</td></tr>
+<tr><td>$CATALINA_HOME/webapps</td><td>tomcat's webapps directory, where wise.war will go</td></tr>
 <tr><td>$CATALINA_HOME/webapps/wise.war</td><td>you will be downloading wise.war here</td></tr>
-<tr><td>$CATALINA_HOME/webapps/jnlp.war</td><td>you will be downloading jnlp.war here</td></tr>
 <tr><td>$CATALINA_HOME/webapps/wise</td><td>tomcat will put the exploded wise project here</td></tr>
-<tr><td>$CATALINA_HOME/webapps/jnlp</td><td>tomcat will put the exploded jnlp project here</td></tr>
 <tr><td>$CATALINA_HOME/webapps/curriculum</td><td>hosted directory for curriculum (authored-content) files</td></tr>
 <tr><td>$CATALINA_HOME/webapps/studentuploads</td><td>hosted directory for files uploaded by students</td></tr>
 <tr><td>$CATALINA_HOME/logs/catalina.out</td><td>tomcat log file</td></tr>
@@ -68,9 +66,8 @@ If you encounter problems while setting up WISE, or would like to contribute to 
 <b>Note:</b> make sure to set appropriate ownership/permissions on 'studentuploads' and 'curriculum' directories so that your tomcat process can read/write. Most-likely you won't have to do anything if you are running the above commands as the same user that will start/stop the tomcat process. If you have trouble in the later steps, check the permissions/ownership of these folders!
 <br/>
 
-4. Download wise-X.war jnlp-Y.war from this page: http://wise4.org and put them inside $CATALINA_HOME/webapps (X and Y represent versions). Make sure that the names are wise.war and jnlp.war once they're downloaded. You should now have<br/>
+4. Download wise-X.war from http://wise5.org and put it inside $CATALINA_HOME/webapps (X represents version). Make sure that the name is wise.war once it's downloaded. You should now have<br/>
 * $CATALINA_HOME/webapps/wise.war
-* $CATALINA_HOME/webapps/jnlp.war 
 * $CATALINA_HOME/webapps/curriculum/ folder
 * $CATALINA_HOME/webapps/studentuploads/ folder
 
@@ -83,9 +80,8 @@ If you encounter problems while setting up WISE, or would like to contribute to 
   $ ./startup.sh
 </pre> 
 
-Wait for tomcat to complete startup. This will explode the wise.war and jnlp.war files from above and make these directories: 
+Wait for tomcat to complete startup. This will explode the wise.war file from above and make this directory: 
 * $CATALINA_HOME/webapps/wise/ and
-* $CATALINA_HOME/webapps/jnlp/
 
 Note: Here's a useful command to let you see the log output in real-time:
 <pre>
@@ -107,7 +103,7 @@ Note: Here's a useful command to let you see the log output in real-time:
 Modify $CATALINA_HOME/webapps/wise/WEB-INF/classes/wise.properties to match your settings. See comments within file for details.<br/><br/>
 <b>Notes</b>
 * Be sure to change curriculum_base_dir to point to the absolute path to your $CATALINA_HOME/webapps/curriculum directory.<br/>
-* If you're running on a public server and want the public to be able to see your instance of WISE, be sure to change "localhost:8080" with your appropriate hostname, like "wise4.xyz.edu:8080".<br/>
+* If you're running on a public server and want the public to be able to see your instance of WISE, be sure to change "localhost:8080" with your appropriate hostname, like "wise.xyz.edu:8080".<br/>
 * If you want to specify your own database username/password/schema name, be sure to specify them in this file and note them for later step.<br/>
 * Be sure to change wiseBaseDir to point to the absolute path to your $CATALINA_HOME/webapps/wise directory.<br/><br/>
 
@@ -169,9 +165,9 @@ Modify $CATALINA_HOME/webapps/wise/WEB-INF/classes/wise.properties to match your
   $ rm -rf wise.war wise
 </pre>
 
-5. Download the war file that you want to update: wise.war or jnlp.war from this page: http://wise4.org and put it inside $CATALINA_HOME/webapps. Make sure that their names are wise.war and jnlp.war (no version number).
+5. Download the wise.war file from this page: http://wise5.org and put it inside $CATALINA_HOME/webapps. Make sure that the name is wise.war (no version number).
 
-6. Start tomcat, by running $CATALINA_HOME/bin/startup.sh. This will explode the war files and make the right directories.
+6. Start tomcat, by running $CATALINA_HOME/bin/startup.sh. This will explode the war file and make the right directories.
 
 7. Stop tomcat, re-insert the files you backed up above into the right places.
 <pre>
