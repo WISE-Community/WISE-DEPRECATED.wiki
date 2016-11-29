@@ -3,7 +3,11 @@ This document shows WISE release notes and tasks that the server admins must do 
 
 If you have questions about this page, email us here: https://groups.google.com/forum/#!forum/wise-dev
 
-== Version 5.2 (in development) ==
+== Version 5.3 ==
+In development (target release Dec. 2016) | [[Release Notes|https://github.com/WISE-Community/WISE/wiki/WISE-v5.3-Release-Notes]]
+
+== Version 5.2 ==
+Released Sep. 9, 2016 | [[Release Notes|https://github.com/WISE-Community/WISE/wiki/WISE-v5.2-Release-Notes]]
 
 == Version 5.1 ==
 Released May. 26, 2016 | [[Release Notes|https://github.com/WISE-Community/WISE/wiki/WISE-v5.1-Release-Notes]]
