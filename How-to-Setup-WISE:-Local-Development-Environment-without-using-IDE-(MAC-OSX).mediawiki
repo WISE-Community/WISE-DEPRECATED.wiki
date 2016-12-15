@@ -1,5 +1,5 @@
 == Introduction ==
-This is a quick and easy way to start developing WISE using java, maven, and git on OSX. It uses maven's embedded-tomcat server and hsqldb and configures WISE to default settings.
+This is a quick and easy way to start developing WISE using java, maven, and git on MAC OSX. It uses maven's embedded-tomcat server and hsqldb and configures WISE to default settings.
 
 == What you need ==
 * a Mac, with root permission
@@ -34,9 +34,9 @@ This is a quick and easy way to start developing WISE using java, maven, and git
  $ cd WISE
  WISE $ chmod u+x wise.sh
 
-4. Run wise.sh with "run" param. This will configure WISE to use default settings, create database tables and populates them with initial values, and start WISE using maven's embedded tomcat server. The first time will take a while, so go get some coffee while it runs!
+4. Run wise.sh with "dev" param. This will configure WISE to use default settings, create database tables and populates them with initial values, and start WISE using maven's embedded tomcat server. The first time will take a while, so go get some coffee while it runs!
 
- WISE $ ./wise.sh run
+ WISE $ ./wise.sh dev
 
  ...
  [INFO,CustomDispatcherServlet,localhost-startStop-1] FrameworkServlet 'dispatcher': initialization started
@@ -53,48 +53,31 @@ To get you started quickly, WISE comes with sample users:<br/>
 <br/>
 You can also create your own accounts via the WISE create account page.
 
-5 (optional). If you are planning to make changes to javascript files in the src/main/webapp/wise5 directory, open up another terminal and run this command:
-  WISE $ npm run transpile
-
-(This will run the babel transpiler that watches for files changes and transpiles them from ES6->ES5)
-
-If you are planning to make changes to WISE styling (SCSS) files in the src/main/webapp/wise5 directory, you can run this command:
-
-  WISE $ npm run watch-sass
-
-(This will run the gulp default task, which will watch SCSS files in the wise5/style and wise5/themes/*/style directories and compile *.scss -> *.css)
-
-If you'd like to watch both ES6 and SCSS files and automatically compile/transpile them, you can run this command:
-
-  WISE $ npm run watch-all
-
-(This will run both the babel transpiler and the gulp SASS compiler together)
-
-To see more details about WISE5 theming and styling, visit [[https://github.com/WISE-Community/WISE/wiki/WISE5-Styling-and-Themes]].
-
 6. That's it. You can go off on your own, or follow steps in "First time getting started" page if you want to learn how to add projects to your WISE instance: https://github.com/WISE-Community/WISE/wiki/WISE-Administrator-Resources#First_time_getting_started
 
 7. To stop WISE, issue an abort command to kill the tomcat process (ctrl-c).
 
 == Persist data across WISE restarts ==
-Next time you want to run WISE and use the same data (accounts, student logs, etc), run wise.sh with the "run" command
+Next time you want to run WISE and use the same data (accounts, student logs, etc), run wise.sh with the "dev" command
 
- WISE $ ./wise.sh run
+ WISE $ ./wise.sh dev
 
 == Reset data to initial state == 
 To wipe-out any previously-saved data and start with a fresh sample user data (sample teachers, students, projects, runs, etc), run wise.sh with the "reset" command.
 
  WISE $ ./wise.sh reset
 
-Then, start WISE by running wise.sh with the "run" command.
+Then, start WISE by running wise.sh with the "dev" command.
 
- WISE $ ./wise.sh run
+ WISE $ ./wise.sh dev
 
 == Making and testing changes to code ==
 
 As you are developing, if you are only making changes in jsp, javascript, html, or css files (src/main/webapps/**/[*.jsp,*.js,*.html,*.css]), you don't need to restart. Your changes will be reflected in your browser immediately when you save the file and refresh the browser.<br/>
 <br/>
-When you make changes to other files (*.java, *.properties), you will need to stop WISE by killing the tomcat process with "ctrl-c" and restarting it by running "./wise.sh run".
+When you make changes to other files (*.java, *.properties), you will need to stop WISE by killing the tomcat process with "ctrl-c" and restarting it by running "./wise.sh dev".
+
+To see more details about WISE5 theming and styling, visit [[https://github.com/WISE-Community/WISE/wiki/WISE5-Styling-and-Themes]].
 
 === Running unit tests ===
 
@@ -118,7 +101,7 @@ Step 2. Download the Self-Propelled Vehicles WISE5 Project from http://wise5.org
 
 Step 3. Make sure WISE is running:
 
-  WISE $ ./wise.sh run
+  WISE $ ./wise.sh dev
 
 Step 4. Open up a new terminal and start the webdriver-manager inside your WISE directory
 
@@ -151,7 +134,7 @@ You can manually change the port that will be used to run WISE. Let's say you wa
  studentuploads_base_www=http://localhost:9000/wise/studentuploads
 
 4. Start WISE
- WISE $ ./wise.sh run
+ WISE $ ./wise.sh dev
 
 == Troubleshooting ==
 Please write to the developer mailing list if you get stuck! https://groups.google.com/forum/#!forum/wise-dev
@@ -160,7 +143,7 @@ Please write to the developer mailing list if you get stuck! https://groups.goog
 
 If you see "no output folder" exception in the console when you log in as admin, you will need to run the script as root. 
 
- WISE $ sudo ./wise.sh run
+ WISE $ sudo ./wise.sh dev
 
 See here for details about this exception: http://stackoverflow.com/questions/18348741/message-java-lang-illegalstateexception-no-output-folder
 
