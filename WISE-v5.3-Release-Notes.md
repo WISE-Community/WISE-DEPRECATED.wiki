@@ -8,7 +8,7 @@
 
 # Release Schedule 
 
-v5.3 Release Dec 16 2016 [[Announcement|https://groups.google.com/forum/#!topic/wise-dev/6jTeH0GGY6o]]<br/>
+v5.3 Release Dec 16 2016 [[Announcement|https://groups.google.com/forum/#!topic/wise-dev/vlcf0gAf5ZA]]<br/>
 v5.2.1 Released Nov 4, 2016 [[Announcement|https://groups.google.com/forum/#!topic/wise-dev/RMurVnL_x74]]<br/>
 
 # Download 
