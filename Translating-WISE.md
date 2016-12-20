@@ -8,9 +8,53 @@ The following components are translatable:
 * **WISE themes**: Includes WISE main theme and WISE star map theme.
 * **Projects (authored content)**: Using the Authoring Tool (which is part of the VLE), curriculum authors can create projects in their own language.
 
-Completed Translations: Spanish, and Dutch.<br/>
-Need help translating:  Simplified/Traditional Chinese, Japanese, German, Thai, Turkish. New language translations are also welcome.<br/>
-Please join the WISE Translation group here: https://wise-discuss.berkeley.edu/t/wise-in-other-languages/18 and help us translate!
+# Translate WISE5
+
+You'll be translating directly on GitHub, where we host our code.
+
+1. Go to http://github.com and sign up for a new account.
+
+2. Find the file that you'll be translating from the "Translation Files" list section below. Each of these links will list all the languages. You'll want to edit the file i18n_LOCALE.json, where LOCALE is your language. (es=spanish, ja=japanese, zh_CN=simplified chinese, zh_TW=traditional chinese, etc). Click on the link to view the file. 
+
+  In this example, we'll be translating the Open Response component in Japanese.
+
+  ![Choose Language](https://github.com/WISE-Community/WISE/blob/gh-pages/chooseLanguage.png)
+
+
+3. Click on the "Edit this file" icon (a pencil icon). This will open the edit page view. 
+
+  ![Click to Edit](https://github.com/WISE-Community/WISE/blob/gh-pages/clickToEdit.png)
+
+4. Translate by editing the strings on the right side of the colon (":").
+
+  ![Edit Right Side](https://github.com/WISE-Community/WISE/blob/gh-pages/editRightSide.png)
+
+5. When you are done, or want to take a break, save your work by scrolling to the bottom of the page and click con "Commit Changes". You can keep the fields selected by default. This will save your changes.
+
+  ![Commit Changes](https://github.com/WISE-Community/WISE/blob/gh-pages/commitChanges.png)  
+
+6. Repeat for other tools and components.
+
+## Translation Files
+### Tools
+* VLE: https://github.com/WISE-Community/WISE/tree/master/src/main/webapp/wise5/vle/i18n
+* Classroom Monitor: https://github.com/WISE-Community/WISE/tree/master/src/main/webapp/wise5/classroomMonitor/i18n
+* Authoring Tool: VLE: https://github.com/WISE-Community/WISE/tree/master/src/main/webapp/wise5/authoringTool/i18n
+
+### Components
+* Audio Oscillator: https://github.com/WISE-Community/WISE/tree/master/src/main/webapp/wise5/components/audioOscillator/i18n
+* Concept Map: https://github.com/WISE-Community/WISE/tree/master/src/main/webapp/wise5/components/conceptMap/i18n
+* Discussion: https://github.com/WISE-Community/WISE/tree/master/src/main/webapp/wise5/components/discussion/i18n
+* Draw: https://github.com/WISE-Community/WISE/tree/master/src/main/webapp/wise5/components/draw/i18n
+* Embedded: https://github.com/WISE-Community/WISE/tree/master/src/main/webapp/wise5/components/embedded/i18n
+* Graph: https://github.com/WISE-Community/WISE/tree/master/src/main/webapp/wise5/components/graph/i18n
+* HTML: https://github.com/WISE-Community/WISE/tree/master/src/main/webapp/wise5/components/html/i18n
+* Label: https://github.com/WISE-Community/WISE/tree/master/src/main/webapp/wise5/components/label/i18n
+* Match: https://github.com/WISE-Community/WISE/tree/master/src/main/webapp/wise5/components/match/i18n
+* Multiple Choice: https://github.com/WISE-Community/WISE/tree/master/src/main/webapp/wise5/components/multipleChoice/i18n
+* Open Response: https://github.com/WISE-Community/WISE/tree/master/src/main/webapp/wise5/components/openResponse/i18n
+* Outside URL: https://github.com/WISE-Community/WISE/tree/master/src/main/webapp/wise5/components/outsideURL/i18n
+* Table: https://github.com/WISE-Community/WISE/tree/master/src/main/webapp/wise5/components/table/i18n
 
 # Translate Portal, VLE, Themes, Steps
 
