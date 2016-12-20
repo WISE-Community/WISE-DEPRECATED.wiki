@@ -2,21 +2,21 @@
 # First time
 1. Install Docker from https://www.docker.com. You don't need to sign up or pay to use with WISE.
 
-2. Find the version of WISE that you want to use from this page: https://hub.docker.com/r/wisedocker/wise/tags. Note the tag name, and replace it in the command below. For this example, we'll be using "v5.2.1".
+2. Find the version of WISE that you want to use from this page: https://hub.docker.com/r/wisedocker/wise/tags. Note the tag name, and replace it in the command below. For this example, we'll be using "v5.3".
 
 3. Open your favorite terminal, and run this command to download and start WISE:
 
-    $ docker run --name wise5.2.1 -d -p 8080:8080 wisedocker/wise:v5.2.1
+    $ docker run --name wise5.3 -d -p 8080:8080 wisedocker/wise:v5.3
 
 4. Open your browser and go to http://localhost:8080/wise. You might need to wait a bit depending on your network, but you should see WISE running in your browser! WISE comes with default users. Read this page to get started adding projects to WISE: https://github.com/WISE-Community/WISE/wiki/WISE-Administrator-Resources
 
 5. To stop running WISE, run this command on your Terminal:
 
-    $ docker stop wise5.2.1
+    $ docker stop wise5.3
 
 # Starting WISE again
 1. Open your terminal, and run this command to start WISE:
 
-    $ docker start wise5.2.1
+    $ docker start wise5.3
 
 Your data from previous sessions should be persisted.
