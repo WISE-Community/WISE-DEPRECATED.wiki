@@ -21,60 +21,121 @@ Here are the WISE components that are included in the default WISE release. You 
 
 === Discussion === 
 
-[[demo|http://wise.berkeley.edu/project/demo#/vle/node35]]
-
 The Discussion component allows students to respond to a question and view and reply to their classmates' responses. Students can type text and attach images when writing their response. Discussion has the option to be "gated", where students must post their own answer before seeing other students' responses. Discussions happen in real-time.
 
+{| class="wikitable"
+|-
+|[[demo|http://wise.berkeley.edu/project/demo#/vle/node35]]
+|-
+|Auto-Grade Support?
+|NO
+|}
 === Draw ===
-
-[[demo|http://wise.berkeley.edu/project/demo#/vle/node25]]
 
 Students can use the tools in the Draw Component to draw sketches and models. The Draw Component has these tools: line, rectangle, circle, stamp, undo/redo, and free-form. Students can also add images from their own computer onto the drawing canvas.
 
+{| class="wikitable"
+|-
+|[[demo|http://wise.berkeley.edu/project/demo#/vle/node25]]
+|-
+|Auto-Grade Support?
+|YES
+|}
 === Embedded ===
-
-[[demo|http://wise.berkeley.edu/project/demo#/vle/node5]]
 
 If you've developed your own application and want to use it in a WISE project, you can use the "Embedded Component" which allows you to place your application inside WISE and access the WISE API to save and retrieve user data from your application.
 
+{| class="wikitable"
+|-
+|[[demo|http://wise.berkeley.edu/project/demo#/vle/node5]]
+|-
+|Auto-Grade Support?
+|YES
+|}
 === Graph ===
-
-[[demo|http://wise.berkeley.edu/project/demo#/vle/node28]]
 
 Students can create prediction graphs and compare against a graph with imported data using the Graph component. Authors can specify the axis and labels. This component supports multiple series, markers and regression.
 
+{| class="wikitable"
+|-
+|[[demo|http://wise.berkeley.edu/project/demo#/vle/node28]]
+|-
+|Auto-Grade Support?
+|NO
+|}
 === HTML ===
-
-[[demo|http://wise.berkeley.edu/project/demo#/vle/node1]]
 
 HTML page that can be authored and embedded within a WISE step. Authors can upload images and videos to the project and style the page using HTML and CSS via the Authoring Tool. HTML components are often used to present information or provide instructions for the students to read.
 
+{| class="wikitable"
+|-
+|[[demo|http://wise.berkeley.edu/project/demo#/vle/node1]]
+|-
+|Auto-Grade Support?
+|NO
+|}
 === Label Component ===
 
 Students can label items on an image using the Label component. They can choose from a pre-authored set of labels or add new labels on their own. 
 
+{| class="wikitable"
+|-
+|[[demo|http://wise.berkeley.edu/project/18656#/vle/node19]]
+|-
+|Auto-Grade Support?
+|YES
+|}
 === Match ===
 
 Match Component allows students to match "choice items" to their target "buckets" using drag and drop. The choice items can be text and/or images. The Match Component can be authored to automatically score and give feedback when the student submits their work.
 
+{| class="wikitable"
+|-
+|[[demo|http://wise.berkeley.edu/project/18656#/vle/node9]]
+|-
+|Auto-Grade Support?
+|YES
+|}
 === Multiple Choice ===
-
-[[demo|http://wise.berkeley.edu/project/demo#/vle/node22]]
 
 Students select one or more choices. Choices can have radio buttons or check boxes next to them and can consist of text, images, or html. A single correct choice or multiple correct choices can be specified for auto grading.
 
+{| class="wikitable"
+|-
+|[[demo|http://wise.berkeley.edu/project/demo#/vle/node22]]
+|-
+|Auto-Grade Support?
+|NO
+|}
 === Open Response ===
-
-[[demo|http://wise.berkeley.edu/project/demo#/vle/node2]]
 
 Students read a question or prompt and type up their response in a textarea. The prompt can contain text, images, or html. The students can use a plain text editor or rich text editor when typing their response.
 
+{| class="wikitable"
+|-
+|[[demo|http://wise.berkeley.edu/project/demo#/vle/node2]]
+|-
+|Auto-Grade Support?
+|YES
+|}
 === Outside URL ===
 
 A webpage can be displayed within a WISE component. All that is needed is the url to the outside web page.
-
+{| class="wikitable"
+|-
+|[[demo|http://wise.berkeley.edu/project/18656#/vle/node18]]
+|-
+|Auto-Grade Support?
+|NO
+|}
 === Table ===
 
-[[demo|http://wise.berkeley.edu/project/demo#/vle/node19]]
-
 Students are shown a table with a certain number of rows and a certain number of columns. A cell in the table can have pre-authored text in it. Cells can also be made read only to the student.
+
+{| class="wikitable"
+|-
+|[[demo|http://wise.berkeley.edu/project/demo#/vle/node19]]
+|-
+|Auto-Grade Support?
+|NO
+|}
