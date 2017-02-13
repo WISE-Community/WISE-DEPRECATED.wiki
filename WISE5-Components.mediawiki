@@ -65,7 +65,8 @@ Students can create prediction graphs and compare against a graph with imported 
 |}
 === HTML ===
 
-HTML page that can be authored and embedded within a WISE step. Authors can upload images and videos to the project and style the page using HTML and CSS via the Authoring Tool. HTML components are often used to present information or provide instructions for the students to read.
+HTML components are often used to present evidence or provide instructions for the students to read.
+Authors can upload images and videos to the project and style the page using HTML and CSS via the Authoring Tool. 
 
 {| class="wikitable"
 |-
@@ -76,7 +77,8 @@ HTML page that can be authored and embedded within a WISE step. Authors can uplo
 |}
 === Label Component ===
 
-Students can label items on an image using the Label component. They can choose from a pre-authored set of labels or add new labels on their own. 
+Students can label items on an image using the Label component. They can choose from a pre-authored set of labels or add new labels on their own. The Label Component can be authored to automatically score and give feedback when the student submits their work.
+
 
 {| class="wikitable"
 |-
@@ -105,11 +107,11 @@ Students select one or more choices. Choices can have radio buttons or check box
 |[[demo|http://wise.berkeley.edu/project/demo#/vle/node22]]
 |-
 |Auto-Grade Support?
-|NO
+|YES
 |}
 === Open Response ===
 
-Students read a question or prompt and type up their response in a textarea. The prompt can contain text, images, or html. The students can use a plain text editor or rich text editor when typing their response.
+Students read a question or prompt and type up their response in a text area. The prompt can contain text, images, or html. The students can use a plain text editor or rich text editor when typing their response. Student responses can be auto-graded in real-time.
 
 {| class="wikitable"
 |-
@@ -130,7 +132,7 @@ A webpage can be displayed within a WISE component. All that is needed is the ur
 |}
 === Table ===
 
-Students are shown a table with a certain number of rows and a certain number of columns. A cell in the table can have pre-authored text in it. Cells can also be made read only to the student.
+Students are shown a table with a certain number of rows and a certain number of columns. A cell in the table can have pre-authored text in it. Cells can also be made read-only to the student.
 
 {| class="wikitable"
 |-
