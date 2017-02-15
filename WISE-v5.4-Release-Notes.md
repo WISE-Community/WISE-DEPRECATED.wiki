@@ -34,8 +34,9 @@ This release requires Tomcat 8.0.x and and java 7+ to work with WebSockets. WISE
 
 MySQL:
 <pre>
-1. Add notebookItemId column to annotations table
-alter table annotations add notebookItemId int(11) null after studentWorkId;
+1. Add localNotebookItemId and notebookItemId columns to annotations table
+alter table annotations add localNotebookItemId varchar(30) null after studentWorkId;
+alter table annotations add notebookItemId int(11) null after localNotebookItemId;
 
 alter table annotations
     add constraint FK_lklpu3fwsovjhx5wqsjlah0ov
