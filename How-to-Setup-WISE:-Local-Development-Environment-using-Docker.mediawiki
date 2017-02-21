@@ -22,7 +22,7 @@ This is a quick and easy way to start developing WISE using your favorite text e
 
 2. Open a terminal, and run this command to download and start WISE. This will download the development environment within Docker, set up WISE to use default settings, create database tables and populate them with initial values, and start WISE using maven's embedded tomcat server. The first time will ask you for your GitHub credentials because we need to bypass the GitHub rate limit: https://developer.github.com/v3/#rate-limiting. After authenticating, it and take a while to download all the dependencies, so go get some coffee while it runs! 
 
-Note: if you're a Windows user using PowerShell, you will need to change $(pwd) to ${PWD}. For example, you should change '''$(pwd):/home/wise''' to '''${PWD}:/home/wise''' and '''$(pwd)/.m2:/home/wise/.m2''' to '''${PWD}/.m2:/home/wise/.m2'''.
+NOTE: if you're a Windows user, you will need to change $(pwd) to ${PWD}. For example, you should change '''$(pwd):/home/wise''' to '''${PWD}:/home/wise''' and '''$(pwd)/.m2:/home/wise/.m2''' to '''${PWD}/.m2:/home/wise/.m2'''.
 
  $ cd WISE
  WISE $ docker run --name wise-dev -it -p 8080:8080 -v $(pwd):/home/wise -v $(pwd)/.m2:/home/wise/.m2 -w /home/wise -e MAVEN_CONFIG=/home/wise/.m2 -u wise wisedocker/wise-dev
@@ -38,12 +38,26 @@ Note: if you're a Windows user using PowerShell, you will need to change $(pwd) 
 
 After some time, WISE will start running on localhost:8080/wise.
 
+NOTE: Windows users may also need to take a few more actions after the WISE container is downloaded and running:
+* While WISE is running, open up a new terminal, navigate to your WISE directory, and start a bash session for the Docker container:
+  $ cd WISE
+  WISE $ docker exec -it wise-dev bash
+* Install gulp:
+  WISE $ sudo npm install --global gulp-cli
+* Rebuild node-sass:
+  WISE $ npm rebuild node-sass
+* Exit bash:
+  WISE $ exit
+* You can then close the extra terminal window if you like. Shutdown the WISE Docker instance and restart (see step 5).
+
+
 3. View WISE on your browser. Go to [[http://localhost:8080/wise/index.html]].<br/><br/>
 To get you started quickly, WISE comes with sample users:<br/>
 - sample admin user: admin/pass<br/>
 - sample teachers: preview/wise<br/>
 <br/>
 You can also create your own accounts via the WISE create account page.
+
 
 4. That's it. You can go off on your own, or follow steps in "First time getting started" page if you want to learn how to add projects to your WISE instance: https://github.com/WISE-Community/WISE/wiki/WISE-Administrator-Resources#First_time_getting_started
 
