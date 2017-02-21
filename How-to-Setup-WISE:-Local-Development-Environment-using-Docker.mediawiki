@@ -22,7 +22,7 @@ This is a quick and easy way to start developing WISE using your favorite text e
 
 2. Open a terminal, and run this command to download and start WISE. This will download the development environment within Docker, set up WISE to use default settings, create database tables and populate them with initial values, and start WISE using maven's embedded tomcat server. The first time will ask you for your GitHub credentials because we need to bypass the GitHub rate limit: https://developer.github.com/v3/#rate-limiting. After authenticating, it and take a while to download all the dependencies, so go get some coffee while it runs! 
 
-Note: if you're a Windows user, you might need to change the directory delimiter. For example, you might need to change $(pwd)/.m2 to $(pwd)\.m2.
+Note: if you're a Windows user using PowerShell, you will need to change $(pwd) to ${PWD}. For example, you should change $(pwd):/home/wise to ${PWD}:/home/wise and $(pwd)/.m2:/home/wise/.m2 to ${PWD}/.m2:/home/wise/.m2.
 
  $ cd WISE
  WISE $ docker run --name wise-dev -it -p 8080:8080 -v $(pwd):/home/wise -v $(pwd)/.m2:/home/wise/.m2 -w /home/wise -e MAVEN_CONFIG=/home/wise/.m2 -u wise wisedocker/wise-dev
