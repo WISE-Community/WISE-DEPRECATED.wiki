@@ -32,6 +32,8 @@ Open a terminal, and run the following command to download and start WISE. This 
 ```
  $ cd WISE
  WISE $ docker run --name wise-dev -it -p 8080:8080 -v $(pwd):/home/wise -v $(pwd)/.m2:/home/wise/.m2 -w /home/wise -e MAVEN_CONFIG=/home/wise/.m2 -u wise wisedocker/wise-dev
+  Unable to find image 'wisedocker/wise-dev:latest' locally
+  latest: Pulling from wisedocker/wise-dev
   ...
   Would you like to set up your GitHub credentials? [yes]:yes
   If using two-factor authentication or to avoid using your password you can generate an access token at https://github.com/settings/tokens. Ensure it has public_repo scope access.
@@ -60,6 +62,8 @@ Finally, open PowerShell, and run the following command to download and start WI
 ```
  $ cd WISE
  WISE $ docker run --name wise-dev -it -p 8080:8080 -v ${PWD}:/home/wise -v ${PWD}/.m2:/home/wise/.m2 -w /home/wise -e MAVEN_CONFIG=/home/wise/.m2 -u wise wisedocker/wise-dev
+  Unable to find image 'wisedocker/wise-dev:latest' locally
+  latest: Pulling from wisedocker/wise-dev
   ...
   Would you like to set up your GitHub credentials? [yes]:yes
   If using two-factor authentication or to avoid using your password you can generate an access token at https://github.com/settings/tokens. Ensure it has public_repo scope access.
@@ -74,7 +78,8 @@ After some time, WISE will start running on http://localhost:8080/wise.
 
 
 ## 4. View WISE on your browser
-Go to [[http://localhost:8080/wise/index.html]].
+Open your browser and go to http://localhost:8080/wise/index.html. You should see the WISE homepage.
+
 To get you started quickly, WISE comes with sample users:
 - sample admin user: admin/pass
 - sample teachers: preview/wise
