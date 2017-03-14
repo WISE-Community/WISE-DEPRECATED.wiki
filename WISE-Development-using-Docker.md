@@ -47,13 +47,14 @@ After some time, WISE will start running on http://localhost:8080/wise.
 
 ## 3. Start WISE (Windows users only)
 
-First, make sure that Docker is running using Linux containers. Right-click on the Docker icon in the task bar. If it says "Switch to Linux containers...", click on it to switch.
+First, make sure that Docker is running using Linux containers. Right-click on the Docker icon in the task bar. If it says "Switch to Linux containers...", click on it to switch. If it says "Switch to Windows containers...", leave it as it is.
 
 ![Make sure that you are using Linux containers, not Windows](https://cloud.githubusercontent.com/assets/119416/23880437/e34749b2-0810-11e7-846e-077bc218403f.png) 
 
-Next, make sure that your drive is shared with Docker so we can share the WISE checkout with Docker.
-![Share drive with Docker]
-(https://cloud.githubusercontent.com/assets/119416/23881524/4082521e-0818-11e7-9b0f-f85c4c1704cb.png)
+
+Next, make sure that your drive is shared with Docker so we can share the WISE checkout with Docker. Right-click on the Docker icon in the task bar, and click on "Settings..." to bring up the settings dialog. Check the drive to share it with Docker.
+
+![Share drive with Docker](https://cloud.githubusercontent.com/assets/119416/23881524/4082521e-0818-11e7-9b0f-f85c4c1704cb.png)
 
 Finally, open PowerShell, and run the following command to download and start WISE. This will download the development environment within Docker, set up WISE to use default settings, create database tables and populate them with initial values, and start WISE using maven's embedded tomcat server. The first time will ask you for your GitHub credentials because we need to bypass the GitHub rate limit: https://developer.github.com/v3/#rate-limiting. After authenticating, it and take a while to download all the dependencies, so go get some coffee while it runs!
 ```
