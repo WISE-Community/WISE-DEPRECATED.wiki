@@ -9,14 +9,9 @@ This is a quick and easy way to start developing WISE using your favorite text e
 
 # Initial set up
 
-## 1. Fork WISE repository on GitHub
-Click on the fork button on https://github.com/WISE-Community/WISE.
-
-You should now have your own WISE repository at https://github.com/[GITHUB_USERNAME]/WISE.
-
-## 2. Clone WISE project locally
+## 1. Clone WISE project locally
 ```
- $ git clone https://github.com/[GITHUB_USERNAME]/WISE.git
+ $ git clone https://github.com/WISE-Community/WISE.git
  Cloning into 'WISE'...
  remote: Reusing existing pack: 12456, done.
  remote: Counting objects: 165, done.
@@ -27,7 +22,7 @@ You should now have your own WISE repository at https://github.com/[GITHUB_USERN
  Checking connectivity... done
 ```
 
-## 3. Start WISE (Mac users only)
+## 2. Start WISE (Mac users only)
 Open a terminal, and run the following command to download and start WISE. This will download the development environment within Docker, set up WISE to use default settings, create database tables and populate them with initial values, and start WISE using maven's embedded tomcat server. The first time will ask you for your GitHub credentials because we need to bypass the GitHub rate limit: https://developer.github.com/v3/#rate-limiting. After authenticating, it and take a while to download all the dependencies, so go get some coffee while it runs! 
 ```
  $ cd WISE
@@ -47,7 +42,7 @@ Open a terminal, and run the following command to download and start WISE. This 
 After some time, WISE will start running on http://localhost:8080/wise.
 
 
-## 3. Start WISE (Windows users only)
+## 2. Start WISE (Windows users only)
 
 First, make sure that Docker is running using Linux containers. Right-click on the Docker icon in the task bar. If it says "Switch to Linux containers...", click on it to switch. If it says "Switch to Windows containers...", leave it as it is.
 
@@ -77,7 +72,7 @@ Finally, open PowerShell, and run the following command to download and start WI
 After some time, WISE will start running on http://localhost:8080/wise.
 
 
-## 4. View WISE on your browser
+## 3. View WISE on your browser
 Open your browser and go to http://localhost:8080/wise/index.html. You should see the WISE homepage.
 
 To get you started quickly, WISE comes with sample users:
@@ -86,10 +81,10 @@ To get you started quickly, WISE comes with sample users:
 
 You can also create your own accounts via the WISE create account page.
 
-## 5. Add projects
+## 4. Add projects
 Now that you have WISE running locally, follow steps in "First time getting started" page if you want to learn how to add projects to your WISE instance: https://github.com/WISE-Community/WISE/wiki/WISE-Administrator-Resources#First_time_getting_started
 
-## 6. Stop WISE
+## 5. Stop WISE
 To stop WISE, issue an abort command to kill the docker process (ctrl-c).
 
 # Persist data across WISE restarts
