@@ -1,13 +1,16 @@
 # Introduction
 This is a quick and easy way to start developing WISE using your favorite text editor, git, and Docker. If you have problems, please create an issue on GitHub or email the developer list: https://groups.google.com/forum/#!forum/wise-dev
 
-# What you need
+# What you'll need
 * A Mac or Windows PC, with admin privileges
 * [[Git 1.7+|http://git-scm.com/downloads]]
-* Docker from https://www.docker.com. You don't need to sign up or pay to use with WISE.
+* Docker, Community Edition, from https://www.docker.com. You don't need to sign up or pay to use with WISE.
 * GitHub account
 
 # Initial set up
+
+## 0. Install dependencies.
+Check that you have installed the items on "What you'll need" section above. Make sure that Docker is running.
 
 ## 1. Clone WISE project locally
 ```
