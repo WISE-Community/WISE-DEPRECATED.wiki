@@ -30,6 +30,10 @@ This release requires Tomcat 8.0.x and and java 7+ to work with WebSockets. WISE
 # Updating Instructions 
 (for people upgrading from v5.3)
 
+## Add supportedLocales to wise.properties
+(in wise.properties file:
+supportedLocales=en,ar,zh_TW,zh_CN,nl,fr,de,he,it,ja,ko,pt,es,th,tr
+
 ## 1. Run queries to update database 
 
 MySQL:
@@ -42,5 +46,8 @@ alter table annotations
     add constraint FK_lklpu3fwsovjhx5wqsjlah0ov
     foreign key (notebookItemId)
     references notebookItems (id);   
+
+2. Insert new translator role
+insert into granted_authorities (authority, OPTLOCK) values ("ROLE_TRANSLATOR",0)
 </pre>
 
