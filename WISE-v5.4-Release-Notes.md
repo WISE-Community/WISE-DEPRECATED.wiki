@@ -49,5 +49,8 @@ alter table annotations
 
 2. Insert new translator role
 insert into granted_authorities (authority, OPTLOCK) values ("ROLE_TRANSLATOR",0)
+
+3. Update the language field for 'en_US' users
+update user_details set language='en' where language='en_US';
 </pre>
 
