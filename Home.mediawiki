@@ -10,7 +10,7 @@ This page is mainly for developers and server administrators. WISE is a research
 
 == Develop WISE locally ==
 * [[Develop WISE locally using Docker|https://github.com/WISE-Community/WISE/wiki/WISE-Development-using-Docker]]
-* [[Develop WISE without IDE for Mac OSX developers (quick and easy, recommeded if you have OSX and want an alternative to the Docker method above)|https://github.com/WISE-Community/WISE/wiki/How-to-Setup-WISE:-Local-Development-Environment-without-using-IDE-(MAC-OSX)]]
+* [[Develop WISE locally without Docker (an alternative to the Docker method above)|https://github.com/WISE-Community/WISE/wiki/How-to-Setup-WISE-Local-Development]]
 * [[Develop WISE with Eclipse (a bit long to set up but provides more debugging options)|https://github.com/WISE-Community/WISE/wiki/How-to-Setup-WISE:-Local-Development-Environment-using-Eclipse]]<br/>
 * [[Design Document and Notes|https://github.com/WISE-Community/WISE/wiki/WISE5-Design-Documentation-and-Notes]]
 
