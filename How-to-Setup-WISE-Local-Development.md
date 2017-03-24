@@ -1,24 +1,43 @@
-== Introduction ==
-This is a quick and easy way to start developing WISE using java, maven, and git on MAC OSX. It uses maven's embedded-tomcat server and hsqldb and configures WISE to default settings. If you have problems, please create an issue or email the developer list: https://groups.google.com/forum/#!forum/wise-dev
+# Introduction
+This is a quick and easy way to start developing WISE using java, maven, and git on Mac and Windows PC. It uses maven's embedded-tomcat server and hsqldb and configures WISE to default settings. If you have problems, please ask us on our Gitter channel https://gitter.im/WISE-Community/WISE, create an issue, or email the developer list: https://groups.google.com/forum/#!forum/wise-dev
 
-== What you need ==
-* a Mac, with root permission
+# What you need
+* A Mac or Windows PC running Windows 10 with admin permission
 * [[JDK 8|http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html]]
 * [[Maven 3.3+|http://maven.apache.org/download.cgi]]
 * [[Git 1.7+|http://git-scm.com/downloads]]
-* [[Node|https://nodejs.org]] & NPM (comes installed with Node)
+* [[Node|https://nodejs.org]] & NPM (NPM comes installed with Node)
 
-== Initial set up ==
-1. Download and install jdk, maven, git, and node. Set JAVA_HOME variable to point to your jdk, and add maven to your PATH, like so:
+# Initial set up
+1. Download and install jdk, maven, git, and node. Set JAVA_HOME variable to point to your jdk, and add maven to your PATH.
+
+**Mac OSX**:
+```
   (change below as needed and add in ~/.bash_profile)
   export JAVA_HOME=`/usr/libexec/java_home -v 1.8`
   export PATH="/usr/local/maven-3.3.9/bin":$PATH
 
   (read the new settings)
   $ source ~/.bash_profile
+```
+
+**Windows**:<br/>
+Enable Developer Mode http://www.windowscentral.com/how-install-bash-shell-command-line-windows-10
+
+When installing Git, make sure that you also install the Git Bash tool 
+
+Add new JAVA_HOME variable and point to your jdk:
+[[https://cloud.githubusercontent.com/assets/119416/24226912/ad8058e2-0f26-11e7-81dd-6a689e2b284e.png]]
+
+Add path_to_maven_install\bin to your path:
+[[https://cloud.githubusercontent.com/assets/119416/24226919/bca56010-0f26-11e7-8479-f2314d9ecf08.png]]
+
+Verify that you have the correct settings:
+[[https://cloud.githubusercontent.com/assets/119416/24226926/c26b04aa-0f26-11e7-90de-97e516b8f222.png]]
+
 
 2. Clone WISE project
-
+```
  $ git clone https://github.com/WISE-Community/WISE.git
  Cloning into 'WISE'...
  remote: Reusing existing pack: 12456, done.
@@ -28,14 +47,14 @@ This is a quick and easy way to start developing WISE using java, maven, and git
  Receiving objects: 100% (12621/12621), 158.19 MiB | 2.56 MiB/s, done.
  Resolving deltas: 100% (4890/4890), done.
  Checking connectivity... done
-
+```
 3. Make wise.sh script file executable
-
+```
  $ cd WISE
  WISE $ chmod u+x wise.sh
-
+```
 4. Run wise.sh with "dev" param. This will configure WISE to use default settings, create database tables and populates them with initial values, and start WISE using maven's embedded tomcat server. The first time will take a while, so go get some coffee while it runs!
-
+```
  WISE $ ./wise.sh dev
 
  ...
@@ -43,13 +62,13 @@ This is a quick and easy way to start developing WISE using java, maven, and git
  [INFO,CustomDispatcherServlet,localhost-startStop-1] FrameworkServlet 'dispatcher': initialization completed in 1219 ms
  Jan 18, 2014 1:34:20 PM org.apache.coyote.AbstractProtocol start
  INFO: Starting ProtocolHandler ["http-bio-8080"]
-
+```
 When you see these lines at the end, WISE is running on localhost:8080.
 
 5. View WISE on your browser. Go to [[http://localhost:8080/wise/index.html]].<br/><br/>
 To get you started quickly, WISE comes with sample users:<br/>
-- sample admin user: admin/pass<br/>
-- sample teachers: preview/wise<br/>
+* sample admin user: admin/pass<br/>
+* sample teachers: preview/wise<br/>
 <br/>
 You can also create your own accounts via the WISE create account page.
 
@@ -57,21 +76,21 @@ You can also create your own accounts via the WISE create account page.
 
 7. To stop WISE, issue an abort command to kill the tomcat process (ctrl-c).
 
-== Persist data across WISE restarts ==
+# Persist data across WISE restarts
 Next time you want to run WISE and use the same data (accounts, student logs, etc), run wise.sh with the "dev" command
-
+```
  WISE $ ./wise.sh dev
-
-== Reset data to initial state == 
+```
+# Reset data to initial state
 To wipe-out any previously-saved data and start with a fresh sample user data (sample teachers, students, projects, runs, etc), run wise.sh with the "reset" command.
-
+```
  WISE $ ./wise.sh reset
-
+```
 Then, start WISE by running wise.sh with the "dev" command.
-
+```
  WISE $ ./wise.sh dev
-
-== Making and testing changes to code ==
+```
+# Making and testing changes to code
 
 You can make changes to WISE using your favorite text editor.
 
@@ -83,49 +102,51 @@ Here's the WISE5 design documentation and notes: https://github.com/WISE-Communi
 
 To see more details about WISE5 theming and styling, visit [[https://github.com/WISE-Community/WISE/wiki/WISE5-Styling-and-Themes]].
 
-=== Committing changes ===
+# Committing changes 
 
 Use command-line git or git client tools like GitHub Client/SourceTree/Tower to commit your changes back to the GitHub project. https://help.github.com/articles/adding-a-file-to-a-repository-using-the-command-line
 
-=== Running unit tests ===
+# Running unit tests 
 
 WISE uses [[karma|https://karma-runner.github.io]] for the unit tests. These tests are run every time a new change is committed to the codebase. You can see the current build result [[here|https://travis-ci.org/WISE-Community/WISE]].
 
 Step 1. run the tests
-
+```
   npm test
+```
 
-=== Running end-to-end (integration) tests ===
+# Running end-to-end (integration) tests 
 
 WISE uses [[protractor|https://angular.github.io/protractor]] for testing the front-end code. Currently these tests are run on the developer's machines, but in the future, we would like to set it up so that they would run every time a new change is committed to the codebase.
 
 Step 1. Read the instructions on protractor site to install protractor. Try running the sample tests on the page to get familiar with how it works. 
 
 Step 2. Download the Self-Propelled Vehicles WISE5 Project from http://wise5.org  and save it in src/main/webapp/curriculum/demo project. When you are finished, your directory should look like this:
-
+```
   WISE $ ls -la src/main/webapp/curriculum/demo/
   assets
   project.json
-
+```
 Step 3. Make sure WISE is running:
-
+```
   WISE $ ./wise.sh dev
-
+```
 Step 4. Open up a new terminal and start the webdriver-manager inside your WISE directory
-
+```
   WISE $ webdriver-manager start --standalone
-
+```
 Step 5. Open up a new terminal and run the tests:
-
+```
   WISE $ protractor src/main/webapp/wise5/test-e2e/conf.js
-
-== Changing port from 8080 to something else ==
+```
+# Changing port from 8080 to something else 
 
 You can manually change the port that will be used to run WISE. Let's say you want to run WISE on port 9000 instead.
 
 1. Stop WISE (ctrl-c)
 
 2. In WISE/pom.xml, change the "port" element in "org.apache.tomcat.maven" plugin section:
+```
  ...
  <plugin>
   <groupId>org.apache.tomcat.maven</groupId>
@@ -134,23 +155,25 @@ You can manually change the port that will be used to run WISE. Let's say you wa
   <port>9000</port>
  ...
  </plugin>
-
+```
 3. In WISE/src/main/resources/wise.properties, change "wiseBaseURL", "curriculum_base_www", and "studentuploads_base_www": 
+```
  wiseBaseURL=http://localhost:9000/wise
  curriculum_base_www=http://localhost:9000/wise/curriculum
  studentuploads_base_www=http://localhost:9000/wise/studentuploads
-
+```
 4. Start WISE
+```
  WISE $ ./wise.sh dev
-
-== Troubleshooting ==
+```
+# Troubleshooting 
 Please write to the developer mailing list if you get stuck! https://groups.google.com/forum/#!forum/wise-dev
 
-=== Trouble logging in as admin ===
+## Trouble logging in as admin 
 
 If you see "no output folder" exception in the console when you log in as admin, you will need to run the script as root. 
-
+```
  WISE $ sudo ./wise.sh dev
-
+```
 See here for details about this exception: http://stackoverflow.com/questions/18348741/message-java-lang-illegalstateexception-no-output-folder
 
