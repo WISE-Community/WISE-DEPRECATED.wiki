@@ -12,10 +12,10 @@
 * [Using MySQL](#using-mysql)
 
 # Introduction
-This is a quick and easy way to start developing WISE using your favorite text editor, git, and Docker. If you have problems, please create an issue on GitHub or email the developer list: https://groups.google.com/forum/#!forum/wise-dev
+This is a quick and easy way to start developing WISE using your favorite text editor, git, and Docker. If you have problems, please ask us on our Gitter channel https://gitter.im/WISE-Community/WISE, create an issue, or email the developer list: https://groups.google.com/forum/#!forum/wise-dev.
 
-If you'd like to set up a local development environment without using Docker, please see this page (only works on Mac at the moment):
-https://github.com/WISE-Community/WISE/wiki/How-to-Setup-WISE:-Local-Development-Environment-without-using-IDE-(MAC-OSX)
+If you'd like to set up a local development environment without using Docker, please see this page:
+https://github.com/WISE-Community/WISE/wiki/How-to-Setup-WISE-Local-Development
 
 # What you will need
 * A Mac or Windows PC, with admin privileges
