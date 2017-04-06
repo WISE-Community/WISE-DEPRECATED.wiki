@@ -2,7 +2,7 @@
 
 This document will guide you through the process of setting up a server with your own WISE instance and updating it when a stable release becomes available.  This model suits most people.  If you want the latest and greatest WISE and/or would like to build WISE from source on the server, see this page: [[How-to-Setup-WISE:-Latest-Deployment-Model|WISE Latest Deployment Model]]
 
-If you encounter problems while setting up WISE, or would like to contribute to the open source effort, please email the WISE developer mailing list: [[http://groups.google.com/group/wise-dev|http://groups.google.com/group/wise-dev]]
+If you encounter problems while setting up WISE, or would like to contribute to the open source effort, please email the WISE developer mailing list [[http://groups.google.com/group/wise-dev|http://groups.google.com/group/wise-dev]] or chat with us on Gitter [[https://gitter.im/WISE-Community/WISE|https://gitter.im/WISE-Community/WISE]]
 
 
 == Terminology ==
