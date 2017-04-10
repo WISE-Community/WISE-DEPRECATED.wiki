@@ -1,3 +1,7 @@
+# Introduction
+You can use Docker to get WISE running on your local computer or server. This is a quick and painless way to get WISE running, but it is not recommended for actual use in classrooms. You should follow instructions on this page instead: https://github.com/WISE-Community/WISE/wiki/How-to-Setup-WISE-on-a-Server
+
+If you encounter problems please email the WISE developer mailing list http://groups.google.com/group/wise-dev or chat with us on Gitter https://gitter.im/WISE-Community/WISE
 
 # First time
 1. Install Docker from https://www.docker.com. You don't need to sign up or pay to use with WISE.
