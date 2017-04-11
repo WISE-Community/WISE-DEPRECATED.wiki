@@ -13,8 +13,8 @@ If you encounter problems while setting up WISE, or would like to contribute to 
 
 == What you'll need ==
 * roughly 20-60 minutes
-* Java 1.7+ or 1.8+
-* Apache Tomcat 8.0.x.  Download Tomcat 8.0.x from here: http://tomcat.apache.org/.  You can get the Binary, Core distribution as a zip or tar.gz
+* Java 1.8+
+* Apache Tomcat 8.5.x.  Download Tomcat 8.5.x from here: http://tomcat.apache.org/.  You can get the Binary, Core distribution as a zip or tar.gz
 * Set JAVA_HOME environment variable to the base path of the JDK. 
 * Set CATALINA_HOME environment variable to the Tomcat install directory.
 * Mysql 5.0+
@@ -47,11 +47,7 @@ If you encounter problems while setting up WISE, or would like to contribute to 
 = Installing WISE =
 1. Check that you have installed the items on "What you will need" section above.
 
-2. Allocate more memory to Tomcat. Add the line below at the bottom of $CATALINA_HOME/bin/setclasspath.sh file. Edit values as needed.
-<pre>
-  # for Java 1.7+:
-  JAVA_OPTS="$JAVA_OPTS -Xms1024m -Xmx2048m -XX:PermSize=1024m -XX:MaxPermSize=2048m"
-
+2. Allocate more memory to Tomcat. Add the line below at the bottom of $CATALINA_HOME/bin/setclasspath.sh file. <pre>
   # for Java 1.8+:
   JAVA_OPTS="$JAVA_OPTS -Xms1024m -Xmx2048m"
 </pre>
