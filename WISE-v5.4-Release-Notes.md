@@ -2,6 +2,7 @@
 * [Release Schedule](#release-schedule)<br/>
 * [Download](#download)<br/>
 * [Notes](#notes)<br/>
+* [Major Goals](#major-goals)<br/>
 * [Major Changes](#major-changes)<br/>
 * [Minor Changes](#minor-changes)<br/>
 * [Updating Instructions](#updating-instructions)
@@ -9,6 +10,8 @@
 # Release Schedule 
 
 v5.3.1 Released Feb 1, 2017 [[Announcement|https://groups.google.com/forum/#!topic/wise-dev/eqRZm0zEhYw]]<br/>
+v5.3.2 Released Feb 17, 2017 [[Announcement|https://groups.google.com/forum/#!topic/wise-dev/eK9XK10zGf4]]<br/>
+v5.3.3 Released Mar 17, 2017 [[Announcement|https://groups.google.com/forum/#!topic/wise-dev/HEwFntS_QdQ]]<br/>
 
 # Download 
 
@@ -16,13 +19,20 @@ v5.3.1 Released Feb 1, 2017 [[Announcement|https://groups.google.com/forum/#!top
 
 # Notes 
 
-[[WISE5 Goals|https://docs.google.com/document/d/1N0Yj3KJH4sKELc9ZgXv6IgFWR3d_A3o9cOEv4xFVags/edit]] Read WISE5's goals.
+[[WISE5 Goals|https://docs.google.com/document/d/1N0Yj3KJH4sKELc9ZgXv6IgFWR3d_A3o9cOEv4xFVags/edit]]
 
-[[WISE5 Design Doc and Notes|https://github.com/WISE-Community/WISE/wiki/WISE5-Design-Documentation-and-Notes]] Read this to get an overview of what's new in WISE5.
+[[WISE5 Design Doc and Notes|https://github.com/WISE-Community/WISE/wiki/WISE5-Design-Documentation-and-Notes]] 
 
 This release requires Tomcat 8.0.x and and java 7+ to work with WebSockets. WISE@Berkeley is using Tomcat 8.5.x with java 1.8 (as of Feb. 2017)
 
+# Major Goals
+1. Improve design and functionality of CM
+2. Notebook redesign
+3. Make AT easier to use
+4. Make easy to develop WISE on Windows
+
 # Major Changes
+
 
 # Minor Changes
 
@@ -30,11 +40,11 @@ This release requires Tomcat 8.0.x and and java 7+ to work with WebSockets. WISE
 # Updating Instructions 
 (for people upgrading from v5.3)
 
-## Add supportedLocales to wise.properties
+## 1. Add supportedLocales to wise.properties
 (in wise.properties file:
 supportedLocales=en,ar,zh_TW,zh_CN,nl,fr,de,he,it,ja,ko,pt,es,th,tr
 
-## 1. Run queries to update database 
+## 2. Run queries to update database 
 
 MySQL:
 <pre>
