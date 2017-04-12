@@ -17,8 +17,8 @@ If you encounter problems while setting up WISE, or would like to contribute to 
 * Apache Tomcat 8.5.x.  Download Tomcat 8.5.x from here: http://tomcat.apache.org/.  You can get the Binary, Core distribution as a zip or tar.gz
 * Set JAVA_HOME environment variable to the base path of the JDK. 
 * Set CATALINA_HOME environment variable to the Tomcat install directory.
-* Mysql 5.0+
-* Server. We've had success with CentOS 5.2+,6.0+,7.0+, and Ubuntu. You can also follow this page to install WISE on your local machine.
+* Mysql 5.5+
+* Server. We've had success with CentOS 5.2+,6.0+,7.0+, and Ubuntu 16.04. You can also follow this page to install WISE on your local machine.
 * RAM: 
 ** running locally, for personal use: at least 1GB.
 ** running on server with 1-30 concurrent users: at least 1 GB.
@@ -48,7 +48,6 @@ If you encounter problems while setting up WISE, or would like to contribute to 
 1. Check that you have installed the items on "What you will need" section above.
 
 2. Allocate more memory to Tomcat. Add the line below at the bottom of $CATALINA_HOME/bin/setclasspath.sh file. <pre>
-  # for Java 1.8+:
   JAVA_OPTS="$JAVA_OPTS -Xms1024m -Xmx2048m"
 </pre>
 
@@ -67,7 +66,7 @@ If you encounter problems while setting up WISE, or would like to contribute to 
 * $CATALINA_HOME/webapps/curriculum/ folder
 * $CATALINA_HOME/webapps/studentuploads/ folder
 
-5. Set appropriate permissions and then start Tomcat. 
+5. Set appropriate permissions and then start Tomcat (if needed). 
 <pre>
   $ cd $CATALINA_HOME/bin
   $ chmod u+x startup.sh
@@ -103,16 +102,16 @@ Modify $CATALINA_HOME/webapps/wise/WEB-INF/classes/wise.properties to match your
 * If you want to specify your own database username/password/schema name, be sure to specify them in this file and note them for later step.<br/>
 * Be sure to change wiseBaseDir to point to the absolute path to your $CATALINA_HOME/webapps/wise directory.<br/><br/>
 
-8. Create new user and databases in MySQL. For this example, we'll create a new mysql user username/password=wise4user/wise4pass.  The database will be called "wise_database". If you specified your own database username/password/schema name in the wise.properties file in the above step, remember to replace them accordingly.
+8. Create new user and databases in MySQL. For this example, we'll create a new mysql user username/password=wiseuser/wisepass.  The database will be called "wise_database". If you specified your own database username/password/schema name in the wise.properties file in the above step, remember to replace them accordingly.
 <pre>
    # log in as root
    $ mysql -u root -p     
-   # create new user wise4user, password wise4pass
-   mysql> create user 'wise4user'@'localhost' identified by 'wise4pass';
+   # create new user wiseuser, password wisepass
+   mysql> create user 'wiseuser'@'localhost' identified by 'wisepass';
    # create wise_database
    mysql> create database wise_database default character set=utf8;
-   # give wise4user access to the new database
-   mysql> grant all privileges on wise_database.* to 'wise4user'@'localhost' identified by 'wise4pass';
+   # give wiseuser access to the new database
+   mysql> grant all privileges on wise_database.* to 'wiseuser'@'localhost' identified by 'wisepass';
    mysql> flush privileges;  
    mysql> exit;
 </pre>    
@@ -122,7 +121,7 @@ Modify $CATALINA_HOME/webapps/wise/WEB-INF/classes/wise.properties to match your
   $ cd $CATALINA_HOME/webapps/wise/WEB-INF/classes/
   # replace db name and db_username as needed below to create tables for wise_database
   # and load it with initial values.
-  $ mysql wise_database -u wise4user -p < wise_db_init.sql
+  $ mysql wise_database -u wiseuser -p < wise_db_init.sql
 </pre>
 
 10. Start Tomcat. This time, WISE will read in the new settings and connect to mysql.
@@ -135,7 +134,7 @@ Modify $CATALINA_HOME/webapps/wise/WEB-INF/classes/wise.properties to match your
 
 12. Log in and change your admin password. Also try adding a sample project to your WISE instance. Follow "First Time Getting Started" section on this page: https://github.com/WISE-Community/WISE/wiki/WISE-Administrator-Resources
 
-13. Join the WISE Developer Mailing List at [[http://groups.google.com/group/wise-dev|http://groups.google.com/group/wise-dev]]. If you are hosting your WISE instance on a public server, create a new post on the mailing list with a link to it so that we can register it to connect with other WISE instances and share projects and step types.
+13. Join the WISE developer mailing list at [[http://groups.google.com/group/wise-dev|http://groups.google.com/group/wise-dev]] or come chat with us at [[https://gitter.im/WISE-Community/WISE|https://gitter.im/WISE-Community/WISE]]. Tell us about how you'll be using WISE, your success stories, and places where you had trouble.
 
 = Updating WISE =
 1. Read the release notes to understand what has changed and what you will need to do specifically to upgrade to the new version: https://github.com/WISE-Community/WISE/wiki/WISE-Release-Notes
@@ -149,7 +148,7 @@ Modify $CATALINA_HOME/webapps/wise/WEB-INF/classes/wise.properties to match your
 ### example of saving database and the files to a backup folder
 # make a backup directory on your home directory
   $ mkdir ~/backup      
-  $ mysqldump --databases wise_database -u wise4user -p > ~/backup/wise_db_backup_2010_09_05.sql
+  $ mysqldump --databases wise_database -u wiseuser -p > ~/backup/wise_db_backup_2010_09_05.sql
   $ cp $CATALINA_HOME/webapps/wise/WEB-INF/classes/wise.properties ~/backup/
 </pre>
 
