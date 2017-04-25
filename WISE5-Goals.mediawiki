@@ -1,6 +1,6 @@
 = WISE5 Goals =
 
-WISE5 will drastically improve the client-side applications like the Student Virtual Learning Environment (VLE), Teacher Classroom Management Tool, and the Project Authoring Tool. Many new features will be added, including adaptive navigation, planning activities, student notebooks, and real-time collaboration and notification tools. The projects will work devices of all types and sizes. Changes to the server-side codebase will expand WISE’s capabilities to interoperate with outside systems.
+WISE5 seeks to improve the client-side applications like the Student Virtual Learning Environment (VLE), Teacher Classroom Management Tool, and the Project Authoring Tool. Many new features will be added, including adaptive navigation, planning activities, student notebooks, and real-time collaboration and notification tools. The projects will work on devices of all types and sizes. Changes to the server-side code will expand WISE’s capabilities to interoperate with outside systems.
 
 == 1. New Project Structure ==
 
