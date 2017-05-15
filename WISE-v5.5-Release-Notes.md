@@ -67,3 +67,14 @@ This release requires Tomcat 8.0.x and and java 7+ to work with WebSockets. WISE
 
 # Updating Instructions 
 (for people upgrading from v5.4)
+
+1. Edit wise.properties
+We need to add "hibernate.dialect.storage_engine=myisam" and "c3p0.initialPoolSize=10" in wise.properties. See wise_sample.properties for example.
+```
+(in wise.properties):
+...
+hibernate.dialect.storage_engine=myisam
+...
+c3p0.initialPoolSize=10
+...
+```
