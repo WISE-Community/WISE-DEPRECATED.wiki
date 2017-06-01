@@ -1,6 +1,8 @@
 # Table of Contents
 
 * [WISE Architecture](#wise-architecture)
+  * [System Diagram](#system-diagram)
+  * [Database Description](#database-description)
 * [New Features in WISE5](#new-features-in-wise5)
   * [Virtual Learning Environment](#virtual-learning-environment)
   * [Authoring Tool](#authoring-tool)
@@ -20,12 +22,18 @@
 
 # WISE Architecture
 
+## System Diagram
 ![](https://cloud.githubusercontent.com/assets/119416/24127313/cf4c3b54-0d90-11e7-8e11-b1b3d6d557c7.png)
 
 
 WISE is comprised of many components in one easy-to-install package. WISE solves common problems like user management, grouping, content delivery, student and teacher data management, and event data logging, and makes them available via applications like the Portal, Student Virtual Learning Environment, Teacher Classroom Monitor, Project Authoring Tool, and Researcher Tool. Most of the components are loosely coupled and can be extended or swapped with another similar implementation.
 
 The server-side is written using the Spring Framework (Java), and communicates to the databases (MySQL, HSQLDB) using Hibernate/JDBC. It also stores static files like project content and students' uploaded assets in the file system. The client-side is written with HTML/JavaScript/CSS. 
+
+## Database Description
+
+Read about the details of the database that is used in WISE here: https://github.com/WISE-Community/WISE/wiki/Database-Description
+
 
 ## Portal (user and classroom management)
 
