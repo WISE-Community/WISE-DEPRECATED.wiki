@@ -56,15 +56,3 @@ user_details_related_to_roles | Relational table between user_details and their 
 vle_statistics | Stores statistics on students' and teachers' work, like number of student work, number of teacher scores and comments. | * Pages > Statistics<br/>* Email to admins
 wiseworkgroups | Stores information about workgroups in WISE that are used in runs. (will be merged with workgroups table in the future) | * Student > Run as Team<br/>* Teacher > Manage Workgroups
 workgroups | Stores information about workgroups in WISE that are used in runs. (will be merged with wiseworkgroups table in the future) | * Student > Run as Team<br/>* Teacher > Manage Workgroups
-
-
-
-
-
-
-
-
-
-
-
-# Table Details
