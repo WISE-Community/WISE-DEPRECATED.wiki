@@ -2,7 +2,7 @@ The following is an outline and description of the database tables created durin
 
 # Database Diagram
 
-The diagram below provides a visual overview of the WordPress database and the relations between the tables created during the WISE standard installation. The Table Overview below includes additional details on the tables and columns.  WISE4 tables have been omitted for simplicity.
+The diagram below provides a visual overview of the WISE database and the relations between the tables created during the standard installation. The Table Overview below includes additional details on the tables and columns.  WISE4 tables have been omitted for simplicity.
 
 ![WISE5 ER Diagram](https://raw.githubusercontent.com/wiki/WISE-Community/WISE/images/WISE5_only_ER_diagram.png)
 [(Download diagram)](https://raw.githubusercontent.com/wiki/WISE-Community/WISE/images/WISE5_only_ER_diagram.png "Download diagram")
@@ -26,8 +26,41 @@ groups | Group of students, like in a period or workgroup. | * Student > Join wo
 groups_related_to_users | A relational table that links students to groups that they belong to. | * Student > Join workgroup<br/>* Teacher > Create run > Choose periods
 modules | Stores a reference to the project content. (will be merged with curnits table in the future) | * Preview Project<br/>* Teacher > Authoring Tool
 newsitem | New items that appear in the main home page are stored in this table. Admins can also create news items that only teachers can see. | * Admin > Manage news items
-notifications | Stores alerts that are triggered in WISE, like "you have new feedback from your teacher", "another student replied to your post" | * Teacher > Grading Tool > Grade work<br/>* Student > View Feedback<br/>* Student > Discussion component
+notebookitems | Students' notes and reports are stored in this table. | * Student > VLE > Notebook
+notification | Stores alerts that are triggered in WISE, like "you have new feedback from your teacher", "another student replied to your post" | * Teacher > Grading Tool > Grade work<br/>* Student > View Feedback<br/>* Student > Discussion component
 offerings | Same as Runs table (will be merged with runs table in the future) | * Teacher > Create run
+portal | Stores portal settings like name, logInEnabled, etc | * Admin > Portal Settings
+portal_statistics | Stores portal statistics, like number of projects, runs, and users. | * Pages > Statistics<br/>* Email to admins
+project_metadata | Stores metadata about projects like lesson plan, language, grade range. (will be merged with the projects table in the future) | * Project Library<br/> * Authoring Tool > Edit Info
+projects | Stores projects information like name, date created, and reference to owner and metadata. | * Project Library
+projects_related_to_bookmarkers | Relational table between projects and users who bookmarked them | * Project Library
+projects_related_to_shared_owners | Relational table between projects and shared owners | * Project Library
+projects_related_to_tags | Relational table between projects and their tags, like "library", "public" | * Project Library<br/>* Admin > Manage Projects
+Runs | Stores run information like name, date created and reference to owner and project. | * Teacher > My Runs<br/>*Teacher > Set up a Run
+runs_related_to_announcements | Relational table between runs and teacher-created announcements that goes out to students | * Teacher > Announcements<br/>* Student > View Announcements
+runs_related_to_groups | Relational table between runs and the periods in the run | * Teacher > Set up a Run<br/>* Student > Add a Run
+runs_related_to_shared_owners | Relational table between runs and their shared owners | * Teacher > My Runs<br/>* Teacher > Share Run
+runstatus | Stores run settings during the course of the run, like "isAllPeriodsPaused", "paused message". | * Teacher > Grading Tool > Pause Screens
+studentAssets | Stores information about assets that are uploaded by students, like file path | * Student > VLE > Upload image<br/>* Teacher > Grading Tool > View Student Assets
+studentstatus | Stores students' overall status as they're working through the project, like completion progress, which steps are visited, locked, etc. The information is used to display overall progress to teachers in the Teacher Dashboard | * Student > VLE<br/>* Teacher > Grading Tool > Dashboard
+studentWork | Stores student work for all components, including whether it was auto-saved, or saved-by-submit. | * Student > VLE
+student_attendance | Stores which students were present when they worked on the project each day. | * Student > Start Project > Team Sign In
+student_user_details | Stores information specific to the Student user on top of the common user_details table, like birthday | * Student > Create Account
+tags | Stores different types of project tags, like "public", "library", "research" | * Project Library<br/>* Admin > Manage Projects
+teacher_user_details | Stores information specific to the Teacher user on top of the common user_details table, like school name and display name. | * Teacher > Create Account<br/> * Teacher > Edit Account
+users | Stores row of users. The actual details are stored in user_details table | * Teacher > Create Account<br/>* Student > Create Account
+user_details | Stores information about users that are common in teachers and students like user name, password, and language | * Teacher > Create Account<br/>* Student > Create Account
+user_details_related_to_roles | Relational table between user_details and their roles, like "Teacher", "Resercher", "Student", and "Admin". The roles are assigned when users create accounts and also by Admin users. | * Teacher > Create Account<br/>* Student > Create Account<br/>* Admin > Manage Users
+vle_statistics | Stores statistics on students' and teachers' work, like number of student work, number of teacher scores and comments. | * Pages > Statistics<br/>* Email to admins
+wiseworkgroups | Stores information about workgroups in WISE that are used in runs. (will be merged with workgroups table in the future) | * Student > Run as Team<br/>* Teacher > Manage Workgroups
+workgroups | Stores information about workgroups in WISE that are used in runs. (will be merged with wiseworkgroups table in the future) | * Student > Run as Team<br/>* Teacher > Manage Workgroups
+
+
+
+
+
+
+
 
 
 
