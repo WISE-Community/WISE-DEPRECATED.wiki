@@ -86,3 +86,29 @@ hibernate.dialect.storage_engine=innodb               <- add this line
 c3p0.initialPoolSize=10        <- add this line
 ...
 ```
+
+2. Create new achievements table
+```
+create table achievements (
+    id int unsigned not null auto_increment,
+    runId bigint null,
+    workgroupId bigint null,
+    achievementId varchar(64) not null,
+    type varchar(32) not null,
+    data text not null,
+    achievementTime datetime not null,
+    primary key (id),
+    index runIdIndex (runId),
+    index workgroupIdIndex (workgroupId)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+alter table achievements
+    add constraint achievements_to_runs_fk
+    foreign key (runId)
+    references runs (id);
+	
+alter table achievements
+    add constraint achievements_to_workgroups_fk
+    foreign key (workgroupId)
+    references wiseworkgroups (id);	
+```
