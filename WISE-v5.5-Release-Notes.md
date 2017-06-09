@@ -112,3 +112,47 @@ alter table achievements
     foreign key (workgroupId)
     references wiseworkgroups (id);	
 ```
+
+3. Add projects.modulePath column and insert existing values in modules.moduleUrl into projects.modulePath. 
+```
+alter table `projects` add column `modulePath` varchar(255) not null after `projecttype`;
+
+update projects p
+    inner join modules m
+      on p.curnit_fk = m.id
+set p.modulePath = m.moduleUrl
+where p.id >= 1;
+```
+
+(Optional: drop projects.curnit_fk column)
+```
+alter table `projects` 
+drop foreign key `FKC479187A7F08E576`;
+
+alter table `projects` 
+drop column `curnit_fk`,
+drop index `FKC479187A7F08E576` ;
+```
+
+(Optional: drop modules and curnits tables)
+```
+drop table modules;
+drop table curnits;
+```
+
+4. Merge values in project_metadata columns to projects.metadata field as JSON string
+Add metadata column:
+```
+alter table `projects` add column `metadata` mediumtext null after `owner_fk`;
+```
+
+Run the "mergetProjectMetadata" Java method (in AdminUtilsController) to put existing metadata in project_metadata table into the new projects.metadata column as JSON string
+
+```
+Log into WISE as admin -> click on MergeProjectMetadata link. This will run the mergetProjectMetadata method and import existing project_metadata values into projects.metadata column.
+```
+
+(Optional: drop project_metadata table)
+```
+drop table project_metadata;
+```
