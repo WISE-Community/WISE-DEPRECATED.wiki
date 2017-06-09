@@ -4,9 +4,9 @@ The following is an outline and description of the database tables created durin
 
 The diagram below provides a visual overview of the WISE database and the relations between the tables created during the standard installation. The Table Overview below includes additional details on the tables and columns.  WISE4 tables have been omitted for simplicity.
 
-![WISE5 ER Diagram Image](https://raw.githubusercontent.com/wiki/WISE-Community/WISE/images/WISE5_only_ER_diagram.png)
+![WISE5 ER Diagram Image](https://raw.githubusercontent.com/wiki/WISE-Community/WISE/images/WISE5_only_ER_diagram_5.5.png)
 
-[Download ER Diagram Image](https://raw.githubusercontent.com/wiki/WISE-Community/WISE/images/WISE5_only_ER_diagram.png "Download diagram") | [Download ER Diagram MySQL Workbench File](https://raw.githubusercontent.com/wiki/WISE-Community/WISE/resources/WISE_5_only_20170530.mwb "Download ER diagram MySQL Workbench File")
+[Download ER Diagram Image](https://raw.githubusercontent.com/wiki/WISE-Community/WISE/images/WISE5_only_ER_diagram_5.5.png "Download diagram") | [Download ER Diagram MySQL Workbench File](https://raw.githubusercontent.com/wiki/WISE-Community/WISE/resources/WISE5_only_5.5.mwb "Download ER diagram MySQL Workbench File")
 
 
 # Table Overview
