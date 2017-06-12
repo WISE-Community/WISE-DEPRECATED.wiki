@@ -146,6 +146,12 @@ Add metadata column:
 alter table `projects` add column `metadata` mediumtext null after `owner_fk`;
 ```
 
+Make sure that you don't have any projects with a null name, or the script will fail.
+```
+select * from projects where name is null;
+# if you see any projects with a null name, set it appropriately.
+```
+
 Run the "mergetProjectMetadata" Java method (in AdminUtilsController) to put existing metadata in project_metadata table into the new projects.metadata column as JSON string
 
 ```
