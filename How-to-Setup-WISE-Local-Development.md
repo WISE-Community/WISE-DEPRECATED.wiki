@@ -106,6 +106,48 @@ To see more details about WISE5 theming and styling, visit [[https://github.com/
 
 Use command-line git or git client tools like GitHub Client/SourceTree/Tower to commit your changes back to the GitHub project. https://help.github.com/articles/adding-a-file-to-a-repository-using-the-command-line
 
+# Using MySQL instead of default HSQLDB
+
+To use MySQL, follow these steps:
+
+1. Download, install, and start MySQL if you don't have it already. https://dev.mysql.com/downloads/mysql
+
+2. Stop WISE if it's running. To stop WISE, issue an abort command to kill the tomcat process (ctrl-c).
+
+3. Open src/main/resources/wise.properties, uncomment the properties related to mysql, and comment the properties related to hsqldb so it looks like this:
+
+```
+...
+dbType=mysql
+hibernate.connection.username=wiseuser
+hibernate.connection.password=wisepass
+hibernate.connection.url=jdbc:mysql://localhost:3306/wise?autoReconnect=true&useUnicode=true&characterEncoding=UTF-8&useSSL=false
+hibernate.connection.driver_class=com.mysql.jdbc.Driver
+hibernate.dialect.storage_engine=innodb
+hibernate.bytecode.use_reflection_optimizer=true
+
+...
+
+#dbType=hsqldb
+#hibernate.connection.username=sa
+#hibernate.connection.password=
+#hibernate.connection.url=jdbc:hsqldb:file:hsqldb/wise_database;user=sa;sql.syntax_mys=true;shutdown=true
+#hibernate.connection.driver_class=org.hsqldb.jdbcDriver
+#hibernate.dialect.storage_engine=innodb
+#hibernate.dialect=org.hibernate.dialect.HSQLDialect
+#hibernate.showsql=true
+...
+```
+
+4. Follow steps 8 and 9 on https://github.com/WISE-Community/WISE/wiki/How-to-Setup-WISE-on-a-Server to populate the MySQL database with tables and initial values.
+
+5. Start WISE.
+
+```
+ WISE $ ./wise.sh dev
+```
+
+
 # Running unit tests 
 
 WISE uses [[karma|https://karma-runner.github.io]] for the unit tests. These tests are run every time a new change is committed to the codebase. You can see the current build result [[here|https://travis-ci.org/WISE-Community/WISE]].
