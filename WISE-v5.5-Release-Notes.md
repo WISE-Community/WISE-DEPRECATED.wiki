@@ -147,7 +147,28 @@ drop table modules;
 drop table curnits;
 ```
 
-4. Merge values in project_metadata columns to projects.metadata field as JSON string
+4. Add portal.projectMetadataSettings column and insert default value
+```
+ALTER TABLE `portal` ADD COLUMN `projectMetadataSettings` TEXT NULL AFTER `settings`;
+
+UPDATE `portal` SET `projectMetadataSettings`='{"fields":[{"name":"Title","key":"title","type":"input"},{"name":"Summary","key":"summary","type":"textarea"},{"name":"Language","key":"language","type":"radio","choices":["English","Chinese (Simplified)","Chinese (Traditional)","Dutch","German","Greek","Hebrew","Japanese","Korean","Portuguese","Spanish","Thai","Turkish"]},{"name":"Subject","key":"subject","type":"radio","choices":["Life Science","Physical Science","Earth Science","General Science","Biology","Chemistry","Physics","Other"]},{"name":"Time Required to Complete Project","key":"time","type":"input"},{"name":"Supported Devices","key":"supportedDevices","type":"checkbox","choices":["PC","Tablet"]}],"i18n":{"lifeScience":{"en":"Life Science","ja":"ライフサイエンス"},"earthScience":{"en":"Earth Science","ja":"地球科学"},"physicalScience":{"en":"Physical Science","ja":"物理科学","es":"ciencia física"}}}' WHERE `id`='1';
+```
+
+If you see this error when running the UPDATE portal query above
+
+```
+ERROR 1366 (HY000): Incorrect string value: '\xE3\x83\xA9\xE3\x82\xA4...' for column 'projectMetadataSettings' at row 1
+```
+
+You may need to run this query
+
+```
+ALTER TABLE portal CONVERT TO CHARACTER SET utf8 COLLATE utf8_general_ci;
+```
+
+and then try running the UPDATE portal query above again.
+
+5. Merge values in project_metadata columns to projects.metadata field as JSON string
 Add metadata column:
 ```
 alter table `projects` add column `metadata` mediumtext null after `owner_fk`;
@@ -169,23 +190,3 @@ Log into WISE as admin -> click on MergeProjectMetadata link. This will run the 
 ```
 drop table project_metadata;
 ```
-5. Add portal.projectMetadataSettings column and insert default value
-```
-ALTER TABLE `portal` ADD COLUMN `projectMetadataSettings` TEXT NULL AFTER `settings`;
-
-UPDATE `portal` SET `projectMetadataSettings`='{"fields":[{"name":"Title","key":"title","type":"input"},{"name":"Summary","key":"summary","type":"textarea"},{"name":"Language","key":"language","type":"radio","choices":["English","Chinese (Simplified)","Chinese (Traditional)","Dutch","German","Greek","Hebrew","Japanese","Korean","Portuguese","Spanish","Thai","Turkish"]},{"name":"Subject","key":"subject","type":"radio","choices":["Life Science","Physical Science","Earth Science","General Science","Biology","Chemistry","Physics","Other"]},{"name":"Time Required to Complete Project","key":"time","type":"input"},{"name":"Supported Devices","key":"supportedDevices","type":"checkbox","choices":["PC","Tablet"]}],"i18n":{"lifeScience":{"en":"Life Science","ja":"ライフサイエンス"},"earthScience":{"en":"Earth Science","ja":"地球科学"},"physicalScience":{"en":"Physical Science","ja":"物理科学","es":"ciencia física"}}}' WHERE `id`='1';
-```
-
-If you see this error when running the UPDATE portal query above
-
-```
-ERROR 1366 (HY000): Incorrect string value: '\xE3\x83\xA9\xE3\x82\xA4...' for column 'projectMetadataSettings' at row 1
-```
-
-You may need to run this query
-
-```
-ALTER TABLE portal CONVERT TO CHARACTER SET utf8 COLLATE utf8_general_ci;
-```
-
-and then try running the UPDATE portal query above again.
