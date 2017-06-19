@@ -190,3 +190,82 @@ Log into WISE as admin -> click on MergeProjectMetadata link. This will run the 
 ```
 drop table project_metadata;
 ```
+
+6. Rename index names to remove duplicates
+```
+ALTER TABLE `annotations` 
+DROP INDEX `runIdIndex` ,
+ADD INDEX `annotationsRunIdIndex` (`runId` ASC);
+
+ALTER TABLE `annotations` 
+DROP INDEX `toWorkgroupIdIndex` ,
+ADD INDEX `annotationsToWorkgroupIdIndex` (`toWorkgroupId` ASC);
+
+ALTER TABLE `events` 
+DROP INDEX `runIdIndex` ,
+ADD INDEX `eventsRunIdIndex` (`runId` ASC);
+
+ALTER TABLE `events` 
+DROP INDEX `workgroupIdIndex` ,
+ADD INDEX `eventsWorkgroupIdIndex` (`workgroupId` ASC);
+
+ALTER TABLE `ideabasket` 
+DROP INDEX `runIdAndWorkgroupIdIndex` ,
+ADD INDEX `ideabasketRunIdAndWorkgroupIdIndex` (`runId` ASC, `workgroupId` ASC);
+
+ALTER TABLE `node` 
+DROP INDEX `runIdIndex` ,
+ADD INDEX `nodeRunIdIndex` (`runId` ASC);
+
+ALTER TABLE `notebookItems` 
+DROP INDEX `runIdIndex` ,
+ADD INDEX `notebookItemsRunIdIndex` (`runId` ASC);
+
+ALTER TABLE `notebookItems` 
+DROP INDEX `workgroupIdIndex` ,
+ADD INDEX `notebookItemsWorkgroupIdIndex` (`workgroupId` ASC);
+
+ALTER TABLE `notification` 
+DROP INDEX `runIdIndex` ,
+ADD INDEX `notificationRunIdIndex` (`runId` ASC);
+
+ALTER TABLE `notification` 
+DROP INDEX `toWorkgroupIdIndex` ,
+ADD INDEX `notificationToWorkgroupIdIndex` (`toWorkgroupId` ASC);
+
+ALTER TABLE `notification` 
+DROP INDEX `fromWorkgroupIdIndex` ,
+ADD INDEX `notificationFromWorkgroupIdIndex` (`fromWorkgroupId` ASC);
+
+ALTER TABLE `runstatus` 
+DROP INDEX `runIdIndex` ,
+ADD INDEX `runstatusRunIdIndex` (`runId` ASC);
+
+ALTER TABLE `studentAssets` 
+DROP INDEX `runIdIndex` ,
+ADD INDEX `studentAssetsRunIdIndex` (`runId` ASC);
+
+ALTER TABLE `studentAssets` 
+DROP INDEX `workgroupIdIndex` ,
+ADD INDEX `studentAssetsWorkgroupIdIndex` (`workgroupId` ASC);
+
+ALTER TABLE `studentstatus` 
+DROP INDEX `runIdIndex` ,
+ADD INDEX `studentstatusRunIdIndex` (`runId` ASC);
+
+ALTER TABLE `studentstatus` 
+DROP INDEX `workgroupIdIndex` ,
+ADD INDEX `studentstatusWorkgroupIdIndex` (`workgroupId` ASC);
+
+ALTER TABLE `studentWork` 
+DROP INDEX `runIdIndex` ,
+ADD INDEX `studentWorkRunIdIndex` (`runId` ASC);
+
+ALTER TABLE `studentWork` 
+DROP INDEX `workgroupIdIndex` ,
+ADD INDEX `studentWorkWorkgroupIdIndex` (`workgroupId` ASC);
+
+ALTER TABLE `userinfo` 
+DROP INDEX `workgroupIdIndex` ,
+ADD INDEX `userinfoWorkgroupIdIndex` (`workgroupId` ASC);
+```
