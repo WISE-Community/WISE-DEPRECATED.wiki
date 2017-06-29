@@ -9,7 +9,7 @@
 
 # Release Schedule 
 
-v5.3.1 Released May 5, 2017 [[Announcement|https://groups.google.com/forum/#!topic/wise-dev/8YBomj01Irw]]<br/>
+v5.4.1 Released May 5, 2017 [[Announcement|https://groups.google.com/forum/#!topic/wise-dev/8YBomj01Irw]]<br/>
 
 # Download 
 
@@ -17,53 +17,97 @@ v5.3.1 Released May 5, 2017 [[Announcement|https://groups.google.com/forum/#!top
 
 # General Notes 
 
-In this release, the Authoring Tool got a makeover and now looks and behaves similar to the Student and Teacher tools.
+In this release, the Authoring Tool got a makeover and now looks and behaves similar to the Student and Teacher tools. Many UI/UX improvements were made to the Grade-by-Workgroup and Student Progress views based on user feedback. We added an "Achievement Framework" which will allow creation and tracking of milestones and other achievements and "Rubrics and Teaching Tips" for teachers. We also updated the primary theme colors for the Classroom Monitor and Authoring Tool so that colorblind users can better distinguish between the Classroom Monitor, Authoring Tool, and Student VLE colors. Lastly, we started removing unused database tables and simplifying the backend codebase. 
 
-This release requires Tomcat 8.0.x and and java 7+ to work with WebSockets. WISE@Berkeley is using Tomcat 8.5.x with java 1.8+ (as of May 2017)
+This release requires Tomcat 8.0.x and and java 7+ to work with WebSockets. WISE@Berkeley is using Tomcat 8.5.x with java 1.8+ (as of June 2017)
 
 [[WISE5 Goals|https://docs.google.com/document/d/1N0Yj3KJH4sKELc9ZgXv6IgFWR3d_A3o9cOEv4xFVags/edit]] and 
 [[WISE5 Design Doc and Notes|https://github.com/WISE-Community/WISE/wiki/WISE5-Design-Documentation-and-Notes]] 
 
 # Major Goals
 1. Redesign AT, make it easier for people to use
-2. Add xAPI support and more event logging to AT and CM
-3. CM grade-by-student view design improvement
-4. Add support for outside scoring systems besides CRater (python/R)
+2. CM grade-by-student view design improvement
+3. Add support for outside scoring systems besides CRater (python/R)
 
 # Major Changes
 ## Student VLE 
 - Updated the node numbering for projects so that it handles numbering steps in a branch path better
+- Discussion Component: Implemented the ability for teachers to delete a discussion post. Teachers can also undo the delete to make a post visible again.
+- Display the step and component rubrics and teaching tips in preview mode.
 
 ## Classroom Monitor
+- Updated the studentProgress view visuals and UI; split the table into individual students; added student filter and sorting
+- Implemented the One Workgroup Per Row Export
+- Implemented the raw JSON export.
+- Fixed the calculation for step completion percentage to take branching into consideration. Fixes #857.
+- Added component filtering to grade-by-workgroup view to reduce scrolling
+- Made workgroup headers sticky when scrolling
+- Added view to create milestones
+- Moved the pause student screens control in the Classroom Monitor to a drop-down menu accessed via a lock icon on the top bar and added toggles for each period
 
 ## Authoring Tool
-- Redesigned to match look and feel of student and teacher tools
+- Redesigned to match look and feel of student and teacher tools, with top bar and navigation buttons
 - Modified WISELink so authors can link to a component inside a node. #827
 - Improved branch authoring by adding default values and fixing bugs related to constraints.
+
+## Portal
+- Added support for each WISE instance to specify their own project metadata, including different subjects, via admin's settings page.
+- Sharing a run with another teacher now automatically shares the project. #861.
+- Removed modules and curnits tables and put existing value into projects.modulePath field.
+- Removed project_metadata table and put existing value into projects.metadata field.
+- Stability improvements to the translation tool
+
 
 # Minor Changes
 ## Student VLE 
 - Added the latest component state timestamp to the student status #814
 - Concept Map Component: Removed the 'Reset' and 'Add to Notebook' buttons in the grading view
 - Draw Component: Implemented importing Concept Map work as a background image to a Draw component
+- Draw Component: When students click the reset button, it now repopulates the background. #845
+- Graph Component: Made it easier for students to create data points on top of other data points. Reduced the number of times setupGraph() is called because it was being called unnecessarily too many times. Fixed a problem with the deleteKeyPressed event being fired too many times.
+- Graph Component: By default, try to set the active series to a series that is editable. We now display an alert message to the student when they try to add a point to an uneditable series. 
+- Graph Component: default to have locked axes.
 - Added the submit counter to the student work for some components. Also added the max submit field for those components.
+- Made some minor changes to the Base64 to PNG replacer to try to minimize memory usage in student data.
+- Fixed a problem with infinite looping when calculating node numbers in a project that has a loop.
+- Components: Added the ability to overwrite old Embedded model component states by specifying the component state id in the component state that is saved to the server. Also added the nodeId parameter to all the componentStudentDataChanged events that are fired.
+- Components: Made importing work from another component save a new revision even if the student doesn't change the imported work.
+- Added a print button to the Notebook Report tools
 
 ## Classroom Monitor/Grading Tool
 - We now calculate the project max score by adding up the scores for a single path instead of all the paths. Made changes to make sure the max score for a student and the max score for a project only look at active nodes and components. #824
+- Hide components with no student work by default.
+- Changed the hasNewWork() function name to checkHasNewWork() to prevent a minor bug where the function was being overwritten.
+- Added a print button to the Notebook Report tools
+- Events Export: Added a column for the pretty printed representation of the event. Currently only branchPathTaken events contain values in this column.
+- Added server disconnection message to Classroom Monitor
 
 ## Authoring Tool
+- Added a project Advanced authoring view and project level script file. 
+- Fixed a problem that was causing getBranches() to be called a lot of times when the user moved their mouse.
 - Indent steps in branch paths #820
+- Made the edit project JSON view save on blur.
+- Added choosing of asset images for Multiple Choice and Match component choices.
+- Label Component: Added easier authoring for starter labels.
 
 ## Portal
 - Retrieve latest global WISE version and recent commits to GitHub asynchronously. #807, #830
 - Permission changes: only users with admin_role can give/revoke admin_roles. Nobody can revoke admin user's role or change admin user's password.
 - Protect inputs from dependency injection in forgot account forms for teachers and students
+- Added bottom css style to tinycarousel pager to make sure users can click on down-arrow when there are > 10 projects of the same subject.
+- Added wiseInstanceName and wiseInstanceVersion to request when getting latest global WISE version. Fixes #715.
+- In change password form, display who should type their password if user is not changing their own password. Fixes #833.
+- Updated table index names so they're more precise; no more duplicate index names across tables. This was causing warnings in HSQLDB.
 
 ## Misc. 
-- Updated dependencies: Spring 4.3.4->4.3.8, SpringSecurity 4.2.0->4.2.2, Hibernate 5.0.10->5.0.12
-- Added OpenResponse E2E tests. Added more to CM E2E tests.
+- Updated dependencies: Spring 4.3.4 -> 4.3.8, SpringSecurity 4.2.0 -> 4.2.2, Hibernate 5.0.10 -> 5.2.10, HSQLDB 2.3.4 -> 2.4.0, HttpClient 4.5.2 -> 4.5.3.
+- Removed MySQL5ISAMDialect. Instead we do this by setting hibernate.dialect.storage_engine=myisam in wise.properties.
+- wise.sh: changed initial hibernate.hbm2ddl.auto value from "create" to "create-only", so no table dropping would occur. Previously we were dropping tables that didn't exist and this was throwing (harmless) errors.
+- Removed ehcache-core dependency, as this is now included in hibernate-ehcache.
+- Added slf4j-api and slf4j-log4j12 dependencies.
+- Added OpenResponse and Multiple Choice E2E tests. Added more to CM E2E tests.
 - Traditional Chinese translations by @ntnuwise and Frank
-- Added Greek (locale "el") language support
+- Added Greek (locale "el") language support and translations by folks in Greece
 
 # Updating Instructions 
 (for people upgrading from v5.4)
