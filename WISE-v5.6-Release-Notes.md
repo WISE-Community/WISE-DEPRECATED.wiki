@@ -48,5 +48,41 @@ This release requires Tomcat 8.0.x and and java 7+ to work with WebSockets. WISE
 ## Portal
 
 ## Misc. 
+
+
 # Updating Instructions 
 (for people upgrading from v5.5)
+
+## 1. Combine Runs + Offerings tables into Runs table ([[Issue #867|https://github.com/WISE-Community/WISE/issues/867]])
+
+Change workgroups.offering_fk to workgroups.run_fk
+```
+alter table `workgroups` drop foreign key `FKEC8E502553AE0756`;
+
+alter table `workgroups` 
+change column `offering_fk` `run_fk` bigint(20) not null,
+drop index `FKEC8E502553AE0756`,
+add index `workgroupsRunIndex` (`run_fk` ASC);
+
+alter table `workgroups` 
+add constraint `workgroupsRunIdConstraint`
+  foreign key (`run_fk`)
+  references `runs` (`id`);
+```
+
+Drop foreign key from run.id = offering.id
+```
+alter table `runs` drop foreign key `FK3597481834F8D3`;
+```
+
+Change runs.id to be auto-increment
+```
+set foreign_key_checks=0;
+alter table `runs` change column `id` `id` bigint(20) not null auto_increment;
+set foreign_key_checks=1;
+```
+
+Drop the offerings table (optional)
+```
+drop table offerings;
+```
