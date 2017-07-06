@@ -3,8 +3,11 @@ This document shows WISE release notes and what the server admins must do to upg
 
 If you have questions about this page, please email the dev list: https://groups.google.com/forum/#!forum/wise-dev
 
-# Version 5.5 (In progress)
-Target June 2017 | [[Release Notes|https://github.com/WISE-Community/WISE/wiki/WISE-v5.5-Release-Notes]]
+# Version 5.6 (In progress)
+Target Sept., 2017 | [[Release Notes|https://github.com/WISE-Community/WISE/wiki/WISE-v5.6-Release-Notes]]
+
+# Version 5.5
+Released June 29, 2017 | [[Release Notes|https://github.com/WISE-Community/WISE/wiki/WISE-v5.5-Release-Notes]]
 
 # Version 5.4
 Released April 14, 2017 | [[Release Notes|https://github.com/WISE-Community/WISE/wiki/WISE-v5.4-Release-Notes]]
@@ -16,7 +19,7 @@ Released Dec. 16, 2016 | [[Release Notes|https://github.com/WISE-Community/WISE/
 Released Sep. 9, 2016 | [[Release Notes|https://github.com/WISE-Community/WISE/wiki/WISE-v5.2-Release-Notes]]
 
 # Version 5.1 
-Released May. 26, 2016 | [[Release Notes|https://github.com/WISE-Community/WISE/wiki/WISE-v5.1-Release-Notes]]
+Released May 26, 2016 | [[Release Notes|https://github.com/WISE-Community/WISE/wiki/WISE-v5.1-Release-Notes]]
 
 # Version 5.0 
 Released Mar. 11, 2016 | [[Release Notes|https://github.com/WISE-Community/WISE/wiki/WISE-v5.0-Release-Notes]]
