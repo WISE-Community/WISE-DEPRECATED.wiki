@@ -3,6 +3,7 @@
 * [WISE Architecture](#wise-architecture)
   * [System Diagram](#system-diagram)
   * [Database Description](#database-description)
+  * [Portal Description](#portal-description)
 * [New Features in WISE5](#new-features-in-wise5)
   * [Virtual Learning Environment](#virtual-learning-environment)
   * [Authoring Tool](#authoring-tool)
@@ -34,6 +35,9 @@ The server-side is written using the Spring Framework (Java), and communicates t
 
 Read about the details of the database that is used in WISE here: https://github.com/WISE-Community/WISE/wiki/Database-Description
 
+## Portal Description
+
+The server-side code, aka "portal", is written in Java. You can see the javadoc here: http://wise-community.github.io/WISE/apidocs/index.html
 
 ## Portal (user and classroom management)
 
