@@ -86,3 +86,78 @@ Drop the offerings table (optional)
 ```
 drop table offerings;
 ```
+
+
+## 2. Combine Workgroups + WISEWorkgroups tables into Workgroups table ([[Issue #868|https://github.com/WISE-Community/WISE/issues/868]])
+
+Add isTeacherWorkgroup column to workgroup table and update values from wiseworkgroup.isTeacherWorkgroup to workgroup.isTeacherWorkgroup
+```
+alter table workgroups add column isTeacherWorkgroup bit(1);
+update workgroups w, wiseworkgroups ww set w.isTeacherWorkgroup = ww.is_teacher_workgroup where w.id=ww.id;
+```
+
+Add period column to workgroup table and update values from wiseworkgroup.period to workgroup.period
+```
+alter table workgroups add column period bigint(20) null;
+alter table workgroups add index workgroupsPeriodIndex (period ASC);
+alter table workgroups add constraint workgroupsPeriodForeignKey foreign key (period) references groups (id);
+update workgroups w, wiseworkgroups ww set w.period = ww.period where w.id=ww.id;
+```
+
+Change the foreign keys and index from achievements.workgroup column from wiseworkgroup to workgroup
+```
+alter table achievements drop index workgroupIdIndex;
+alter table achievements drop foreign key achievements_to_workgroups_fk;
+
+alter table achievements add index achievementsWorkgroupIdIndex (workgroupId ASC);
+alter table achievements add constraint achievementsWorkgroupIdFkConstraint foreign key (workgroupId)
+references workgroups (id);
+```
+
+Change the foreign keys and index from annotations.fromWorkgroup and annotations.toWorkgroup columns from wiseworkgroup to workgroup
+```
+alter table annotations add constraint annotationsToWorkgroupIdFkConstraint foreign key (toWorkgroupId) references workgroups (id);
+alter table annotations add index annotationsToWorkgroupIdIndex (toWorkgroupId ASC);
+alter table annotations add constraint annotationsFromWorkgroupIdFkConstraint foreign key (fromWorkgroupId)
+references workgroups (id);
+alter table annotations add index annotationsFromWorkgroupIdIndex (fromWorkgroupId ASC);
+```
+
+Change the foreign keys and index from notification.fromWorkgroup and notification.toWorkgroup columns from wiseworkgroup to workgroup
+```
+alter table notification add constraint notificationToWorkgroupIdFkConstraint foreign key (toWorkgroupId)
+references workgroups (id);
+alter table notification add index notificationToWorkgroupIdIndex (toWorkgroupId ASC);
+alter table notification add constraint notificationFromWorkgroupIdFkConstraint foreign key (fromWorkgroupId)
+references workgroups (id);
+alter table notification add index notificationFromWorkgroupIdIndex (fromWorkgroupId ASC);
+```
+
+Add foreign key constraints to events.workgroupId column to point to workgroup table
+```
+    alter table events
+        add constraint eventsWorkgroupIdFkConstraint
+        foreign key (workgroupId)
+        references workgroups (id);
+```
+
+Add foreign key constraints to notebookItems.workgroupId column to point to workgroup table
+```
+    alter table notebookItems
+        add constraint notebookItemsWorkgroupIdFkConstraint
+        foreign key (workgroupId)
+        references workgroups (id);
+```
+
+Add foreign key constraints to studentWork.workgroupId column to point to workgroup table
+```
+    alter table notebookItems
+        add constraint notebookItemsWorkgroupIdFkConstraint
+        foreign key (workgroupId)
+        references workgroups (id);
+```
+
+Drop wiseworkgroups table (optional)
+```
+drop table wiseworkgroups
+```
