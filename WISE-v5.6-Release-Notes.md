@@ -53,7 +53,19 @@ This release requires Tomcat 8.0.x and and java 7+ to work with WebSockets. WISE
 # Updating Instructions 
 (for people upgrading from v5.5)
 
-## 1. Combine Runs + Offerings tables into Runs table ([[Issue #867|https://github.com/WISE-Community/WISE/issues/867]])
+## 0. Make backups
+
+Backup your database, curriculum directory, and wise.properties, in case something goes wrong, you can revert back.
+
+## 1. Ensure that you are running InnoDB engine, not MyISAM.
+We moved from MyISAM tables to InnoDB tables in 5.5. If you see problems as you perform queries below, it may be that your tables are still in MyISAM. To convert a specific table from MyISAM to InnoDB, run this mysql query:
+```
+alter table TABLE_NAME engine=InnoDB;
+```
+
+If you have many tables in MyISAM, you may want to run a single query to convert them all to InnoDB. See this page https://stackoverflow.com/questions/3856435/how-to-convert-all-tables-from-myisam-into-innodb
+
+## 2. Combine Runs + Offerings tables into Runs table ([[Issue #867|https://github.com/WISE-Community/WISE/issues/867]])
 
 Change workgroups.offering_fk to workgroups.run_fk
 ```
@@ -65,7 +77,7 @@ drop index `FKEC8E502553AE0756`,
 add index `workgroupsRunIndex` (`run_fk` ASC);
 
 alter table `workgroups` 
-add constraint `workgroupsRunIdConstraint`
+add constraint `workgroupsRunFK`
   foreign key (`run_fk`)
   references `runs` (`id`);
 ```
@@ -88,7 +100,7 @@ drop table offerings;
 ```
 
 
-## 2. Combine Workgroups + WISEWorkgroups tables into Workgroups table ([[Issue #868|https://github.com/WISE-Community/WISE/issues/868]])
+## 3. Combine Workgroups + WISEWorkgroups tables into Workgroups table ([[Issue #868|https://github.com/WISE-Community/WISE/issues/868]])
 
 Add isTeacherWorkgroup column to workgroup table and update values from wiseworkgroup.isTeacherWorkgroup to workgroup.isTeacherWorkgroup
 ```
