@@ -38,4 +38,15 @@ Go to http://your_ip_address_here:8080/webapp/pages/gettingstarted.html.  This p
 
 ## Adding/Modifying Runcode Prefixes
 
-Runcodes are created when a new classroom run is set up and is used to add students to the run. Runcode follows the format [runcodePrefix][threeDigitNumber]. For example, Lion354, Mouse917, etc. Default runcode prefixes are specified for each locale in portal.properties with they key runcode_prefixes_en. You can define your runcodes here for each locale.
+Runcodes are created when a new classroom run is set up and is used to add students to the run. Runcode follows the format [runcodePrefix][threeDigitNumber]. For example, Lion354, Mouse917, etc. Default runcode prefixes are specified for each locale in wise.properties with they key "runcode_prefixes_en". You can define your runcodes here for each locale.
+
+## Changing default locale
+
+Default locale is specified in wise.properties under the key "defaultLocale". The default setting is
+```
+defaultLocale=en
+```
+You can change this to any locale listed in "supportedLocales" (e.g. en, ar, zh_TW, zh_CN, nl, fr, de, el, he, it, ja, ko, pt, es, th, tr, etc).
+
+And then restart the server to make the change take effect.
+
