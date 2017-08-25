@@ -114,7 +114,10 @@ This release requires Tomcat 8.0.x and and java 7+ to work with WebSockets. WISE
 (for people upgrading from v5.4)
 
 1. Edit wise.properties. Open wise.properties, and <br/>
-  1a. change "hibernate.dialect=org.wise.util.MySQL5MyISAMDialect" to "hibernate.dialect=org.hibernate.dialect.MySQL5Dialect" <br/>
+  1a. change <br/>
+"hibernate.dialect=org.wise.util.MySQL5MyISAMDialect" <br/>
+to <br/>
+ "hibernate.dialect=org.hibernate.dialect.MySQL5Dialect" <br/>
   1b. add "hibernate.dialect.storage_engine=innodb" <br/>
   1c. add "c3p0.initialPoolSize=10" <br/>
 
