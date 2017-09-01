@@ -173,3 +173,16 @@ Drop wiseworkgroups table (optional)
 ```
 drop table wiseworkgroups
 ```
+
+## 4. Add the runId and workgroupId columns to the Events table
+```
+ALTER TABLE `wise_database`.`events` 
+CHANGE COLUMN `runId` `runId` BIGINT(20) NULL DEFAULT NULL ,
+CHANGE COLUMN `workgroupId` `workgroupId` BIGINT(20) NULL DEFAULT NULL ,
+ADD COLUMN `projectId` BIGINT(20) NULL DEFAULT NULL AFTER `workgroupId`,
+ADD COLUMN `userId` BIGINT(20) NULL DEFAULT NULL AFTER `projectId`;
+
+ALTER TABLE `wise_database`.`events` 
+ADD INDEX `eventsProjectIdIndex` (`projectId` ASC),
+ADD INDEX `eventsUserIdIndex` (`userId` ASC);
+```
