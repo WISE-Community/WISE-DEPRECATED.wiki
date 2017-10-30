@@ -19,7 +19,9 @@
   * [Real-time Communication](#real-time-communication)
   * [Modern Language and Frameworks](#modern-language-and-frameworks)
   * [Unit and Integration Tests](#unit-and-integration-tests)
-
+* [Coding Conventions](#coding-conventions)
+* [Unit and Integration Tests](#unit-and-integration-tests)
+* [Troubleshooting](#troubleshooting)
 
 # WISE Architecture
 
@@ -171,6 +173,18 @@ The student VLE, the teacher classroom monitor tool, and the authoring tool have
 
 WISE5 client-side applications are written with ECMAScript6 and makes use of the new features of the modern javascript language. We use the Babel transpiler to support older browsers. [[Go here|https://github.com/lukehoban/es6features]] to learn more about ES6.
 
+# Coding Conventions
+
+We try to follow [[Google's Javascript coding style guide|https://google.github.io/styleguide/jsguide.html#features-local-variable-declarations]] 
+and [[Google's Java coding style guide|https://google.github.io/styleguide/javaguide.html]].
+
 # Unit and Integration Tests
 
-WISE5 has unit tests and integration tests written using Karma, Jasmine, Protractor and AngularMock. Every commit to the code repository is tested using Travis CI. You can see the builds here: [[here|https://travis-ci.org/WISE-Community/WISE]].
+WISE5 has unit tests and integration tests written using Karma, Jasmine, Protractor and AngularMock. Every commit to the code repository is tested using Travis CI and SauceLabs. You can see the builds here: [[here|https://travis-ci.org/WISE-Community/WISE]].
+
+# Troubleshooting
+Behavior:<br/>
+VLE does not load. The URL flickers. In the network tab, you see files loaded repeatedly.
+
+Places to look:<br/>
+1. app.js. Make sure that the order of the elements in the list for require (in define([angular,... ) are the same as the order of the elements in the list in function(angular... 
