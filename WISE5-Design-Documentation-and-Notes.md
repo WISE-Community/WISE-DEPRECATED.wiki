@@ -19,6 +19,7 @@
   * [Real-time Communication](#real-time-communication)
   * [Modern Language and Frameworks](#modern-language-and-frameworks)
   * [Unit and Integration Tests](#unit-and-integration-tests)
+* [Git Workflow](#git-workflow)
 * [Coding Conventions](#coding-conventions)
 * [Unit and Integration Tests](#unit-and-integration-tests)
 * [Troubleshooting](#troubleshooting)
@@ -172,6 +173,10 @@ The student VLE, the teacher classroom monitor tool, and the authoring tool have
 ## ECMAScript6
 
 WISE5 client-side applications are written with ECMAScript6 and makes use of the new features of the modern javascript language. We use the Babel transpiler to support older browsers. [[Go here|https://github.com/lukehoban/es6features]] to learn more about ES6.
+
+# Git Workflow
+
+We follow the git workflow model that is described on this blog: http://nvie.com/posts/a-successful-git-branching-model/
 
 # Coding Conventions
 
