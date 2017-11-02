@@ -180,8 +180,10 @@ We follow the git workflow model that is described on this blog: http://nvie.com
 
 # Coding Conventions
 
-We try to follow [[Google's Javascript coding style guide|https://google.github.io/styleguide/jsguide.html#features-local-variable-declarations]] 
-and [[Google's Java coding style guide|https://google.github.io/styleguide/javaguide.html]].
+We try to follow 
+* [[Google's Javascript coding style guide|https://google.github.io/styleguide/jsguide.html#features-local-variable-declarations]] 
+* [[Google's Java coding style guide|https://google.github.io/styleguide/javaguide.html]]
+* [[Google's HTML and CSS style guide|https://google.github.io/styleguide/htmlcssguide.html]]
 
 # Unit and Integration Tests
 
