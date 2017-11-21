@@ -137,7 +137,7 @@ Modify $CATALINA_HOME/webapps/wise/WEB-INF/classes/wise.properties to match your
 13. Join the WISE developer mailing list at [[http://groups.google.com/group/wise-dev|http://groups.google.com/group/wise-dev]] or come chat with us at [[https://gitter.im/WISE-Community/WISE|https://gitter.im/WISE-Community/WISE]]. Tell us about how you'll be using WISE, your success stories, and places where you had trouble.
 
 = Updating WISE =
-1. Read the release notes to understand what has changed and what you will need to do specifically to upgrade to the new version: https://github.com/WISE-Community/WISE/wiki/WISE-Release-Notes
+1. Read the release notes to understand what has changed and what you will need to do specifically to upgrade to the new version: https://github.com/WISE-Community/WISE/releases
 
 2. Make necessary backups.  You want to make sure to backup the following:
 * data in database
