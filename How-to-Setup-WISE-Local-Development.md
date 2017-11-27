@@ -1,14 +1,31 @@
+# Table of Contents
+
+* [Introduction](#introduction)
+* [What You Need](#what-you-need)
+* [Initial Set Up](#initial-set-up)
+* [Persist Data Across WISE Restarts](#persist-data-across-wise-restarts)
+* [Reset Data to Initial State](#reset-data-to-initial-state)
+* [Making and Testing Changes](#making-and-testing-changes)
+* [Coding Conventions](#coding-conventions)
+* [Committing Changes](#committing-changes)
+* [Running Unit Tests](#running-unit-tests)
+* [Running Integration Tests](#running-integration-tests)
+* [Using MySQL instead of HSQLDB](#using-mysql-instead-of-hsqldb)
+* [Using a Different Port](#using-a-different-port)
+* [Troubleshooting](#troubleshooting)
+   * [Trouble Logging in as Admin](#trouble-logging-in-as-admin)
+
 # Introduction
 This is a quick and easy way to start developing WISE using java, maven, and git on Mac and Windows PC. It uses maven's embedded-tomcat server and hsqldb and configures WISE to default settings. If you have problems, please ask us on our Gitter channel https://gitter.im/WISE-Community/WISE, create an issue, or email the developer list: https://groups.google.com/forum/#!forum/wise-dev
 
-# What you need
+# What You Need
 * A Mac or Windows PC running Windows 10 with admin permission
 * [[JDK 8|http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html]]
 * [[Maven 3.3+|http://maven.apache.org/download.cgi]]
 * [[Git 1.7+|http://git-scm.com/downloads]]
 * [[Node|https://nodejs.org]] & NPM (NPM comes installed with Node)
 
-# Initial set up
+# Initial Set Up
 1. Download and install jdk, maven, git, and node. Set JAVA_HOME variable to point to your jdk, and add maven to your PATH.
 
 **Mac OSX**:
@@ -76,12 +93,14 @@ You can also create your own accounts via the WISE create account page.
 
 7. To stop WISE, issue an abort command to kill the tomcat process (ctrl-c).
 
-# Persist data across WISE restarts
+# Persist Data Across WISE Restarts
+
 Next time you want to run WISE and use the same data (accounts, student logs, etc), run wise.sh with the "dev" command
 ```
  WISE $ ./wise.sh dev
 ```
-# Reset data to initial state
+
+# Reset Data to Initial State
 To wipe-out any previously-saved data and start with a fresh sample user data (sample teachers, students, projects, runs, etc), run wise.sh with the "reset" command.
 ```
  WISE $ ./wise.sh reset
@@ -90,7 +109,8 @@ Then, start WISE by running wise.sh with the "dev" command.
 ```
  WISE $ ./wise.sh dev
 ```
-# Making and testing changes to code
+
+# Making and Testing Changes
 
 You can make changes to WISE using your favorite text editor.
 
@@ -102,13 +122,51 @@ Here's the WISE5 design documentation and notes: https://github.com/WISE-Communi
 
 To see more details about WISE5 theming and styling, visit [[https://github.com/WISE-Community/WISE/wiki/WISE5-Styling-and-Themes]].
 
-# Committing changes 
+# Coding Conventions
+
+See https://github.com/WISE-Community/WISE/wiki/WISE5-Design-Documentation-and-Notes#coding-conventions
+
+# Committing Changes 
 
 Use command-line git or git client tools like GitHub Client/SourceTree/Tower to commit your changes back to the GitHub project. https://help.github.com/articles/adding-a-file-to-a-repository-using-the-command-line
 
-# Using MySQL instead of default HSQLDB
+# Running Unit Tests 
 
-To use MySQL, follow these steps:
+WISE uses [[karma|https://karma-runner.github.io]] for the unit tests. These tests are run every time a new change is committed to the codebase. You can see the current build result [[here|https://travis-ci.org/WISE-Community/WISE]].
+
+Step 1. run the tests
+```
+  npm test
+```
+
+# Running Integration Tests 
+
+WISE uses [[protractor|https://angular.github.io/protractor]] for testing the front-end code. Currently these tests are run on the developer's machines, but in the future, we would like to set it up so that they would run every time a new change is committed to the codebase.
+
+Step 1. Read the instructions on protractor site to install protractor. Try running the sample tests on the page to get familiar with how it works. 
+
+Step 2. Download the Self-Propelled Vehicles WISE5 Project from http://wise5.org  and save it in src/main/webapp/curriculum/demo project. When you are finished, your directory should look like this:
+```
+  WISE $ ls -la src/main/webapp/curriculum/demo/
+  assets
+  project.json
+```
+Step 3. Make sure WISE is running:
+```
+  WISE $ ./wise.sh dev
+```
+Step 4. Open up a new terminal and start the webdriver-manager inside your WISE directory
+```
+  WISE $ webdriver-manager start --standalone
+```
+Step 5. Open up a new terminal and run the tests:
+```
+  WISE $ protractor src/main/webapp/wise5/test-e2e/conf.js
+```
+
+# Using MySQL Instead of HSQLDB
+
+To use MySQL instead of the default HSQLDB, follow these steps:
 
 1. Download, install, and start MySQL if you don't have it already. https://dev.mysql.com/downloads/mysql
 
@@ -147,43 +205,9 @@ hibernate.bytecode.use_reflection_optimizer=true
  WISE $ ./wise.sh dev
 ```
 
+# Using a Different Port
 
-# Running unit tests 
-
-WISE uses [[karma|https://karma-runner.github.io]] for the unit tests. These tests are run every time a new change is committed to the codebase. You can see the current build result [[here|https://travis-ci.org/WISE-Community/WISE]].
-
-Step 1. run the tests
-```
-  npm test
-```
-
-# Running end-to-end (integration) tests 
-
-WISE uses [[protractor|https://angular.github.io/protractor]] for testing the front-end code. Currently these tests are run on the developer's machines, but in the future, we would like to set it up so that they would run every time a new change is committed to the codebase.
-
-Step 1. Read the instructions on protractor site to install protractor. Try running the sample tests on the page to get familiar with how it works. 
-
-Step 2. Download the Self-Propelled Vehicles WISE5 Project from http://wise5.org  and save it in src/main/webapp/curriculum/demo project. When you are finished, your directory should look like this:
-```
-  WISE $ ls -la src/main/webapp/curriculum/demo/
-  assets
-  project.json
-```
-Step 3. Make sure WISE is running:
-```
-  WISE $ ./wise.sh dev
-```
-Step 4. Open up a new terminal and start the webdriver-manager inside your WISE directory
-```
-  WISE $ webdriver-manager start --standalone
-```
-Step 5. Open up a new terminal and run the tests:
-```
-  WISE $ protractor src/main/webapp/wise5/test-e2e/conf.js
-```
-# Changing port from 8080 to something else 
-
-You can manually change the port that will be used to run WISE. Let's say you want to run WISE on port 9000 instead.
+You can manually change the port that will be used to run WISE. By default, WISE runs on port 8080. Let's say that you want to run WISE on port 9000 instead.
 
 1. Stop WISE (ctrl-c)
 
@@ -208,10 +232,12 @@ You can manually change the port that will be used to run WISE. Let's say you wa
 ```
  WISE $ ./wise.sh dev
 ```
+
+
 # Troubleshooting 
 Please write to the developer mailing list if you get stuck! https://groups.google.com/forum/#!forum/wise-dev
 
-## Trouble logging in as admin 
+## Trouble Logging in as Admin 
 
 If you see "no output folder" exception in the console when you log in as admin, you will need to run the script as root. 
 ```
