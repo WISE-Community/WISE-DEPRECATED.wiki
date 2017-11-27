@@ -132,11 +132,16 @@ Use command-line git or git client tools like GitHub Client/SourceTree/Tower to 
 
 # Running Unit Tests 
 
-WISE uses [[karma|https://karma-runner.github.io]] for the unit tests. These tests are run every time a new change is committed to the codebase. You can see the current build result [[here|https://travis-ci.org/WISE-Community/WISE]].
+WISE uses [[karma|https://karma-runner.github.io]] for unit testing client applications and JUnit [[junit|http://junit.org]] for testing server-side code. These tests are run every time a new change is committed to the codebase. You can see the current build result [[here|https://travis-ci.org/WISE-Community/WISE]].
 
-Step 1. run the tests
+Step 1. run the client-side unit tests
 ```
-  npm test
+  WISE $ npm test
+```
+
+Step 2. run the server-side unit tests
+```
+  WISE $ mvn test
 ```
 
 # Running Integration Tests 
