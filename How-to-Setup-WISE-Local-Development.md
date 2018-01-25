@@ -23,7 +23,7 @@ This is a quick and easy way to start developing WISE using java, maven, and git
 * [[JDK 8|http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html]]
 * [[Maven 3.3+|http://maven.apache.org/download.cgi]]
 * [[Git 1.7+|http://git-scm.com/downloads]]
-* [[Node|https://nodejs.org]] & NPM (NPM comes installed with Node)
+* [[Node|https://nodejs.org]] & NPM (NPM comes installed with Node) We've tested on Node v6.9.5
 
 # Initial Set Up
 1. Download and install jdk, maven, git, and node. Set JAVA_HOME variable to point to your jdk, and add maven to your PATH.
