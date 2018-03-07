@@ -184,6 +184,7 @@ We try to follow
 * [[Google's Javascript coding style guide|https://google.github.io/styleguide/jsguide.html#features-local-variable-declarations]] 
 * [[Google's Java coding style guide|https://google.github.io/styleguide/javaguide.html]]
 * [[Google's HTML and CSS style guide|https://google.github.io/styleguide/htmlcssguide.html]]
+* [[Unit test naming conventions|http://osherove.com/blog/2005/4/3/naming-standards-for-unit-tests.html]]
 
 # Unit and Integration Tests
 
