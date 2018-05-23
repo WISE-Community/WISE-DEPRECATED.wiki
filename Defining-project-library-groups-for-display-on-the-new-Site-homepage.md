@@ -9,8 +9,12 @@ Sample projectLibraryGroups data:
 ```
 [{
     "notes": "Integrated",
+    "id": "integrated",
+    "type": "group",
     "children": [{
         "notes": "Grade 6",
+        "id": "grade6",
+        "type": "group",
         "children": [{
             "notes": "Mitosis",
             "id": 36,
@@ -35,11 +39,11 @@ Sample projectLibraryGroups data:
             "notes": "Thermodynamics Challenge",
             "id": 25,
             "type": "project"
-        }],
-        "id": "grade6",
-        "type": "group"
+        }]
     }, {
         "notes": "Grade 7",
+        "id": "grade7",
+        "type": "group",
         "children": [{
             "notes": "Photosynthesis & Cell Respiration",
             "id": 28,
@@ -56,11 +60,11 @@ Sample projectLibraryGroups data:
             "notes": "Rock Cycle",
             "id": 30,
             "type": "project"
-        }],
-        "id": "grade7",
-        "type": "group"
+        }]
     }, {
         "notes": "Grade 8",
+        "id": "grade8",
+        "type": "group",
         "children": [{
             "notes": "Genetics",
             "id": 26,
@@ -93,16 +97,16 @@ Sample projectLibraryGroups data:
             "notes": "Musical Instruments",
             "id": 35,
             "type": "project"
-        }],
-        "id": "grade8",
-        "type": "group"
-    }],
-    "id": "integrated",
-    "type": "group"
+        }]
+    }]
 }, {
     "notes": "Discipline Specific",
+    "id": "disciplineSpecific",
+    "type": "group",
     "children": [{
         "notes": "Grade 6",
+        "id": "grade6",
+        "type": "group",
         "children": [{
             "notes": "Mitosis",
             "id": 36,
@@ -127,11 +131,11 @@ Sample projectLibraryGroups data:
             "notes": "Thermodynamics Challenge",
             "id": 25,
             "type": "project"
-        }],
-        "id": "grade6",
-        "type": "group"
+        }]
     }, {
         "notes": "Grade 7",
+        "id": "grade7",
+        "type": "group",
         "children": [{
             "notes": "Genetics",
             "id": 26,
@@ -164,11 +168,11 @@ Sample projectLibraryGroups data:
             "notes": "Musical Instruments",
             "id": 35,
             "type": "project"
-        }],
-        "id": "grade7",
-        "type": "group"
+        }]
     }, {
         "notes": "Grade 8",
+        "id": "grade8",
+        "type": "group",
         "children": [{
             "notes": "Photosynthesis & Cell Respiration",
             "id": 28,
@@ -185,12 +189,8 @@ Sample projectLibraryGroups data:
             "notes": "Rock Cycle",
             "id": 30,
             "type": "project"
-        }],
-        "id": "grade8",
-        "type": "group"
-    }],
-    "id": "disciplineSpecific",
-    "type": "group"
+        }]
+    }]
 }]
 ```
 
