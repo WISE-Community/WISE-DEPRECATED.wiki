@@ -8,11 +8,11 @@ Note: The "id" field for a project corresponds to the project's WISE id.
 Sample projectLibraryGroups data:
 ```
 [{
-    "notes": "Integrated",
+    "name": "Integrated",
     "id": "integrated",
     "type": "group",
     "children": [{
-        "notes": "Grade 6",
+        "name": "Grade 6",
         "id": "grade6",
         "type": "group",
         "children": [{
@@ -41,7 +41,7 @@ Sample projectLibraryGroups data:
             "type": "project"
         }]
     }, {
-        "notes": "Grade 7",
+        "name": "Grade 7",
         "id": "grade7",
         "type": "group",
         "children": [{
@@ -62,7 +62,7 @@ Sample projectLibraryGroups data:
             "type": "project"
         }]
     }, {
-        "notes": "Grade 8",
+        "name": "Grade 8",
         "id": "grade8",
         "type": "group",
         "children": [{
@@ -100,11 +100,11 @@ Sample projectLibraryGroups data:
         }]
     }]
 }, {
-    "notes": "Discipline Specific",
+    "name": "Discipline Specific",
     "id": "disciplineSpecific",
     "type": "group",
     "children": [{
-        "notes": "Grade 6",
+        "name": "Grade 6",
         "id": "grade6",
         "type": "group",
         "children": [{
@@ -133,7 +133,7 @@ Sample projectLibraryGroups data:
             "type": "project"
         }]
     }, {
-        "notes": "Grade 7",
+        "name": "Grade 7",
         "id": "grade7",
         "type": "group",
         "children": [{
@@ -170,7 +170,7 @@ Sample projectLibraryGroups data:
             "type": "project"
         }]
     }, {
-        "notes": "Grade 8",
+        "name": "Grade 8",
         "id": "grade8",
         "type": "group",
         "children": [{
