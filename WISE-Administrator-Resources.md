@@ -34,7 +34,7 @@ If you'd like to contribute to the open source effort or ask questions to develo
 
 ## Teacher Information Sheet
 
-Go to http://your_ip_address_here:8080/webapp/pages/gettingstarted.html.  This page is also linked from the new teacher account confirmation email, the main homepage, and the WISE footer. This page helps teachers get started using WISE and will introduce how to create teacher/student accounts and set up runs.
+Go to http://your_wise_instance_url/pages/gettingstarted.html.  This page is also linked from the new teacher account confirmation email, the main homepage, and the WISE footer. This page helps teachers get started using WISE and will introduce how to create teacher/student accounts and set up runs.
 
 ## Adding/Modifying Runcode Prefixes
 
