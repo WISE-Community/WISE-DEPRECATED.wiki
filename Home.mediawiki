@@ -16,8 +16,7 @@ This page is mainly for developers and server administrators. WISE is a research
 
 == Install WISE on your server == 
 
-* [[v4.8 and newer|https://github.com/WISE-Community/WISE/wiki/How-to-Setup-WISE-on-a-Server]]
-* [[Latest Deployment Model|https://github.com/WISE-Community/WISE/wiki/How-to-Setup-WISE:-Latest-Deployment-Model]]
+* [[Install WISE Stable Version|https://github.com/WISE-Community/WISE/wiki/How-to-Setup-WISE-on-a-Server]]
 
 == Contribute/ask questions to WISE developers ==
 
