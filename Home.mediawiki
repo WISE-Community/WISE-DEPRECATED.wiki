@@ -14,9 +14,10 @@ This page is mainly for developers and server administrators. WISE is a research
 * [[Develop WISE with Eclipse (a bit long to set up but provides more debugging options)|https://github.com/WISE-Community/WISE/wiki/How-to-Setup-WISE:-Local-Development-Environment-using-Eclipse]]<br/>
 * [[Design Document and Notes|https://github.com/WISE-Community/WISE/wiki/WISE5-Design-Documentation-and-Notes]]
 
-== Install WISE on your server == 
+== Install WISE on a server == 
 
-* [[Install WISE Stable Version|https://github.com/WISE-Community/WISE/wiki/How-to-Setup-WISE-on-a-Server]]
+* [[How to Set Up WISE on Your Server|https://github.com/WISE-Community/WISE/wiki/How-to-Set-Up-WISE-on-Your-Server]]
+* [[How to Set Up WISE on AWS|https://github.com/WISE-Community/WISE/wiki/How-to-Set-Up-WISE-on-AWS]]
 
 == Contribute/ask questions to WISE developers ==
 
