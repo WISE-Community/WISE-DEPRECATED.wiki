@@ -3,10 +3,89 @@ This guide assumes that you are familiar with AWS and have an AWS account. For m
 
 == Installing WISE ==
 
-1. Go to the Oregon Region
-2. Go to EC2
-2. Search for "WISE" 
+1. Go to the [[Oregon Region|https://us-west-2.console.aws.amazon.com/console/home?region=us-west-2]]
+
+2. Go to [[EC2|https://us-west-2.console.aws.amazon.com/ec2/v2/home?region=us-west-2#Home:]]
+
+3. Click the "Launch" button
+
+4. In the "1. Choose AMI" page, go to the "Community AMIs" tab and search for "web-based inquiry science environment". You should see an AMI with a description like "Web-based Inquiry Science Environment 5.7.7 provided by UC Berkeley".
+
+5. Click the "Select" button for the AMI
+
+6. In the "2. Choose Instance Type" page, select the instance type based on your expected usage. We recommend at least t2.large.
+
+7. Click the "Next: Configure Instance Details" button
+
+8. In the "3. Configure Instance" page, leave all the settings as default
+
+9. Click the "Next: Add Storage" button
+
+10. In the "4. Add Storage" page, you may increase the size of the SSD storage depending on your expected usage. Here is our recommended storage size.
+
+{|
+!Total Users
+!SSD Size
+|-
+|1-1000
+|10GB
+|-
+|1000-10,000
+|25GB
+|-
+|10,000+
+|50GB
+|-
+|100,000+
+|200GB
+|}
+
+11. Click the "Next: Add Tags" button
+
+12. In the "5. Add Tags" page, click the "Add Tag button"
+
+13. Set the "Key" to "Name" (make sure N is capitalized). Set the "Value" to something descriptive of your choosing such as "WISE". This name will show up in your list of EC2 instances.
+
+14. Click the "Next: Configure Security Group" button
+
+15. In the "6. Configure Security Group" page, we will create a new security group that allows HTTP and HTTPs requests in.
+
+16. Set the "Security group name" to "wise-security-group"
+
+17. Set the "Description" to "wise-security-group"
+
+18. Click the "Add Rule" button and set the type to "HTTP"
+
+19. Click the "Add Rule button and set the type to "HTTPS"
+
+20. Click the "Review and Launch" button
+
+21. Click the "Launch" button
+
+22. It will ask you to select an existing key pair or create a new key pair. You may use an existing key pair if you would like. If you don't have any key pairs, you can create a new one.
+
+23. To create a new key pair, select "Create a new key pair" and set the name to something like "WISEKeyPair".
+
+24. Click the "Download Key Pair" button
+
+25. Click the "Launch Instances" button
+
+23. Your instance will now take a minute to start up
+
+24. Once your instance has started up (the instance state changes to "running"), copy the "IPv4 Public IP". Paste the IP into your browser.
+
+25. You can now use WISE
 
 == Updating WISE ==
+
+1. SSH into your WISE instance (example ssh -i "WISEKeyPair.pem" ubuntu@ec2-54-201-191-209.us-west-2.compute.amazonaws.com). Make sure the username is ubuntu. You may also need to chmod 400 WISEKeyPair.pem.
+
+2. When asked about the authenticity of the host, answer "yes"
+
+3. Run /home/ubuntu/scripts and give it the WISE version number as an argument (example /home/ubuntu/scripts 5.7.7)
+
+4. Run any database update commands
+
+5. Your WISE instance has now been updated
 
 == Troubleshooting ==
