@@ -1,0 +1,12 @@
+== Before You Begin ==
+This guide assumes that you are familiar with AWS and have an AWS account. For more information on AWS, visit https://aws.amazon.com/getting-started
+
+== Installing WISE ==
+
+1. Go to the Oregon Region
+2. Go to EC2
+2. Search for "WISE" 
+
+== Updating WISE ==
+
+== Troubleshooting ==
