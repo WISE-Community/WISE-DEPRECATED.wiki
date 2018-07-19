@@ -3,25 +3,27 @@ This guide assumes that you are familiar with AWS and have an AWS account. For m
 
 == Installing WISE ==
 
-1. Go to the [[Oregon Region|https://us-west-2.console.aws.amazon.com/console/home?region=us-west-2]]
+1. Sign in to AWS
 
-2. Go to [[EC2|https://us-west-2.console.aws.amazon.com/ec2/v2/home?region=us-west-2#Home:]]
+2. Go to the [[Oregon Region|https://us-west-2.console.aws.amazon.com/console/home?region=us-west-2]]. If you want to launch your WISE instance in a different region, you will need to copy the AMI from the Oregon region to the other region of your choice before you proceed.
 
-3. Click the "Launch" button
+3. Go to the EC2 page
 
-4. In the "1. Choose AMI" page, go to the "Community AMIs" tab and search for "web-based inquiry science environment". You should see an AMI with a description like "Web-based Inquiry Science Environment 5.7.7 provided by UC Berkeley".
+4. Click the "Launch" button
 
-5. Click the "Select" button for the AMI
+5. In the "1. Choose AMI" page, go to the "Community AMIs" tab and search for "web-based inquiry science environment". You should see an AMI with a description like "Web-based Inquiry Science Environment 5.7.7 provided by UC Berkeley".
 
-6. In the "2. Choose Instance Type" page, select the instance type based on your expected usage. We recommend at least t2.large.
+6. Click the "Select" button for the AMI
 
-7. Click the "Next: Configure Instance Details" button
+7. In the "2. Choose Instance Type" page, select the instance type based on your expected usage. We recommend at least t2.large.
 
-8. In the "3. Configure Instance" page, leave all the settings as default
+8. Click the "Next: Configure Instance Details" button
 
-9. Click the "Next: Add Storage" button
+9. In the "3. Configure Instance" page, leave all the settings as default
 
-10. In the "4. Add Storage" page, you may increase the size of the SSD storage depending on your expected usage. Here is our recommended storage size.
+10. Click the "Next: Add Storage" button
+
+11. In the "4. Add Storage" page, you may increase the size of the SSD storage depending on your expected usage. Here is our recommended storage size.
 
 {|
 !Total Users
@@ -40,41 +42,41 @@ This guide assumes that you are familiar with AWS and have an AWS account. For m
 |200GB
 |}
 
-11. Click the "Next: Add Tags" button
+12. Click the "Next: Add Tags" button
 
-12. In the "5. Add Tags" page, click the "Add Tag button"
+13. In the "5. Add Tags" page, click the "Add Tag button"
 
-13. Set the "Key" to "Name" (make sure N is capitalized). Set the "Value" to something descriptive of your choosing such as "WISE". This name will show up in your list of EC2 instances.
+14. Set the "Key" to "Name" (make sure N is capitalized). Set the "Value" to something descriptive of your choosing such as "WISE". This name will show up in your list of EC2 instances.
 
-14. Click the "Next: Configure Security Group" button
+15. Click the "Next: Configure Security Group" button
 
-15. In the "6. Configure Security Group" page, we will create a new security group that allows HTTP and HTTPs requests in.
+16. In the "6. Configure Security Group" page, we will create a new security group that allows HTTP and HTTPs requests in.
 
-16. Set the "Security group name" to "wise-security-group"
+17. Set the "Security group name" to "wise-security-group"
 
-17. Set the "Description" to "wise-security-group"
+18. Set the "Description" to "wise-security-group"
 
-18. Click the "Add Rule" button and set the type to "HTTP"
+19. Click the "Add Rule" button and set the type to "HTTP"
 
-19. Click the "Add Rule button and set the type to "HTTPS"
+20. Click the "Add Rule button and set the type to "HTTPS"
 
-20. Click the "Review and Launch" button
+21. Click the "Review and Launch" button
 
-21. Click the "Launch" button
+22. Click the "Launch" button
 
-22. It will ask you to select an existing key pair or create a new key pair. You may use an existing key pair if you would like. If you don't have any key pairs, you can create a new one.
+23. It will ask you to select an existing key pair or create a new key pair. You may use an existing key pair if you would like. If you don't have any key pairs, you can create a new one.
 
-23. To create a new key pair, select "Create a new key pair" and set the name to something like "WISEKeyPair".
+24. To create a new key pair, select "Create a new key pair" and set the name to something like "WISEKeyPair".
 
-24. Click the "Download Key Pair" button
+25. Click the "Download Key Pair" button
 
-25. Click the "Launch Instances" button
+26. Click the "Launch Instances" button
 
-23. Your instance will now take a minute to start up
+27. Your instance will now take a minute to start up
 
-24. Once your instance has started up (the instance state changes to "running"), copy the "IPv4 Public IP". Paste the IP into your browser.
+28. Once your instance has started up (the instance state changes to "running"), copy the "IPv4 Public IP". Paste the IP into your browser.
 
-25. You can now use WISE
+29. You can now use WISE
 
 == Updating WISE ==
 
