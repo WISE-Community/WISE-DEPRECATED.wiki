@@ -1,16 +1,16 @@
-=== How an embedded model sends a message to WISE ===
-The embedded Javascript model will use the iframe window.postMessage() to send data to WISE. Here is an example of how the model would send a message to WISE.
+=== How does an embedded model send a message to WISE? ===
+An embedded Javascript model will use the iframe window.postMessage() to send data to WISE. Here is an example of how the model would send a message to WISE.
 
   let message = {
-    messageType: "studentWork",
-    studentData: {
-      yourModelData1: "abc",
-      yourModelData2: 123
+    "messageType": "studentWork",
+    "studentData": {
+      "yourModelData1": "abc",
+      "yourModelData2": 123
     }
   }
   window.postMessage(message, "*");
 
-=== Message types that the embedded model can send to WISE ===
+=== What types of messages can an embedded model send to WISE? ===
 {|
 !Message Type
 !Description
@@ -43,7 +43,7 @@ The embedded Javascript model will use the iframe window.postMessage() to send d
 |The model is requesting the latest student work from this model.
 |}
 
-=== Message types that WISE can send to the embedded model ===
+=== What types of messages can WISE send to the embedded model? ===
 {|
 !Message Type
 !Description
@@ -69,3 +69,36 @@ The embedded Javascript model will use the iframe window.postMessage() to send d
 |siblingComponentStudentDataChanged
 |The student work in the same step but a different component has changed in WISE so WISE is sending the sibling student work to the model.
 |}
+
+=== How do parameters work? ===
+The author of the WISE project can specify parameters that will be passed to the model. This allows the author to use a single model file in multiple places in the WISE project, each with a different configuration.
+
+For example, if your Embedded component in WISE was authored like this
+  {
+    "id": "4w57lrheto",
+    "type": "Embedded",
+    "url": "yourmodel.html",
+    "parameters": {
+      "yourModelParameter1": "abc",
+      "yourModelParameter2": 123
+    }
+  }
+
+Then when your model requests the parameters, it would receive an object like this
+  {
+    "nodeId": "node8",
+    "componentId": "4w57lrheto",
+    "yourModelParameter1": "abc",
+    "yourModelParameter2": 123
+  }
+
+Then imagine you wanted to reuse the model but with a different configuration, then you would author another Embedded component like this using the same model but different parameters
+  {
+    "id": "d2klzb57ep",
+    "type": "Embedded",
+    "url": "yourmodel.html",
+    "parameters": {
+      "yourModelParameter1": "def",
+      "yourModelParameter2": 456
+    }
+  }
