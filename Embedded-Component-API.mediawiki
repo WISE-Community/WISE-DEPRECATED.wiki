@@ -19,7 +19,7 @@ An embedded Javascript model will use the iframe window.postMessage() to send da
 |The student data in the model has changed and the model is sending the student data to WISE so that it can be saved. This student data will be saved when WISE auto saves. Use this way of saving student data if you don't need complete control of how often student data is saved.
 |-
 |studentWork
-|The model is sending student work to WISE so that it can be saved. This student data will be saved immediately. This can be used to overwrite existing saved data. Use this way of saving student data if you want complete control of how often student data is saved.
+|The model is sending student work to WISE so that it can be saved. This student data will be saved immediately. This has the option to overwrite existing saved data. Use this way of saving student data if you want complete control of how often student data is saved.
 |-
 |event
 |An event has occurred in the model and the model is sending the event to WISE so that it can be saved. This event will be saved immediately.
@@ -37,10 +37,10 @@ An embedded Javascript model will use the iframe window.postMessage() to send da
 |The model is notifying WISE that it has unsubmitted student work.
 |-
 |getStudentWork
-|The model is requesting student work from WISE. This student work can be from any step and any component.
+|The model is requesting student work from WISE. The model can request student work from any step and any component.
 |-
 |getLatestStudentWork
-|The model is requesting the latest student work from this model.
+|The model is requesting the latest student work saved for this model.
 |}
 
 === What types of messages can WISE send to the embedded model? ===
@@ -49,7 +49,7 @@ An embedded Javascript model will use the iframe window.postMessage() to send da
 !Description
 |-
 |studentWork
-|WISE is sending student work to the model. This is the response to the "getStudentWork" message that the model has sent to WISE. This student work can be from any step and any component.
+|WISE is sending student work to the model. This is the response to the "getStudentWork" message that the model has sent to WISE. The student work can be from any step and any component.
 |-
 |latestStudentWork
 |WISE is sending the latest student work to the model. This is the response to the "getLatestStudentWork" message that the model has sent to WISE.
@@ -67,13 +67,13 @@ An embedded Javascript model will use the iframe window.postMessage() to send da
 |The embedded component has a connected component. The student work in a connected component has changed in WISE so WISE is sending the connected component student work to the model.
 |-
 |siblingComponentStudentDataChanged
-|The student work in the same step but a different component has changed in WISE so WISE is sending the sibling student work to the model.
+|The student work in the same step but a different component has changed in WISE so WISE is sending that student work to the model.
 |}
 
 === How do parameters work? ===
-The author of the WISE project can specify parameters that will be passed to the model. This allows the author to use a single model file in multiple places in the WISE project, each with a different configuration.
+The author of the embedded component can specify parameters that will be passed to the model. This allows the author to use a single model file in multiple places in the WISE project, each with a different configuration.
 
-For example, if your Embedded component in WISE was authored like this
+For example, if your embedded component in WISE was authored like this
   {
     "id": "4w57lrheto",
     "type": "Embedded",
@@ -92,7 +92,7 @@ Then when your model requests the parameters, it would receive an object like th
     "yourModelParameter2": 123
   }
 
-Then imagine you wanted to reuse the model but with a different configuration, then you would author another Embedded component like this using the same model but different parameters
+Then imagine you wanted to reuse the model but with a different configuration, then you would author another embedded component like this using the same model but different parameters
   {
     "id": "d2klzb57ep",
     "type": "Embedded",
