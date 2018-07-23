@@ -102,3 +102,13 @@ Then imagine you wanted to reuse the model but with a different configuration, t
       "yourModelParameter2": 456
     }
   }
+
+=== Can I use GET URL parameters with the embedded component? ===
+Yes, you can use GET URL parameters with embedded models since we use an iframe to render the model. This is an alternative to using the parameters mentioned above. The GET URL method of sending parameters may actually be easier for authors.
+
+This is an example of what the embedded component would look like with GET URL parameters.
+  {
+    "id": "d2klzb57ep",
+    "type": "Embedded",
+    "url": "yourmodel.html?yourModelParameter1=def&yourModelParameter2=456"
+  }
