@@ -74,9 +74,9 @@ This guide assumes that you are familiar with AWS and have an AWS account. For m
 
 27. Your instance will now take a minute to start up
 
-28. Once your instance has started up (the instance state changes to "running"), copy the "IPv4 Public IP". Paste the IP into your browser.
+28. Once your instance has started up (the instance state changes to "running"), copy the "IPv4 Public IP". Paste the IP into your browser to go to the WISE homepage.
 
-29. You can now use WISE
+29. You can now use WISE. Log in and change your admin password. Also try adding a sample project to your WISE instance. Follow "First Time Getting Started" section on this page: https://github.com/WISE-Community/WISE/wiki/WISE-Administrator-Resources
 
 == Updating WISE ==
 
