@@ -1,5 +1,5 @@
 === How does an embedded model send a message to WISE? ===
-An embedded Javascript model uses the iframe window.postMessage() function to send data to WISE. Here is an example of how the model would send a message to WISE.
+An embedded Javascript model uses the iframe window.postMessage() function to send data to WISE. Here's an example of how the model would send a message to WISE.
 
   let message = {
     "messageType": "studentWork",
@@ -43,7 +43,31 @@ An embedded Javascript model uses the iframe window.postMessage() function to se
 |The model is requesting the latest student work saved for this model.
 |}
 
-=== What types of messages can WISE send to the embedded model? ===
+=== How does an embedded model receive a message from WISE? ===
+An embedded model must listen for the message event on the window. Here's an example of how an embedded model would listen for messages from WISE.
+
+  window.addEventListener('message', function(message) {
+      let messageData = message.data;
+      let messageType = messageData.messageType;
+      if (messageType == 'studentWork') {
+        let studentWorkFromThisNode = messageData.studentWorkFromThisNode;
+        let studentWorkFromOtherComponents = messageData.studentWorkFromOtherComponents;
+      } else if (messageType == 'latestStudentWork') {
+        let componentState = messageData.componentState;
+      } else if (messageType == 'parameters') {
+        let parameters = messageData.parameters;
+      } else if (messageType == 'componentStateSaved') {
+        let componentState = messageData.componentState;
+      } else if (messageType == 'siblingComponentStudentDataChanged') {
+        let componentState = messageData.componentState;
+      } else if (messageType == 'handleConnectedComponentStudentDataChanged') {
+        let componentState = messageData.componentState;
+      } else if (messageType == 'componentState') {
+        let componentState = messageData.componentState;
+      }
+  });
+
+=== What types of messages can an embedded model receive from WISE? ===
 {|
 !Message Type
 !Description
