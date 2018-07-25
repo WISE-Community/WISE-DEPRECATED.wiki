@@ -70,6 +70,39 @@ An embedded Javascript model will use the iframe window.postMessage() to send da
 |The student work in the same step but a different component has changed in WISE so WISE is sending that student work to the model.
 |}
 
+=== How can an embedded model receive data from other components in real time? ===
+An embedded model can listen for student work in real time from other components in the same step by using the connected component functionality. When the work from the other component changes, the work is sent to the embedded model component using a handleConnectedComponentStudentDataChanged message.
+
+Here's an example of an embedded component that listens for work from another component.
+  {
+    "id": "4w57lrheto",
+    "type": "Embedded",
+    "url": "yourmodel.html",
+    "connectedComponents": [
+        {
+            "nodeId": "node81",
+            "componentId": "pxefj7534v",
+            "type": "importWork"
+        }
+    ]
+  }
+
+=== How can an embedded model send data to other components in real time? ===
+Other component types can listen for student work in real time from the embedded model component in the same step by using the connected component functionality. When the work from the embedded model component changes, the work is sent to the other component.
+
+Here's an example of a graph component that listens for work from the embedded model component.
+  {
+    "id": "pxefj7534v",
+    "type": "Graph",
+    "connectedComponents": [
+        {
+            "nodeId": "node81",
+            "componentId": "4w57lrheto",
+            "type": "importWork"
+        }
+    ]
+  }
+
 === How do parameters work? ===
 The author of the embedded component can specify parameters that will be passed to the model. This allows the author to use a single model file in multiple places in the WISE project, each with a different configuration.
 
