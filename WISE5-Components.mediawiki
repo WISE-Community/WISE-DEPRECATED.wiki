@@ -1,7 +1,7 @@
 = WISE5 Component =
 
 == What is a Component? == 
-Components allow students to read text, watch videos, answer multiple choice questions, fill out a table, plot a graph, and perform other activities. For people familiar with WISE4, the component is equivalent to a WISE4 step. Authors can add one or more components of different types in a WISE5 step. Each component has their own scope and can communicate with any other component within the same WISE project.
+Components allow students to read text, watch videos, answer multiple choice questions, fill out a table, plot a graph, and perform other activities. For people familiar with WISE4, the component is equivalent to a WISE4 step. Authors can add one or more components of different types in a WISE5 step. Each component has their own scope and can communicate with any other component within the same WISE project. You can read more about "Connected Components" [[here|https://docs.google.com/document/d/1G8lVtiUlGXLRAyFOvkEdadHYhJhJLW4aor9dol2VzeU/edit#heading=h.lwv8iihpozwi]].
 
 == WISE Components Types ==
 
