@@ -19,6 +19,7 @@
   * [Real-time Communication](#real-time-communication)
   * [Modern Language and Frameworks](#modern-language-and-frameworks)
   * [Unit and Integration Tests](#unit-and-integration-tests)
+* [[Developer Documentation|https://docs.google.com/document/d/13-ed4aA5A-hxfkIVyhWB1EB0jf63MLnqsGtbr3Dn5Uo/edit?usp=sharing]]
 * [Git Workflow](#git-workflow)
 * [Coding Conventions](#coding-conventions)
 * [Unit and Integration Tests](#unit-and-integration-tests)
