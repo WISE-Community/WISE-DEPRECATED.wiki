@@ -202,7 +202,7 @@ hibernate.bytecode.use_reflection_optimizer=true
 ...
 ```
 
-4. Follow steps 8 and 9 on https://github.com/WISE-Community/WISE/wiki/How-to-Setup-WISE-on-a-Server to populate the MySQL database with tables and initial values.
+4. Follow steps 8 and 9 on https://github.com/WISE-Community/WISE/wiki/How-to-Set-Up-WISE-on-Your-Server to populate the MySQL database with tables and initial values.
 
 5. Start WISE.
 
