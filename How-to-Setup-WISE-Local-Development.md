@@ -202,9 +202,28 @@ hibernate.bytecode.use_reflection_optimizer=true
 ...
 ```
 
-4. Follow steps 8 and 9 on https://github.com/WISE-Community/WISE/wiki/How-to-Set-Up-WISE-on-Your-Server to populate the MySQL database with tables and initial values.
+4. Create new user and databases in MySQL. For this example, we'll create a new mysql user username/password=wiseuser/wisepass.  The database will be called "wise_database". If you specified your own database username/password/schema name in the wise.properties file in the above step, remember to replace them accordingly.
+<pre>
+   # log in as root
+   $ mysql -u root -p     
+   # create new user wiseuser, password wisepass
+   mysql> create user 'wiseuser'@'localhost' identified by 'wisepass';
+   # create wise_database
+   mysql> create database wise_database default character set=utf8;
+   # give wiseuser access to the new database
+   mysql> grant all privileges on wise_database.* to 'wiseuser'@'localhost' identified by 'wisepass';
+   mysql> flush privileges;  
+   mysql> exit;
+</pre>    
 
-5. Start WISE.
+5. Create tables for wise_database by reading in the $CATALINA_HOME/webapps/wise/WEB-INF/classes/wise_db_init.sql file. 
+<pre>
+  # replace db name and db_username as needed below to create tables for wise_database
+  # and load it with initial values.
+  $ mysql wise_database -u wiseuser -p < src/main/resources/wise_db_init.sql
+</pre>
+
+6. Start WISE.
 
 ```
  WISE $ ./wise.sh dev
