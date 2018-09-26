@@ -216,7 +216,7 @@ hibernate.bytecode.use_reflection_optimizer=true
    mysql> exit;
 </pre>    
 
-5. Create tables for wise_database by reading in the $CATALINA_HOME/webapps/wise/WEB-INF/classes/wise_db_init.sql file. 
+5. Create tables for wise_database by reading in the src/main/resources/wise_db_init.sql file. 
 <pre>
   # replace db name and db_username as needed below to create tables for wise_database
   # and load it with initial values.
