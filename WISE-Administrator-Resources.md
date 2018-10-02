@@ -50,3 +50,12 @@ You can change this to any locale listed in "supportedLocales" (e.g. en, ar, zh_
 
 And then restart the server to make the change take effect.
 
+# Server Monitoring
+To enable server monitoring, set these two values in your wise.properties
+
+```
+hibernate.connection.url=jdbc:mysql://localhost:3306/wise_database?autoReconnect=true&useUnicode=true&characterEncoding=UTF-8&useSSL=false&driver=com.mysql.jdbc.Driver
+hibernate.connection.driver_class=net.bull.javamelody.JdbcDriver
+```
+
+To view the monitoring page, log in as an administrator and go to the /monitoring page (example https://wise.berkeley.edu/monitoring).
