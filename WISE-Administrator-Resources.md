@@ -58,4 +58,4 @@ hibernate.connection.url=jdbc:mysql://localhost:3306/wise_database?autoReconnect
 hibernate.connection.driver_class=net.bull.javamelody.JdbcDriver
 ```
 
-To view the monitoring page, log in as an administrator and go to the /monitoring page (example https://wise.berkeley.edu/monitoring).
+To view the monitoring page, log in as an administrator and go to the /monitoring page (example https://your_wise_instance_url/monitoring).
