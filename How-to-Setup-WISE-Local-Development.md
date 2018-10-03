@@ -211,7 +211,7 @@ hibernate.bytecode.use_reflection_optimizer=true
    # create wise_database
    mysql> create database wise_database default character set=utf8;
    # give wiseuser access to the new database
-   mysql> grant all privileges on wise_database.* to 'wiseuser'@'localhost' identified by 'wisepass';
+   mysql> grant all privileges on wise_database.* to 'wiseuser'@'localhost';
    mysql> flush privileges;  
    mysql> exit;
 </pre>    
