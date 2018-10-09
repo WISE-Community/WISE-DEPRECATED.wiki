@@ -73,6 +73,14 @@ Verify that you have the correct settings:
  Resolving deltas: 100% (4890/4890), done.
  Checking connectivity... done
 ```
+2.1 Check out PortalAngularRedesign branch (Active working branch since January 2018)
+```
+ $ git checkout PortalAngularRedesign
+```
+2.2 Install node dependencies
+```
+ $ npm install
+```
 3. Make wise.sh script file executable
 ```
  $ cd WISE
