@@ -187,9 +187,9 @@ Step 5. Open up a new terminal and run the tests:
 
 # Using MySQL Instead of HSQLDB
 
-To use MySQL5.7 instead of the default HSQLDB, follow these steps:
+To use MySQL5.7 instead of the default HSQLDB, follow these steps. Please note that we support only up to MySQL 5.7 at the moment (working on supporting MySQL 8 in the future).
 
-1. Download, install, and start MySQL if you don't have it already. If you're using a mac, use homebrew to install v5.7 (brew install mysql@5.7) if not, download and install via https://dev.mysql.com/downloads/mysql
+1. Download, install, and start MySQL if you don't have it already. If you're using a mac, use homebrew to install v5.7 (```brew install mysql@5.7```. If you have problems switching versions, try restarting your computer) if not, download and install via https://dev.mysql.com/downloads/mysql
 
 2. Stop WISE if it's running. To stop WISE, issue an abort command to kill the tomcat process (ctrl-c).
 
