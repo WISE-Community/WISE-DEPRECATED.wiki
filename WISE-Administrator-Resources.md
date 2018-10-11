@@ -3,7 +3,7 @@
 
 This page contains resources for WISE administrators such as first time getting started and user management.
 
-If you'd like to contribute to the open source effort or ask questions to developers about programming or about this page, email us on the wise-dev mailing list (http://groups.google.com/group/wise-dev) or come chat with us on Gitter (https://gitter.im/WISE-Community/WISE)
+If you'd like to contribute to the open source effort or ask questions to developers about programming or about this page, email us on the wise-dev mailing list (http://groups.google.com/group/wise-dev)
 
 # First time getting started
 
@@ -27,7 +27,7 @@ If you'd like to contribute to the open source effort or ask questions to develo
 8. Alternatively, go back to the main home page (not the admin home page) and click on "Preview a Project" button. The new project should be listed there because you added the "library" tag above. Click on the "Preview Project" link to preview the project. This method is suitable for people who do not have admin privileges.
 
 ## Configure Portal Settings
-1. Log in as admin.  You should see the admin homepage.
+1. Log in as admin. You should see the admin homepage.
 2. Click on "Configure WISE Settings" link under the "WISE management" section.
 3. Enable "Is Login Allowed" to allow students and teachers to log in to your WISE instance.
 4. Enable "Send WISE statistics to WISE5.org" to help WISE researchers gather statistical data of your WISE instance usage.
@@ -49,6 +49,14 @@ defaultLocale=en
 You can change this to any locale listed in "supportedLocales" (e.g. en, ar, zh_TW, zh_CN, nl, fr, de, el, he, it, ja, ko, pt, es, th, tr, etc).
 
 And then restart the server to make the change take effect.
+
+# Add Administrator/Translator accounts
+1. Log in as admin. You should see the admin homepage.
+2. Click on "Find Teacher" in "User Management" section.
+3. Search for teacher user using the form. This will display the results page with matched accounts.
+4. Find the user, and click on "Manage User Roles". This will bring up a popup listing all the user's roles.
+5. Check ROLE_ADMINISTRATOR if you want to give the user admin privileges. Check ROLE_TRANSLATOR if you want to give the user translator privileges.
+6. Close the dialog.
 
 # Server Monitoring
 To enable server monitoring, set these two values in your wise.properties
