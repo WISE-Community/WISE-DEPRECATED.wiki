@@ -1,6 +1,6 @@
 == Introduction ==
 
-The method for deploying the latest version of WISE is mostly the same as [https://github.com/WISE-Community/WISE/wiki/How-to-Set-Up-WISE-on-Your-Server WISE Stable Deployment Model], but instead of downloading the wise-X.war file in step 4, you will be checking out the latest codebase and building it on the server.  You can also choose to have maven deploy WISE directly onto your tomcat by configuring your maven's .settings.xml file (see section called "Deploy Directly to Tomcat").
+The method for deploying the latest version of WISE is mostly the same as [https://github.com/WISE-Community/WISE/wiki/How-to-Set-Up-WISE-on-Your-Server WISE Stable Deployment Model], but instead of downloading the wise-X.war file in step 4, you will be checking out the latest codebase and building it on the server. You can also follow these steps to make custom builds of WISE. 
 
 If you'd like to contribute to the open source effort or ask questions to developers about programming or about this page, email us here: https://groups.google.com/group/wise-dev
 
@@ -12,12 +12,7 @@ If you'd like to contribute to the open source effort or ask questions to develo
 == Steps ==
 1. (You will only need to do this the first time) Work through steps 1-3 on [https://github.com/WISE-Community/WISE/wiki/How-to-Set-Up-WISE-on-Your-Server WISE Stable Deployment Model] to set up tomcat.  
 
-2. (You only need to do this the first time) Set up ${user.home}/.m2/settings.xml. 
-Look at the "Create and edit ~/.m2/settings.xml" section here: 
-[[How-to-Setup-WISE:-Local-Development-Environment-using-Eclipse|WISE Local Development Environment Using Eclipse]].<br/><br/>
-In settings.xml, edit the "maven.war.webapp.webappDirectory" and "maven.war.vlewrapper.webappDirectory" blocks to point to your /tomcat_install_dir/webapps/ directory.
-
-3. (You only need to do this the first time) Get the latest codebase from git and configure settings.
+2. (You only need to do this the first time) Get the latest codebase from git and configure settings.
 <pre>
 # Clone wise
 $ git clone git://github.com/WISE-Community/WISE.git
@@ -30,69 +25,20 @@ WISE $ cp src/main/resources/wise_sample.properties src/main/resources/wise.prop
 WISE $ emacs src/main/resources/wise.properties
 </pre>
 
-5. Use maven to compile and package the web application.
+3. Use maven to compile and package the web application.
 <pre>
 # Build and package. This will make wise.war in WISE/target directory.
 WISE $ mvn -Dmaven.test.skip=true package
 </pre>
 
-6. Use this wise.war file for step 5 in [[How-to-Setup-WISE:-Stable-Deployment-Model|WISE Stable Deployment Model]].
+4. Use this wise.war file for step 4 in [https://github.com/WISE-Community/WISE/wiki/How-to-Set-Up-WISE-on-Your-Server WISE Stable Deployment Model]
 
-7. Work through the remaining steps in [[How-to-Setup-WISE:-Stable-Deployment-Model|WISE Stable Deployment Model]].
-
-== Deploy Directly to Tomcat ==
-
-Once you've checked out the source files using the steps above, you can make changes to the files using editors of your choosing and deploy to tomcat by running the "mvn compile war:exploded" command. Make sure that you've created and modified the ${user.home}/.m2/settings.xml file (see above).
-
-=== Step 1: Make changes to files ===
-Make changes to files, save.
-
-=== Step 2: Use maven to compile and deploy the web applications to the webappDirectory ===
-If you made changes to the WISE-VLE project:
-<pre>
-  $ cd /PATH-TO/WISE-VLE
-  $ mvn compile war:exploded
-</pre>
-<br/>
-If you made changes to the WISE-Portal project:
-<pre>
-  $ cd /PATH-TO/WISE-Portal
-  $ mvn compile war:exploded
-</pre>
-<br/>
-This will compile the vlewrapper (WISE-VLE) and webapp (WISE-Portal) web application and deploy it to maven.war.vlewrapper.webappDirectory and maven.war.webapp.webappDirectory directories, respectively.
-
-=== Step 3 version 1: Restart Tomcat ===
-Restart Tomcat.
-
-=== Step 3 version 2: Enable AutoDeploy ===
-
-You can set up your Tomcat to autoDeploy the modified webapps without having to explicitly restart Tomcat each time you make a change. To do this, add <pre>autoDeploy="true"</pre> to the "Host" block in /tomcat_install_dir/conf/server.xml: <br/>
-<pre>
-<Host appBase="webapps" autoDeploy="true" name="localhost" unpackWARs="true">
-</pre><br/>
-
-Once you've set this up, your local development workflow will be something like this:<br/>
-1. Start tomcat.<br/>
-2. Make changes to the files using an editor, save.<br/>
-3. Run "mvn compile war:exploded".  Tomcat will autoDeploy your changes.<br/>
-4. Test your changes in the browser.<br/>
-5. Repeat steps 2-4.<br/>
-
-===Notes on AutoDeploy:===
-1. If you only made changes to jsp, js, css files, you can run <br/>
-<pre>mvn war:exploded</pre> <br/>
-instead of <br/>
-<pre>mvn compile war:exploded</pre>.<br/>
-This runs a bit faster and prevents Tomcat from running out of memory on autoDeploy.<br/><br/>
-2. Sometimes Tomcat runs out of memory during autoDeploy, especially when you run "mvn compile war:exploded".  When this happens, the web page just hangs and will not load.  We're trying to fix this, but for now, you'll need to restart Tomcat when this happens.<br/>
-
-You can read more about this in the "Deploying on a running Tomcat server" section here: http://tomcat.apache.org/tomcat-7.0-doc/deployer-howto.html
+5. Work through the remaining steps in [https://github.com/WISE-Community/WISE/wiki/How-to-Set-Up-WISE-on-Your-Server WISE Stable Deployment Model]
 
 == Troubleshooting==
 === Changing Logging output Levels in Tomcat===
-For Tomcat v7.0, change conf/logging.properties. 
-For WISE-Portal and WISE-VLE: change WEB-INF/classes/log4j.properties. For example, change value for "log4j.rootLogger" from "INFO"/"ERROR" to "DEBUG, stdout". "DEBUG" gives you maximum logging.<br/>
+For Tomcat v7.0 general logging, change conf/logging.properties. 
+For WISE logging, change WEB-INF/classes/log4j.properties. For example, change value for "log4j.rootLogger" from "INFO"/"ERROR" to "DEBUG, stdout". "DEBUG" gives you maximum logging.<br/>
 <pre>log4j.rootLogger=DEBUG, stdout</pre>
 
 
