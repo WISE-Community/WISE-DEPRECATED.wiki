@@ -10,6 +10,8 @@ Sample projectLibraryGroups data:
 [
     {
         "name": "Grade 6",
+        "id": "grade6",
+        "type": "group",
         "children": [{
                 "notes": "Mitosis",
                 "id": 36,
@@ -40,12 +42,12 @@ Sample projectLibraryGroups data:
                 "id": 25,
                 "type": "project"
             }
-        ],
-        "id": "grade6",
-        "type": "group"
+        ]
     },
     {
         "name": "Grade 7",
+        "id": "grade7",
+        "type": "group",
         "children": [{
                 "notes": "Photosynthesis & Cell Respiration",
                 "id": 28,
@@ -66,12 +68,12 @@ Sample projectLibraryGroups data:
                 "id": 30,
                 "type": "project"
             }
-        ],
-        "id": "grade7",
-        "type": "group"
+        ]
     },
     {
         "name": "Grade 8",
+        "id": "grade8",
+        "type": "group",
         "children": [{
                 "notes": "Genetics",
                 "id": 26,
@@ -112,9 +114,7 @@ Sample projectLibraryGroups data:
                 "id": 35,
                 "type": "project"
             }
-        ],
-        "id": "grade8",
-        "type": "group"
+        ]
     }
 ]
 ```
