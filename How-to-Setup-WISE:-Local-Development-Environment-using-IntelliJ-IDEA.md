@@ -20,4 +20,5 @@
    6. Click "OK" to save and close the window. You should now see "WISE Maven" in the top-right corner of IntelliJ and the Run/Debug buttons should be enabled.
 
 # Running/Debugging WISE
-Click on the Run/Debug button in the top-right corner of the IntelliJ window.
+1. Click on the Run/Debug button in the top-right corner of the IntelliJ window.
+2. Open up the Terminal and run "npm run watch-all-site" to compile the site
