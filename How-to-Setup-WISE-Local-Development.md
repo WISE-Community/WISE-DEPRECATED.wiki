@@ -144,7 +144,16 @@ See https://github.com/WISE-Community/WISE/wiki/WISE5-Design-Documentation-and-N
 
 # Committing Changes 
 
-Use command-line git or git client tools like GitHub Client/SourceTree/Tower to commit your changes back to the GitHub project. https://help.github.com/articles/adding-a-file-to-a-repository-using-the-command-line
+You can use command-line git or git client tools like GitHub Client/SourceTree/Tower to commit your changes back to the GitHub project. https://help.github.com/articles/adding-a-file-to-a-repository-using-the-command-line
+
+Please install the pre-commit hook! This will run unit tests and other checks each time you try to commit with the "git commit" command.
+```
+(in WISE checkout root directory)
+WISE$ ln -s ../../pre-commit .git/hooks/pre-commit
+```
+
+You can bypass these check by passing in a "--no-verify" flag to the command.
+
 
 # Running Unit Tests 
 
