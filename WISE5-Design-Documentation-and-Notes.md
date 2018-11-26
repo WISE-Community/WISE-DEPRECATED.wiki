@@ -4,6 +4,11 @@
   * [System Diagram](#system-diagram)
   * [Database Description](#database-description)
   * [Portal Description](#portal-description)
+     * [User and Classroom Management](#user-and-classroom-management)
+     * [Authentication and Authorization](#authentication-and-authorization)
+     * [Projects](#projects)
+     * [Runs](#runs)
+     * [Groups](#groups)
 * [New Features in WISE5](#new-features-in-wise5)
   * [Virtual Learning Environment](#virtual-learning-environment)
   * [Authoring Tool](#authoring-tool)
@@ -19,7 +24,6 @@
   * [Real-time Communication](#real-time-communication)
   * [Modern Language and Frameworks](#modern-language-and-frameworks)
   * [Unit and Integration Tests](#unit-and-integration-tests)
-* [[Developer Documentation|https://docs.google.com/document/d/13-ed4aA5A-hxfkIVyhWB1EB0jf63MLnqsGtbr3Dn5Uo/edit?usp=sharing]]
 * [Git Workflow](#git-workflow)
 * [Coding Conventions](#coding-conventions)
 * [Unit and Integration Tests](#unit-and-integration-tests)
@@ -43,7 +47,7 @@ Read about the details of the database that is used in WISE here: https://github
 
 The server-side code, aka "portal", is written in Java. You can see the javadoc here: http://wise-community.github.io/WISE/apidocs/index.html
 
-## Portal (user and classroom management)
+## User and classroom management
 
 The portal manages user accounts and classroom runs and acts as a launch point for client-side applications like the VLE, Authoring Tool, and Classroom Monitor Tool. It connects to the underlying database for data storage and manages real-time communication between the different tools using WebSockets.
 
@@ -51,7 +55,7 @@ The key components in the portal are users, authentication, authorization, group
 
 The WISE portal is a web application written in Java using the [[Spring Framework|https://projects.spring.io/spring-framework/]]. It connects to the underlying database using Hibernate and currently supports MySQL and HSQLDB.
 
-## Authentication & Authorization (User Accounts & Permissions) 
+## Authentication and Authorization
 
 WISE supports different user types (e.g. students, teachers, researchers, admins) and permissions (e.g. who can view/edit/share projects). The WISE portal handles user account registration and authentication by using [[Spring Security|http://projects.spring.io/spring-security]].
 
@@ -68,33 +72,34 @@ You can download sample projects from [[wise5.org|http://wise5.org]].
 Once a teacher chooses a Project to use in their classroom, they can set up a Run of the Project. Their students can add themselves to this new Run and work on the Project using the Student Virtual Learning Environment (see below). Students can work alone or with their classmates. A student can be associated with multiple Runs by different teachers and carry over their account from year-to-year, which allows longitudinal studies.
 
 ## Groups 
-Periods, Workgroups
+
+WISE supports grouping users into 'Workgroups' (one or more students work together on the project) and 'Periods' (one or more students that belong in a teacher's class).
 
 ## Student Virtual Learning Environment (VLE)
 
 A student's typical interaction with WISE begins with a student logging into the portal using a browser, finding the run that they're working on, and clicking on the "run project" button. This launches the Student VLE application, where the student can view the project content and answer questions.
 
-The VLE can be implemented in many ways. WISE5's primary VLE is written as a client-side javascript application.
+The VLE can be implemented in many ways. WISE5's VLE is written as a client-side javascript application using Angular and Material Design.
 
 ## Authoring Tool
 
 A WISE author, typically a researcher or a teacher, can launch the Authoring Tool and make changes to a project.
 
-A WISE Project is simply a collection of files, so in theory a text editor can be used to make changes to the project. WISE5's primary Authoring Tool is written as a client-side javascript application with various useful features and shortcuts.
+A WISE Project is simply a collection of files, so in theory a text editor can be used to make changes to the project. WISE5's primary Authoring Tool is written as a client-side javascript application using Angular and Material Design.
 
 ## Classroom Monitor Tool
 
-A teacher can launch the Classroom Monitor Tool to grade student work and manage student groups.
+A teacher can launch the Classroom Monitor Tool to view/grade/download student work and manage student accounts and groups.
 
-WISE5's primary Classroom Monitor Tool is written as a client-side javascript application.
+WISE5's Classroom Monitor Tool is written as a client-side javascript application using Angular and Material Design.
 
 ## Researcher Tool 
 
+The researcher can export student work for any run that they have been shared with via the researcher portal.
+
 ## Data storage
 
-WISE stores user information, classroom data, and event logs in the database. WISE supports MySQL and HSQLDB.
-
-WISE stores curriculum and students' uploaded files (images, videos) on the filesystem.
+As you can see in the System Diagram, WISE stores user information, classroom data, and event logs in the database. WISE currently supports MySQL and HSQLDB. WISE stores curriculum and students' uploaded files (images, videos) on the filesystem.
 
 ## Student Data
 
@@ -106,7 +111,6 @@ Uploaded files<br/>
 
 Annotations<br/>
 Events
-
 
 # New Features in WISE5
 
@@ -177,11 +181,11 @@ WISE5 client-side applications are written with ECMAScript6 and makes use of the
 
 # Git Workflow
 
-We follow the git workflow model that is described on this blog: http://nvie.com/posts/a-successful-git-branching-model/
+We follow the git workflow model that is described on this blog: http://nvie.com/posts/a-successful-git-branching-model/. Basically, we commit to the 'develop' branch as we develop, and merge to the 'master' branch when we're ready to release.
 
 # Coding Conventions
 
-We try to follow 
+We try to follow these coding style guides:
 * [[Google's Javascript coding style guide|https://google.github.io/styleguide/jsguide.html#features-local-variable-declarations]] 
 * [[Google's Java coding style guide|https://google.github.io/styleguide/javaguide.html]]
 * [[Google's HTML and CSS style guide|https://google.github.io/styleguide/htmlcssguide.html]]
@@ -189,7 +193,7 @@ We try to follow
 
 # Unit and Integration Tests
 
-WISE5 has unit tests and integration tests written using Karma, Jasmine, Protractor and AngularMock. Every commit to the code repository is tested using Travis CI and SauceLabs. You can see the builds here: [[here|https://travis-ci.org/WISE-Community/WISE]].
+WISE5 has unit tests and integration tests written using Karma, Jasmine, Protractor and AngularMock. We use a pre-commit hook to test changes before they are committed. Also, every commit to the code repository is tested using Travis CI and SauceLabs. You can see the builds here: [[here|https://travis-ci.org/WISE-Community/WISE]].
 
 # Troubleshooting
 Behavior:<br/>
