@@ -35,10 +35,10 @@
 ## System Diagram
 ![](https://cloud.githubusercontent.com/assets/119416/24127313/cf4c3b54-0d90-11e7-8e11-b1b3d6d557c7.png)
 
+WISE server-side application (aka "Portal") solves common problems like user management, grouping, content delivery, student and teacher data management, and event data logging, and makes them available to client-side applications via a [[REST API|https://en.wikipedia.org/wiki/Representational_state_transfer]]. The Portal is written in Java using the [[Spring Framework|https://spring.io/]], and communicates to the databases (MySQL, HSQLDB) using Hibernate and JDBC. It also stores static files like project content and students' uploaded assets in the file system.
 
-WISE is comprised of many components in one easy-to-install package. WISE solves common problems like user management, grouping, content delivery, student and teacher data management, and event data logging, and makes them available via applications like the Portal, Student Virtual Learning Environment, Teacher Classroom Monitor, Project Authoring Tool, and Researcher Tool. Most of the components are loosely coupled and can be extended or swapped with another similar implementation.
+WISE client-side applications are written with HTML/JavaScript/CSS using libraries like Angular and Material Design. These include the Student Virtual Learning Environment (VLE), Teacher Classroom Monitor, Project Authoring Tool, and Researcher Tool. 
 
-The server-side is written using the Spring Framework (Java), and communicates to the databases (MySQL, HSQLDB) using Hibernate/JDBC. It also stores static files like project content and students' uploaded assets in the file system. The client-side is written with HTML/JavaScript/CSS. 
 
 ## Database Description
 
@@ -46,7 +46,7 @@ Read about the details of the database that is used in WISE here: https://github
 
 ## Portal Description
 
-The server-side code, aka "portal", is written in Java. You can see the javadoc here: http://wise-community.github.io/WISE/apidocs/index.html
+The server-side code, aka "Portal", is written in Java using the Spring Framework. This section describes the different components that comprise the Portal in more detail. You can see the JavaDoc for the Portal here: http://wise-community.github.io/WISE/apidocs/index.html
 
 ## User and classroom management
 
@@ -58,11 +58,11 @@ The WISE portal is a web application written in Java using the [[Spring Framewor
 
 ## Authentication and Authorization
 
-WISE supports different user types (e.g. students, teachers, researchers, admins) and permissions (e.g. who can view/edit/share projects). The WISE portal handles user account registration and authentication by using [[Spring Security|http://projects.spring.io/spring-security]].
+The WISE Portal supports different user types (e.g. students, teachers, researchers, admins) and permissions (e.g. who can view/edit/share projects and runs), user account registration and authentication by building on [[Spring Security|http://projects.spring.io/spring-security]].
 
 ## Projects
 
-A WISE Project contains the curriculum content and how they are sequenced together. For example, a project about Global Climate Change contains many activities in linear and non-linear order that the students must complete. The Portal keeps track of all projects in the database and displays them to the teachers so they can run them in classrooms (see "Runs" section below).
+A WISE Project contains the curriculum content and how they are sequenced together. For example, a project about Global Climate Change contains many activities in linear and non-linear order that the students must complete. The Portal keeps track of all projects in the database and displays them to the teachers so they can run them in classrooms (see "Runs" section).
 
 Each WISE project is contained inside a folder. The main "manifest file" that describes the structure and content is stored in a JSON format in a text file named "project.json". Resources like images, videos, and animations are stored in the "assets" folder and can be referenced from the project manifest file. 
 
