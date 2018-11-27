@@ -25,6 +25,7 @@
   * [Modern Language and Frameworks](#modern-language-and-frameworks)
   * [Unit and Integration Tests](#unit-and-integration-tests)
 * [Git Workflow](#git-workflow)
+* [Development Workflow](#development-workflow)
 * [Coding Conventions](#coding-conventions)
 * [Unit and Integration Tests](#unit-and-integration-tests)
 * [Troubleshooting](#troubleshooting)
@@ -63,7 +64,9 @@ WISE supports different user types (e.g. students, teachers, researchers, admins
 
 A WISE Project contains the curriculum content and how they are sequenced together. For example, a project about Global Climate Change contains many activities in linear and non-linear order that the students must complete. The Portal keeps track of all projects in the database and displays them to the teachers so they can run them in classrooms (see "Runs" section below).
 
-The project is stored as a JSON object and saved in a project.json text file, along with resources like images and animations which are stored in the "assets" folder. Since the project can be stored on a file system, it can be compressed and shared between multiple WISE instances. Version control systems like Git can be used to track changes to a project and allow authors to revert to a previous version or allow researchers to see how the teachers changed the project over time. 
+Each WISE project is contained inside a folder. The main "manifest file" that describes the structure and content is stored in a JSON format in a text file named "project.json". Resources like images, videos, and animations are stored in the "assets" folder and can be referenced from the project manifest file. 
+
+Since the project is stored on a file system, it can be compressed and shared between multiple WISE instances. Version control systems like Git can also be used to track changes to a project and allow authors to revert to a previous version or allow researchers to see how the teachers changed the project over time. 
 
 You can download sample projects from [[wise5.org|http://wise5.org]].
 
@@ -85,7 +88,7 @@ The VLE can be implemented in many ways. WISE5's VLE is written as a client-side
 
 A WISE author, typically a researcher or a teacher, can launch the Authoring Tool and make changes to a project.
 
-A WISE Project is simply a collection of files, so in theory a text editor can be used to make changes to the project. WISE5's primary Authoring Tool is written as a client-side javascript application using Angular and Material Design.
+A WISE Project is simply a collection of files (see "Projects" section), so in theory a text editor can be used to make changes to the project. WISE5's primary Authoring Tool is written as a client-side javascript application using Angular and Material Design.
 
 ## Classroom Monitor Tool
 
@@ -182,6 +185,17 @@ WISE5 client-side applications are written with ECMAScript6 and makes use of the
 # Git Workflow
 
 We follow the git workflow model that is described on this blog: http://nvie.com/posts/a-successful-git-branching-model/. Basically, we commit to the 'develop' branch as we develop, and merge to the 'master' branch when we're ready to release.
+
+# Development Workflow
+
+The tech team at Berkeley loosely follows the [[Scrum practice|https://www.scrumalliance.org/learn-about-scrum]]. We practice code reviews, daily standups, and pair programming. We also try to write unit tests. Our sprint is generally two weeks long, and you can see our current sprint and product backlog [[here|https://github.com/WISE-Community/WISE/projects]].
+
+The general workflow for an issue goes like this:
+1. Person A creates a new branch with the name convention issue-XYZ-description
+2. Person A completes the issue, commits, and pushes to upstream
+3. Person A creates a Pull Request (PR) and assigns to Person B
+4. Person B reviews the PR and accepts or requests changes.
+5. When Person B accepts the PR, the changes are merged into the 'develop' branch and the issue is closed.
 
 # Coding Conventions
 
