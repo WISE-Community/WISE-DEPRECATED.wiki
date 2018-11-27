@@ -23,7 +23,7 @@ This page is mainly for developers and server administrators. WISE is a research
 
 * [[Help us work on these issues!|https://github.com/WISE-Community/WISE/labels/help-wanted]]
 * [[Join the dev google group|http://groups.google.com/group/wise-dev]]
-* [[Chat with us on Gitter|https://gitter.im/WISE-Community/WISE]]!
+* Chat with us on Slack!
 
 == Nightly and stable release builds ==
 
