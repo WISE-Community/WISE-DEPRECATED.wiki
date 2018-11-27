@@ -3,12 +3,18 @@
 * [WISE Architecture](#wise-architecture)
   * [System Diagram](#system-diagram)
   * [Database Description](#database-description)
-  * [Portal Description](#portal-description)
+  * [Portal](#portal)
      * [User and Classroom Management](#user-and-classroom-management)
      * [Authentication and Authorization](#authentication-and-authorization)
      * [Projects](#projects)
      * [Runs](#runs)
      * [Groups](#groups)
+     * [Student Data](#student-data)
+     * [Teacher Data](#teacher-data)
+  * [Student Virtual Learning Environment](#student-virtual-learning-environment)
+  * [Authoring Tool](#authoring-tool)
+  * [Classroom Manager Tool](#classroom-manager-tool)
+  * [Researcher Tool](#researcher-tool)
 * [New Features in WISE5](#new-features-in-wise5)
   * [Virtual Learning Environment](#virtual-learning-environment)
   * [Authoring Tool](#authoring-tool)
@@ -44,7 +50,7 @@ WISE client-side applications are written with HTML/JavaScript/CSS using librari
 
 Read about the details of the database that is used in WISE here: https://github.com/WISE-Community/WISE/wiki/Database-Description
 
-## Portal Description
+## Portal
 
 The server-side code, aka "Portal", is written in Java using the Spring Framework. This section describes the different components that comprise the Portal in more detail. You can see the JavaDoc for the Portal here: http://wise-community.github.io/WISE/apidocs/index.html
 
@@ -78,7 +84,15 @@ Once a teacher chooses a Project to use in their classroom, they can set up a Ru
 
 WISE supports grouping users into 'Workgroups' (one or more students work together on the project) and 'Periods' (one or more students that belong in a teacher's class).
 
-## Student Virtual Learning Environment (VLE)
+## Student Data
+
+WISE stores student work in its own table as [[NodeState and ComponentState|https://github.com/WISE-Community/WISE/wiki/WISE5-StudentWork:-NodeState-and-ComponentState]]. There is also a table for storing user [[events|https://github.com/WISE-Community/WISE/wiki/WISE-Events]] like button clicks and interactions with the simulations. Students can also uploaded files like pictures and audio that they captured on their phone. These files are stored in the "studentuploads" directory on the server filesystem.
+
+## Teacher Data
+
+When teachers give scores and feedback to students, they are stored as "Annotations". How teachers interact with the Classroom Manager tool is stored in the [[events table|https://github.com/WISE-Community/WISE/wiki/WISE-Events]] for research.
+
+## Student Virtual Learning Environment
 
 A student's typical interaction with WISE begins with a student logging into the portal using a browser, finding the run that they're working on, and clicking on the "run project" button. This launches the Student VLE application, where the student can view the project content and answer questions.
 
@@ -96,24 +110,9 @@ A teacher can launch the Classroom Monitor Tool to view/grade/download student w
 
 WISE5's Classroom Monitor Tool is written as a client-side javascript application using Angular and Material Design.
 
-## Researcher Tool 
+## Researcher Tool
 
 The researcher can export student work for any run that they have been shared with via the researcher portal.
-
-## Data storage
-
-As you can see in the System Diagram, WISE stores user information, classroom data, and event logs in the database. WISE currently supports MySQL and HSQLDB. WISE stores curriculum and students' uploaded files (images, videos) on the filesystem.
-
-## Student Data
-
-Component Work<br/>
-Events<br/>
-Uploaded files<br/>
-
-## Teacher Data
-
-Annotations<br/>
-Events
 
 # New Features in WISE5
 
