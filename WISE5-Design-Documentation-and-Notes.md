@@ -60,8 +60,6 @@ The portal manages user accounts and classroom runs and acts as a launch point f
 
 The key components in the portal are users, authentication, authorization, groups, projects, and runs. Projects can be authored by users with authoring permissions and run in classrooms by groups of students.
 
-The WISE portal is a web application written in Java using the [[Spring Framework|https://projects.spring.io/spring-framework/]]. It connects to the underlying database using Hibernate and currently supports MySQL and HSQLDB.
-
 ## Authentication and Authorization
 
 The WISE Portal supports different user types (e.g. students, teachers, researchers, admins) and permissions (e.g. who can view/edit/share projects and runs), user account registration and authentication by building on [[Spring Security|http://projects.spring.io/spring-security]].
