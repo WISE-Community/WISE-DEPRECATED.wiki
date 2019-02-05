@@ -98,7 +98,7 @@ Verify that you have the correct settings:
 ```
 When you see these lines at the end, WISE is running on localhost:8080.
 
-5. View WISE on your browser. Go to [[http://localhost:8080/wise/index.html]].<br/><br/>
+5. View WISE on your browser. Go to [[http://localhost:8080/]].<br/><br/>
 To get you started quickly, WISE comes with sample users:<br/>
 * sample admin user: admin/pass<br/>
 * sample teachers: preview/wise<br/>
