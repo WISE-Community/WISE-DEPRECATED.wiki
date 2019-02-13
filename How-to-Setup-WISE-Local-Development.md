@@ -73,20 +73,16 @@ Verify that you have the correct settings:
  Resolving deltas: 100% (4890/4890), done.
  Checking connectivity... done
 ```
-2.1 Check out PortalRedesignAngular branch (Active working branch since January 2018)
-```
- $ git checkout PortalRedesignAngular
-```
-2.2 Install node dependencies
+3. Install node dependencies
 ```
  $ npm install
 ```
-3. Make wise.sh script file executable
+4. Make wise.sh script file executable
 ```
  $ cd WISE
  WISE $ chmod u+x wise.sh
 ```
-4. Run wise.sh with "dev" param. This will configure WISE to use default settings, create database tables and populates them with initial values, and start WISE using maven's embedded tomcat server. The first time will take a while, so go get some coffee while it runs!
+5. Run wise.sh with "dev" param. This will configure WISE to use default settings, create database tables and populates them with initial values, and start WISE using maven's embedded tomcat server. The first time will take a while, so go get some coffee while it runs!
 ```
  WISE $ ./wise.sh dev
 
@@ -98,16 +94,16 @@ Verify that you have the correct settings:
 ```
 When you see these lines at the end, WISE is running on localhost:8080.
 
-5. View WISE on your browser. Go to [[http://localhost:8080/]].<br/><br/>
+6. View WISE on your browser. Go to [[http://localhost:8080/]].<br/><br/>
 To get you started quickly, WISE comes with sample users:<br/>
 * sample admin user: admin/pass<br/>
-* sample teachers: preview/wise<br/>
-<br/>
-You can also create your own accounts via the WISE create account page.
+* sample teachers: preview/wise<br/><br/>
 
-6. That's it. You can go off on your own, or follow steps in "First time getting started" page if you want to learn how to add projects to your WISE instance: https://github.com/WISE-Community/WISE/wiki/WISE-Administrator-Resources#First_time_getting_started
+You can also create your own accounts via the WISE create account page. <br/>
 
-7. To stop WISE, issue an abort command to kill the tomcat process (ctrl-c).
+That's it. You can go off on your own, or follow steps in "First time getting started" page if you want to learn how to add projects to your WISE instance: https://github.com/WISE-Community/WISE/wiki/WISE-Administrator-Resources#First_time_getting_started
+
+To stop WISE, issue an abort command to kill the tomcat process (ctrl-c).
 
 # Persist Data Across WISE Restarts
 
