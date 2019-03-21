@@ -73,8 +73,12 @@ Verify that you have the correct settings:
  Resolving deltas: 100% (4890/4890), done.
  Checking connectivity... done
 ```
-3. Install node dependencies
+3 Install node dependencies
 ```
+ # first lift the GitHub rate limit. The command below solves this issue: https://stackoverflow.com/questions/30995040/jspm-saying-github-rate-limit-reached-how-to-fix
+ $ node node_modules/jspm/jspm.js registry config github
+
+ # then install node dependencies
  $ npm install
 ```
 4. Make wise.sh script file executable
