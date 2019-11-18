@@ -1,5 +1,3 @@
-(in progress)
-
 ## Enable Windows Subsystem for Linux and install a Linux distribution
 Follow the instructions here: https://docs.microsoft.com/en-us/windows/wsl/install-win10.
 (I'm using Ubuntu from the Windows Store for my Linux distribution)
@@ -12,7 +10,7 @@ Ensure that you are using WSL 2 on supported systems by following these instruct
 ## Install WISE
 Start the Linux distro and complete initialization (if you haven't already done so): https://docs.microsoft.com/en-us/windows/wsl/initialize-distro.
 
-### Install Maven
+### 1. Install Maven
 ```
 $ sudo apt install maven
 $ mvn -v
@@ -27,7 +25,7 @@ Default locale: en, platform encoding: UTF-8
 OS name: "linux", version: "4.19.79-microsoft-standard", arch: "amd64", family: "unix"
 ```
 
-### Install Node & NPM
+### 2. Install Node & NPM
 The following steps follow these instructions for install Node using nvm: https://gist.github.com/noygal/6b7b1796a92d70e24e35f94b53722219.
 ```
 $ sudo apt-get install build-essential
@@ -38,22 +36,32 @@ $ echo "nvm use --lts" >> .bash_profile
 ```
 Run `node -v` and `npm -v` to verify installation.
 
-### Install Redis
+### 3. Install Redis
 Instructions for Ubuntu: https://anggo.ro/note/installing-redis-in-ubuntu-wsl/. (May vary slightly depending on your Linux distro).
 
 Once Redis is installed, run `redis-cli config set notify-keyspace-events Egx`
 
-### Install MySQL and create WISE database
+### 4. Install Git, clone WISE project, install dependencies
+```
+$ sudo apt install git
+$ git clone https://github.com/WISE-Community/WISE.git
+$ cd WISE
+# install node dependencies
+WISE $ npm install
+WISE $ chmod u+x wise.sh
+```
+
+### 5. Install MySQL and create WISE database
 Install MySQL and start service
 ```
-$ sudo apt install mysql-server
-$ sudo service mysql start
+WISE $ sudo apt install mysql-server
+WISE $ sudo service mysql start
 ```
 
 Create WISE database and user:
-Login as root: `sudo mysql` (or set a password for root user and run `mysql -u root -p`)
-Then:
 ```
+# login as root (or set a password for root user and run `mysql -u root -p`)
+WISE $ sudo mysql
 # create new user wiseuser, password wisepass
 mysql> create user 'wiseuser'@'localhost' identified by 'wisepass';
 # create wise_database
@@ -64,26 +72,15 @@ mysql> flush privileges;
 mysql> exit;
 ```
 
-### Install Git, clone WISE project, install dependencies
-```
-$ sudo apt install git
-$ git clone https://github.com/WISE-Community/WISE.git
-$ cd WISE
-# install node dependencies
-WISE $ npm install
-WISE $ chmod u+x wise.sh
-```
-
 Create tables for wise_database by reading in the src/main/resources/wise_db_init.sql file:
 ```
 # create tables for wise_database and load it with initial values
 WISE $ mysql wise_database -u wiseuser -p < src/main/resources/wise_db_init.sql
 ```
 
-Start WISE in development or production mode:
-```
-WISE $ npm run build-dev-all
-WISE $ npm run build-prod-all
-WISE $ ./wise.sh
-```
+### 6. Run WISE
+Build the applications:
+`npm run build-dev-all` (development mode) or `npm run build-prod-all` (production mode)
+
+Start WISE: `./wise.sh`
 
