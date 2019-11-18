@@ -79,6 +79,12 @@ WISE $ mysql wise_database -u wiseuser -p < src/main/resources/wise_db_init.sql
 ```
 
 ### 6. Run WISE
+This workaround allows ChromeHeadless, which is used for WISE unit tests, to run on WSL ([more info](https://justinribeiro.com/chronicle/2019/10/02/workaround-for-karma-and-chrome-headless-on-windows-subsystem-for-linux-ala-wsl/)):
+```
+# set CHROME_BIN env variable to point to the pre-installed Chrome binary on Windows
+WISE $ export CHROME_BIN=/mnt/c/Program\ Files\ \(x86\)/Google/Chrome/Application/chrome.exe
+```
+
 Build the applications:
 `npm run build-dev-all` (development mode) or `npm run build-prod-all` (production mode)
 
