@@ -29,7 +29,8 @@ OS name: "linux", version: "4.19.79-microsoft-standard", arch: "amd64", family: 
 The following steps follow these instructions for install Node using nvm: https://gist.github.com/noygal/6b7b1796a92d70e24e35f94b53722219.
 ```
 $ sudo apt-get install build-essential
-$ curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.35.0/install.sh | bash
+# Check nvm for lastest version (using 0.35.1 in this example)
+$ curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.35.1/install.sh | bash
 $ nvm install --lts
 $ nvm use --lts
 $ echo "nvm use --lts" >> .bash_profile
