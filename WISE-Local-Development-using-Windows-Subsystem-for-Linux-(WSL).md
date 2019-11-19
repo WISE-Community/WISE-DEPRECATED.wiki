@@ -89,5 +89,5 @@ WISE $ export CHROME_BIN=/mnt/c/Program\ Files\ \(x86\)/Google/Chrome/Applicatio
 Build the applications:
 `npm run build-dev-all` (development mode) or `npm run build-prod-all` (production mode)
 
-Start WISE: `./wise.sh`
+Start WISE: `./wise.sh run`
 
