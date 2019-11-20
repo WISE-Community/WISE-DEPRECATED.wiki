@@ -79,13 +79,32 @@ Create tables for wise_database by reading in the src/main/resources/wise_db_ini
 WISE $ mysql wise_database -u wiseuser -p < src/main/resources/wise_db_init.sql
 ```
 
-### 6. Run WISE
-This workaround allows ChromeHeadless, which is used for WISE unit tests, to run on WSL ([more info](https://justinribeiro.com/chronicle/2019/10/02/workaround-for-karma-and-chrome-headless-on-windows-subsystem-for-linux-ala-wsl/)):
+### 6. Update `.bash_profile` and environment variables
+I had to update my bash profile to get nvm to load correctly each time bash is started and to get ChromeHeadless (which is used for WISE unit tests) to run on WSL ([more info](https://justinribeiro.com/chronicle/2019/10/02/workaround-for-karma-and-chrome-headless-on-windows-subsystem-for-linux-ala-wsl/)).
+
+Run `sudo vim ~/.bash_profile` (or swap vim for your favorite text editor), add the following to the file, and save and quit:
 ```
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+nvm use --lts
 # set CHROME_BIN env variable to point to the pre-installed Chrome binary on Windows
-WISE $ export CHROME_BIN=/mnt/c/Program\ Files\ \(x86\)/Google/Chrome/Application/chrome.exe
+export CHROME_BIN=/mnt/c/Program\ Files\ \(x86\)/Google/Chrome/Application/chrome.exe
 ```
 
+Add JAVA_HOME to `/etc/environment`.
+First, identify the path to your Java install:
+```
+WISE $ update-alternatives --config java
+There is only one alternative in link group java (providing /usr/bin/java): /usr/lib/jvm/java-11-openjdk-amd64/bin/java
+Nothing to configure.
+```
+Your output will vary, depending on your Java installation. Run `sudo vim /etc/environment` (or swap vim for your favorite text editor), add the path to the `bin` folder to the file (replacing with the path to your Java installation), and save and quit:
+```
+JAVA_HOME="/usr/lib/jvm/java-11-openjdk-amd64/bin/"
+```
+
+### 7. Run WISE
 Build the applications:
 `npm run build-dev-all` (development mode) or `npm run build-prod-all` (production mode)
 
