@@ -115,7 +115,7 @@ Set oShell = CreateObject("WScript.Shell")
 oShell.Run "wsl", 0
 oShell.Run "bash -c ""sudo service redis-server start --daemonize yes; sudo service mysql restart;"""
 ```
-- This tells Windows to start WSL, then start Redis and MySQL. The script will run whenever Windows starts up.
+- This tells Windows to start WSL, then start Redis and MySQL. The script will run whenever Windows boots.
 
 Invoking `sudo` commands from the Windows command line requires typing your Linux password. To avoid having to do this on startup, you can edit your `sudoers` file back in Linux.
 - Run `sudo visudo`.
