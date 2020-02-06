@@ -170,3 +170,4 @@ Build the applications:
 
 Start WISE: `./wise.sh run`
 
+### 9. Setup VS Code
