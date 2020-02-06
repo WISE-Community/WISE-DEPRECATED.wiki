@@ -104,7 +104,7 @@ Your output will vary, depending on your Java installation. Run `sudo vim /etc/e
 JAVA_HOME="/usr/lib/jvm/java-11-openjdk-amd64/bin/"
 ```
 
-### 7. Set MySQL and redis to start on Windows boot
+### 7. Set MySQL and Redis to start on Windows boot
 
 Create a Windows startup script:
 - Press 'Windows+R' on the keyboard, then type `shell:startup`. This will open the startup folder (`C:\Users\[username]\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup`).
