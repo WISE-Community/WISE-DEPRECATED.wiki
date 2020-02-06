@@ -1,6 +1,6 @@
 ## Enable Windows Subsystem for Linux and install a Linux distribution
 Follow the instructions here: https://docs.microsoft.com/en-us/windows/wsl/install-win10.
-(I'm using Ubuntu from the Windows Store for my Linux distribution)
+(I'm using Ubuntu from the Windows Store for my Linux distro.)
 
 ### Set your Linux distribution to use WSL 2 (if supported)
 Depending on your version of Windows, your system may support WSL 2, which includes a native Linux kernel and significant performance improvements.
@@ -104,7 +104,67 @@ Your output will vary, depending on your Java installation. Run `sudo vim /etc/e
 JAVA_HOME="/usr/lib/jvm/java-11-openjdk-amd64/bin/"
 ```
 
-### 7. Run WISE
+### 7. Set MySQL and redis to start on Windows boot
+
+Create a Windows startup script:
+- Press 'Windows+R' on the keyboard, then type `shell:startup`. This will open the startup folder (`C:\Users\[username]\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup`).
+- Create a new VB script file (called 'wsl-startup.vbs', for example) and open it for editing (right click -> Edit or just create a text file, paste in the contents and save as 'wsl-startup.vbs').
+- Paste the following and save:
+```
+Set oShell = CreateObject("WScript.Shell")
+oShell.Run "wsl", 0
+oShell.Run "bash -c ""sudo service redis-server start --daemonize yes; sudo service mysql restart;"""
+```
+- This tells Windows to start WSL, then start redis and MySQL. The script will run whenever Windows starts up.
+
+Invoking `sudo` commands from the Windows command line requires typing your Linux password. To avoid having to do this on startup, you can edit your `sudoers` file back in Linux.
+- Run `sudo visudo`.
+- Paste the following to the bottom of the file and save (replacing your `username` with your username):
+```
+username ALL=(ALL) NOPASSWD:ALL
+```
+- This tells Linux to not require a password anytime your user runs a `sudo` command. 
+
+You can test the startup script by doing the following:
+- In Linux, stop MySQL and Redis:
+```
+WISE $ sudo service mysql stop
+WISE $ sudo service redis-server stop
+```
+- Run the Windows startup script (double click on the 'wsl-startup.vbs' file).
+- Go back to Linux and check to see that MySQL and Redis are running:
+```
+# Test that Redis is running.
+WISE $ redis-cli
+# You should see the Redis command line. Type 'ping' and press Enter.
+127.0.0.1:6379> ping
+# You should get this response:
+PONG
+# Exit the Redis cli.
+127.0.0.1:6379> exit
+WISE $
+
+# test that MySQL is running
+WISE $ sudo mysql
+# You should see the following output:
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 5
+Server version: 5.7.28-0ubuntu0.18.04.4 (Ubuntu)
+
+Copyright (c) 2000, 2019, Oracle and/or its affiliates. All rights reserved.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+# Exit MySQL.
+mysql> exit;
+WISE $
+```
+
+### 8. Run WISE
 Build the applications:
 `npm run build-dev-all` (development mode) or `npm run build-prod-all` (production mode)
 
