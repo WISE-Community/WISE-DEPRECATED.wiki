@@ -24,6 +24,7 @@ This is a quick and easy way to start developing WISE using java, maven, and git
 * [[Maven 3.3+|http://maven.apache.org/download.cgi]]
 * [[Git 1.7+|http://git-scm.com/downloads]]
 * [[Node|https://nodejs.org]] & NPM (NPM comes installed with Node) We've tested on Node v6.9.5
+* [[Redis|https://redis.io/]]. Once Redis is installed, run ```redis-cli config set notify-keyspace-events Egx```
 
 For mac users, it may be easiest to use [[brew|https://brew.sh]] to install the dependencies. 
 ```
