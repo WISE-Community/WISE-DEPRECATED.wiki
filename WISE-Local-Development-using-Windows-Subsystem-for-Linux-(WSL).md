@@ -3,26 +3,25 @@ Follow the instructions here: https://docs.microsoft.com/en-us/windows/wsl/insta
 (I'm using Ubuntu from the Windows Store for my Linux distro.)
 
 ### Set your Linux distribution to use WSL 2 (if supported)
-Depending on your version of Windows, your system may support WSL 2, which includes a native Linux kernel and significant performance improvements.
-
-Ensure that you are using WSL 2 on supported systems by following these instructions: https://docs.microsoft.com/en-us/windows/wsl/wsl2-install.
+Depending on your version of Windows, your system may support WSL 2, which includes a native Linux kernel and significant performance improvements. Follow the instructions in the above link to use WSL 2.
 
 ## Install WISE
 Start the Linux distro and complete initialization (if you haven't already done so): https://docs.microsoft.com/en-us/windows/wsl/initialize-distro.
 
 ### 1. Install Maven
 ```
+$ sudo apt update && apt upgrade
 $ sudo apt install maven
 $ mvn -v
 ```
 
 You should see output similar to:
 ```
-Apache Maven 3.6.0
+Apache Maven 3.6.3
 Maven home: /usr/share/maven
-Java version: 11.0.4, vendor: Ubuntu, runtime: /usr/lib/jvm/java-11-openjdk-amd64
+Java version: 11.0.7, vendor: Ubuntu, runtime: /usr/lib/jvm/java-11-openjdk-amd64
 Default locale: en, platform encoding: UTF-8
-OS name: "linux", version: "4.19.79-microsoft-standard", arch: "amd64", family: "unix"
+OS name: "linux", version: "4.19.104-microsoft-standard", arch: "amd64", family: "unix"
 ```
 
 ### 2. Install Node & NPM
@@ -30,7 +29,7 @@ The following steps follow these instructions for install Node using nvm: https:
 ```
 $ sudo apt-get install build-essential
 # Check nvm for lastest version (using 0.35.1 in this example)
-$ curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.35.1/install.sh | bash
+$ curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.35.3/install.sh | bash
 $ nvm install --lts
 $ nvm use --lts
 $ echo "nvm use --lts" >> .bash_profile
@@ -38,9 +37,9 @@ $ echo "nvm use --lts" >> .bash_profile
 Run `node -v` and `npm -v` to verify installation.
 
 ### 3. Install Redis
-Instructions for Ubuntu: https://anggo.ro/note/installing-redis-in-ubuntu-wsl/. (May vary slightly depending on your Linux distro).
+Instructions for Ubuntu: https://redislabs.com/blog/redis-on-windows-10/ (may vary slightly depending on your Linux distro).
 
-Once Redis is installed, run `redis-cli config set notify-keyspace-events Egx`
+Once Redis is installed and running (`sudo service redis-server start`), run `redis-cli config set notify-keyspace-events Egx`
 
 ### 4. Install Git, clone WISE project, install dependencies
 ```
@@ -106,18 +105,20 @@ JAVA_HOME="/usr/lib/jvm/java-11-openjdk-amd64/bin/"
 
 ### 7. Set MySQL and Redis to start on Windows boot
 
-Create a Windows startup script:
-- Press 'Windows+R' on the keyboard, then type `shell:startup`. This will open the startup folder (`C:\Users\[username]\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup`).
-- Create a new VB script file (called 'wsl-startup.vbs', for example) and open it for editing (right click -> Edit or just create a text file, paste in the contents and save as 'wsl-startup.vbs').
-- Paste the following and save:
+Create a startup script:
 ```
-Set oShell = CreateObject("WScript.Shell")
-oShell.Run "wsl", 0
-oShell.Run "bash -c ""sudo service redis-server start --daemonize yes; sudo service mysql restart;"""
+WISE $ cd ~
+$ touch startup.sh
+$ chmod u+x startup.sh
+$ vim startup.sh # or use your favorite editor
 ```
-- This tells Windows to start WSL, then start Redis and MySQL. The script will run whenever Windows boots.
 
-Invoking `sudo` commands from the Windows command line requires typing your Linux password. To avoid having to do this on startup, you can edit your `sudoers` file back in Linux.
+Add the following to your `startup.sh` script and save the file:
+```
+sudo service redis-server start --daemonize yes; sudo service mysql restart;
+```
+
+Invoking `sudo` commands from the Windows command line requires typing your Linux password. To avoid having to do this on startup, you can edit your `sudoers` file.
 - Run `sudo visudo`.
 - Paste the following to the bottom of the file and save (replacing your `username` with your username):
 ```
@@ -125,33 +126,43 @@ username ALL=(ALL) NOPASSWD:ALL
 ```
 - This tells Linux to not require a password anytime your user runs a `sudo` command. 
 
+Create a Windows Task to run the startup script on boot:
+- Open the Windows Task Scheduler
+- Choose "Create Basic Task"
+- Give the task a name ("WSL startup", for example)
+- For Trigger, choose "When the computer starts"
+- For Action, choose "Start a program"
+- For Program/script, input "C:\Windows\System32\bash.exe" or click "Browse" and find "bash" in your Windows\System32 folder
+- In the "Add arguments" field, enter `-c "/home/{username}/startup.sh"`, replacing {username} with your WSL user
+- Save the task
+
 You can test the startup script by doing the following:
 - In Linux, stop MySQL and Redis:
 ```
-WISE $ sudo service mysql stop
-WISE $ sudo service redis-server stop
+$ sudo service mysql stop
+$ sudo service redis-server stop
 ```
-- Run the Windows startup script (double click on the 'wsl-startup.vbs' file).
+- Run the startup task in Task Scheduler by right clicking on the task and selecting "Run"
 - Go back to Linux and check to see that MySQL and Redis are running:
 ```
 # Test that Redis is running.
-WISE $ redis-cli
+$ redis-cli
 # You should see the Redis command line. Type 'ping' and press Enter.
 127.0.0.1:6379> ping
 # You should get this response:
 PONG
 # Exit the Redis cli.
 127.0.0.1:6379> exit
-WISE $
+$
 
 # test that MySQL is running
-WISE $ sudo mysql
+$ sudo mysql
 # You should see the following output:
 Welcome to the MySQL monitor.  Commands end with ; or \g.
-Your MySQL connection id is 5
-Server version: 5.7.28-0ubuntu0.18.04.4 (Ubuntu)
+Your MySQL connection id is 11
+Server version: 8.0.20-0ubuntu0.20.04.1 (Ubuntu)
 
-Copyright (c) 2000, 2019, Oracle and/or its affiliates. All rights reserved.
+Copyright (c) 2000, 2020, Oracle and/or its affiliates. All rights reserved.
 
 Oracle is a registered trademark of Oracle Corporation and/or its
 affiliates. Other names may be trademarks of their respective
@@ -161,14 +172,16 @@ Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
 
 # Exit MySQL.
 mysql> exit;
-WISE $
+$
 ```
 
 ### 8. Run WISE
-Build the applications:
-`npm run build-dev-all` (development mode) or `npm run build-prod-all` (production mode)
-
-Start WISE: `./wise.sh run`
+Build the applications and start WISE:
+```
+$ cd WISE
+$ WISE npm run build-dev # builds in development mode; or you can run `npm run build-prod` for production mode
+$ WISE ./wise.sh run
+```
 
 ### 9. Setup VS Code
 [to be completed]
