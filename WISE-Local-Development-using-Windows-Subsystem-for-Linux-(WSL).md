@@ -179,7 +179,9 @@ $
 Build the applications and start WISE:
 ```
 $ cd WISE
-$ WISE npm run build-dev # builds in development mode; or you can run `npm run build-prod` for production mode
+# Build WISE. This builds a development environment. To build a production environment, use `npm run build-prod`.
+$ WISE npm run build-dev
+# Start WISE
 $ WISE ./wise.sh run
 ```
 
