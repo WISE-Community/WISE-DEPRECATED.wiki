@@ -130,7 +130,7 @@ Create a Windows Task to run the startup script on boot:
 - Open the Windows Task Scheduler
 - Choose "Create Basic Task"
 - Give the task a name ("WSL startup", for example)
-- For Trigger, choose "When the computer starts"
+- For Trigger, choose "At log on"
 - For Action, choose "Start a program"
 - For Program/script, input "C:\Windows\System32\bash.exe" or click "Browse" and find "bash" in your Windows\System32 folder
 - In the "Add arguments" field, enter `-c "/home/{username}/startup.sh"`, replacing {username} with your WSL user
