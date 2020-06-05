@@ -100,7 +100,7 @@ Nothing to configure.
 ```
 Your output will vary, depending on your Java installation. Run `sudo vim /etc/environment` (or swap vim for your favorite text editor), add the path to the `bin` folder to the file (replacing with the path to your Java installation), and save and quit:
 ```
-JAVA_HOME="/usr/lib/jvm/java-11-openjdk-amd64/bin/"
+JAVA_HOME="/usr/lib/jvm/java-11-openjdk-amd64"
 ```
 
 ### 7. Set MySQL and Redis to start on Windows boot
