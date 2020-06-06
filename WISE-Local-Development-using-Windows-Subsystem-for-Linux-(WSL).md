@@ -8,7 +8,12 @@ Depending on your version of Windows, your system may support WSL 2, which inclu
 ## Install WISE
 Start the Linux distro and complete initialization (if you haven't already done so): https://docs.microsoft.com/en-us/windows/wsl/initialize-distro.
 
-### 1. Install Maven
+### 1. Install Java Development Kit
+```
+sudo apt install default-jdk
+```
+
+### 2. Install Maven
 ```
 $ sudo apt update && apt upgrade
 $ sudo apt install maven
@@ -24,7 +29,7 @@ Default locale: en, platform encoding: UTF-8
 OS name: "linux", version: "4.19.104-microsoft-standard", arch: "amd64", family: "unix"
 ```
 
-### 2. Install Node & NPM
+### 3. Install Node & NPM
 The following steps follow these instructions for install Node using nvm: https://gist.github.com/noygal/6b7b1796a92d70e24e35f94b53722219.
 ```
 $ sudo apt-get install build-essential
@@ -36,12 +41,12 @@ $ echo "nvm use --lts" >> .bash_profile
 ```
 Run `node -v` and `npm -v` to verify installation.
 
-### 3. Install Redis
+### 4. Install Redis
 Instructions for Ubuntu: https://redislabs.com/blog/redis-on-windows-10/ (may vary slightly depending on your Linux distro).
 
 Once Redis is installed and running (`sudo service redis-server start`), run `redis-cli config set notify-keyspace-events Egx`
 
-### 4. Install Git, clone WISE project, install dependencies
+### 5. Install Git, clone WISE project, install dependencies
 ```
 $ sudo apt install git
 $ git clone https://github.com/WISE-Community/WISE.git
@@ -51,7 +56,7 @@ WISE $ npm install
 WISE $ chmod u+x wise.sh
 ```
 
-### 5. Install MySQL and create WISE database
+### 6. Install MySQL and create WISE database
 Install MySQL and start service
 ```
 WISE $ sudo apt install mysql-server
@@ -78,7 +83,7 @@ Create tables for wise_database by reading in the src/main/resources/wise_db_ini
 WISE $ mysql wise_database -u wiseuser -p < src/main/resources/wise_db_init.sql
 ```
 
-### 6. Update `.bash_profile` and environment variables
+### 7. Update `.bash_profile` and environment variables
 I had to update my bash profile to get nvm to load correctly each time bash is started and to get ChromeHeadless (which is used for WISE unit tests) to run on WSL ([more info](https://justinribeiro.com/chronicle/2019/10/02/workaround-for-karma-and-chrome-headless-on-windows-subsystem-for-linux-ala-wsl/)).
 
 Run `sudo vim ~/.bash_profile` (or swap vim for your favorite text editor), add the following to the file, and save and quit:
@@ -103,7 +108,7 @@ Your output will vary, depending on your Java installation. Run `sudo vim /etc/e
 JAVA_HOME="/usr/lib/jvm/java-11-openjdk-amd64"
 ```
 
-### 7. Set MySQL and Redis to start on Windows boot
+### 8. Set MySQL and Redis to start on Windows boot
 
 Create a startup script:
 ```
@@ -175,7 +180,7 @@ mysql> exit;
 $
 ```
 
-### 8. Run WISE
+### 9. Run WISE
 Build the applications and start WISE:
 ```
 $ cd WISE
@@ -185,5 +190,5 @@ $ WISE npm run build-dev
 $ WISE ./wise.sh run
 ```
 
-### 9. Setup VS Code
+### 10. Setup VS Code
 [to be completed]
