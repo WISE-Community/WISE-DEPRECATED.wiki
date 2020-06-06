@@ -10,12 +10,12 @@ Start the Linux distro and complete initialization (if you haven't already done 
 
 ### 1. Install Java Development Kit
 ```
-sudo apt install default-jdk
+$ sudo apt update && apt upgrade
+$ sudo apt install default-jdk
 ```
 
 ### 2. Install Maven
 ```
-$ sudo apt update && apt upgrade
 $ sudo apt install maven
 $ mvn -v
 ```
