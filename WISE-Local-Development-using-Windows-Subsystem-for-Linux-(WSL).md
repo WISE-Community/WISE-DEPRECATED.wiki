@@ -227,5 +227,5 @@ WISE $ npm run build-dev
 WISE $ ./wise.sh run
 ```
 
-### 10. Setup VS Code
+### 11. Setup VS Code
 [to be completed]
