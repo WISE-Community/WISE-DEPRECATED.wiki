@@ -14,6 +14,24 @@ $ sudo apt update && apt upgrade
 $ sudo apt install default-jdk
 ```
 
+Set JAVA_HOME.
+
+First, identify the path to your Java install:
+```
+WISE $ update-alternatives --config java
+There is only one alternative in link group java (providing /usr/bin/java): /usr/lib/jvm/java-11-openjdk-amd64/bin/java
+Nothing to configure.
+```
+Your output may vary depending on your Java installation. Run `sudo vim ~/.bash_profile` (or swap vim for your favorite text editor), add following to the file (replacing with the path to your Java installation), and save and quit:
+```
+export JAVA_HOME=/usr/lib/jvm/java-11-openjdk-amd64
+```
+
+Reload the terminal or set JAVA_HOME for the current session:
+```
+$ export JAVA_HOME=/usr/lib/jvm/java-11-openjdk-amd64
+```
+
 ### 2. Install Maven
 ```
 $ sudo apt install maven
@@ -35,6 +53,24 @@ The following steps follow these instructions for install Node using nvm: https:
 $ sudo apt-get install build-essential
 # Check nvm for lastest version (using 0.35.1 in this example)
 $ curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.35.3/install.sh | bash
+```
+
+I had to update my bash profile to get nvm to load correctly each time bash is started. Run `sudo vim ~/.bash_profile` (or swap vim for your favorite text editor), make sure the following is added to the file, and save and quit:
+```
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+```
+
+Reload the terminal or run the following for the current session:
+```
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+```
+
+Then run:
+```
 $ nvm install --lts
 $ nvm use --lts
 $ echo "nvm use --lts" >> .bash_profile
@@ -73,7 +109,7 @@ mysql> create user 'wiseuser'@'localhost' identified by 'wisepass';
 mysql> create database wise_database default character set=utf8;
 # give wiseuser access to the new database
 mysql> grant all privileges on wise_database.* to 'wiseuser'@'localhost';
-mysql> flush privileges;  
+mysql> flush privileges;
 mysql> exit;
 ```
 
@@ -83,36 +119,29 @@ Create tables for wise_database by reading in the src/main/resources/wise_db_ini
 WISE $ mysql wise_database -u wiseuser -p < src/main/resources/wise_db_init.sql
 ```
 
-### 7. Update `.bash_profile` and environment variables
-I had to update my bash profile to get nvm to load correctly each time bash is started and to get ChromeHeadless (which is used for WISE unit tests) to run on WSL ([more info](https://justinribeiro.com/chronicle/2019/10/02/workaround-for-karma-and-chrome-headless-on-windows-subsystem-for-linux-ala-wsl/)).
-
-Run `sudo vim ~/.bash_profile` (or swap vim for your favorite text editor), add the following to the file, and save and quit:
+### 7. Install Google Chrome
 ```
-export NVM_DIR="$HOME/.nvm"
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
-[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
-nvm use --lts
-# set CHROME_BIN env variable to point to the pre-installed Chrome binary on Windows
-export CHROME_BIN=/mnt/c/Program\ Files\ \(x86\)/Google/Chrome/Application/chrome.exe
+WISE $ cd ~
+$ wget https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
+$ sudo dpkg -i google-chrome-stable_current_amd64.deb
+# You will probably see a message about installation errors. If so, run the following.
+$ sudo apt -f install
 ```
 
-Add JAVA_HOME to `/etc/environment`.
-First, identify the path to your Java install:
+I had to update my bash profile to get ChromeHeadless (which is used for WISE unit tests) to run on WSL. Run `sudo vim ~/.bash_profile` (or swap vim for your favorite text editor), add the following to the file, and save and quit:
 ```
-WISE $ update-alternatives --config java
-There is only one alternative in link group java (providing /usr/bin/java): /usr/lib/jvm/java-11-openjdk-amd64/bin/java
-Nothing to configure.
+export CHROME_BIN=/usr/bin/google-chrome-stable
 ```
-Your output will vary, depending on your Java installation. Run `sudo vim /etc/environment` (or swap vim for your favorite text editor), add the path to the `bin` folder to the file (replacing with the path to your Java installation), and save and quit:
+
+Reload the terminal or set CHROME_BIN for the current session:
 ```
-JAVA_HOME="/usr/lib/jvm/java-11-openjdk-amd64"
+export CHROME_BIN=/usr/bin/google-chrome-stable
 ```
 
 ### 8. Set MySQL and Redis to start on Windows boot
 
 Create a startup script:
 ```
-WISE $ cd ~
 $ touch startup.sh
 $ chmod u+x startup.sh
 $ vim startup.sh # or use your favorite editor
@@ -125,7 +154,7 @@ sudo service redis-server start --daemonize yes; sudo service mysql restart;
 
 Invoking `sudo` commands from the Windows command line requires typing your Linux password. To avoid having to do this on startup, you can edit your `sudoers` file.
 - Run `sudo visudo`.
-- Paste the following to the bottom of the file and save (replacing your `username` with your username):
+- Paste the following to the bottom of the file and save (replacing `username` with your username):
 ```
 username ALL=(ALL) NOPASSWD:ALL
 ```
@@ -180,14 +209,22 @@ mysql> exit;
 $
 ```
 
-### 9. Run WISE
-Build the applications and start WISE:
+### 9. Create `application.properties` file
+Create an application properties file from the supplied sample properties file.
 ```
 $ cd WISE
-# Build WISE. This builds a development environment. To build a production environment, use `npm run build-prod`.
-$ WISE npm run build-dev
+WISE $ cp src/main/resources/application_sample.properties src/main/resources/wise.properties
+```
+
+You can then edit any settings in the properties file for your local installation. [TODO: link to `application.properties` details/instructions.]
+
+### 10. Run WISE
+Build the applications and start WISE:
+```
+# This builds a development environment. To build a production environment, use `npm run build-prod`.
+WISE $ npm run build-dev
 # Start WISE
-$ WISE ./wise.sh run
+WISE $ ./wise.sh run
 ```
 
 ### 10. Setup VS Code
