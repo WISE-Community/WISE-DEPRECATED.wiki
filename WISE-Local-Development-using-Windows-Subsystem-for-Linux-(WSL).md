@@ -18,7 +18,7 @@ Set JAVA_HOME.
 
 First, identify the path to your Java install:
 ```
-WISE $ update-alternatives --config java
+$ update-alternatives --config java
 There is only one alternative in link group java (providing /usr/bin/java): /usr/lib/jvm/java-11-openjdk-amd64/bin/java
 Nothing to configure.
 ```
