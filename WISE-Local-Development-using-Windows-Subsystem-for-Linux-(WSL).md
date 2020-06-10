@@ -64,9 +64,9 @@ export NVM_DIR="$HOME/.nvm"
 
 Reload the terminal or run the following for the current session:
 ```
-export NVM_DIR="$HOME/.nvm"
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
-[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+$ export NVM_DIR="$HOME/.nvm"
+$ [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
+$ [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
 ```
 
 Then run:
@@ -135,7 +135,7 @@ export CHROME_BIN=/usr/bin/google-chrome-stable
 
 Reload the terminal or set CHROME_BIN for the current session:
 ```
-export CHROME_BIN=/usr/bin/google-chrome-stable
+$ export CHROME_BIN=/usr/bin/google-chrome-stable
 ```
 
 ### 8. Set MySQL and Redis to start on Windows boot
