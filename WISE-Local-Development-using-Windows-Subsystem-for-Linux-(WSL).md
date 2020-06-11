@@ -10,7 +10,8 @@ Start the Linux distro and complete initialization (if you haven't already done 
 
 ### 1. Install Java Development Kit
 ```
-$ sudo apt update && apt upgrade
+$ sudo apt update
+$ sudo apt upgrade
 $ sudo apt install default-jdk
 ```
 
