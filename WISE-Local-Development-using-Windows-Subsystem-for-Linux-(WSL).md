@@ -124,9 +124,7 @@ WISE $ mysql wise_database -u wiseuser -p < src/main/resources/wise_db_init.sql
 ```
 WISE $ cd ~
 $ wget https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
-$ sudo dpkg -i google-chrome-stable_current_amd64.deb
-# You will probably see a message about installation errors. If so, run the following.
-$ sudo apt -f install
+$ sudo apt install ./google-chrome-stable_current_amd64.deb
 ```
 
 I had to update my bash profile to get ChromeHeadless (which is used for WISE unit tests) to run on WSL. Run `sudo vim ~/.bash_profile` (or swap vim for your favorite text editor), add the following to the file, and save and quit:
@@ -223,10 +221,39 @@ You can then edit any settings in the properties file for your local installatio
 Build the applications and start WISE:
 ```
 # This builds a development environment. To build a production environment, use `npm run build-prod`.
-WISE $ npm run build-dev
+$ npm run build-dev
 # Start WISE
 WISE $ ./wise.sh run
 ```
 
 ### 11. Setup VS Code
-[to be completed]
+Open VS Code in you WISE directory
+```
+# In the WSL command line, navigate to your git WISE folder that you previously cloned
+$ cd WISE
+# Open VS Code using the current directory
+WISE $ code .
+```
+
+Install the Java Extension Pack
+1. Go to the Extensions view (Ctrl+Shift+x)
+1. Search for Java Extension Pack
+1. Click on the Java Extension Pack
+1. Click the Install button
+1. You may need to restart VS Code after the extension is installed
+
+
+Run Maven Compile
+1. Go to the Explorer view (Ctrl+Shift+e)
+1. In the Explorer window you should see a tab for MAVEN PROJECTS
+1. Expand the MAVEN PROJECTS tab, you should see the wise project in it
+1. Right click on the wise project and then click compile
+
+
+Run the WISE Application
+1. Go to the Explorer view (Ctrl+Shift+e)
+1. Find the Application.java file, it should be located at src/main/java/org/wise/Application.java
+1. Right click on it and click Run (or Debug)
+1. In the VS Code Terminal you should see output showing Spring Boot starting up.
+1. If WISE has started up properly you should see something like "Started Application in 7.502 seconds"
+1. Go to your web browser and go to [http://localhost:8080/](http://localhost:8080/)
