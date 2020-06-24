@@ -249,8 +249,18 @@ Run Maven Compile
 1. Expand the MAVEN PROJECTS tab, you should see the wise project in it
 1. Right click on the wise project and then click compile
 
+Build the client application
+1. Run the command below in the command line. This may take a minute to build the client application and run the tests.
+```
+WISE $ npm run build-dev
+```
+2. The tests finish running when you see something like this
+```
+HeadlessChrome 83.0.4103 (Linux 0.0.0): Executed 387 of 387 SUCCESS (3.83 secs / 2.885 secs)
+TOTAL: 387 SUCCESS
+```
 
-Run the WISE Application
+Run the WISE server application
 1. Go to the Explorer view (Ctrl+Shift+e)
 1. Find the Application.java file, it should be located at src/main/java/org/wise/Application.java
 1. Right click on it and click Run (or Debug)
