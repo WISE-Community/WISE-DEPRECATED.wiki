@@ -226,7 +226,12 @@ $ npm run build-dev
 WISE $ ./wise.sh run
 ```
 
-### 11. Setup VS Code
+### 11. Install Angular CLI
+```
+$ npm install -g @angular/cli
+```
+
+### 12. Setup VS Code
 Open VS Code in you WISE directory
 ```
 # In the WSL command line, navigate to your git WISE folder that you previously cloned
